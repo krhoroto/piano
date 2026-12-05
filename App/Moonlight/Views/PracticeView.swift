@@ -82,12 +82,13 @@ struct PracticeView: View {
                 HandLegend().padding(.horizontal).padding(.top, 4)
                 KeyboardGuideView(targets: guideTargets, held: Set(model.heldKeys.held.keys))
                     .frame(height: 120).padding(.horizontal)
+                    .opacity(hintLevel == 1 && !peekHint ? 0.45 : 1)
             }
             hintLine
             controls
         }
         .background(Theme.ivory.opacity(0.3))
-        .overlay { if showIntro, let t = task { TaskIntroCard(task: t, protocolInfo: protocolInfo, hintLevel: hintLevel, phraseLabel: "월광 \(score.movement) · \(phrase.measureRangeLabel)", practiced: practicedBefore) { showIntro = false } } }
+        .overlay { if showIntro, let t = task { TaskIntroCard(task: t, protocolInfo: protocolInfo, hintLevel: hintLevel, phraseLabel: "월광 \(score.movement) · \(phrase.measureRangeLabel)", practiced: practicedBefore, onListen: { showIntro = false; demo() }) { showIntro = false } } }
         .onAppear(perform: setup)
         .onReceive(timer) { _ in tick() }
         .sheet(item: $resultBox) { box in
@@ -174,8 +175,11 @@ struct PracticeView: View {
     }
 
     private var listenButton: some View {
-        Button { demo() } label: { Label(demoPlaying ? "정지" : "듣기", systemImage: demoPlaying ? "stop.fill" : "speaker.wave.2").fixedSize() }
-            .frame(minWidth: 88, minHeight: 56).buttonStyle(.bordered)
+        Button { demo() } label: {
+            Label(demoPlaying ? "정지" : "듣기", systemImage: demoPlaying ? "stop.fill" : "speaker.wave.2.fill")
+                .font(.title3.weight(.semibold)).fixedSize().frame(minWidth: 96, minHeight: 44)
+        }
+            .buttonStyle(.borderedProminent).tint(Theme.gold)
             .accessibilityHint("선택한 손과 속도로 MIDI 시범을 재생합니다")
     }
     private var modePicker: some View {
@@ -236,18 +240,19 @@ struct PracticeView: View {
     /// P20 fading: 2 = guide on, 1 = hidden but can be peeked, 0 = none. The settings switch can turn the guide off entirely.
     private var hintLevel: Int {
         guard model.data.settings.showKeyboardGuide else { return 0 }
-        return HintPolicy.level(stage: stage, mode: mode, protocolID: task?.protocolID)
+        return HintPolicy.level(stage: stage, mode: mode, protocolID: task?.protocolID,
+                                learned: model.data.phraseStates[phrase.id]?.firstStableDate != nil)
     }
-    private var guideVisible: Bool { hintLevel == 2 || (hintLevel == 1 && peekHint) }
+    private var guideVisible: Bool { hintLevel >= 1 || peekHint }
     /// Any visible guide makes the attempt "assisted", so it can't count as unaided recall or target-tempo mastery.
     private func syncAssistance() { model.session?.assistance = guideVisible ? 1 : 0 }
 
     private var hintBar: some View {
         HStack(spacing: 10) {
-            Image(systemName: ["brain.head.profile", "eye.slash", "eye"][hintLevel]).foregroundStyle(Theme.forest)
+            Image(systemName: ["brain.head.profile", "eye.trianglebadge.exclamationmark", "pianokeys"][hintLevel]).foregroundStyle(Theme.forest)
             Text(HintPolicy.labelKo(hintLevel)).font(.callout)
-            if hintLevel == 1 {
-                Button(peekHint ? "힌트 숨기기" : "힌트 보기") { peekHint.toggle(); if peekHint { syncAssistance() } }
+            if hintLevel <= 1 {
+                Button(peekHint ? "건반 숨기기" : "건반 보기") { peekHint.toggle(); if peekHint { syncAssistance() } }
                     .buttonStyle(.bordered)
                     .accessibilityHint("건반 안내를 봅니다. 이번 시도는 힌트 사용으로 기록됩니다")
                 if peekHint { Text("이번 시도는 힌트 사용으로 기록").font(.caption).foregroundStyle(.secondary) }
@@ -542,6 +547,7 @@ struct TaskIntroCard: View {
     let hintLevel: Int
     let phraseLabel: String
     var practiced: Bool = false
+    var onListen: (() -> Void)? = nil
     var onStart: () -> Void
 
     var body: some View {
@@ -576,8 +582,14 @@ struct TaskIntroCard: View {
                     }
                 }
                 .font(.callout)
-                Button(action: onStart) { Text("시작").font(.title3.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 56) }
-                    .buttonStyle(.borderedProminent).tint(Theme.forest)
+                HStack(spacing: 12) {
+                    if let onListen {
+                        Button(action: onListen) { Label("먼저 듣기", systemImage: "speaker.wave.2.fill").font(.title3.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 56) }
+                            .buttonStyle(.borderedProminent).tint(Theme.gold)
+                    }
+                    Button(action: onStart) { Text("시작").font(.title3.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 56) }
+                        .buttonStyle(.borderedProminent).tint(Theme.forest)
+                }
             }
             .padding(28)
             .frame(maxWidth: 560)

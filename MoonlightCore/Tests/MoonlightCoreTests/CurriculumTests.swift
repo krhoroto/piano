@@ -175,15 +175,18 @@ final class PlannerTests: XCTestCase {
 }
 
 final class LearningPresentationTests: XCTestCase {
-    func testHintsFadeWithMastery() {
-        XCTAssertEqual(HintPolicy.level(stage: .unlearned, mode: .wait, protocolID: "P01"), 2)
-        XCTAssertEqual(HintPolicy.level(stage: .slowStable, mode: .tempo, protocolID: "P07"), 1)
-        XCTAssertEqual(HintPolicy.level(stage: .connected, mode: .tempo, protocolID: "P16"), 0)
+    func testBeginnerAlwaysSeesKeyboard() {
+        XCTAssertEqual(HintPolicy.level(stage: .unlearned, mode: .free, protocolID: "P21", learned: false), 2)
+        XCTAssertEqual(HintPolicy.level(stage: .unlearned, mode: .assessment, protocolID: nil, learned: false), 2)
     }
-    func testRetrievalTasksNeverShowHints() {
-        XCTAssertEqual(HintPolicy.level(stage: .unlearned, mode: .assessment, protocolID: nil), 0)
-        XCTAssertEqual(HintPolicy.level(stage: .patternAcquired, mode: .wait, protocolID: "P14"), 0)
-        XCTAssertEqual(HintPolicy.level(stage: .unlearned, mode: .free, protocolID: "P21"), 0)
+    func testHintsFadeWithMastery() {
+        XCTAssertEqual(HintPolicy.level(stage: .slowStable, mode: .wait, protocolID: "P01"), 2)
+        XCTAssertEqual(HintPolicy.level(stage: .speedBuilding, mode: .tempo, protocolID: "P07"), 1)
+        XCTAssertEqual(HintPolicy.level(stage: .targetTempo, mode: .tempo, protocolID: "P16"), 0)
+    }
+    func testRetrievalHidesHintsOnceLearned() {
+        XCTAssertEqual(HintPolicy.level(stage: .slowStable, mode: .wait, protocolID: "P14", learned: true), 0)
+        XCTAssertEqual(HintPolicy.level(stage: .slowStable, mode: .assessment, protocolID: nil, learned: true), 0)
     }
     func testEveryBundledProtocolHasAPrinciple() throws {
         for p in try ProtocolCatalog.loadBundled() { XCTAssertNotNil(LearningPrinciple.info(p.id), p.id) }

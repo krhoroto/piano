@@ -488,17 +488,19 @@ public enum LessonPlanner {
 /// 2 = keyboard guide always on, 1 = guide hidden but can be peeked (peeking counts as assisted),
 /// 0 = no guide (retrieval / assessment). Retention and target-tempo credit need an unassisted attempt.
 public enum HintPolicy {
-    public static func level(stage: MasteryStage, mode: PracticeMode, protocolID: String?) -> Int {
-        if mode == .assessment || protocolID == "P14" || protocolID == "P21" || protocolID == "P20" && stage >= .slowStable { return 0 }
-        if mode == .free { return stage >= .slowStable ? 0 : 1 }
+    /// `learned`: the phrase has had at least one stable success before. Hints are only removed for
+    /// recall once there is something to recall — a beginner always sees the keyboard.
+    public static func level(stage: MasteryStage, mode: PracticeMode, protocolID: String?, learned: Bool = true) -> Int {
+        guard learned else { return 2 }
+        if mode == .assessment || protocolID == "P14" || protocolID == "P21" { return 0 }
         switch stage {
-        case .unlearned, .patternAcquired: return 2
-        case .slowStable, .speedBuilding: return 1
+        case .unlearned, .patternAcquired, .slowStable: return 2
+        case .speedBuilding, .connected: return 1
         default: return 0
         }
     }
     public static func labelKo(_ level: Int) -> String {
-        ["힌트 없음 · 스스로 떠올리기", "힌트 줄임 · 필요할 때만 보기", "힌트 전체 · 건반 안내"][max(0, min(2, level))]
+        ["힌트 없음 · 스스로 떠올리기", "힌트 줄임 · 건반 흐리게", "건반 안내"][max(0, min(2, level))]
     }
 }
 
