@@ -25,6 +25,10 @@ enum Theme {
     static let gold = Color(red: 0xC1 / 255, green: 0xA3 / 255, blue: 0x6D / 255)
     static let ivory = Color(red: 0xF4 / 255, green: 0xF1 / 255, blue: 0xE8 / 255)
     static let muted = Color(red: 0x87 / 255, green: 0x94 / 255, blue: 0x8E / 255)
+    // Hand colours: blue / orange is distinguishable for common colour-vision deficiencies.
+    // Always paired with an "R"/"L" label, never colour alone.
+    static let rightHand = Color(red: 0x1D / 255, green: 0x4E / 255, blue: 0xD8 / 255)   // #1D4ED8
+    static let leftHand = Color(red: 0xC2 / 255, green: 0x41 / 255, blue: 0x0C / 255)    // #C2410C
     static func title(_ s: CGFloat = 28) -> Font { .system(size: s, weight: .semibold, design: .serif) }
 }
 
