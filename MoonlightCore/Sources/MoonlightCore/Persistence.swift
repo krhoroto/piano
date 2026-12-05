@@ -40,6 +40,9 @@ public struct Recording: Codable, Hashable, Identifiable {
     public var phraseID: String?
     public var title: String
     public var events: [MIDIEventRecord]   // compact: hardware note/pedal events only
+    public init(id: String, date: Date, phraseID: String?, title: String, events: [MIDIEventRecord]) {
+        self.id = id; self.date = date; self.phraseID = phraseID; self.title = title; self.events = events
+    }
 }
 
 public enum PersistenceError: Error, Equatable { case checksumMismatch, unsupportedSchema(Int), corrupt(String) }
