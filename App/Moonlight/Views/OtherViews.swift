@@ -77,60 +77,152 @@ struct GrowthView: View {
     @EnvironmentObject var model: AppModel
     @State private var replaying: String?
 
+    private let movements = [("1악장 · 느리게", "moonlight_1"), ("2악장 · 가볍게", "moonlight_2"), ("3악장 · 빠르게", "moonlight_3")]
+
     var body: some View {
         NavigationStack {
-            List {
-                Section("악구 지도 — 분모: 검증된 원곡 악구, 기준: 최근 보조 없이 통과") {
-                    ForEach(["moonlight_1", "moonlight_2", "moonlight_3"], id: \.self) { id in
-                        if let s = model.scores[id] {
-                            let ps = s.phrases.filter { $0.kind == "music" && $0.isLessonEligible }
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text("\(s.movement)악장 · \(s.tempoText)").font(.headline)
-                                ForEach(MasteryStage.allCases, id: \.self) { stage in
-                                    let n = ps.filter { (model.data.phraseStates[$0.id]?.stage ?? .unlearned) == stage }.count
-                                    if n > 0 { HStack { Text(stage.labelKo); Spacer(); Text("\(n)/\(ps.count)") }.font(.callout) }
-                                }
-                                let measured = ps.filter { model.data.phraseStates[$0.id] != nil }.count
-                                Text(measured == 0 ? "아직 측정 데이터가 없습니다" : "측정된 악구 \(measured)개 · 신뢰도는 시도 횟수와 다음날 재현 여부에 따라 달라집니다")
-                                    .font(.caption).foregroundStyle(Theme.muted)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 24) {
+                    weekCard
+                    section("악장별 진도", note: "피아노로 힌트 없이 안정적으로 친 구간을 '익힘'으로 셉니다. 악보 검토 중인 구간은 빠져 있어요.") {
+                        VStack(spacing: 0) {
+                            ForEach(Array(movements.enumerated()), id: \.offset) { i, m in
+                                movementRow(m.0, m.1)
+                                if i < movements.count - 1 { Divider().padding(.leading, 16) }
                             }
                         }
+                        .cardSurface(16)
                     }
-                }
-                Section("복습 일정 — 잊을 때쯤 힌트 없이 다시 꺼내 봅니다 (1·3·7·14일 간격)") {
-                    let upcoming = Array(model.data.phraseStates.values.filter { $0.reviewDue != nil }
-                        .sorted { $0.reviewDue! < $1.reviewDue! }.prefix(12))
-                    if upcoming.isEmpty {
-                        Text("아직 복습 예정인 악구가 없습니다. 악구를 처음 안정적으로 치면 다음 날 복습이 잡힙니다.").foregroundStyle(Theme.muted)
-                    }
-                    ForEach(upcoming, id: \.phraseID) { st in
-                        let due = st.reviewDue ?? Date()
-                        HStack {
-                            Text(phraseLabel(st.phraseID))
-                            Text(st.stage.labelKo).font(.caption).foregroundStyle(Theme.muted)
-                            Spacer()
-                            Text(dueLabel(due)).font(.callout.monospacedDigit()).foregroundStyle(due <= Date() ? Theme.leftHand : Theme.muted)
+                    section("복습 일정", note: "잊을 때쯤 힌트 없이 다시 떠올려 볼 때 가장 오래 기억에 남아요. 1·3·7·14일 간격으로 잡아 드려요.") {
+                        let upcoming = Array(model.data.phraseStates.values.filter { $0.reviewDue != nil }
+                            .sorted { $0.reviewDue! < $1.reviewDue! }.prefix(12))
+                        VStack(spacing: 0) {
+                            if upcoming.isEmpty {
+                                emptyRow("calendar", "아직 복습할 구간이 없어요", "한 구간을 처음 안정적으로 치면 다음 날 복습이 잡혀요.")
+                            }
+                            ForEach(Array(upcoming.enumerated()), id: \.element.phraseID) { i, st in
+                                let due = st.reviewDue ?? Date()
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(phraseLabel(st.phraseID)).font(.body.weight(.semibold))
+                                        Text(st.stage.labelKo).font(.caption).foregroundStyle(Theme.muted)
+                                    }
+                                    Spacer()
+                                    Text(dueLabel(due)).font(.callout.monospacedDigit().weight(.semibold))
+                                        .foregroundStyle(due <= Date() ? Theme.leftHand : Theme.muted)
+                                }
+                                .padding(.horizontal, 16).padding(.vertical, 12)
+                                if i < upcoming.count - 1 { Divider().padding(.leading, 16) }
+                            }
                         }
+                        .cardSurface(16)
                     }
-                }
-                Section("이번 주") {
-                    let today = LocalDay.string(Date(), timeZone: .current)
-                    let mins = (0..<7).map { model.data.streak.logs[LocalDay.add(today, days: -$0)]?.activeSeconds ?? 0 }.reduce(0, +) / 60
-                    Text("실제 연주 시간 \(Int(mins))분 (MIDI 입력 기준)")
-                }
-                Section("MIDI 재생 — 첫날과 지금 비교 (녹음이 아니라 MIDI 재생입니다)") {
-                    if model.data.recordings.isEmpty { Text("아직 기록이 없습니다.").foregroundStyle(Theme.muted) }
-                    ForEach(model.data.recordings.suffix(30).reversed()) { r in
-                        HStack {
-                            VStack(alignment: .leading) { Text(r.title); Text(r.date.formatted(date: .abbreviated, time: .shortened)).font(.caption) }
-                            Spacer()
-                            Button { replay(r) } label: { Image(systemName: replaying == r.id ? "stop.fill" : "play.fill") }.frame(width: 44, height: 44)
-                            ShareLink(item: (try? model.exportRecordingMIDI(r)) ?? URL(fileURLWithPath: "/")) { Image(systemName: "square.and.arrow.up") }.frame(width: 44, height: 44)
+                    section("내 연주 다시 듣기", note: "피아노로 친 연주를 소리 녹음이 아니라 건반 기록(MIDI)으로 남겨요. 첫날과 지금을 비교해 들어 보세요.") {
+                        VStack(spacing: 0) {
+                            if model.data.recordings.isEmpty {
+                                emptyRow("waveform", "아직 기록이 없어요", "피아노를 연결해 연습하면 여기에 쌓여요.")
+                            }
+                            let recs = Array(model.data.recordings.suffix(30).reversed())
+                            ForEach(Array(recs.enumerated()), id: \.element.id) { i, r in
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(r.title).font(.body.weight(.semibold))
+                                        Text(r.date.formatted(date: .abbreviated, time: .shortened)).font(.caption).foregroundStyle(Theme.muted)
+                                    }
+                                    Spacer()
+                                    Button { replay(r) } label: { Image(systemName: replaying == r.id ? "stop.fill" : "play.fill") }
+                                        .frame(width: 44, height: 44).accessibilityLabel(replaying == r.id ? "멈춤" : "재생")
+                                    ShareLink(item: (try? model.exportRecordingMIDI(r)) ?? URL(fileURLWithPath: "/")) { Image(systemName: "square.and.arrow.up") }
+                                        .frame(width: 44, height: 44).accessibilityLabel("MIDI 파일 내보내기")
+                                }
+                                .padding(.leading, 16).padding(.trailing, 8).padding(.vertical, 6)
+                                if i < recs.count - 1 { Divider().padding(.leading, 16) }
+                            }
                         }
+                        .cardSurface(16)
                     }
                 }
+                .padding(20)
+                .frame(maxWidth: 900)
+                .frame(maxWidth: .infinity)
             }
+            .background(Theme.canvas.ignoresSafeArea())
             .navigationTitle("성장")
+        }
+    }
+
+    private var weekCard: some View {
+        let today = LocalDay.string(Date(), timeZone: .current)
+        let secs = (0..<7).map { model.data.streak.logs[LocalDay.add(today, days: -$0)]?.activeSeconds ?? 0 }.reduce(0, +)
+        let eligible = movements.flatMap { model.scores[$0.1]?.phrases.filter { $0.kind == "music" && $0.isLessonEligible } ?? [] }
+        let learned = eligible.filter { (model.data.phraseStates[$0.id]?.stage ?? .unlearned) >= .slowStable }.count
+        let due = model.data.phraseStates.values.filter { ($0.reviewDue ?? .distantFuture) <= Date() }.count
+        return section("최근 7일", note: "화면 건반 연습은 빼고, 피아노로 친 시간만 셉니다.") {
+            HStack(spacing: 12) {
+                statTile("\(Int(secs / 60))분", "피아노 연습")
+                statTile("\(learned)", "익힌 구간")
+                statTile("\(due)", "오늘 복습")
+            }
+        }
+    }
+
+    private func statTile(_ value: String, _ label: String) -> some View {
+        VStack(spacing: 4) {
+            Text(value).font(.title2.weight(.semibold).monospacedDigit()).foregroundStyle(Theme.midnight)
+            Text(label).font(.footnote).foregroundStyle(Theme.muted)
+        }
+        .frame(maxWidth: .infinity).padding(.vertical, 16)
+        .cardSurface(14)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func movementRow(_ label: String, _ id: String) -> some View {
+        let ps = model.scores[id]?.phrases.filter { $0.kind == "music" && $0.isLessonEligible } ?? []
+        let stage = { (p: Phrase) in model.data.phraseStates[p.id]?.stage ?? .unlearned }
+        let learned = ps.filter { stage($0) >= .slowStable }.count
+        let learning = ps.filter { stage($0) > .unlearned && stage($0) < .slowStable }.count
+        let total = max(ps.count, 1)
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(label).font(.headline)
+                Spacer()
+                Text("익힘 \(learned) · 익히는 중 \(learning) · 남음 \(ps.count - learned - learning)")
+                    .font(.footnote.monospacedDigit()).foregroundStyle(Theme.muted)
+            }
+            GeometryReader { g in
+                HStack(spacing: 0) {
+                    Rectangle().fill(Theme.forest).frame(width: g.size.width * CGFloat(learned) / CGFloat(total))
+                    Rectangle().fill(Theme.forest.opacity(0.45)).frame(width: g.size.width * CGFloat(learning) / CGFloat(total))
+                    Rectangle().fill(Theme.forest.opacity(0.12))
+                }
+                .clipShape(Capsule())
+            }
+            .frame(height: 8)
+        }
+        .padding(16)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(label): 전체 \(ps.count)구간 중 익힘 \(learned), 익히는 중 \(learning)")
+    }
+
+    private func emptyRow(_ symbol: String, _ title: String, _ sub: String) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: symbol).font(.title3).foregroundStyle(Theme.forest)
+                .frame(width: 40, height: 40).background(Theme.forest.opacity(0.08), in: Circle())
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.body.weight(.semibold))
+                Text(sub).font(.callout).foregroundStyle(Theme.muted)
+            }
+            Spacer()
+        }
+        .padding(16)
+    }
+
+    @ViewBuilder
+    private func section<C: View>(_ title: String, note: String, @ViewBuilder content: () -> C) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(title).font(.title3.weight(.semibold))
+            content()
+            Text(note).font(.footnote).foregroundStyle(Theme.muted).fixedSize(horizontal: false, vertical: true)
         }
     }
 

@@ -540,7 +540,7 @@ struct FeedbackSheet: View {
                     if !recorded { Text("화면 건반 연습이라 기록에는 남지 않아요.").font(.callout).foregroundStyle(Theme.muted) }
                 }
                 Spacer()
-                if let f = f1 { ScoreRing(value: f, label: "음") }
+                if let f = f1 { ScoreRing(value: f, label: "음 정확도") }
                 if let r = result.summary.rhythmInTolerance { ScoreRing(value: r, label: "리듬") }
             }
             VStack(alignment: .leading, spacing: 10) {
@@ -577,10 +577,10 @@ struct ScoreRing: View {
                 .rotationEffect(.degrees(-90))
             VStack(spacing: 0) {
                 Text("\(Int((value * 100).rounded()))%").font(.headline.monospacedDigit())
-                Text(label).font(.caption2).foregroundStyle(Theme.muted)
+                Text(label).font(.caption.weight(.medium)).foregroundStyle(Theme.muted)
             }
         }
-        .frame(width: 72, height: 72)
+        .frame(width: 92, height: 92)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(label) \(Int((value * 100).rounded()))퍼센트")
     }
