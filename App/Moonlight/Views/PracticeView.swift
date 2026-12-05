@@ -71,14 +71,14 @@ struct PracticeView: View {
     var body: some View {
         VStack(spacing: 0) {
             topBar
-            ScoreWebView(movement: score.id, phraseID: phrase.id, highlight: cursorNoteIDs, missing: missingIDs, hands: handByNoteID)
+            ScoreWebView(movement: score.id, phraseID: phrase.id, highlight: cursorNoteIDs, missing: missingIDs)
                 .frame(maxHeight: .infinity)
                 .layoutPriority(1)
                 .accessibilityLabel("악보 \(phrase.measureRangeLabel)")
-            HandLegend().padding(.horizontal).padding(.top, 4)
             if model.data.settings.showKeyboardGuide {
+                HandLegend().padding(.horizontal).padding(.top, 6)
                 KeyboardGuideView(targets: guideTargets, held: Set(model.heldKeys.held.keys))
-                    .frame(height: 100).padding(.horizontal)
+                    .frame(height: 120).padding(.horizontal)
             }
             hintLine
             controls
@@ -195,13 +195,6 @@ struct PracticeView: View {
         }
     }
 
-    /// noteID -> hand, for colouring the score and the keyboard guide.
-    private var handByNoteID: [String: Hand] {
-        var m: [String: Hand] = [:]
-        for n in score.notes(for: phrase) { if let h = n.hand { m[n.id] = h } }
-        return m
-    }
-
     /// Keys to show on the guide: the current group (or the first group before starting), each with its hand.
     /// In wait mode only the keys still missing are shown.
     private var guideTargets: [Int: Hand?] {
@@ -306,7 +299,6 @@ struct ScoreWebView: UIViewRepresentable {
     let phraseID: String
     var highlight: [String]
     var missing: [String]
-    var hands: [String: Hand] = [:]
 
     final class Coordinator {
         var loaded: String?
@@ -335,19 +327,15 @@ struct ScoreWebView: UIViewRepresentable {
                let obj = try? JSONSerialization.jsonObject(with: d) as? [String: Any], let m = obj["verovioToNoteIDs"] as? [String: [String]] {
                 for (vid, ids) in m { for id in ids { c.idmap[id, default: []].append(vid) } }
             }
-            let rh = hands.filter { $0.value == .R }.keys.flatMap { c.idmap[$0] ?? [] }
-            let lh = hands.filter { $0.value == .L }.keys.flatMap { c.idmap[$0] ?? [] }
             let html = """
             <html><head><meta name='viewport' content='width=device-width, initial-scale=1'>
             <style>body{margin:0;background:transparent} svg{width:100%;height:auto}
-            .rh use,.rh path{fill:#1D4ED8;stroke:#1D4ED8} .lh use,.lh path{fill:#C2410C;stroke:#C2410C}
-            .cur use,.cur path{fill:#C1A36D!important;stroke:#172321!important;stroke-width:25px!important}
+            .cur use,.cur path{fill:#C1A36D!important}
             .miss use{fill:#365B55!important}
             @media (prefers-color-scheme: dark){ svg{filter:invert(0.92)} }</style></head>
             <body>\(svg)<script>
             function mark(cls, ids){document.querySelectorAll('.'+cls).forEach(e=>e.classList.remove(cls));
               ids.forEach(i=>{const e=document.getElementById(i); if(e){e.classList.add(cls);}});}
-            mark('rh', \(json(rh))); mark('lh', \(json(lh)));
             </script></body></html>
             """
             v.loadHTMLString(html, baseURL: nil)
@@ -386,10 +374,10 @@ struct KeyboardGuideView: View {
             ZStack(alignment: .topLeading) {
                 HStack(spacing: 0) {
                     ForEach(whites, id: \.self) { p in
-                        Rectangle().fill(color(p)?.opacity(0.85) ?? (held.contains(p) ? Theme.muted.opacity(0.35) : .white))
+                        Rectangle().fill(color(p) ?? (held.contains(p) ? Theme.muted.opacity(0.35) : .white))
                             .overlay(Rectangle().stroke(.black.opacity(0.4)))
                             .overlay(alignment: .bottom) {
-                                if let t = tag(p) { Text(t).font(.caption.weight(.bold)).foregroundStyle(.white).padding(.bottom, 4) }
+                                if let t = tag(p) { Text(t).font(.title3.weight(.heavy)).foregroundStyle(.white).padding(.bottom, 6) }
                                 else if p % 12 == 0 { Text("C\(p / 12 - 1)").font(.system(size: 9)).foregroundStyle(.secondary).padding(.bottom, 2) }
                             }
                             .overlay(alignment: .top) { if held.contains(p) { Circle().fill(Theme.midnight).frame(width: 8, height: 8).padding(.top, 4) } }
@@ -399,7 +387,7 @@ struct KeyboardGuideView: View {
                 ForEach(Array((lo...hi).filter { [1, 3, 6, 8, 10].contains($0 % 12) }), id: \.self) { p in
                     let idx = whites.filter { $0 < p }.count
                     Rectangle().fill(color(p) ?? .black)
-                        .overlay(alignment: .bottom) { if let t = tag(p) { Text(t).font(.caption2.weight(.bold)).foregroundStyle(.white).padding(.bottom, 3) } }
+                        .overlay(alignment: .bottom) { if let t = tag(p) { Text(t).font(.callout.weight(.heavy)).foregroundStyle(.white).padding(.bottom, 4) } }
                         .overlay(alignment: .top) { if held.contains(p) { Circle().fill(.white).frame(width: 7, height: 7).padding(.top, 4) } }
                         .frame(width: w * 0.6, height: geo.size.height * 0.6)
                         .offset(x: CGFloat(idx) * w - w * 0.3)
@@ -414,12 +402,12 @@ struct KeyboardGuideView: View {
 struct HandLegend: View {
     var body: some View {
         HStack(spacing: 16) {
-            Label { Text("오른손 (R)") } icon: { Circle().fill(Theme.rightHand).frame(width: 12, height: 12) }
-            Label { Text("왼손 (L)") } icon: { Circle().fill(Theme.leftHand).frame(width: 12, height: 12) }
-            Label { Text("검정: 판본에 손 표시 없음") } icon: { Circle().fill(.black).frame(width: 12, height: 12) }
+            Label { Text("왼손 L").fontWeight(.semibold) } icon: { RoundedRectangle(cornerRadius: 3).fill(Theme.leftHand).frame(width: 18, height: 18) }
+            Label { Text("오른손 R").fontWeight(.semibold) } icon: { RoundedRectangle(cornerRadius: 3).fill(Theme.rightHand).frame(width: 18, height: 18) }
+            Label { Text("노랑: 판본에 손 표시 없음") } icon: { Circle().fill(Theme.gold).frame(width: 12, height: 12) }
             Spacer()
         }
-        .font(.caption)
+        .font(.callout)
         .accessibilityElement(children: .combine)
     }
 }
