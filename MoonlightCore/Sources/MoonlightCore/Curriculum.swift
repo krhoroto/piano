@@ -1,0 +1,483 @@
+import Foundation
+
+// MARK: - Seed data (data/*.json)
+
+public struct ProtocolStep: Codable, Hashable { public let action: String; public let duration_seconds: Int }
+public struct EvidenceInfo: Codable, Hashable { public let grade: String; public let related_source_ids: [String]; public let note: String }
+
+public struct PracticeProtocol: Codable, Hashable, Identifiable {
+    public let id: String
+    public let name_en: String
+    public let name_ko: String
+    public let target_skill_ids: [String]
+    public let trigger_description: String
+    public let steps: [ProtocolStep]
+    public let estimated_seconds: Int
+    public let evaluation: String
+    public let evidence: EvidenceInfo
+    public let parameter_status: String
+    public let review_days: [Int]
+    public let fallback_protocol_id: String?
+    public let stop_if_pain: Bool
+    public let require_comfort_confirmation: Bool
+    public let camera_required: Bool
+}
+
+public struct ProtocolFile: Codable { public let schema_version: Int; public let status: String; public let protocols: [PracticeProtocol] }
+public struct SkillDef: Codable, Hashable, Identifiable { public let id: String; public let name_ko: String; public let metric: String; public let moonlight_movements: [String]; public let initial_state: String }
+public struct SkillFile: Codable { public let schema_version: Int; public let status: String; public let skills: [SkillDef] }
+
+/// How each protocol is realised by the app. Spec §9 Phase 2: never show a protocol as executed
+/// if it isn't implemented. "guided" = the app runs the steps with MIDI evaluation;
+/// "textOnly" = instructions only, no automatic evaluation.
+public enum ProtocolSupport: String, Codable { case guided, guidedNeedsVerifiedVariant, textOnly }
+
+public enum ProtocolCatalog {
+    public static let support: [String: (ProtocolSupport, String)] = [
+        "P01": (.guided, "템포를 낮춰 Tempo/Wait로 실행"),
+        "P02": (.guided, "오류 지점 앞뒤 2~4음 구간을 자동 선택"),
+        "P03": (.guided, "인접 악구/연결 구간 순서로 실행"),
+        "P04": (.guided, "뒤쪽 구간부터 역순으로 연결"),
+        "P05": (.guidedNeedsVerifiedVariant, "리듬 변형 생성 가능, 운지 검증 전에는 '변형' 표시 후 원곡 재평가 필수"),
+        "P06": (.guided, "2~4음 짧은 구간, 편안함 확인 후에만 실행"),
+        "P07": (.guided, "안정 템포 ±소폭 교차, 편안함 확인 필수"),
+        "P08": (.guided, "손별 Exercise (모호한 손 배정 음은 제외)"),
+        "P09": (.guided, "핵심 동시음 그룹 → 양손 느리게"),
+        "P10": (.guidedNeedsVerifiedVariant, "화음 묶음 변형: 검증된 손 위치 데이터가 없으면 비활성"),
+        "P11": (.guided, "악센트 위치 안내(텍스트) + 정속 재평가; 악센트 자체는 velocity로 참고만"),
+        "P12": (.guidedNeedsVerifiedVariant, "검증된 유사 음형이 있을 때만"),
+        "P13": (.guided, "두 과제를 번갈아 배치"),
+        "P14": (.guided, "복습 예정 악구를 힌트 없이"),
+        "P15": (.guided, "반복 오류 위치 2~4음 + 앞뒤"),
+        "P16": (.guided, "전체 → 취약 구간 → 전체"),
+        "P17": (.guided, "손별 velocity 비교(성부 검증 악구만)"),
+        "P18": (.guided, "key duration 비교 (페달 상태 함께 표시)"),
+        "P19": (.textOnly, "페달 CC 지원 실물 확인 전: 안내와 기록만"),
+        "P20": (.guided, "건반 가이드 켜기 → 끄기 → 평가"),
+        "P21": (.guided, "동일 조건 힌트 없이 Assessment"),
+        "P22": (.guidedNeedsVerifiedVariant, "검증된 유사 음형 필요"),
+        "P23": (.textOnly, "머릿속 연습 안내(채점 없음)"),
+        "P24": (.guided, "MIDI 시범 재생 → 따라치기 (영상 없음)"),
+        "P25": (.guided, "자유 연주, 채점 없음"),
+    ]
+
+    public static func loadBundled() throws -> [PracticeProtocol] {
+        try JSONDecoder().decode(ProtocolFile.self, from: ScoreLibrary.bundledData("practice_protocols")).protocols
+    }
+    public static func loadSkills() throws -> [SkillDef] {
+        try JSONDecoder().decode(SkillFile.self, from: ScoreLibrary.bundledData("skills")).skills
+    }
+}
+
+// MARK: - Learner state
+
+public enum MasteryStage: Int, Codable, CaseIterable, Comparable {
+    case unlearned = 0, patternAcquired, slowStable, speedBuilding, connected, targetTempo, longTerm
+    public static func < (a: MasteryStage, b: MasteryStage) -> Bool { a.rawValue < b.rawValue }
+    public var labelKo: String {
+        ["미학습", "음형 습득", "느린 안정", "속도 향상", "연결", "목표 템포", "장기 숙련"][rawValue]
+    }
+}
+
+public enum Comfort: String, Codable { case comfortable, tense, fatigued, pain, noResponse }
+
+public struct AttemptSummary: Codable, Hashable {
+    public var date: Date
+    public var phraseID: String
+    public var protocolID: String?
+    public var mode: PracticeMode
+    public var hand: HandSelection
+    public var qpm: Double
+    public var f1: Double?
+    public var rhythmInTolerance: Double?
+    public var extraNotes: Int
+    public var stopped: Bool
+    public var assistance: Int        // 0 none, 1 keyboard guide, 2 wait/hints
+    public var comfort: Comfort?
+    public var confidenceLow: Bool
+    public var worstGroup: Int?
+    public var handSyncMs: Double?
+    public var variant: String
+
+    public init(date: Date, phraseID: String, protocolID: String? = nil, mode: PracticeMode, hand: HandSelection, qpm: Double,
+                f1: Double?, rhythmInTolerance: Double?, extraNotes: Int = 0, stopped: Bool = false, assistance: Int = 0,
+                comfort: Comfort? = nil, confidenceLow: Bool = false, worstGroup: Int? = nil, handSyncMs: Double? = nil, variant: String = "original") {
+        self.date = date; self.phraseID = phraseID; self.protocolID = protocolID; self.mode = mode; self.hand = hand; self.qpm = qpm
+        self.f1 = f1; self.rhythmInTolerance = rhythmInTolerance; self.extraNotes = extraNotes; self.stopped = stopped
+        self.assistance = assistance; self.comfort = comfort; self.confidenceLow = confidenceLow; self.worstGroup = worstGroup
+        self.handSyncMs = handSyncMs; self.variant = variant
+    }
+
+    /// Initial "stable success" hypothesis (spec §6, grade D): F1 ≥ 0.97 and rhythm ≥ 0.90,
+    /// no stop/extra notes, no reported discomfort.
+    public var isCleanSuccess: Bool {
+        guard let f = f1, f >= Thresholds.stableF1, !stopped, extraNotes == 0, !confidenceLow else { return false }
+        if mode == .tempo || mode == .assessment { guard let r = rhythmInTolerance, r >= Thresholds.stableRhythm else { return false } }
+        if let c = comfort, c != .comfortable { return false }
+        return true
+    }
+}
+
+public enum PracticeMode: String, Codable, CaseIterable { case wait, tempo, free, assessment
+    public var labelKo: String { ["wait": "따라치기", "tempo": "템포", "free": "자유", "assessment": "평가"][rawValue]! }
+}
+
+/// Every threshold here is a product hypothesis (grade D) — adjustable, not validated optima.
+public enum Thresholds {
+    public static var stableF1 = 0.97
+    public static var stableRhythm = 0.90
+    public static var slowDownF1 = 0.90
+    public static var rhythmRule = 0.85
+    public static var tempoUpRange = 0.02...0.05
+    public static var tempoDownRange = 0.05...0.10
+    public static var sameProtocolFailLimit = 3
+    public static var noImprovementSeconds: TimeInterval = 120
+    public static var reviewIntervals = [1, 3, 7, 14]
+}
+
+public struct PhraseState: Codable, Hashable {
+    public var phraseID: String
+    public var stage: MasteryStage = .unlearned
+    public var lastQPM: Double?
+    public var stableQPM: Double?
+    public var provisionalQPM: Double?
+    public var assistance: Int = 2
+    public var recentErrors: [Int] = []
+    public var firstStableDate: Date?
+    public var reviewIndex: Int = 0
+    public var reviewDue: Date?
+    public var retention: String = "unknown"   // unknown | retained | lapsed | stale
+    public var updatedAt: Date?
+    public var history: [AttemptSummary] = []
+    public var consecutiveCleanAtCurrentTempo = 0
+    public var protocolFailures: [String: Int] = [:]
+    public init(phraseID: String) { self.phraseID = phraseID }
+}
+
+public struct SkillEvidence: Codable, Hashable {
+    public var skillID: String
+    public var benchmarkID: String
+    public var evidenceCount: Int = 0
+    public var stableTempo: Double?
+    public var provisionalTempo: Double?
+    public var lastMeasured: Date?
+    public var confidence: Double = 0
+    public init(skillID: String, benchmarkID: String) { self.skillID = skillID; self.benchmarkID = benchmarkID }
+}
+
+// MARK: - Prescription rules (spec §6 우선 적용 규칙)
+
+public enum Prescription: Equatable {
+    case stopForPain
+    case restAndStopSpeedWork
+    case withholdJudgment(reason: String)
+    case shortDiagnostic
+    case slowDown(newQPM: Double, protocolID: String)       // P01
+    case chunk(protocolID: String)                           // P02/P15
+    case handsSeparate(protocolID: String)                   // P08/P09
+    case rhythmWork(protocolID: String)                      // P05/P11
+    case chain(protocolID: String)                           // P03/P04
+    case speedPlateau(protocolID: String, needsComfortCheck: Bool) // P06/P07
+    case voicing(protocolID: String)                         // P17
+    case review(protocolID: String)                          // P14/P21
+    case tempoUp(newQPM: Double)
+    case switchMethod(from: String?, to: String, reason: String)
+    case repeatSame
+
+    public var protocolID: String? {
+        switch self {
+        case .slowDown(_, let p), .chunk(let p), .handsSeparate(let p), .rhythmWork(let p), .chain(let p),
+             .speedPlateau(let p, _), .voicing(let p), .review(let p): return p
+        case .switchMethod(_, let to, _): return to
+        default: return nil
+        }
+    }
+}
+
+public struct RuleContext {
+    public var attempt: AttemptSummary
+    public var state: PhraseState
+    public var handsSeparateRecentlyOK: Bool = false
+    public var connectionFailed: Bool = false
+    public var isConnectionPhrase: Bool = false
+    public var targetQPM: Double?
+    public var reviewDue: Bool = false
+    public var voicingVerified: Bool = false
+    public var userConfirmedComfortable: Bool = false
+    public var secondsWithoutImprovement: TimeInterval = 0
+    public init(attempt: AttemptSummary, state: PhraseState) { self.attempt = attempt; self.state = state }
+}
+
+public enum RuleEngine {
+    static let fallback: [String: String] = ["P01": "P02", "P02": "P15", "P15": "P02", "P05": "P15", "P08": "P02", "P09": "P08",
+                                             "P03": "P04", "P04": "P02", "P06": "P01", "P07": "P06", "P11": "P05", "P17": "P08", "P14": "P21"]
+
+    /// Applies the first matching rule in priority order; safety first.
+    public static func prescribe(_ c: RuleContext) -> Prescription {
+        let a = c.attempt
+        if a.comfort == .pain { return .stopForPain }
+        if a.comfort == .fatigued || a.comfort == .tense { return .restAndStopSpeedWork }
+        if c.connectionFailed { return .withholdJudgment(reason: "연결이 끊겨 이번 시도는 평가하지 않습니다.") }
+        if a.confidenceLow { return .withholdJudgment(reason: "연주와 악보를 정확히 맞추지 못했습니다. 구간을 다시 지정해 보세요.") }
+        if a.mode == .free { return .repeatSame }
+        if c.state.history.count < 1 && a.f1 == nil { return .shortDiagnostic }
+
+        // repeated failure of the same protocol → switch method (spec: 3회 같은 처방 실패 또는 2분 무개선)
+        if let pid = a.protocolID, !a.isCleanSuccess {
+            let fails = (c.state.protocolFailures[pid] ?? 0) + 1
+            if fails >= Thresholds.sameProtocolFailLimit || c.secondsWithoutImprovement >= Thresholds.noImprovementSeconds {
+                let to = fallback[pid] ?? "P02"
+                return .switchMethod(from: pid, to: to, reason: fails >= Thresholds.sameProtocolFailLimit ? "같은 방법으로 \(fails)회 시도" : "2분 이상 개선 없음")
+            }
+        }
+        if a.isCleanSuccess {
+            if c.state.consecutiveCleanAtCurrentTempo + 1 >= 2 {
+                let up = a.qpm * (1 + Thresholds.tempoUpRange.lowerBound + 0.01)
+                let capped = c.targetQPM.map { min($0, up) } ?? up
+                if let t = c.targetQPM, a.qpm >= t { return c.reviewDue ? .review(protocolID: "P21") : .repeatSame }
+                // tempo increases on fast material only when the user said it's comfortable
+                if a.qpm >= (c.targetQPM ?? .infinity) * 0.8 && !c.userConfirmedComfortable {
+                    return .speedPlateau(protocolID: "P07", needsComfortCheck: true)
+                }
+                return .tempoUp(newQPM: capped)
+            }
+            return .repeatSame
+        }
+        if c.reviewDue && a.f1 == nil { return .review(protocolID: "P14") }
+        if let f = a.f1, f < Thresholds.slowDownF1 {
+            if a.hand == .both && c.handsSeparateRecentlyOK { return .handsSeparate(protocolID: "P09") }
+            if a.hand == .both && a.mode != .wait { return .handsSeparate(protocolID: "P08") }
+            if c.isConnectionPhrase { return .chain(protocolID: "P03") }
+            if a.worstGroup != nil || recurringErrorLocation(c.state) { return .chunk(protocolID: "P15") }
+            let down = a.qpm * (1 - Thresholds.tempoDownRange.lowerBound - 0.02)
+            return .slowDown(newQPM: down, protocolID: "P01")
+        }
+        if let f = a.f1, f >= Thresholds.slowDownF1, let r = a.rhythmInTolerance, r < Thresholds.rhythmRule {
+            if recurringErrorLocation(c.state) { return .chunk(protocolID: "P15") }
+            return .rhythmWork(protocolID: "P05")
+        }
+        if c.isConnectionPhrase { return .chain(protocolID: "P04") }
+        if let t = c.targetQPM, a.qpm < t, c.state.history.suffix(4).allSatisfy({ abs($0.qpm - a.qpm) < 0.5 }) && c.state.history.count >= 4 {
+            return .speedPlateau(protocolID: "P06", needsComfortCheck: true)
+        }
+        if c.voicingVerified { return .voicing(protocolID: "P17") }
+        return .repeatSame
+    }
+
+    static func recurringErrorLocation(_ s: PhraseState) -> Bool {
+        let locs = s.history.suffix(3).compactMap(\.worstGroup)
+        guard locs.count >= 2 else { return false }
+        return Set(locs).count < locs.count
+    }
+}
+
+// MARK: - State updates, mastery and spaced review
+
+public enum MasteryEngine {
+    /// Same-day success never grants long-term mastery; retention requires a later hint-free check.
+    public static func record(_ a: AttemptSummary, into s: inout PhraseState, now: Date, calendar: Calendar = .current,
+                              target: Double? = nil, prescription: Prescription? = nil) {
+        s.history.append(a)
+        if s.history.count > 60 { s.history.removeFirst(s.history.count - 60) }
+        s.updatedAt = now
+        guard a.mode != .free, !a.confidenceLow else { return }
+        s.lastQPM = a.qpm
+        if let pid = a.protocolID { if a.isCleanSuccess { s.protocolFailures[pid] = 0 } else { s.protocolFailures[pid, default: 0] += 1 } }
+        if a.isCleanSuccess {
+            if let last = s.history.dropLast().last, last.isCleanSuccess, abs(last.qpm - a.qpm) < 0.01 { s.consecutiveCleanAtCurrentTempo += 1 } else { s.consecutiveCleanAtCurrentTempo = 1 }
+            s.assistance = min(s.assistance, a.assistance)
+            if s.stage < .patternAcquired { s.stage = .patternAcquired }
+            if s.consecutiveCleanAtCurrentTempo >= 2 {
+                s.provisionalQPM = max(s.provisionalQPM ?? 0, a.qpm)
+                if s.stage < .slowStable { s.stage = .slowStable }
+                if s.firstStableDate == nil {
+                    s.firstStableDate = now
+                    s.reviewIndex = 0
+                    s.reviewDue = calendar.date(byAdding: .day, value: Thresholds.reviewIntervals[0], to: calendar.startOfDay(for: now))
+                }
+                if let t = target, a.qpm >= t, a.assistance == 0 { if s.stage < .targetTempo { s.stage = .targetTempo } }
+                else if a.qpm > (s.stableQPM ?? 0), s.stage == .slowStable { s.stage = .speedBuilding }
+            }
+            // retention check: hint-free success on a later day than the first stable success
+            if let first = s.firstStableDate, !calendar.isDate(first, inSameDayAs: now), a.assistance == 0 {
+                s.retention = "retained"
+                s.stableQPM = max(s.stableQPM ?? 0, a.qpm)    // stable speed = reproduced on a later day
+                s.reviewIndex = min(s.reviewIndex + 1, Thresholds.reviewIntervals.count - 1)
+                s.reviewDue = calendar.date(byAdding: .day, value: Thresholds.reviewIntervals[s.reviewIndex], to: calendar.startOfDay(for: now))
+                let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: first), to: calendar.startOfDay(for: now)).day ?? 0
+                if days >= 7 && s.stage >= .targetTempo { s.stage = .longTerm }
+            }
+        } else {
+            s.consecutiveCleanAtCurrentTempo = 0
+            if let f = a.f1 { s.recentErrors.append(Int(((1 - f) * 100).rounded())) }
+            if s.recentErrors.count > 10 { s.recentErrors.removeFirst() }
+            if s.firstStableDate != nil, let due = s.reviewDue, now >= due, a.assistance == 0 {
+                s.retention = "lapsed"
+                s.reviewIndex = 0
+                s.reviewDue = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now))
+            }
+        }
+    }
+
+    /// After a long break: keep mastery but mark stale (no deletion, no guilt).
+    public static func markStaleIfNeeded(_ s: inout PhraseState, now: Date, calendar: Calendar = .current, staleDays: Int = 21) {
+        guard let u = s.updatedAt, let d = calendar.dateComponents([.day], from: u, to: now).day, d >= staleDays else { return }
+        if s.stage > .unlearned { s.retention = "stale" }
+    }
+
+    public static func isDue(_ s: PhraseState, now: Date) -> Bool { s.reviewDue.map { now >= $0 } ?? false }
+}
+
+// MARK: - Daily planner (spec §6)
+
+public struct TimeBudget: Codable, Hashable {
+    public let review: Int, technique: Int, music: Int, free: Int  // seconds
+    public var total: Int { review + technique + music + free }
+
+    /// Initial allocations from the spec (grade D, adjustable).
+    public static func forMinutes(_ m: Int) -> TimeBudget {
+        switch m {
+        case ..<10: return TimeBudget(review: 60, technique: 60, music: 120, free: 60)
+        case 10..<25: return TimeBudget(review: 120, technique: 240, music: 420, free: 120)
+        case 25..<45: return TimeBudget(review: 240, technique: 480, music: 780, free: 300)
+        default: return TimeBudget(review: 480, technique: 900, music: 1620, free: 600)
+        }
+    }
+}
+
+public enum TaskSlot: String, Codable { case review, technique, music, free }
+
+public struct LessonTask: Codable, Hashable, Identifiable {
+    public var id: String
+    public var slot: TaskSlot
+    public var phraseID: String?
+    public var protocolID: String
+    public var hand: HandSelection
+    public var mode: PracticeMode
+    public var seconds: Int
+    public var reason: String
+    public var qpm: Double?
+    public var isNew: Bool
+    public var state: String = "pending"   // pending | done | skipped
+}
+
+public struct LessonPlan: Codable, Hashable {
+    public var id: String
+    public var localDay: String
+    public var minutes: Int
+    public var tasks: [LessonTask]
+    public var restSuggested: Bool
+    public var message: String
+    public var resumePointer: Int = 0
+    public var totalSeconds: Int { tasks.reduce(0) { $0 + $1.seconds } }
+}
+
+public struct PlannerInput {
+    public var minutes: Int
+    public var now: Date
+    public var localDay: String
+    public var phrases: [Phrase]                       // eligible (verified) phrases across movements
+    public var states: [String: PhraseState]
+    public var reportedPain: Bool = false
+    public var fatigue: Bool = false
+    public var skippedRecently: Set<String> = []
+    public var preferredMovement: String? = nil
+    public var weights = (review: 0.30, goal: 0.30, bottleneck: 0.25, preference: 0.15)
+    public init(minutes: Int, now: Date, localDay: String, phrases: [Phrase], states: [String: PhraseState]) {
+        self.minutes = minutes; self.now = now; self.localDay = localDay; self.phrases = phrases; self.states = states
+    }
+}
+
+public enum LessonPlanner {
+    static func movement(of p: Phrase) -> String { String(p.scoreID.last ?? "0") }
+
+    public static func priority(_ p: Phrase, _ s: PhraseState?, _ inp: PlannerInput) -> Double {
+        let due: Double = s.map { MasteryEngine.isDue($0, now: inp.now) ? 1 : 0 } ?? 0
+        let mv = movement(of: p)
+        // goal relevance: II is the main learning target early, III technique daily, I correction cycle
+        let goal: Double = mv == "2" ? 1.0 : (mv == "3" ? 0.7 : 0.5)
+        let bottleneck: Double = {
+            guard let s = s, let last = s.history.last, let f = last.f1 else { return 0.5 } // unknown → neutral
+            return min(1, max(0, 1 - f) * 4)
+        }()
+        let pref: Double = inp.preferredMovement == mv ? 1 : 0.5
+        let rep = inp.skippedRecently.contains(p.id) ? 0.3 : 0
+        let fatigue = inp.fatigue && mv == "3" ? 0.5 : 0
+        return inp.weights.review * due + inp.weights.goal * goal + inp.weights.bottleneck * bottleneck + inp.weights.preference * pref - fatigue - rep
+    }
+
+    public static func plan(_ inp: PlannerInput) -> LessonPlan {
+        let pid = "plan-\(inp.localDay)-\(inp.minutes)"
+        if inp.reportedPain {
+            return LessonPlan(id: pid, localDay: inp.localDay, minutes: inp.minutes, tasks: [
+                LessonTask(id: "\(pid)-listen", slot: .free, phraseID: nil, protocolID: "P25", hand: .both, mode: .free,
+                           seconds: min(inp.minutes * 60, 300), reason: "통증이 보고되어 연습 대신 휴식과 감상을 권합니다.", qpm: nil, isNew: false)
+            ], restSuggested: true, message: "오늘은 쉬어 가요. 통증이 계속되면 연습을 멈추고 전문가와 상의하세요.")
+        }
+        let budget = TimeBudget.forMinutes(inp.minutes)
+        let eligible = inp.phrases.filter { $0.isLessonEligible && $0.kind == "music" }
+        var tasks: [LessonTask] = []
+        var used = Set<String>()
+        var newCount = 0
+        let maxNew = inp.minutes >= 15 ? 2 : 1
+
+        func add(_ slot: TaskSlot, _ p: Phrase?, _ proto: String, _ hand: HandSelection, _ mode: PracticeMode, _ sec: Int, _ why: String) {
+            guard sec > 0 else { return }
+            // mvt I is already familiar to the user (correction cycle), diagnostics are not new material
+            let isNew = slot != .review && (p.map { (inp.states[$0.id]?.stage ?? .unlearned) == .unlearned && movement(of: $0) != "1" } ?? false)
+            if isNew { newCount += 1 }
+            if let p = p { used.insert(p.id) }
+            tasks.append(LessonTask(id: "\(pid)-\(tasks.count)", slot: slot, phraseID: p?.id, protocolID: proto, hand: hand, mode: mode,
+                                    seconds: sec, reason: why, qpm: p.flatMap { inp.states[$0.id]?.lastQPM }, isNew: isNew))
+        }
+        // 1) review: due phrases first
+        let due = eligible.filter { inp.states[$0.id].map { MasteryEngine.isDue($0, now: inp.now) } ?? false }
+            .sorted { (inp.states[$0.id]?.reviewDue ?? .distantFuture) < (inp.states[$1.id]?.reviewDue ?? .distantFuture) }
+        if let r = due.first {
+            add(.review, r, "P14", .both, .assessment, budget.review, "복습 예정일이 된 악구를 힌트 없이 확인합니다.")
+        } else if let practiced = eligible.filter({ (inp.states[$0.id]?.stage ?? .unlearned) > .unlearned }).max(by: { (inp.states[$0.id]?.updatedAt ?? .distantPast) < (inp.states[$1.id]?.updatedAt ?? .distantPast) }) {
+            add(.review, practiced, "P14", .both, .wait, budget.review, "지난번 악구로 가볍게 몸을 풉니다.")
+        } else {
+            // nothing learned yet: the review slot becomes a short diagnostic on mvt I (familiar piece)
+            if let d = eligible.first(where: { movement(of: $0) == "1" }) {
+                add(.review, d, "P21", .both, .free, budget.review, "익숙한 1악장으로 짧게 현재 상태를 확인합니다(채점 없음).")
+            }
+        }
+        // 2) technique: always a short accessible mvt III task unless fatigued (spec: 안전 예외)
+        if !inp.fatigue {
+            let iii = eligible.filter { movement(of: $0) == "3" && !used.contains($0.id) }
+                .sorted { priority($0, inp.states[$0.id], inp) > priority($1, inp.states[$1.id], inp) }
+            let startedIII = iii.first { (inp.states[$0.id]?.stage ?? .unlearned) > .unlearned }
+            if let t = startedIII ?? iii.first(where: { _ in newCount < maxNew }) {
+                add(.technique, t, (inp.states[t.id]?.stage ?? .unlearned) == .unlearned ? "P08" : "P06",
+                    .right, .wait, budget.technique, "3악장 음형을 짧고 편안한 속도로 (한 손부터).")
+            }
+        } else {
+            tasks.append(LessonTask(id: "\(pid)-rest", slot: .technique, phraseID: nil, protocolID: "P23", hand: .both, mode: .free,
+                                    seconds: min(budget.technique, 120), reason: "피로가 보고되어 고속 과제 대신 휴식·머릿속 연습", qpm: nil, isNew: false))
+        }
+        // 3) music: mvt II new/ongoing phrase (or I correction cycle)
+        let music = eligible.filter { !used.contains($0.id) && movement(of: $0) != "3" }
+            .sorted { priority($0, inp.states[$0.id], inp) > priority($1, inp.states[$1.id], inp) }
+        let ongoing = music.first { let st = inp.states[$0.id]?.stage ?? .unlearned; return st > .unlearned && st < .longTerm }
+        let familiarI = music.first { movement(of: $0) == "1" }
+        if let m = ongoing ?? music.first(where: { _ in newCount < maxNew }) ?? familiarI {
+            let st = inp.states[m.id]?.stage ?? .unlearned
+            let hand: HandSelection = st == .unlearned ? .right : .both
+            let proto = st == .unlearned ? "P24" : (st < .slowStable ? "P01" : "P16")
+            add(.music, m, proto, hand, st == .unlearned ? .wait : .tempo, budget.music,
+                st == .unlearned ? "새 악구: 시범을 듣고 오른손부터 따라칩니다." : "이어서 익히는 악구를 연결합니다.")
+        }
+        // 4) free play (never scored)
+        add(.free, nil, "P25", .both, .free, budget.free, "좋아하는 부분을 채점 없이 자유롭게.")
+        // budget check: never exceed requested minutes
+        var total = tasks.reduce(0) { $0 + $1.seconds }
+        while total > inp.minutes * 60, let i = tasks.indices.max(by: { tasks[$0].seconds < tasks[$1].seconds }) {
+            let cut = min(tasks[i].seconds - 30, total - inp.minutes * 60)
+            if cut <= 0 { break }
+            tasks[i].seconds -= cut; total -= cut
+        }
+        return LessonPlan(id: pid, localDay: inp.localDay, minutes: inp.minutes, tasks: tasks, restSuggested: inp.minutes >= 60,
+                          message: inp.minutes >= 60 ? "60분 연습: 중간에 쉬는 시간을 넣어요." : "오늘도 음악과 함께")
+    }
+}

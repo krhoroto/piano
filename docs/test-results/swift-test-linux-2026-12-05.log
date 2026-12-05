@@ -1,0 +1,168 @@
+[0/1] Planning build
+Building for debugging...
+[0/3] Copying Resources
+[1/3] Write swift-version-24593BA9C3E375BF.txt
+Build complete! (0.19s)
+Test Suite 'All tests' started at 2026-12-05 06:21:01.355
+Test Suite 'debug.xctest' started at 2026-12-05 06:21:01.358
+Test Suite 'AlignmentTests' started at 2026-12-05 06:21:01.358
+Test Case 'AlignmentTests.testAlignmentPerformanceOnLongPhrase' started at 2026-12-05 06:21:01.358
+Test Case 'AlignmentTests.testAlignmentPerformanceOnLongPhrase' passed (0.016 seconds)
+Test Case 'AlignmentTests.testChordOrderInsideChordIsIgnored' started at 2026-12-05 06:21:01.375
+Test Case 'AlignmentTests.testChordOrderInsideChordIsIgnored' passed (0.0 seconds)
+Test Case 'AlignmentTests.testDemoEventsNeverBecomePerformance' started at 2026-12-05 06:21:01.375
+Test Case 'AlignmentTests.testDemoEventsNeverBecomePerformance' passed (0.101 seconds)
+Test Case 'AlignmentTests.testExpressiveAssessmentDoesNotPenalizeRubato' started at 2026-12-05 06:21:01.476
+Test Case 'AlignmentTests.testExpressiveAssessmentDoesNotPenalizeRubato' passed (0.0 seconds)
+Test Case 'AlignmentTests.testInsertionAndRepeatedNotesAreSeparateOnsets' started at 2026-12-05 06:21:01.476
+Test Case 'AlignmentTests.testInsertionAndRepeatedNotesAreSeparateOnsets' passed (0.0 seconds)
+Test Case 'AlignmentTests.testLowConfidenceWhenAlmostNothingPlayed' started at 2026-12-05 06:21:01.476
+Test Case 'AlignmentTests.testLowConfidenceWhenAlmostNothingPlayed' passed (0.0 seconds)
+Test Case 'AlignmentTests.testOneMissedNoteDoesNotCascade' started at 2026-12-05 06:21:01.476
+Test Case 'AlignmentTests.testOneMissedNoteDoesNotCascade' passed (0.0 seconds)
+Test Case 'AlignmentTests.testPerfectPerformance' started at 2026-12-05 06:21:01.477
+Test Case 'AlignmentTests.testPerfectPerformance' passed (0.0 seconds)
+Test Case 'AlignmentTests.testSingleHandNeverRequiresOtherHandAndAmbiguousIsExcluded' started at 2026-12-05 06:21:01.477
+Test Case 'AlignmentTests.testSingleHandNeverRequiresOtherHandAndAmbiguousIsExcluded' passed (0.0 seconds)
+Test Case 'AlignmentTests.testSingleLateNoteIsTimingErrorNotCascade' started at 2026-12-05 06:21:01.477
+Test Case 'AlignmentTests.testSingleLateNoteIsTimingErrorNotCascade' passed (0.0 seconds)
+Test Case 'AlignmentTests.testSubstitutionCountsAsFNplusFP' started at 2026-12-05 06:21:01.477
+Test Case 'AlignmentTests.testSubstitutionCountsAsFNplusFP' passed (0.0 seconds)
+Test Case 'AlignmentTests.testSyntheticThroughput100EventsPerSecondFor60s' started at 2026-12-05 06:21:01.478
+Test Case 'AlignmentTests.testSyntheticThroughput100EventsPerSecondFor60s' passed (0.003 seconds)
+Test Case 'AlignmentTests.testTiesNeverRequireRestrikeAndGraceExcluded' started at 2026-12-05 06:21:01.481
+Test Case 'AlignmentTests.testTiesNeverRequireRestrikeAndGraceExcluded' passed (0.0 seconds)
+Test Suite 'AlignmentTests' passed at 2026-12-05 06:21:01.481
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.123 (0.123) seconds
+Test Suite 'ConnectionTests' started at 2026-12-05 06:21:01.481
+Test Case 'ConnectionTests.testMultipleDevicesNeedsOneChoiceThenRemembers' started at 2026-12-05 06:21:01.481
+Test Case 'ConnectionTests.testMultipleDevicesNeedsOneChoiceThenRemembers' passed (0.0 seconds)
+Test Case 'ConnectionTests.testReplugTenTimesNoDuplicateConnections' started at 2026-12-05 06:21:01.481
+Test Case 'ConnectionTests.testReplugTenTimesNoDuplicateConnections' passed (0.0 seconds)
+Test Case 'ConnectionTests.testSilenceDoesNotMeanDisconnected' started at 2026-12-05 06:21:01.482
+Test Case 'ConnectionTests.testSilenceDoesNotMeanDisconnected' passed (0.0 seconds)
+Test Case 'ConnectionTests.testVerifiedOnlyAfterHardwareNote' started at 2026-12-05 06:21:01.482
+Test Case 'ConnectionTests.testVerifiedOnlyAfterHardwareNote' passed (0.0 seconds)
+Test Suite 'ConnectionTests' passed at 2026-12-05 06:21:01.482
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'ContentTests' started at 2026-12-05 06:21:01.482
+Test Case 'ContentTests.testAllThreeMovementsLoadWithAttributionAndVerification' started at 2026-12-05 06:21:01.482
+Test Case 'ContentTests.testAllThreeMovementsLoadWithAttributionAndVerification' passed (0.092 seconds)
+Test Case 'ContentTests.testMovementLengths' started at 2026-12-05 06:21:01.574
+Test Case 'ContentTests.testMovementLengths' passed (0.087 seconds)
+Test Case 'ContentTests.testPerformanceSegmentsUnfoldRepeatsAndDaCapo' started at 2026-12-05 06:21:01.660
+Test Case 'ContentTests.testPerformanceSegmentsUnfoldRepeatsAndDaCapo' passed (0.006 seconds)
+Test Case 'ContentTests.testRealPhraseExerciseAndSelfPlayScoresPerfect' started at 2026-12-05 06:21:01.666
+Test Case 'ContentTests.testRealPhraseExerciseAndSelfPlayScoresPerfect' passed (0.107 seconds)
+Test Suite 'ContentTests' passed at 2026-12-05 06:21:01.774
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.292 (0.292) seconds
+Test Suite 'HabitTests' started at 2026-12-05 06:21:01.774
+Test Case 'HabitTests.testActivityCountsOnlyHardwarePlayingTime' started at 2026-12-05 06:21:01.774
+Test Case 'HabitTests.testActivityCountsOnlyHardwarePlayingTime' passed (0.0 seconds)
+Test Case 'HabitTests.testAutoFreezeUsesAllowanceOnly' started at 2026-12-05 06:21:01.774
+Test Case 'HabitTests.testAutoFreezeUsesAllowanceOnly' passed (0.001 seconds)
+Test Case 'HabitTests.testFiveMinutesCountsFifteenIsGoal' started at 2026-12-05 06:21:01.775
+Test Case 'HabitTests.testFiveMinutesCountsFifteenIsGoal' passed (0.0 seconds)
+Test Case 'HabitTests.testFreezeSeparatedFromPracticeAndWeeklyLimitNoCarry' started at 2026-12-05 06:21:01.775
+Test Case 'HabitTests.testFreezeSeparatedFromPracticeAndWeeklyLimitNoCarry' passed (0.0 seconds)
+Test Case 'HabitTests.testReminderPolicy' started at 2026-12-05 06:21:01.776
+Test Case 'HabitTests.testReminderPolicy' passed (0.0 seconds)
+Test Case 'HabitTests.testTimezoneChangeDoesNotDoubleCredit' started at 2026-12-05 06:21:01.776
+Test Case 'HabitTests.testTimezoneChangeDoesNotDoubleCredit' passed (0.003 seconds)
+Test Case 'HabitTests.testTodayNotYetPracticedDoesNotBreakStreak' started at 2026-12-05 06:21:01.778
+Test Case 'HabitTests.testTodayNotYetPracticedDoesNotBreakStreak' passed (0.0 seconds)
+Test Suite 'HabitTests' passed at 2026-12-05 06:21:01.779
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'MIDITests' started at 2026-12-05 06:21:01.779
+Test Case 'MIDITests.testChordEventsAllArrive' started at 2026-12-05 06:21:01.779
+Test Case 'MIDITests.testChordEventsAllArrive' passed (0.0 seconds)
+Test Case 'MIDITests.testSplitPacketsAndRealtimeInterleaved' started at 2026-12-05 06:21:01.779
+Test Case 'MIDITests.testSplitPacketsAndRealtimeInterleaved' passed (0.0 seconds)
+Test Case 'MIDITests.testSustainSeparatesReleaseFromSoundingEndAndNoStuckNotes' started at 2026-12-05 06:21:01.779
+Test Case 'MIDITests.testSustainSeparatesReleaseFromSoundingEndAndNoStuckNotes' passed (0.0 seconds)
+Test Case 'MIDITests.testSysExSkippedAndCC' started at 2026-12-05 06:21:01.779
+Test Case 'MIDITests.testSysExSkippedAndCC' passed (0.0 seconds)
+Test Case 'MIDITests.testUMPConversion' started at 2026-12-05 06:21:01.779
+Test Case 'MIDITests.testUMPConversion' passed (0.0 seconds)
+Test Case 'MIDITests.testVelocityZeroIsNoteOffAndRunningStatus' started at 2026-12-05 06:21:01.779
+Test Case 'MIDITests.testVelocityZeroIsNoteOffAndRunningStatus' passed (0.0 seconds)
+Test Suite 'MIDITests' passed at 2026-12-05 06:21:01.779
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'MasteryTests' started at 2026-12-05 06:21:01.779
+Test Case 'MasteryTests.testFailedReviewResetsToOneDay' started at 2026-12-05 06:21:01.779
+Test Case 'MasteryTests.testFailedReviewResetsToOneDay' passed (0.0 seconds)
+Test Case 'MasteryTests.testLowConfidenceAttemptDoesNotChangeMastery' started at 2026-12-05 06:21:01.780
+Test Case 'MasteryTests.testLowConfidenceAttemptDoesNotChangeMastery' passed (0.0 seconds)
+Test Case 'MasteryTests.testSameDaySuccessIsNotLongTermAndReviewScheduled' started at 2026-12-05 06:21:01.780
+Test Case 'MasteryTests.testSameDaySuccessIsNotLongTermAndReviewScheduled' passed (0.0 seconds)
+Test Case 'MasteryTests.testUnknownUntilEvidenceAndStaleAfterBreak' started at 2026-12-05 06:21:01.780
+Test Case 'MasteryTests.testUnknownUntilEvidenceAndStaleAfterBreak' passed (0.0 seconds)
+Test Suite 'MasteryTests' passed at 2026-12-05 06:21:01.780
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'ModeTests' started at 2026-12-05 06:21:01.780
+Test Case 'ModeTests.testDisconnectedAttemptIsNeverScored' started at 2026-12-05 06:21:01.780
+Test Case 'ModeTests.testDisconnectedAttemptIsNeverScored' passed (0.0 seconds)
+Test Case 'ModeTests.testSessionFreeModeIsNotScoredAndDemoIgnored' started at 2026-12-05 06:21:01.780
+Test Case 'ModeTests.testSessionFreeModeIsNotScoredAndDemoIgnored' passed (0.0 seconds)
+Test Case 'ModeTests.testTempoSessionWithCountInScoresAgainstAnchor' started at 2026-12-05 06:21:01.781
+Test Case 'ModeTests.testTempoSessionWithCountInScoresAgainstAnchor' passed (0.0 seconds)
+Test Case 'ModeTests.testWaitHeldKeyIsNotReusedForNextGroup' started at 2026-12-05 06:21:01.781
+Test Case 'ModeTests.testWaitHeldKeyIsNotReusedForNextGroup' passed (0.0 seconds)
+Test Case 'ModeTests.testWaitModeAdvancesOnFullChordWithoutTimeScore' started at 2026-12-05 06:21:01.781
+Test Case 'ModeTests.testWaitModeAdvancesOnFullChordWithoutTimeScore' passed (0.0 seconds)
+Test Suite 'ModeTests' passed at 2026-12-05 06:21:01.781
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'PersistenceTests' started at 2026-12-05 06:21:01.781
+Test Case 'PersistenceTests.testExportRestoreRoundTripAndChecksum' started at 2026-12-05 06:21:01.781
+Test Case 'PersistenceTests.testExportRestoreRoundTripAndChecksum' passed (0.004 seconds)
+Test Case 'PersistenceTests.testMergeWithoutDuplicateDays' started at 2026-12-05 06:21:01.785
+Test Case 'PersistenceTests.testMergeWithoutDuplicateDays' passed (0.0 seconds)
+Test Case 'PersistenceTests.testMigrationFromV1KeepsProgress' started at 2026-12-05 06:21:01.785
+Test Case 'PersistenceTests.testMigrationFromV1KeepsProgress' passed (0.0 seconds)
+Test Case 'PersistenceTests.testSHA256KnownVectors' started at 2026-12-05 06:21:01.785
+Test Case 'PersistenceTests.testSHA256KnownVectors' passed (0.0 seconds)
+Test Case 'PersistenceTests.testSMFRoundTrip' started at 2026-12-05 06:21:01.786
+Test Case 'PersistenceTests.testSMFRoundTrip' passed (0.0 seconds)
+Test Case 'PersistenceTests.testStoreSaveLoadAndDelete' started at 2026-12-05 06:21:01.786
+Test Case 'PersistenceTests.testStoreSaveLoadAndDelete' passed (0.002 seconds)
+Test Suite 'PersistenceTests' passed at 2026-12-05 06:21:01.788
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.007 (0.007) seconds
+Test Suite 'PlannerTests' started at 2026-12-05 06:21:01.788
+Test Case 'PlannerTests.testBudgetsAndTechniqueIncluded' started at 2026-12-05 06:21:01.788
+Test Case 'PlannerTests.testBudgetsAndTechniqueIncluded' passed (0.085 seconds)
+Test Case 'PlannerTests.testDueReviewComesFirst' started at 2026-12-05 06:21:01.873
+Test Case 'PlannerTests.testDueReviewComesFirst' passed (0.084 seconds)
+Test Case 'PlannerTests.testPainGivesRestPlanAndFatigueDropsSpeedWork' started at 2026-12-05 06:21:01.957
+Test Case 'PlannerTests.testPainGivesRestPlanAndFatigueDropsSpeedWork' passed (0.084 seconds)
+Test Suite 'PlannerTests' passed at 2026-12-05 06:21:02.041
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.252 (0.252) seconds
+Test Suite 'RuleEngineTests' started at 2026-12-05 06:21:02.041
+Test Case 'RuleEngineTests.testAll25ProtocolsLoadedAndHaveSupportStatus' started at 2026-12-05 06:21:02.041
+Test Case 'RuleEngineTests.testAll25ProtocolsLoadedAndHaveSupportStatus' passed (0.001 seconds)
+Test Case 'RuleEngineTests.testDifferentFailureTypesGetDifferentPrescriptions' started at 2026-12-05 06:21:02.042
+Test Case 'RuleEngineTests.testDifferentFailureTypesGetDifferentPrescriptions' passed (0.0 seconds)
+Test Case 'RuleEngineTests.testFastTempoNeedsComfortConfirmationAndNeverExceedsTarget' started at 2026-12-05 06:21:02.042
+Test Case 'RuleEngineTests.testFastTempoNeedsComfortConfirmationAndNeverExceedsTarget' passed (0.0 seconds)
+Test Case 'RuleEngineTests.testFatigueStopsSpeedWork' started at 2026-12-05 06:21:02.042
+Test Case 'RuleEngineTests.testFatigueStopsSpeedWork' passed (0.0 seconds)
+Test Case 'RuleEngineTests.testLowConfidenceWithholds' started at 2026-12-05 06:21:02.042
+Test Case 'RuleEngineTests.testLowConfidenceWithholds' passed (0.1 seconds)
+Test Case 'RuleEngineTests.testNoComfortAnswerIsNotAssumedComfortable' started at 2026-12-05 06:21:02.143
+Test Case 'RuleEngineTests.testNoComfortAnswerIsNotAssumedComfortable' passed (0.0 seconds)
+Test Case 'RuleEngineTests.testPainStopsEverything' started at 2026-12-05 06:21:02.143
+Test Case 'RuleEngineTests.testPainStopsEverything' passed (0.0 seconds)
+Test Case 'RuleEngineTests.testRepeatedErrorLocationLeadsToSpotPractice' started at 2026-12-05 06:21:02.143
+Test Case 'RuleEngineTests.testRepeatedErrorLocationLeadsToSpotPractice' passed (0.0 seconds)
+Test Case 'RuleEngineTests.testTempoUpOnlyAfterTwoCleanAndChangesOneDimension' started at 2026-12-05 06:21:02.143
+Test Case 'RuleEngineTests.testTempoUpOnlyAfterTwoCleanAndChangesOneDimension' passed (0.0 seconds)
+Test Case 'RuleEngineTests.testThreeFailuresOfSameProtocolSwitchMethod' started at 2026-12-05 06:21:02.143
+Test Case 'RuleEngineTests.testThreeFailuresOfSameProtocolSwitchMethod' passed (0.0 seconds)
+Test Suite 'RuleEngineTests' passed at 2026-12-05 06:21:02.143
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.102 (0.102) seconds
+Test Suite 'debug.xctest' passed at 2026-12-05 06:21:02.143
+	 Executed 62 tests, with 0 failures (0 unexpected) in 0.784 (0.784) seconds
+Test Suite 'All tests' passed at 2026-12-05 06:21:02.143
+	 Executed 62 tests, with 0 failures (0 unexpected) in 0.784 (0.784) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.0.3 (18c42c19cac3faf)
+✔ Test run with 0 tests passed after 0.001 seconds.

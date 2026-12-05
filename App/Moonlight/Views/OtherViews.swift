@@ -1,0 +1,302 @@
+import SwiftUI
+import UniformTypeIdentifiers
+import MoonlightCore
+
+// MARK: 연주 탭 — choose any phrase (no locks), practice directly
+
+struct PlayView: View {
+    @EnvironmentObject var model: AppModel
+    @State private var movement = "moonlight_2"
+    @State private var selected: Phrase?
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Picker("악장", selection: $movement) {
+                    Text("I. Adagio sostenuto").tag("moonlight_1"); Text("II. Allegretto").tag("moonlight_2"); Text("III. Presto agitato").tag("moonlight_3")
+                }.pickerStyle(.segmented)
+                if let s = model.scores[movement] {
+                    Section { Text("검증 마디 \(s.verification.verifiedMeasures)/\(s.verification.totalMeasures) · 출처 \(s.edition) · \(s.license)").font(.footnote) }
+                    Section("악구 (2~4마디 자동 경계 · 교육 검토 전)") {
+                        ForEach(s.phrases.filter { $0.kind == "music" && (model.data.settings.developerMode || $0.isLessonEligible) }) { p in
+                            Button { selected = p } label: { PhraseRow(phrase: p) }.frame(minHeight: 44)
+                        }
+                        let hidden = s.phrases.filter { $0.kind == "music" && !$0.isLessonEligible }.count
+                        if hidden > 0 && !model.data.settings.developerMode {
+                            Text("판본 대조에서 차이가 나서 검토 대기 중인 악구 \(hidden)개는 숨김 (설정 > 개발 모드에서 시범용으로 볼 수 있음)").font(.footnote).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+            .navigationTitle("연주")
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { ConnectionChip() } }
+            .fullScreenCover(item: $selected) { p in
+                PracticeView(phrase: p, score: model.score(for: p.id)!, onNext: { selected = nil }, onExit: { model.endSession(); selected = nil })
+            }
+        }
+    }
+}
+
+struct PhraseRow: View {
+    @EnvironmentObject var model: AppModel
+    let phrase: Phrase
+    var body: some View {
+        let st = model.data.phraseStates[phrase.id]
+        HStack {
+            VStack(alignment: .leading) {
+                Text(phrase.measureRangeLabel).font(.headline)
+                Text(phrase.skillIDs.joined(separator: " · ")).font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            if phrase.verificationStatus == .pending { Label("검토 대기", systemImage: "exclamationmark.circle").font(.caption) }
+            Text(st?.stage.labelKo ?? "미학습").font(.subheadline)
+            if st?.retention == "stale" { Text("오랜만").font(.caption).foregroundStyle(.secondary) }
+        }
+    }
+}
+
+// MARK: 성장 탭
+
+struct GrowthView: View {
+    @EnvironmentObject var model: AppModel
+    @State private var replaying: String?
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section("악구 지도 — 분모: 검증된 원곡 악구, 기준: 최근 보조 없이 통과") {
+                    ForEach(["moonlight_1", "moonlight_2", "moonlight_3"], id: \.self) { id in
+                        if let s = model.scores[id] {
+                            let ps = s.phrases.filter { $0.kind == "music" && $0.isLessonEligible }
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text("\(s.movement)악장 · \(s.tempoText)").font(.headline)
+                                ForEach(MasteryStage.allCases, id: \.self) { stage in
+                                    let n = ps.filter { (model.data.phraseStates[$0.id]?.stage ?? .unlearned) == stage }.count
+                                    if n > 0 { HStack { Text(stage.labelKo); Spacer(); Text("\(n)/\(ps.count)") }.font(.callout) }
+                                }
+                                let measured = ps.filter { model.data.phraseStates[$0.id] != nil }.count
+                                Text(measured == 0 ? "아직 측정 데이터가 없습니다 (unknown)" : "측정된 악구 \(measured)개 · 신뢰도는 시도 횟수와 다음날 재현 여부에 따라 달라집니다")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+                Section("이번 주") {
+                    let today = LocalDay.string(Date(), timeZone: .current)
+                    let mins = (0..<7).map { model.data.streak.logs[LocalDay.add(today, days: -$0)]?.activeSeconds ?? 0 }.reduce(0, +) / 60
+                    Text("실제 연주 시간 \(Int(mins))분 (MIDI 입력 기준)")
+                }
+                Section("MIDI 재생 — 첫날과 지금 비교 (녹음이 아니라 MIDI 재생입니다)") {
+                    if model.data.recordings.isEmpty { Text("아직 기록이 없습니다.").foregroundStyle(.secondary) }
+                    ForEach(model.data.recordings.suffix(30).reversed()) { r in
+                        HStack {
+                            VStack(alignment: .leading) { Text(r.title); Text(r.date.formatted(date: .abbreviated, time: .shortened)).font(.caption) }
+                            Spacer()
+                            Button { replay(r) } label: { Image(systemName: replaying == r.id ? "stop.fill" : "play.fill") }.frame(width: 44, height: 44)
+                            ShareLink(item: (try? model.exportRecordingMIDI(r)) ?? URL(fileURLWithPath: "/")) { Image(systemName: "square.and.arrow.up") }.frame(width: 44, height: 44)
+                        }
+                    }
+                }
+            }
+            .navigationTitle("성장")
+        }
+    }
+
+    private func replay(_ r: Recording) {
+        if replaying == r.id { model.audio.stop(); replaying = nil; return }
+        replaying = r.id
+        let evs = r.events.map { e -> MIDIEventRecord in var x = e; x.origin = .demo; return x }
+        model.audio.play(evs) { replaying = nil }
+    }
+}
+
+// MARK: 라이브러리 탭
+
+struct LibraryView: View {
+    @EnvironmentObject var model: AppModel
+    @State private var query = ""
+    let repertoire: [RepertoireItem] = (try? JSONDecoder().decode(RepertoireFile.self, from: ScoreLibrary.bundledData("repertoire")).pieces) ?? []
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section("탑재된 곡 (원곡)") {
+                    ForEach(["moonlight_1", "moonlight_2", "moonlight_3"], id: \.self) { id in
+                        if let s = model.scores[id], matches(s) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Beethoven · Sonata Op.27 No.2 · \(s.movement). \(s.tempoText)").font(.headline)
+                                Text("\(s.edition) · \(s.license) · 검증 마디 \(s.verification.verifiedMeasures)/\(s.verification.totalMeasures)").font(.caption)
+                                Text(s.attribution).font(.caption2).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+                Section("보조곡·다음 목표 후보 (악보 검증 전 — 레슨에 노출하지 않음)") {
+                    ForEach(repertoire.filter { $0.scope != "core" && (query.isEmpty || "\($0.composer) \($0.title) \($0.provisional_skill_ids.joined(separator: " "))".localizedCaseInsensitiveContains(query)) }, id: \.id) { r in
+                        HStack { Text("\(r.composer) · \(r.title)"); Spacer(); Text(r.scope == "future" ? "후속 목표" : "보조곡").font(.caption).foregroundStyle(.secondary) }
+                            .accessibilityHint("검증 전 후보입니다")
+                    }
+                }
+            }
+            .searchable(text: $query, prompt: "작곡가, 곡, 기술 검색")
+            .navigationTitle("라이브러리")
+        }
+    }
+
+    private func matches(_ s: ScoreAsset) -> Bool {
+        query.isEmpty || "\(s.composer) \(s.work) \(s.movement) \(s.tempoText) \(s.phrases.flatMap(\.skillIDs).joined(separator: " "))".localizedCaseInsensitiveContains(query)
+    }
+}
+
+struct RepertoireItem: Codable { let id: String; let composer: String; let title: String; let scope: String; let provisional_skill_ids: [String]; let verification_status: String }
+struct RepertoireFile: Codable { let pieces: [RepertoireItem] }
+
+// MARK: 설정
+
+struct SettingsView: View {
+    @EnvironmentObject var model: AppModel
+    @State private var exporting: URL?
+    @State private var importing = false
+    @State private var confirmDelete = false
+    @State private var importOverwrite = false
+    @State private var message: String?
+
+    var body: some View {
+        Form {
+            Section("연습") {
+                Picker("기본 연습 시간", selection: $model.data.settings.dailyMinutes) { Text("5분").tag(5); Text("15분").tag(15); Text("30분").tag(30); Text("60분").tag(60) }
+                Toggle("건반 가이드 표시", isOn: $model.data.settings.showKeyboardGuide)
+                Toggle("1908 판본 운지 표시 (전문가 검토 전)", isOn: $model.data.settings.showEditionFingering)
+                Picker("시범 소리", selection: $model.data.settings.demoOutput) {
+                    Text("앱 소리 (헤드폰/USB)").tag(DemoOutput.appSynth); Text("피아노 소리 (MIDI OUT)").tag(DemoOutput.pianoMIDIOut); Text("소리 없이 화면만").tag(DemoOutput.silentVisual)
+                }
+                Slider(value: $model.data.settings.demoVolume, in: 0...1) { Text("시범 음량") }
+                Slider(value: $model.data.settings.metronomeVolume, in: 0...1) { Text("메트로놈 음량") }
+            }
+            Section("알림 (선택)") {
+                Toggle("하루 한 번 알림", isOn: $model.data.settings.reminder.enabled)
+                    .onChange(of: model.data.settings.reminder.enabled) { _, on in if on { Task { _ = await NotificationService.requestPermission() } } }
+                Stepper("시간: \(model.data.settings.reminder.hour)시", value: $model.data.settings.reminder.hour, in: 0...23)
+                Stepper("조용한 시간 시작: \(model.data.settings.reminder.quietStartHour)시", value: $model.data.settings.reminder.quietStartHour, in: 0...23)
+                Stepper("조용한 시간 끝: \(model.data.settings.reminder.quietEndHour)시", value: $model.data.settings.reminder.quietEndHour, in: 0...23)
+                Toggle("주간 요약", isOn: $model.data.settings.reminder.weeklySummary)
+                Toggle("연습 못 한 날 자동 보호(Freeze, 주 2회)", isOn: $model.data.streak.autoFreeze)
+            }
+            Section("기록") {
+                Button("내보내기 (JSON 백업)") { exporting = try? model.exportData() }
+                Button("가져오기 (합치기)") { importOverwrite = false; importing = true }
+                Button("가져오기 (현재 기록 덮어쓰기)") { importOverwrite = true; importing = true }
+                Button("모든 기록 삭제", role: .destructive) { confirmDelete = true }
+                if let m = message { Text(m).font(.footnote) }
+            }
+            Section("개발") {
+                Toggle("개발 모드 (검토 대기 악구를 시범용으로 표시)", isOn: $model.data.settings.developerMode)
+                NavigationLink("MIDI 진단 (Phase 0)") { DiagnosticsView() }
+            }
+            Section("출처") {
+                Text("악보: Mutopia Project #276, Beethoven Op.27 No.2 (Berners 1908 / A. Winterberger 편집), CC BY-SA 2.5. 앱 내 악보 데이터·렌더링은 이를 변환한 2차 저작물로 같은 조건(CC BY-SA 2.5)을 따릅니다.").font(.footnote)
+                Text("악보 렌더링: Verovio (LGPL-3.0), 빌드 시 SVG로 생성. 대조 확인: kernScores Durand 1915 인코딩(앱에 포함하지 않음).").font(.footnote)
+            }
+        }
+        .navigationTitle("설정")
+        .onDisappear { model.persist(); model.refreshPlan(); Task { await NotificationService.reschedule(settings: model.data.settings.reminder, todayMet: model.todayMetMinimum) } }
+        .sheet(item: Binding(get: { exporting.map(URLBox.init) }, set: { exporting = $0?.url })) { box in ShareLink(item: box.url) { Label("백업 파일 공유/저장", systemImage: "square.and.arrow.up") }.padding() }
+        .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { r in
+            do { try model.importData(from: try r.get(), overwrite: importOverwrite); message = "가져오기 완료" } catch { message = "가져오기 실패: \(error.localizedDescription)" }
+        }
+        .confirmationDialog("모든 연습 기록을 삭제할까요? 되돌릴 수 없습니다. 먼저 내보내기를 권합니다.", isPresented: $confirmDelete, titleVisibility: .visible) {
+            Button("삭제", role: .destructive) { model.deleteAllData() }
+        }
+    }
+}
+
+struct URLBox: Identifiable { let url: URL; var id: String { url.path } }
+
+// MARK: 최초 실행
+
+struct OnboardingView: View {
+    @EnvironmentObject var model: AppModel
+    @State private var step = 0
+
+    var body: some View {
+        VStack(spacing: 24) {
+            Text("Moonlight").font(Theme.title(40))
+            switch step {
+            case 0:
+                Text("피아노 연결").font(.title2)
+                ConnectionGuide()
+                Button("다음") { step = 1 }.buttonStyle(.borderedProminent).frame(minHeight: 56)
+            case 1:
+                Text("건반 하나를 눌러 보세요").font(.title2)
+                Text(model.connection.userLabelKo).font(.headline)
+                if model.connection.state == .verified { Label("입력이 확인됐어요", systemImage: "checkmark.circle.fill") }
+                HStack {
+                    Button("나중에 연결 (악보·시범만)") { step = 2 }.buttonStyle(.bordered).frame(minHeight: 56)
+                    Button("다음") { step = 2 }.buttonStyle(.borderedProminent).frame(minHeight: 56).disabled(model.connection.state != .verified)
+                }
+            default:
+                Text("목표: 월광 소나타 전 악장").font(.title2)
+                Text("기본 15분. 1악장의 익숙한 부분으로 가볍게 시작하고, 2악장 첫 악구와 3악장 짧은 음형을 함께 연습합니다. 실력 측정은 첫 7일 동안 실제 과제로 조금씩 합니다.")
+                    .multilineTextAlignment(.center).frame(maxWidth: 560)
+                Button("시작하기") { model.data.onboardingDone = true; model.data.settings.dailyMinutes = 15; model.persist(); model.refreshPlan() }
+                    .buttonStyle(.borderedProminent).frame(minHeight: 56)
+            }
+        }
+        .padding(40)
+    }
+}
+
+struct ConnectionGuide: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("YDP-164 뒷면 USB TO HOST 단자 ↔ USB 2.0 A-B 케이블 (3m 미만, USB 3.0 케이블은 사용 불가)", systemImage: "cable.connector")
+            Label("USB-C iPad: A-B 케이블 + 호환 USB-C 어댑터/허브 (USB-C↔B 단일 케이블은 실물 확인 후 권장)", systemImage: "ipad.landscape")
+            Label("Lightning iPad: 호환 카메라 어댑터 (필요 시 전원 공급)", systemImage: "bolt")
+            Label("헤드폰은 피아노에 직접 연결하세요. 앱은 내 연주를 다시 소리 내지 않습니다.", systemImage: "headphones")
+            Text("Smart Pianist 앱은 필요 없습니다. 연결 문제의 원인이 앱으로 모두 해결된다고 보장할 수는 없어요.").font(.footnote).foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: 640, alignment: .leading)
+    }
+}
+
+// MARK: Phase 0 MIDI diagnostics
+
+struct DiagnosticsView: View {
+    @EnvironmentObject var model: AppModel
+    var body: some View {
+        List {
+            Section("상태") {
+                Text(model.connection.userLabelKo)
+                if model.connection.needsUserChoice {
+                    ForEach(model.connection.sources, id: \.uniqueID) { s in Button("이 기기 사용: \(s.name)") { model.chooseDevice(s) } }
+                }
+                Button("다시 검색") { model.midi.rescan() }
+            }
+            Section("MIDI 소스") {
+                ForEach(model.connection.sources, id: \.uniqueID) { s in
+                    HStack { Text(s.name); Spacer(); Text(model.connection.connected.contains(s.uniqueID) ? "연결됨" : "대기").font(.caption) }
+                }
+                if model.connection.sources.isEmpty { Text("감지된 소스 없음").foregroundStyle(.secondary) }
+            }
+            Section("페달 (CC 값, 실물 지원 여부 미확인)") {
+                Text("CC64 서스테인 \(model.heldKeys.pedal[64] ?? 0) · CC66 소스테누토 \(model.heldKeys.pedal[66] ?? 0) · CC67 소프트 \(model.heldKeys.pedal[67] ?? 0)").monospacedDigit()
+                Text("눌린 건반: \(model.heldKeys.held.keys.sorted().map(String.init).joined(separator: " "))").monospacedDigit()
+            }
+            Section("최근 이벤트") {
+                ForEach(Array(model.lastEvents.reversed().enumerated()), id: \.offset) { _, e in
+                    Text("[\(e.origin.rawValue)] \(e.type.rawValue) ch\(e.channel + 1) \(e.pitch.map { "note \($0)" } ?? "") \(e.velocity.map { "vel \($0)" } ?? "") \(e.controller.map { "cc\($0)=\(e.value ?? 0)" } ?? "")")
+                        .font(.caption.monospaced())
+                }
+            }
+            Section("오디오 출력 경로") {
+                ForEach(model.audio.route().outputs, id: \.self) { Text($0) }
+                Text(model.audio.route().isBuiltInSpeaker ? "iPad 스피커: 시범음은 기본적으로 꺼져 있습니다 (갑작스러운 소리 방지)." : "외부 출력 감지됨").font(.footnote)
+            }
+            Section("가상 MIDI (실물 없이 테스트 — 진도/Streak에 반영 안 됨)") {
+                HStack { ForEach([60, 62, 64, 65, 67], id: \.self) { p in Button("\(p)") { model.simulate(pitch: p, on: true); DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { model.simulate(pitch: p, on: false) } }.buttonStyle(.bordered) } }
+            }
+            Section("연결 안내") { ConnectionGuide() }
+        }
+        .navigationTitle("MIDI 진단")
+    }
+}

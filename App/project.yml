@@ -1,0 +1,50 @@
+# XcodeGen spec. On a Mac: `brew install xcodegen && cd App && xcodegen` → Moonlight.xcodeproj
+name: Moonlight
+options:
+  bundleIdPrefix: com.example.moonlight     # change to your own reverse-DNS prefix before signing
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  MoonlightCore:
+    path: ../MoonlightCore
+targets:
+  Moonlight:
+    type: application
+    platform: iOS
+    sources:
+      - path: Moonlight
+        excludes: ["Resources/Notation"]
+      - path: Moonlight/Resources/Notation
+        type: folder                     # keep folder structure (movement/phrase.svg)
+    dependencies:
+      - package: MoonlightCore
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "2"      # iPad only
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.moonlight.app
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Moonlight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
+        INFOPLIST_KEY_UIFileSharingEnabled: YES
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Automatic
+        # DEVELOPMENT_TEAM: set in Xcode (Signing & Capabilities) — free Apple ID works (7-day expiry)
+  MoonlightUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [MoonlightUITests]
+    dependencies:
+      - target: Moonlight
+schemes:
+  Moonlight:
+    build:
+      targets:
+        Moonlight: all
+    test:
+      targets: [MoonlightUITests]
+      gatherCoverageData: false

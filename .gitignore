@@ -1,0 +1,7 @@
+.build/
+App/build/
+App/*.xcodeproj/
+App/Payload/
+*.ipa
+__pycache__/
+.DS_Store

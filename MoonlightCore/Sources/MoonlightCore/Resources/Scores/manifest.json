@@ -1,0 +1,60 @@
+{
+ "schema_version": 1,
+ "generated": "2026-12-05",
+ "parser_version": "ly-subset-0.3",
+ "assets": [
+  {
+   "id": "moonlight_1",
+   "file": "moonlight_1.json",
+   "sha256": "fdde3c9f018f4276ce9c4cecb48caff987fc6940fbd1dcc46d9d399e8ec3d6e9",
+   "license": "CC BY-SA 2.5",
+   "attribution": "Mutopia Project #276 (typeset by Mutopia contributors); derived data CC BY-SA 2.5",
+   "sourceSHA256": "97f5f8f0b3cc31de38dd2c284f7e66f4f4b319fca0cdc941ee6f5f4927833ac5",
+   "verificationStatus": "partially_verified",
+   "verifiedMeasures": 62,
+   "totalMeasures": 69,
+   "notes": 1159,
+   "phrases": 18,
+   "connections": 17,
+   "phrasesNotesVerified": 14
+  },
+  {
+   "id": "moonlight_2",
+   "file": "moonlight_2.json",
+   "sha256": "2900df8e4089e3c1d885ec2c3c5b3fbaa63f9c2f8609a62e7676e1ff8f365660",
+   "license": "CC BY-SA 2.5",
+   "attribution": "Mutopia Project #276 (typeset by Mutopia contributors); derived data CC BY-SA 2.5",
+   "sourceSHA256": "6132ec5dd22a626d4bb5c252a011716dc981c160d1d03ecde65fa6e0fd5dd7fd",
+   "verificationStatus": "partially_verified",
+   "verifiedMeasures": 59,
+   "totalMeasures": 61,
+   "notes": 449,
+   "phrases": 15,
+   "connections": 14,
+   "phrasesNotesVerified": 13
+  },
+  {
+   "id": "moonlight_3",
+   "file": "moonlight_3.json",
+   "sha256": "97972ed12622aec01bad2f2f643afd3c0a3380121e1a03195bdbe685d12c43de",
+   "license": "CC BY-SA 2.5",
+   "attribution": "Mutopia Project #276 (typeset by Mutopia contributors); derived data CC BY-SA 2.5",
+   "sourceSHA256": "e5fcf3dc1f95818c98a10ac4e894dd388bd322c567eebb0f46131070d1c6304c",
+   "verificationStatus": "partially_verified",
+   "verifiedMeasures": 190,
+   "totalMeasures": 201,
+   "notes": 5020,
+   "phrases": 101,
+   "connections": 100,
+   "phrasesNotesVerified": 91
+  }
+ ],
+ "reference_only_not_bundled": [
+  {
+   "source": "craigsapp/beethoven-piano-sonatas (kernScores) sonata14-1/2/3.krn",
+   "edition": "Durand 1915, ed. Paul Dukas",
+   "use": "build-time verification only",
+   "license": "not stated in repository -> not bundled"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+import Foundation
+import AVFoundation
+import MoonlightCore
+
+/// Demo playback + metronome. The user's own playing is never monitored through the app.
+/// If the current route is the iPad's built-in speaker the app stays silent by default and
+/// shows a visual metronome instead (no sudden loud sound).
+final class AudioService {
+    private let engine = AVAudioEngine()
+    private let sampler = AVAudioUnitSampler()
+    private var started = false
+    private var demoTimers: [DispatchWorkItem] = []
+    var allowSpeaker = false
+    var demoVolume: Float = 0.8 { didSet { sampler.volume = demoVolume } }
+
+    struct RouteInfo { let outputs: [String]; let isUSBAudio: Bool; let isBuiltInSpeaker: Bool; let isHeadphones: Bool }
+
+    func route() -> RouteInfo {
+        let outs = AVAudioSession.sharedInstance().currentRoute.outputs
+        return RouteInfo(outputs: outs.map { "\($0.portName) (\($0.portType.rawValue))" },
+                         isUSBAudio: outs.contains { $0.portType == .usbAudio },
+                         isBuiltInSpeaker: outs.contains { $0.portType == .builtInSpeaker },
+                         isHeadphones: outs.contains { $0.portType == .headphones || $0.portType == .bluetoothA2DP })
+    }
+
+    var canMakeSound: Bool { !route().isBuiltInSpeaker || allowSpeaker }
+
+    func start() throws {
+        guard !started else { return }
+        let s = AVAudioSession.sharedInstance()
+        try s.setCategory(.playback, mode: .default, options: [.mixWithOthers])
+        try s.setActive(true)
+        engine.attach(sampler)
+        engine.connect(sampler, to: engine.mainMixerNode, format: nil)
+        // Without a bundled sound font the sampler uses its built-in default instrument
+        // (system synthesis). A licensed SF2 can be added later (see README).
+        try engine.start()
+        started = true
+    }
+
+    func play(_ events: [MIDIEventRecord], midiOut: ((MIDIEventRecord) -> Void)? = nil, onFinish: @escaping () -> Void) {
+        stop()
+        guard let first = events.first else { onFinish(); return }
+        let useOut = midiOut != nil
+        if !useOut && !canMakeSound { onFinish(); return }
+        try? start()
+        for e in events {
+            let delay = Double(e.monotonicNs - first.monotonicNs) / 1e9
+            let item = DispatchWorkItem { [weak self] in
+                if let out = midiOut { out(e); return }
+                guard let self = self, let p = e.pitch else { return }
+                if e.type == .noteOn { self.sampler.startNote(p, withVelocity: e.velocity ?? 64, onChannel: 0) }
+                else if e.type == .noteOff { self.sampler.stopNote(p, onChannel: 0) }
+            }
+            demoTimers.append(item)
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: item)
+        }
+        let end = Double(events.last!.monotonicNs - first.monotonicNs) / 1e9 + 0.2
+        let fin = DispatchWorkItem { onFinish() }
+        demoTimers.append(fin)
+        DispatchQueue.main.asyncAfter(deadline: .now() + end, execute: fin)
+    }
+
+    func click(accent: Bool) {
+        guard canMakeSound else { return }
+        try? start()
+        let p: UInt8 = accent ? 96 : 89
+        sampler.startNote(p, withVelocity: accent ? 70 : 45, onChannel: 9)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { self.sampler.stopNote(p, onChannel: 9) }
+    }
+
+    /// Stop demo and silence everything (All Notes Off).
+    func stop() {
+        demoTimers.forEach { $0.cancel() }; demoTimers = []
+        for p in UInt8(21)...UInt8(108) { sampler.stopNote(p, onChannel: 0) }
+        sampler.sendController(64, withValue: 0, onChannel: 0)
+    }
+}

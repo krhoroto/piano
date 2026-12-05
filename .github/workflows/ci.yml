@@ -1,0 +1,57 @@
+# CI (needs a GitHub repo).
+#  - core-linux: MoonlightCore unit tests
+#  - ios-simulator: Simulator build + UI tests (unsigned)
+#  - ios-unsigned-ipa: device build without signing -> Moonlight-unsigned.ipa artifact.
+#    Sign & install on Windows with Sideloadly + a free Apple ID (re-sign every 7 days).
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  core-linux:
+    runs-on: ubuntu-24.04
+    container: swift:6.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd MoonlightCore && swift test
+
+  ios-simulator:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: cd App && xcodegen
+      - name: Build and test on first available iPad simulator
+        run: |
+          cd App
+          UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for k,v in d.items() if "iOS" in k for x in v if "iPad" in x["name"]))')
+          xcodebuild -project Moonlight.xcodeproj -scheme Moonlight \
+            -destination "id=$UDID" CODE_SIGNING_ALLOWED=NO test
+
+  ios-unsigned-ipa:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: cd App && xcodegen
+      - name: Build for device without code signing
+        run: |
+          cd App
+          xcodebuild -project Moonlight.xcodeproj -scheme Moonlight \
+            -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+      - name: Package unsigned IPA
+        run: |
+          cd App
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Moonlight.app Payload/
+          zip -qry Moonlight-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Moonlight-unsigned-ipa
+          path: App/Moonlight-unsigned.ipa
+          retention-days: 30

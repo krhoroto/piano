@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "status": "catalog_candidates_not_score_assets",
+  "pieces": [
+    {
+      "id": "moonlight_1",
+      "composer": "Beethoven",
+      "title": "Piano Sonata Op.27 No.2 I",
+      "scope": "core",
+      "provisional_skill_ids": [
+        "voicing",
+        "velocity_control",
+        "pedal",
+        "timing",
+        "phrasing"
+      ],
+      "source_candidates": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "verification_status": "pending",
+      "asset_path": null,
+      "phrase_ids": [],
+      "note": "악보와 운지 및 악구 검증 전 정식 레슨에 노출 금지"
+    },
+    {
+      "id": "moonlight_2",
+      "composer": "Beethoven",
+      "title": "Piano Sonata Op.27 No.2 II",
+      "scope": "core",
+      "provisional_skill_ids": [
+        "hand_sync",
+        "legato",
+        "staccato",
+        "chord_octave",
+        "timing"
+      ],
+      "source_candidates": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "verification_status": "pending",
+      "asset_path": null,
+      "phrase_ids": [],
+      "note": "악보와 운지 및 악구 검증 전 정식 레슨에 노출 금지"
+    },
+    {
+      "id": "moonlight_3",
+      "composer": "Beethoven",
+      "title": "Piano Sonata Op.27 No.2 III",
+      "scope": "core",
+      "provisional_skill_ids": [
+        "arpeggio",
+        "scale",
+        "fast_notes",
+        "transition",
+        "leap",
+        "endurance",
+        "hand_sync"
+      ],
+      "source_candidates": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "verification_status": "pending",
+      "asset_path": null,
+      "phrase_ids": [],
+      "note": "악보와 운지 및 악구 검증 전 정식 레슨에 노출 금지"
+    },
+    {
+      "id": "bach_846",
+      "composer": "Bach",
+      "title": "WTC I Prelude BWV 846",
+      "scope": "support",
+      "provisional_skill_ids": [
+        "arpeggio",
+        "timing",
+        "velocity_control"
+      ],
+      "source_candidates": [
+        "S03",
+        "S04"
+      ],
+      "verification_status": "pending",
+      "asset_path": null,
+      "phrase_ids": [],
+      "note": "악보와 운지 및 악구 검증 전 정식 레슨에 노출 금지"
+    },
+    {
+      "id": "bach_772",
+      "composer": "Bach",
+      "title": "Invention BWV 772",
+      "scope": "support",
+      "provisional_skill_ids": [
+        "hand_independence",
+        "hand_sync",
+        "timing"
+      ],
+      "source_candidates": [
+        "S03",
+        "S04"
+      ],
+      "verification_status": "pending",
+      "asset_path": null,
+      "phrase_ids": [],
+      "note": "악보와 운지 및 악구 검증 전 정식 레슨에 노출 금지"
+    },
+    {
+      "id": "bach_779",
+      "composer": "Bach",
+      "title": "Invention BWV 779",
+      "scope": "support",
+      "provisional_skill_ids": [
+        "hand_independence",
+        "scale",
+        "fast_notes"
+      ],
+      "source_candidates": [
+        "S03",
+        "S04"
+      ],
+      "verification_status": "pending",
+      "asset_path": null,
+      "phrase_ids": [],
+      "note": "악보와 운지 및 악구 검증 전 정식 레슨에 노출 금지"
+    },
+    {
+      "id": "burg_2",
+      "composer": "Burgmüller",
+      "title": "Op.100 No.2 Arabesque",
+      "scope": "support",
+      "provisional_skill_ids": [
+        "fast_notes",
+        "timing",
+        "staccato"
+      ],
+      "source_candidates": [
+        "S03",
+        "S04"
+      ],
+      "verification_status": "pending",
+      "asset_path": null,
+      "phrase_ids": [],
+      "note": "악보와 운지 및 악구 검증 전 정식 레슨에 노출 금지"
+    },
+    {
+      "id": "burg_5",
+      "composer": "Burgmüller",
+      "title": "Op.100 No.5 Innocence",
+      "scope": "support",
+      "provisional_skill_ids": [
+        "scale",
+        "legato",
+        "timing"
+      ],
+      "source_candidates": [
+        "S03",
+        "S04"
+      ],
+      "verification_status": "pending",
+      "asset_path": null,
+      "phrase_ids": [],
+      "note": "악보와 운지 및 악구 검증 전 정식 레슨에 노출 금지"
+    },
+    {
+      "id": "burg_15",
+      "composer": "Burgmüller",
+      "title": "Op.100 No.15 Ballade",
+      "scope": "support",
+      "provisional_skill_ids": [
+        "hand_independence",
+        "fast_notes"
+      ],
+      "source_candidates": [
+        "S03",
+        "S04"
+      ],
+      "verification_status": "pending",
+      "asset_path": null,
+      "phrase_ids": [],
+      "note": "악보와 운지 및 악구 검증 전 정식 레슨에 노출 금지"
+    },
+    {
+      "id": "burg_20",
+      "composer": "Burgmüller",
+      "title": "Op.100 No.20 Tarantella",
+      "scope": "support",
+      "provisional_skill_ids": [
+        "fast_notes",
+        "timing",
+        "hand_sync"
+      ],
+      "source_candidates": [
+        "S03",
+        "S04"
+      ],
+      "verification_status": "pending",
+      "asset_path": null,
+      "phrase_ids": [],
+      "note": "악보와 운지 및 악구 검증 전 정식 레슨에 노출 금지"
+    },
+    {
+      "id": "moz_545",
+      "composer": "Mozart",
+      "title": "K.545 I",
+      "scope": "support",
+      "provisional_skill_ids": [
+        "scale",
+        "hand_independence",
+        "legato"
+      ],
+      "source_candidates": [
+        "S03",
+        "S04"
+      ],
+      "verification_status": "pending",
+      "asset_path": null,
+      "phrase_ids": [],
+      "note": "악보와 운지 및 악구 검증 전 정식 레슨에 노출 금지"
+    },
+    {
+      "id": "moz_283",
+      "composer": "Mozart",
+      "title": "K.283 I",
+      "scope": "support",
+      "provisional_skill_ids": [
+        "scale",
+        "staccato",
+        "timing"
+      ],
+      "source_candidates": [
+        "S03",
+        "S04"
+      ],
+      "verification_status": "pending",
+      "asset_path": null,
+      "phrase_ids": [],
+      "note": "악보와 운지 및 악구 검증 전 정식 레슨에 노출 금지"
+    },
+    {
+      "id": "beet_49",
+      "composer": "Beethoven",
+      "title": "Op.49 No.2 I",
+      "scope": "support",
+      "provisional_skill_ids": [
+        "chord_octave",
+        "hand_sync",
+        "timing"
+      ],
+      "source_candidates": [
+        "S03",
+        "S04"
+      ],
+      "verification_status": "pending",
+      "asset_path": null,
+      "phrase_ids": [],
+      "note": "악보와 운지 및 악구 검증 전 정식 레슨에 노출 금지"
+    },
+    {
+      "id": "beet_119",
+      "composer": "Beethoven",
+      "title": "Op.119 No.1",
+      "scope": "support",
+      "provisional_skill_ids": [
+        "phrasing",
+        "hand_sync"
+      ],
+      "source_candidates": [
+        "S03",
+        "S04"
+      ],
+      "verification_status": "pending",
+      "asset_path": null,
+      "phrase_ids": [],
+      "note": "악보와 운지 및 악구 검증 전 정식 레슨에 노출 금지"
+    },
+    {
+      "id": "chop_28_4",
+      "composer": "Chopin",
+      "title": "Op.28 No.4",
+      "scope": "support",
+      "provisional_skill_ids": [
+        "voicing",
+        "phrasing",
+        "pedal"
+      ],
+      "source_candidates": [
+        "S03",
+        "S04"
+      ],
+      "verification_status": "pending",
+      "asset_path": null,
+      "phrase_ids": [],
+      "note": "악보와 운지 및 악구 검증 전 정식 레슨에 노출 금지"
+    },
+    {
+      "id": "chop_28_7",
+      "composer": "Chopin",
+      "title": "Op.28 No.7",
+      "scope": "support",
+      "provisional_skill_ids": [
+        "phrasing",
+        "chord_octave"
+      ],
+      "source_candidates": [
+        "S03",
+        "S04"
+      ],
+      "verification_status": "pending",
+      "asset_path": null,
+      "phrase_ids": [],
+      "note": "악보와 운지 및 악구 검증 전 정식 레슨에 노출 금지"
+    },
+    {
+      "id": "chop_69_2",
+      "composer": "Chopin",
+      "title": "Op.69 No.2",
+      "scope": "support",
+      "provisional_skill_ids": [
+        "leap",
+        "voicing",
+        "pedal"
+      ],
+      "source_candidates": [
+        "S03",
+        "S04"
+      ],
+      "verification_status": "pending",
+      "asset_path": null,
+      "phrase_ids": [],
+      "note": "악보와 운지 및 악구 검증 전 정식 레슨에 노출 금지"
+    },
+    {
+      "id": "pathetique",
+      "composer": "Beethoven",
+      "title": "Op.13",
+      "scope": "future",
+      "provisional_skill_ids": [
+        "tremolo",
+        "chord_octave",
+        "scale",
+        "endurance"
+      ],
+      "source_candidates": [
+        "S03",
+        "S04"
+      ],
+      "verification_status": "pending",
+      "asset_path": null,
+      "phrase_ids": [],
+      "note": "악보와 운지 및 악구 검증 전 정식 레슨에 노출 금지"
+    },
+    {
+      "id": "nocturne_9_2",
+      "composer": "Chopin",
+      "title": "Op.9 No.2",
+      "scope": "future",
+      "provisional_skill_ids": [
+        "voicing",
+        "phrasing",
+        "pedal",
+        "leap"
+      ],
+      "source_candidates": [
+        "S03",
+        "S04"
+      ],
+      "verification_status": "pending",
+      "asset_path": null,
+      "phrase_ids": [],
+      "note": "악보와 운지 및 악구 검증 전 정식 레슨에 노출 금지"
+    },
+    {
+      "id": "ballade_23",
+      "composer": "Chopin",
+      "title": "Op.23",
+      "scope": "future",
+      "provisional_skill_ids": [
+        "arpeggio",
+        "scale",
+        "chord_octave",
+        "endurance",
+        "phrasing"
+      ],
+      "source_candidates": [
+        "S03",
+        "S04"
+      ],
+      "verification_status": "pending",
+      "asset_path": null,
+      "phrase_ids": [],
+      "note": "악보와 운지 및 악구 검증 전 정식 레슨에 노출 금지"
+    }
+  ]
+}

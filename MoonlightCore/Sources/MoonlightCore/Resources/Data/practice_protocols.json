@@ -1,0 +1,1071 @@
+{
+  "schema_version": 1,
+  "status": "implementation_seed_not_expert_validated",
+  "protocols": [
+    {
+      "id": "P01",
+      "name_en": "Slow Practice",
+      "name_ko": "느린 정확 연주",
+      "target_skill_ids": [
+        "pitch",
+        "pattern_memory",
+        "timing"
+      ],
+      "trigger_description": "새 악구 또는 오류 증가",
+      "steps": [
+        {
+          "action": "시범을 듣고 확인된 운지/음형 확인",
+          "duration_seconds": 15
+        },
+        {
+          "action": "편안한 낮은 속도에서 짧은 구간 연주",
+          "duration_seconds": 45
+        },
+        {
+          "action": "원래 리듬으로 재평가",
+          "duration_seconds": 30
+        }
+      ],
+      "estimated_seconds": 90,
+      "evaluation": "음표 오류 감소",
+      "evidence": {
+        "grade": "C",
+        "related_source_ids": [
+          "E01"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P02",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P02",
+      "name_en": "Micro-chunking",
+      "name_ko": "작은 음형 분리",
+      "target_skill_ids": [
+        "pitch",
+        "pattern_memory",
+        "transition"
+      ],
+      "trigger_description": "긴 악구에서 반복 오류",
+      "steps": [
+        {
+          "action": "오류가 난 2~4음과 앞뒤 음을 선택",
+          "duration_seconds": 10
+        },
+        {
+          "action": "짧은 음형을 천천히 연주",
+          "duration_seconds": 45
+        },
+        {
+          "action": "인접 음을 하나씩 연결",
+          "duration_seconds": 35
+        }
+      ],
+      "estimated_seconds": 90,
+      "evaluation": "짧은 음형의 안정 재현",
+      "evidence": {
+        "grade": "C",
+        "related_source_ids": [
+          "E01"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P15",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P03",
+      "name_en": "Forward Chaining",
+      "name_ko": "앞에서부터 연결",
+      "target_skill_ids": [
+        "pattern_memory",
+        "hand_sync",
+        "transition"
+      ],
+      "trigger_description": "개별 음형 성공 후 연결 실패",
+      "steps": [
+        {
+          "action": "첫 음형을 연주",
+          "duration_seconds": 20
+        },
+        {
+          "action": "다음 음형을 겹치는 음과 함께 연결",
+          "duration_seconds": 40
+        },
+        {
+          "action": "합친 악구 재평가",
+          "duration_seconds": 30
+        }
+      ],
+      "estimated_seconds": 90,
+      "evaluation": "연결부 오류 감소",
+      "evidence": {
+        "grade": "C",
+        "related_source_ids": [
+          "E01"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P04",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P04",
+      "name_en": "Backward Chaining",
+      "name_ko": "뒤에서부터 연결",
+      "target_skill_ids": [
+        "pattern_memory",
+        "transition"
+      ],
+      "trigger_description": "악구 후반/경계 실패",
+      "steps": [
+        {
+          "action": "마지막 음형을 따로 연주",
+          "duration_seconds": 25
+        },
+        {
+          "action": "바로 앞 음형을 덧붙임",
+          "duration_seconds": 40
+        },
+        {
+          "action": "전체 악구 재평가",
+          "duration_seconds": 25
+        }
+      ],
+      "estimated_seconds": 90,
+      "evaluation": "후반과 경계 안정",
+      "evidence": {
+        "grade": "C",
+        "related_source_ids": [
+          "E01"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P02",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P05",
+      "name_en": "Rhythmic Variation",
+      "name_ko": "리듬 변형",
+      "target_skill_ids": [
+        "timing",
+        "arpeggio",
+        "scale",
+        "transition"
+      ],
+      "trigger_description": "특정 전환에서 반복 지연, 기본 음형 습득",
+      "steps": [
+        {
+          "action": "원래 음형을 편안한 속도로 연주",
+          "duration_seconds": 20
+        },
+        {
+          "action": "긴-짧은 리듬으로 연주",
+          "duration_seconds": 30
+        },
+        {
+          "action": "짧은-긴 리듬으로 연주",
+          "duration_seconds": 30
+        },
+        {
+          "action": "원곡 리듬 재평가",
+          "duration_seconds": 30
+        }
+      ],
+      "estimated_seconds": 110,
+      "evaluation": "원곡 IOI 오차 변화; 근육 이완 직접 측정 불가",
+      "evidence": {
+        "grade": "A",
+        "related_source_ids": [
+          "E03"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P15",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P06",
+      "name_en": "Speed Burst",
+      "name_ko": "짧은 속도 훈련",
+      "target_skill_ids": [
+        "fast_notes",
+        "arpeggio",
+        "scale"
+      ],
+      "trigger_description": "느린 정확 연주 성공 후 속도 정체; 편안함 확인",
+      "steps": [
+        {
+          "action": "2~4음을 편안한 속도로 선택",
+          "duration_seconds": 15
+        },
+        {
+          "action": "짧게 연주 후 충분히 쉼; 무리한 최고 속도 금지",
+          "duration_seconds": 45
+        },
+        {
+          "action": "원곡 구간을 낮은 안정 속도로 재평가",
+          "duration_seconds": 30
+        }
+      ],
+      "estimated_seconds": 90,
+      "evaluation": "같은 음형 안정 템포; 불편하면 즉시 중단",
+      "evidence": {
+        "grade": "C",
+        "related_source_ids": [
+          "E01"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P01",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": true,
+      "camera_required": false
+    },
+    {
+      "id": "P07",
+      "name_en": "Alternating Tempo",
+      "name_ko": "템포 교차",
+      "target_skill_ids": [
+        "fast_notes",
+        "timing"
+      ],
+      "trigger_description": "속도 상승 후 오류 증가; 편안함 확인",
+      "steps": [
+        {
+          "action": "현재 안정 속도로 연주",
+          "duration_seconds": 25
+        },
+        {
+          "action": "짧은 구간만 소폭 빠르게 연주 후 쉼",
+          "duration_seconds": 35
+        },
+        {
+          "action": "안정 속도로 돌아와 확인",
+          "duration_seconds": 30
+        }
+      ],
+      "estimated_seconds": 90,
+      "evaluation": "속도별 오류와 안정성",
+      "evidence": {
+        "grade": "C",
+        "related_source_ids": [
+          "E01"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P06",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": true,
+      "camera_required": false
+    },
+    {
+      "id": "P08",
+      "name_en": "Hands Separate",
+      "name_ko": "손별 연습",
+      "target_skill_ids": [
+        "hand_sync",
+        "hand_independence",
+        "pitch"
+      ],
+      "trigger_description": "양손만 실패 또는 새 악구",
+      "steps": [
+        {
+          "action": "오른손만 시범 및 연주",
+          "duration_seconds": 35
+        },
+        {
+          "action": "왼손만 시범 및 연주",
+          "duration_seconds": 35
+        },
+        {
+          "action": "더 어려운 손 재평가",
+          "duration_seconds": 20
+        }
+      ],
+      "estimated_seconds": 90,
+      "evaluation": "손별 F1 및 타이밍",
+      "evidence": {
+        "grade": "C",
+        "related_source_ids": [
+          "E01"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P02",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P09",
+      "name_en": "Hands Together",
+      "name_ko": "양손 통합",
+      "target_skill_ids": [
+        "hand_sync",
+        "hand_independence"
+      ],
+      "trigger_description": "손별 성공 후 양손 실패",
+      "steps": [
+        {
+          "action": "같은 박의 핵심 동시음을 확인",
+          "duration_seconds": 15
+        },
+        {
+          "action": "작은 구간 양손 느리게",
+          "duration_seconds": 45
+        },
+        {
+          "action": "원래 음형으로 연결",
+          "duration_seconds": 30
+        }
+      ],
+      "estimated_seconds": 90,
+      "evaluation": "양손 F1/동시 onset 차이",
+      "evidence": {
+        "grade": "C",
+        "related_source_ids": [
+          "E01"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P08",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P10",
+      "name_en": "Harmonic Blocking",
+      "name_ko": "화음으로 음형 파악",
+      "target_skill_ids": [
+        "arpeggio",
+        "transition",
+        "chord_octave"
+      ],
+      "trigger_description": "아르페지오 위치 이동 반복 오류",
+      "steps": [
+        {
+          "action": "검증된 손 위치별 핵심 화음 확인; 넓은 화음 강제 금지",
+          "duration_seconds": 20
+        },
+        {
+          "action": "편안한 손 범위에서 위치 이동",
+          "duration_seconds": 30
+        },
+        {
+          "action": "원곡 음형으로 복귀",
+          "duration_seconds": 40
+        }
+      ],
+      "estimated_seconds": 90,
+      "evaluation": "원곡 전환 오류 감소",
+      "evidence": {
+        "grade": "C",
+        "related_source_ids": [
+          "E01"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P02",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P11",
+      "name_en": "Accent Shifting",
+      "name_ko": "악센트 위치 변형",
+      "target_skill_ids": [
+        "timing",
+        "velocity_control",
+        "fast_notes"
+      ],
+      "trigger_description": "정속 음형의 반복적 불균일",
+      "steps": [
+        {
+          "action": "원래 음형 확인",
+          "duration_seconds": 15
+        },
+        {
+          "action": "가벼운 악센트 위치를 옮겨 연주",
+          "duration_seconds": 45
+        },
+        {
+          "action": "원곡 강약으로 복귀",
+          "duration_seconds": 30
+        }
+      ],
+      "estimated_seconds": 90,
+      "evaluation": "원곡 IOI/velocity 균일성",
+      "evidence": {
+        "grade": "C",
+        "related_source_ids": [
+          "E03"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P05",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P12",
+      "name_en": "Variable Practice",
+      "name_ko": "유사 음형 변형",
+      "target_skill_ids": [
+        "arpeggio",
+        "scale",
+        "transition"
+      ],
+      "trigger_description": "한 음형만 성공, 다른 구간에서 실패",
+      "steps": [
+        {
+          "action": "원곡 음형 재현",
+          "duration_seconds": 25
+        },
+        {
+          "action": "검증된 유사 음형을 다른 리듬/위치에서 연주",
+          "duration_seconds": 40
+        },
+        {
+          "action": "원곡 재평가",
+          "duration_seconds": 25
+        }
+      ],
+      "estimated_seconds": 90,
+      "evaluation": "유사 음형 및 원곡 재현",
+      "evidence": {
+        "grade": "B",
+        "related_source_ids": [
+          "E03"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P22",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P13",
+      "name_en": "Interleaved Practice",
+      "name_ko": "교차 연습",
+      "target_skill_ids": [
+        "pitch",
+        "timing",
+        "hand_sync"
+      ],
+      "trigger_description": "기본 음형 익힌 뒤 반복 피로/정체",
+      "steps": [
+        {
+          "action": "과제 A 짧게 연주",
+          "duration_seconds": 30
+        },
+        {
+          "action": "별도 과제 B 연주",
+          "duration_seconds": 30
+        },
+        {
+          "action": "과제 A 힌트 없이 재평가",
+          "duration_seconds": 30
+        }
+      ],
+      "estimated_seconds": 90,
+      "evaluation": "재호출 정확도 및 다음날 유지",
+      "evidence": {
+        "grade": "B",
+        "related_source_ids": [
+          "E04"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P14",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P14",
+      "name_en": "Spaced Repetition",
+      "name_ko": "분산 복습",
+      "target_skill_ids": [
+        "pattern_memory",
+        "pitch"
+      ],
+      "trigger_description": "복습 예정일 도래",
+      "steps": [
+        {
+          "action": "힌트 없이 이전 악구 연주",
+          "duration_seconds": 35
+        },
+        {
+          "action": "오류만 짧게 교정",
+          "duration_seconds": 35
+        },
+        {
+          "action": "재평가 및 다음 복습 예약",
+          "duration_seconds": 20
+        }
+      ],
+      "estimated_seconds": 90,
+      "evaluation": "1/3/7/14일 유지; 일정은 초기 가설",
+      "evidence": {
+        "grade": "A",
+        "related_source_ids": [
+          "E02"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P21",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P15",
+      "name_en": "Error Isolation",
+      "name_ko": "오류 지점 집중",
+      "target_skill_ids": [
+        "pitch",
+        "transition",
+        "timing"
+      ],
+      "trigger_description": "동일 위치의 반복 오류",
+      "steps": [
+        {
+          "action": "오류 직전/직후 포함 2~4음 선택",
+          "duration_seconds": 15
+        },
+        {
+          "action": "정확한 음형을 느리게 연결",
+          "duration_seconds": 45
+        },
+        {
+          "action": "앞뒤 악구 포함 재평가",
+          "duration_seconds": 30
+        }
+      ],
+      "estimated_seconds": 90,
+      "evaluation": "반복 오류 위치 개선",
+      "evidence": {
+        "grade": "A",
+        "related_source_ids": [
+          "E01"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P02",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P16",
+      "name_en": "Whole-Part-Whole",
+      "name_ko": "전체-부분-전체",
+      "target_skill_ids": [
+        "pattern_memory",
+        "pitch",
+        "phrasing"
+      ],
+      "trigger_description": "전체 악구 내 특정 실패",
+      "steps": [
+        {
+          "action": "전체 악구 편안하게 연주",
+          "duration_seconds": 30
+        },
+        {
+          "action": "취약 구간 분리 연습",
+          "duration_seconds": 40
+        },
+        {
+          "action": "전체 다시 연주",
+          "duration_seconds": 30
+        }
+      ],
+      "estimated_seconds": 100,
+      "evaluation": "부분 개선이 전체로 전이",
+      "evidence": {
+        "grade": "C",
+        "related_source_ids": [
+          "E01"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P15",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P17",
+      "name_en": "Voicing Practice",
+      "name_ko": "선율 분리",
+      "target_skill_ids": [
+        "voicing",
+        "velocity_control",
+        "hand_independence"
+      ],
+      "trigger_description": "선율/반주 velocity 대비가 작음; 성부 검증됨",
+      "steps": [
+        {
+          "action": "선율만 듣고 연주",
+          "duration_seconds": 20
+        },
+        {
+          "action": "반주를 부드럽게 따로 연주",
+          "duration_seconds": 25
+        },
+        {
+          "action": "함께 연주하고 비교 청취",
+          "duration_seconds": 45
+        }
+      ],
+      "estimated_seconds": 90,
+      "evaluation": "성부별 상대 velocity와 사용자 청취",
+      "evidence": {
+        "grade": "C",
+        "related_source_ids": [
+          "E01"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P08",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P18",
+      "name_en": "Articulation Practice",
+      "name_ko": "아티큘레이션",
+      "target_skill_ids": [
+        "legato",
+        "staccato"
+      ],
+      "trigger_description": "검증 표시와 key duration 차이",
+      "steps": [
+        {
+          "action": "시범을 듣고 연결/분리 확인",
+          "duration_seconds": 20
+        },
+        {
+          "action": "짧은 음형을 표시대로 연주",
+          "duration_seconds": 40
+        },
+        {
+          "action": "원곡 재평가",
+          "duration_seconds": 30
+        }
+      ],
+      "estimated_seconds": 90,
+      "evaluation": "duration/IOI 및 청취 비교",
+      "evidence": {
+        "grade": "C",
+        "related_source_ids": [
+          "E01"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P01",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P19",
+      "name_en": "Pedal Practice",
+      "name_ko": "페달 연습",
+      "target_skill_ids": [
+        "pedal",
+        "phrasing"
+      ],
+      "trigger_description": "페달 CC 지원 및 검증 화성 경계",
+      "steps": [
+        {
+          "action": "페달 없이 화성 변화 듣기",
+          "duration_seconds": 25
+        },
+        {
+          "action": "권장 페달 타이밍으로 연주",
+          "duration_seconds": 40
+        },
+        {
+          "action": "원곡 및 청취 비교",
+          "duration_seconds": 25
+        }
+      ],
+      "estimated_seconds": 90,
+      "evaluation": "페달 timeline, 실제 소리 사용자 확인",
+      "evidence": {
+        "grade": "C",
+        "related_source_ids": [
+          "E01"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P17",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P20",
+      "name_en": "Feedback Fading",
+      "name_ko": "힌트 점차 줄이기",
+      "target_skill_ids": [
+        "pattern_memory",
+        "pitch"
+      ],
+      "trigger_description": "힌트 켜면 성공, 독립 연주 미확인",
+      "steps": [
+        {
+          "action": "가이드 켜고 한번 연주",
+          "duration_seconds": 25
+        },
+        {
+          "action": "건반 가이드 끄고 연주",
+          "duration_seconds": 35
+        },
+        {
+          "action": "힌트 없는 평가",
+          "duration_seconds": 30
+        }
+      ],
+      "estimated_seconds": 90,
+      "evaluation": "보조 없이 F1/유지",
+      "evidence": {
+        "grade": "C",
+        "related_source_ids": [
+          "E01"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P01",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P21",
+      "name_en": "Retention Test",
+      "name_ko": "장기 유지 평가",
+      "target_skill_ids": [
+        "pattern_memory",
+        "pitch",
+        "timing"
+      ],
+      "trigger_description": "이전 안정 성공 후 다음날/일주일",
+      "steps": [
+        {
+          "action": "동일 조건에서 힌트 없이 연주",
+          "duration_seconds": 45
+        },
+        {
+          "action": "결과 기록; 필요시 처방 예약",
+          "duration_seconds": 15
+        }
+      ],
+      "estimated_seconds": 60,
+      "evaluation": "기존 성과 대비 재현성",
+      "evidence": {
+        "grade": "A",
+        "related_source_ids": [
+          "E02"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [],
+      "fallback_protocol_id": "P14",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P22",
+      "name_en": "Transfer Test",
+      "name_ko": "기술 전이 평가",
+      "target_skill_ids": [
+        "scale",
+        "arpeggio",
+        "hand_sync"
+      ],
+      "trigger_description": "원곡 음형 숙련 후 검증 유사 음형 확보",
+      "steps": [
+        {
+          "action": "새 유사 음형을 짧게 확인",
+          "duration_seconds": 20
+        },
+        {
+          "action": "편안한 동일 조건에서 연주",
+          "duration_seconds": 40
+        },
+        {
+          "action": "원곡과 비교 기록",
+          "duration_seconds": 30
+        }
+      ],
+      "estimated_seconds": 90,
+      "evaluation": "새 음형 적응; 초견 실패와 운동 실패 구분",
+      "evidence": {
+        "grade": "C",
+        "related_source_ids": [
+          "E03"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [],
+      "fallback_protocol_id": "P12",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P23",
+      "name_en": "Mental Rehearsal",
+      "name_ko": "머릿속 연습",
+      "target_skill_ids": [
+        "pattern_memory",
+        "transition"
+      ],
+      "trigger_description": "음형 기억이 불안정하거나 휴식 필요",
+      "steps": [
+        {
+          "action": "음형과 검증된 손 위치를 떠올림",
+          "duration_seconds": 30
+        },
+        {
+          "action": "편안하면 느리게 한번 연주",
+          "duration_seconds": 30
+        }
+      ],
+      "estimated_seconds": 60,
+      "evaluation": "기억 재현; 통증 시 실제 연주 생략",
+      "evidence": {
+        "grade": "C",
+        "related_source_ids": [
+          "E01"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P01",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P24",
+      "name_en": "Demonstration",
+      "name_ko": "시범 듣고 따라하기",
+      "target_skill_ids": [
+        "pitch",
+        "phrasing",
+        "transition"
+      ],
+      "trigger_description": "새 음형 또는 훈련법 이해 필요",
+      "steps": [
+        {
+          "action": "권리/내용 검증된 시범 듣기 또는 보기",
+          "duration_seconds": 20
+        },
+        {
+          "action": "같은 짧은 음형 따라 연주",
+          "duration_seconds": 40
+        },
+        {
+          "action": "가이드 없이 확인",
+          "duration_seconds": 30
+        }
+      ],
+      "estimated_seconds": 90,
+      "evaluation": "음형 재현, 동작은 직접 측정 불가",
+      "evidence": {
+        "grade": "C",
+        "related_source_ids": [
+          "E01"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [
+        1,
+        3,
+        7
+      ],
+      "fallback_protocol_id": "P02",
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    },
+    {
+      "id": "P25",
+      "name_en": "Free Performance",
+      "name_ko": "자유 연주",
+      "target_skill_ids": [],
+      "trigger_description": "레슨 마무리, 지루함 또는 자유 선택",
+      "steps": [
+        {
+          "action": "좋아하는 부분을 채점 없이 편안하게 연주",
+          "duration_seconds": 120
+        }
+      ],
+      "estimated_seconds": 120,
+      "evaluation": "연주 활동만 기록, 숙련도 채점하지 않음",
+      "evidence": {
+        "grade": "D",
+        "related_source_ids": [
+          "E05"
+        ],
+        "note": "출처는 관련 연구이며 구체 처방 전체를 검증하지 않음. C/D는 교육자 검토 또는 제품 가설."
+      },
+      "parameter_status": "initial_hypothesis",
+      "review_days": [],
+      "fallback_protocol_id": null,
+      "stop_if_pain": true,
+      "require_comfort_confirmation": false,
+      "camera_required": false
+    }
+  ]
+}

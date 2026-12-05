@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "status": "seed_unvalidated",
+  "skills": [
+    {
+      "id": "pitch",
+      "name_ko": "음정 정확도",
+      "metric": "정렬된 음표 F1",
+      "moonlight_movements": [
+        "I",
+        "II",
+        "III"
+      ],
+      "initial_state": "unknown"
+    },
+    {
+      "id": "timing",
+      "name_ko": "리듬 균일성",
+      "metric": "정속 IOI 오차/허용 범위",
+      "moonlight_movements": [
+        "I",
+        "II",
+        "III"
+      ],
+      "initial_state": "unknown"
+    },
+    {
+      "id": "pattern_memory",
+      "name_ko": "음형 기억",
+      "metric": "힌트 없는 재현 및 다음날 유지; 운지는 직접 판정 불가",
+      "moonlight_movements": [
+        "I",
+        "II",
+        "III"
+      ],
+      "initial_state": "unknown"
+    },
+    {
+      "id": "velocity_control",
+      "name_ko": "타건 균일성",
+      "metric": "동일 음형·음역 velocity 분산",
+      "moonlight_movements": [
+        "I"
+      ],
+      "initial_state": "unknown"
+    },
+    {
+      "id": "hand_sync",
+      "name_ko": "양손 동기화",
+      "metric": "동시 타건 onset 차이",
+      "moonlight_movements": [
+        "II",
+        "III"
+      ],
+      "initial_state": "unknown"
+    },
+    {
+      "id": "hand_independence",
+      "name_ko": "양손 독립성",
+      "metric": "손별/양손 결과 차이; 실제 손 배정은 검증 필요",
+      "moonlight_movements": [
+        "I",
+        "II"
+      ],
+      "initial_state": "unknown"
+    },
+    {
+      "id": "voicing",
+      "name_ko": "성부별 강약 분리",
+      "metric": "검증 성부별 velocity 차이, 음량과 다름",
+      "moonlight_movements": [
+        "I"
+      ],
+      "initial_state": "unknown"
+    },
+    {
+      "id": "scale",
+      "name_ko": "스케일",
+      "metric": "동일 벤치마크 안정 속도 및 F1",
+      "moonlight_movements": [
+        "III"
+      ],
+      "initial_state": "unknown"
+    },
+    {
+      "id": "arpeggio",
+      "name_ko": "아르페지오",
+      "metric": "동일 벤치마크 안정 속도 및 균일성",
+      "moonlight_movements": [
+        "III"
+      ],
+      "initial_state": "unknown"
+    },
+    {
+      "id": "transition",
+      "name_ko": "엄지 전환·건반 이동",
+      "metric": "지정 전환부 타이밍/오류; 움직임 직접 판정 불가",
+      "moonlight_movements": [
+        "III"
+      ],
+      "initial_state": "unknown"
+    },
+    {
+      "id": "leap",
+      "name_ko": "도약",
+      "metric": "도착 음 정확도 및 타이밍",
+      "moonlight_movements": [
+        "III"
+      ],
+      "initial_state": "unknown"
+    },
+    {
+      "id": "fast_notes",
+      "name_ko": "고속 타건",
+      "metric": "정속 benchmark notes/sec, 안정 템포",
+      "moonlight_movements": [
+        "III"
+      ],
+      "initial_state": "unknown"
+    },
+    {
+      "id": "repeated_notes",
+      "name_ko": "반복 타건",
+      "metric": "같은 음 onset 간격 및 누락",
+      "moonlight_movements": [
+        "III"
+      ],
+      "initial_state": "unknown"
+    },
+    {
+      "id": "tremolo",
+      "name_ko": "트레몰로",
+      "metric": "교대 타건 균일성 및 오류",
+      "moonlight_movements": [
+        "III"
+      ],
+      "initial_state": "unknown"
+    },
+    {
+      "id": "chord_octave",
+      "name_ko": "화음·옥타브",
+      "metric": "화음 개별 음 정확도 및 동시성",
+      "moonlight_movements": [
+        "II",
+        "III"
+      ],
+      "initial_state": "unknown"
+    },
+    {
+      "id": "endurance",
+      "name_ko": "연주 지구력",
+      "metric": "같은 악구 전후반 성능; 피로 원인 단정 금지",
+      "moonlight_movements": [
+        "III"
+      ],
+      "initial_state": "unknown"
+    },
+    {
+      "id": "legato",
+      "name_ko": "레가토",
+      "metric": "키 release/overlap 및 pedal 상태",
+      "moonlight_movements": [
+        "I",
+        "II"
+      ],
+      "initial_state": "unknown"
+    },
+    {
+      "id": "staccato",
+      "name_ko": "스타카토",
+      "metric": "duration/IOI 및 pedal 상태",
+      "moonlight_movements": [
+        "II"
+      ],
+      "initial_state": "unknown"
+    },
+    {
+      "id": "phrasing",
+      "name_ko": "프레이징·강약",
+      "metric": "악구별 상대 velocity/tempo 변화; 예술적 점수 아님",
+      "moonlight_movements": [
+        "I",
+        "II",
+        "III"
+      ],
+      "initial_state": "unknown"
+    },
+    {
+      "id": "pedal",
+      "name_ko": "페달링",
+      "metric": "CC timeline/화성 경계; 기기 지원 확인",
+      "moonlight_movements": [
+        "I",
+        "III"
+      ],
+      "initial_state": "unknown"
+    }
+  ]
+}
