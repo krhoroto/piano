@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: brew install xcodegen
       - run: cd App && xcodegen
-      - name: Beginner walkthrough on a small and a large iPad
+      - name: Beginner walkthrough on the user's iPad 9th gen plus a small and a large iPad
         run: |
           cd App
           xcodebuild -project Moonlight.xcodeproj -scheme Moonlight -destination 'generic/platform=iOS Simulator' \
@@ -34,12 +34,17 @@ jobs:
           c=[x for k,v in d.items() if "iOS" in k for x in v if want in x["name"]] or [x for k,v in d.items() if "iOS" in k for x in v if "iPad" in x["name"]]
           print(c[-1]["udid"], c[-1]["name"], sep="|")' "$1"; }
           mkdir -p screenshots
-          for want in "iPad mini" "iPad Pro 13"; do
+          # The user's iPad is a 9th generation (10.2"). Create that simulator if the runner lacks it.
+          if ! xcrun simctl list devices available | grep -q "iPad (9th generation)"; then
+            RT=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; r=[x for x in json.load(sys.stdin)["runtimes"] if x["platform"]=="iOS" and x["isAvailable"]]; print(r[-1]["identifier"])')
+            xcrun simctl create "iPad (9th generation)" com.apple.CoreSimulator.SimDeviceType.iPad-9th-generation "$RT" || true
+          fi
+          for want in "iPad (9th generation)" "iPad mini" "iPad Pro 13"; do
             IFS='|' read UDID NAME <<< "$(pick "$want")"
             echo "== $NAME ($UDID)"
             xcrun simctl boot "$UDID" || true
             xcrun simctl status_bar "$UDID" override --time 9:41 || true
-            tag=$(echo "$want" | tr ' ' '-' | tr 'A-Z' 'a-z')
+            tag=$(echo "$want" | tr -d '()' | tr ' ' '-' | tr 'A-Z' 'a-z')
             xcodebuild -project Moonlight.xcodeproj -scheme Moonlight -destination "id=$UDID" -derivedDataPath dd \
               -resultBundlePath "ui-$tag.xcresult" CODE_SIGNING_ALLOWED=NO test-without-building || echo "UI test failed on $NAME" >> ui-failures.txt
             mkdir -p "screenshots/$tag"
@@ -47,8 +52,9 @@ jobs:
             echo "$NAME" > "screenshots/$tag/DEVICE.txt"
           done
           if [ -f ui-failures.txt ]; then cp ui-failures.txt screenshots/; fi
-          find "ui-ipad-mini.xcresult" -maxdepth 0 >/dev/null 2>&1 && xcrun xcresulttool get test-results tests --path ui-ipad-mini.xcresult > screenshots/ipad-mini/tests.json || true
-          xcrun xcresulttool get test-results tests --path ui-ipad-pro-13.xcresult > screenshots/ipad-pro-13/tests.json || true
+          for t in ipad-9th-generation ipad-mini ipad-pro-13; do
+            [ -d "ui-$t.xcresult" ] && xcrun xcresulttool get test-results tests --path "ui-$t.xcresult" > "screenshots/$t/tests.json" || true
+          done
       - name: Publish screenshots to ci-screenshots branch
         if: always() && github.ref == 'refs/heads/main'
         run: |
