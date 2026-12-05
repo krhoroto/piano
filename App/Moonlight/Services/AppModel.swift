@@ -12,6 +12,7 @@ final class AppModel: ObservableObject {
     @Published var heldKeys = KeyStateTracker()
     @Published var scores: [String: ScoreAsset] = [:]
     @Published var protocols: [PracticeProtocol] = []
+    var skillNames: [String: String] = [:]      // skill id -> Korean name (skills.json)
     @Published var todayPlan: LessonPlan?
     @Published var session: PracticeSessionCoordinator?
     @Published var saveError: String?
@@ -31,6 +32,9 @@ final class AppModel: ObservableObject {
         connection.preferred = data.settings.preferredDevice
         for id in ["moonlight_1", "moonlight_2", "moonlight_3"] { scores[id] = try? ScoreLibrary.loadBundled(id) }
         protocols = (try? ProtocolCatalog.loadBundled()) ?? []
+        if let d = try? ScoreLibrary.bundledData("skills"), let f = try? JSONDecoder().decode(SkillFile.self, from: d) {
+            skillNames = Dictionary(uniqueKeysWithValues: f.skills.map { ($0.id, $0.name_ko) })
+        }
         midi.onSourcesChanged = { [weak self] found in self?.handleSources(found) }
         midi.onEvents = { [weak self] evs in self?.handle(evs) }
         midi.onError = { [weak self] msg in self?.connection.failed(msg) }

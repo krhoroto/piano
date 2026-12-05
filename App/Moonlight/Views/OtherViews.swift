@@ -45,7 +45,7 @@ struct PhraseRow: View {
         HStack {
             VStack(alignment: .leading) {
                 Text(phrase.measureRangeLabel).font(.headline)
-                Text(phrase.skillIDs.joined(separator: " · ")).font(.caption).foregroundStyle(.secondary)
+                Text(phrase.skillIDs.map { model.skillNames[$0] ?? $0 }.joined(separator: " · ")).font(.caption).foregroundStyle(.secondary)
             }
             Spacer()
             if phrase.verificationStatus == .pending { Label("검토 대기", systemImage: "exclamationmark.circle").font(.caption) }
@@ -75,7 +75,7 @@ struct GrowthView: View {
                                     if n > 0 { HStack { Text(stage.labelKo); Spacer(); Text("\(n)/\(ps.count)") }.font(.callout) }
                                 }
                                 let measured = ps.filter { model.data.phraseStates[$0.id] != nil }.count
-                                Text(measured == 0 ? "아직 측정 데이터가 없습니다 (unknown)" : "측정된 악구 \(measured)개 · 신뢰도는 시도 횟수와 다음날 재현 여부에 따라 달라집니다")
+                                Text(measured == 0 ? "아직 측정 데이터가 없습니다" : "측정된 악구 \(measured)개 · 신뢰도는 시도 횟수와 다음날 재현 여부에 따라 달라집니다")
                                     .font(.caption).foregroundStyle(.secondary)
                             }
                         }
