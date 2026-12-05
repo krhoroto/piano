@@ -87,7 +87,7 @@ struct HomeView: View {
             }
             .buttonStyle(PrimaryButtonStyle())
             .accessibilityHint("오늘 계획의 첫 과제를 엽니다. 피아노가 없어도 화면 건반으로 해 볼 수 있어요.")
-            Text("복습은 간격을 두고, 다른 악장과 섞어서 배치했어요. 과제마다 왜 하는지 먼저 알려 드려요.")
+            Text("순서는 악장 번호가 아니라 연습 종류예요: 복습 → 기술(손이 덜 지쳤을 때 가장 어려운 3악장 음형) → 새로 배우기 → 자유 연주. 악장을 섞어 연습하면 더 오래 기억돼요.")
                 .font(.footnote).foregroundStyle(Theme.muted)
         }
         .padding(24)
