@@ -6,25 +6,28 @@ import MoonlightCore
 
 struct PlayView: View {
     @EnvironmentObject var model: AppModel
-    @State private var movement = "moonlight_2"
+    @State private var movement = "moonlight_1"
     @State private var selected: Phrase?
 
     var body: some View {
         NavigationStack {
             List {
                 Picker("악장", selection: $movement) {
-                    Text("I. Adagio sostenuto").tag("moonlight_1"); Text("II. Allegretto").tag("moonlight_2"); Text("III. Presto agitato").tag("moonlight_3")
+                    Text("1악장 · Adagio").tag("moonlight_1"); Text("2악장 · Allegretto").tag("moonlight_2"); Text("3악장 · Presto").tag("moonlight_3")
                 }.pickerStyle(.segmented)
                 if let s = model.scores[movement] {
-                    Section { Text("검증 마디 \(s.verification.verifiedMeasures)/\(s.verification.totalMeasures) · 출처 \(s.edition) · \(s.license)").font(.footnote) }
-                    Section("악구 (2~4마디 자동 경계 · 교육 검토 전)") {
+                    Section {
                         ForEach(s.phrases.filter { $0.kind == "music" && (model.data.settings.developerMode || $0.isLessonEligible) }) { p in
                             Button { selected = p } label: { PhraseRow(phrase: p) }.frame(minHeight: 44)
                         }
                         let hidden = s.phrases.filter { $0.kind == "music" && !$0.isLessonEligible }.count
                         if hidden > 0 && !model.data.settings.developerMode {
-                            Text("판본 대조에서 차이가 나서 검토 대기 중인 악구 \(hidden)개는 숨김 (설정 > 개발 모드에서 시범용으로 볼 수 있음)").font(.footnote).foregroundStyle(.secondary)
+                            Text("판본 대조에서 차이가 나서 검토 대기 중인 구간 \(hidden)개는 숨겼어요.").font(.footnote).foregroundStyle(.secondary)
                         }
+                    } header: {
+                        Text("연습할 구간을 고르세요").font(.headline).textCase(nil)
+                    } footer: {
+                        Text("악보: \(s.edition) · \(s.license) · 검증된 마디 \(s.verification.verifiedMeasures)/\(s.verification.totalMeasures). 구간은 2~4마디로 자동으로 나눴어요(교사 검토 전).")
                     }
                 }
             }
@@ -42,16 +45,21 @@ struct PhraseRow: View {
     let phrase: Phrase
     var body: some View {
         let st = model.data.phraseStates[phrase.id]
-        HStack {
-            VStack(alignment: .leading) {
-                Text(phrase.measureRangeLabel).font(.headline)
-                Text(phrase.skillIDs.map { model.skillNames[$0] ?? $0 }.joined(separator: " · ")).font(.caption).foregroundStyle(.secondary)
+        HStack(spacing: 14) {
+            Image(systemName: (st?.stage ?? .unlearned) >= .slowStable ? "checkmark.circle.fill" : st == nil ? "circle" : "circle.lefthalf.filled")
+                .font(.title3).foregroundStyle(Theme.forest)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(phrase.barsKo).font(.headline).foregroundStyle(.primary)
+                Text(phrase.skillIDs.prefix(3).map { model.skillNames[$0] ?? $0 }.joined(separator: " · "))
+                    .font(.caption).foregroundStyle(.secondary)
             }
             Spacer()
             if phrase.verificationStatus == .pending { Label("검토 대기", systemImage: "exclamationmark.circle").font(.caption) }
-            Text(st?.stage.labelKo ?? "미학습").font(.subheadline)
             if st?.retention == "stale" { Text("오랜만").font(.caption).foregroundStyle(.secondary) }
+            Text(st?.stage.labelKo ?? "처음").font(.subheadline).foregroundStyle(.secondary)
+            Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
         }
+        .padding(.vertical, 4)
     }
 }
 
@@ -132,7 +140,7 @@ extension GrowthView {
     func phraseLabel(_ id: String) -> String {
         guard let ph = model.phrase(id) else { return id }
         let mv = ph.scoreID.hasSuffix("1") ? "1악장" : ph.scoreID.hasSuffix("2") ? "2악장" : "3악장"
-        return "\(mv) \(ph.measureRangeLabel)"
+        return "\(mv) \(ph.barsKo)"
     }
     func dueLabel(_ d: Date) -> String {
         let cal = Calendar.current
@@ -246,32 +254,110 @@ struct URLBox: Identifiable { let url: URL; var id: String { url.path } }
 struct OnboardingView: View {
     @EnvironmentObject var model: AppModel
     @State private var step = 0
+    @State private var soundPlaying = false
+    private let total = 4
 
     var body: some View {
-        VStack(spacing: 24) {
-            Text("Moonlight").font(Theme.title(40))
-            switch step {
-            case 0:
-                Text("피아노 연결").font(.title2)
-                ConnectionGuide()
-                Button("다음") { step = 1 }.buttonStyle(.borderedProminent).frame(minHeight: 56)
-            case 1:
-                Text("건반 하나를 눌러 보세요").font(.title2)
-                Text(model.connection.userLabelKo).font(.headline)
-                if model.connection.state == .verified { Label("입력이 확인됐어요", systemImage: "checkmark.circle.fill") }
-                HStack {
-                    Button("나중에 연결 (악보·시범만)") { step = 2 }.buttonStyle(.bordered).frame(minHeight: 56)
-                    Button("다음") { step = 2 }.buttonStyle(.borderedProminent).frame(minHeight: 56).disabled(model.connection.state != .verified)
+        VStack(spacing: 0) {
+            HStack(spacing: 8) {
+                ForEach(0..<total, id: \.self) { i in
+                    Capsule().fill(i <= step ? Theme.forest : Theme.forest.opacity(0.15)).frame(width: i == step ? 28 : 10, height: 8)
                 }
-            default:
-                Text("목표: 월광 소나타 전 악장").font(.title2)
-                Text("기본 15분. 1악장의 익숙한 부분으로 가볍게 시작하고, 2악장 첫 악구와 3악장 짧은 음형을 함께 연습합니다. 실력 측정은 첫 7일 동안 실제 과제로 조금씩 합니다.")
-                    .multilineTextAlignment(.center).frame(maxWidth: 560)
-                Button("시작하기") { model.data.onboardingDone = true; model.data.settings.dailyMinutes = 15; model.persist(); model.refreshPlan() }
-                    .buttonStyle(.borderedProminent).frame(minHeight: 56)
+            }
+            .padding(.top, 24)
+            .accessibilityElement().accessibilityLabel("\(total)단계 중 \(step + 1)단계")
+            Spacer(minLength: 16)
+            Group {
+                switch step {
+                case 0: welcome
+                case 1: soundCheck
+                case 2: connect
+                default: goal
+                }
+            }
+            .frame(maxWidth: 640)
+            .padding(.horizontal, 32)
+            Spacer(minLength: 16)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.ivory.opacity(0.5).ignoresSafeArea())
+        .animation(.easeInOut(duration: 0.2), value: step)
+    }
+
+    private var welcome: some View {
+        VStack(spacing: 20) {
+            Image(systemName: "moon.stars.fill").font(.system(size: 64)).foregroundStyle(Theme.gold)
+            Text("Moonlight").font(Theme.title(44))
+            Text("월광 소나타를 하루 15분씩, 끝까지 칠 수 있게 도와 드려요.").font(.title3).multilineTextAlignment(.center)
+            VStack(alignment: .leading, spacing: 12) {
+                Label("먼저 듣고, 한 손씩, 그다음 양손으로", systemImage: "ear")
+                Label("아래 건반에 칠 곳이 색으로 표시돼요 (왼손 L · 오른손 R)", systemImage: "pianokeys")
+                Label("잊을 때쯤 다시 꺼내 보는 복습 일정을 앱이 짜 드려요", systemImage: "calendar")
+            }
+            .font(.body)
+            .padding(20).background(.background, in: RoundedRectangle(cornerRadius: 16))
+            primary("시작하기") { step = 1 }
+        }
+    }
+
+    private var soundCheck: some View {
+        VStack(spacing: 20) {
+            Image(systemName: "speaker.wave.2.fill").font(.system(size: 56)).foregroundStyle(Theme.gold)
+            Text("소리 확인").font(Theme.title(32))
+            Text("‘듣기’를 누르면 앱이 연주를 들려 드려요. 소리가 들리는지 확인해 주세요.").font(.title3).multilineTextAlignment(.center)
+            Button {
+                soundPlaying = true
+                if let s = model.scores["moonlight_1"], let p = s.phrases.first {
+                    model.playDemo(notes: Array(s.notes(for: p).prefix(12)), hand: .right, qpm: 100) { soundPlaying = false }
+                }
+            } label: {
+                Label(soundPlaying ? "재생 중…" : "듣기", systemImage: "speaker.wave.2.fill").font(.title2.weight(.semibold)).frame(minWidth: 220, minHeight: 64)
+            }
+            .buttonStyle(.borderedProminent).tint(Theme.gold)
+            Text("안 들리면 iPad 볼륨을 올려 보세요. 무음 스위치와 상관없이 재생돼요.").font(.callout).foregroundStyle(.secondary)
+            primary("잘 들려요") { step = 2 }
+        }
+    }
+
+    private var connect: some View {
+        VStack(spacing: 18) {
+            Image(systemName: model.pianoConnected ? "checkmark.circle.fill" : "cable.connector").font(.system(size: 56))
+                .foregroundStyle(model.pianoConnected ? Theme.correct : Theme.forest)
+            Text(model.pianoConnected ? "피아노가 연결됐어요" : "피아노 연결").font(Theme.title(32))
+            if model.pianoConnected {
+                Text("건반 입력이 확인됐어요. 이제 앱이 연주를 듣고 알려 줄 수 있어요.").font(.title3).multilineTextAlignment(.center)
+            } else {
+                ConnectionGuide()
+                Text("연결한 뒤 피아노 건반 하나를 눌러 보세요. 자동으로 확인돼요.").font(.callout.weight(.semibold))
+                Text("상태: \(model.connection.userLabelKo)").font(.callout).foregroundStyle(.secondary)
+            }
+            PianoKeyboardView(range: 48...72, held: Set(model.heldKeys.held.keys)).frame(height: 90)
+            if model.pianoConnected {
+                primary("다음") { step = 3 }
+            } else {
+                primary("피아노 없이 먼저 둘러보기") { step = 3 }
+                Text("케이블이 없어도 화면 건반으로 연습 흐름을 해 볼 수 있어요. 이때는 기록에 남지 않아요.")
+                    .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
             }
         }
-        .padding(40)
+    }
+
+    private var goal: some View {
+        VStack(spacing: 20) {
+            Image(systemName: "flag.checkered").font(.system(size: 56)).foregroundStyle(Theme.forest)
+            Text("하루 15분이면 충분해요").font(Theme.title(32))
+            Text("익숙한 1악장으로 가볍게 시작하고, 2악장과 3악장의 짧은 부분을 섞어서 연습해요. 시간은 홈 화면에서 언제든 바꿀 수 있어요.")
+                .font(.title3).multilineTextAlignment(.center)
+            primary("첫 레슨 보러 가기") {
+                model.data.onboardingDone = true; model.data.settings.dailyMinutes = 15; model.persist(); model.refreshPlan()
+            }
+        }
+    }
+
+    private func primary(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) { Text(title).font(.title3.weight(.semibold)).frame(minWidth: 280, minHeight: 60) }
+            .buttonStyle(.borderedProminent).tint(Theme.forest)
+            .padding(.top, 8)
     }
 }
 
@@ -280,7 +366,7 @@ struct ConnectionGuide: View {
         VStack(alignment: .leading, spacing: 10) {
             Label("YDP-164 뒷면 USB TO HOST 단자 ↔ USB 2.0 A-B 케이블 (3m 미만, USB 3.0 케이블은 사용 불가)", systemImage: "cable.connector")
             Label("USB-C iPad: A-B 케이블 + 호환 USB-C 어댑터/허브 (USB-C↔B 단일 케이블은 실물 확인 후 권장)", systemImage: "ipad.landscape")
-            Label("Lightning iPad: 호환 카메라 어댑터 (필요 시 전원 공급)", systemImage: "bolt")
+            Label("Lightning iPad: Lightning-USB 3 카메라 어댑터(충전 단자 있는 것)", systemImage: "bolt")
             Label("헤드폰은 피아노에 직접 연결하세요. 앱은 내 연주를 다시 소리 내지 않습니다.", systemImage: "headphones")
             Text("Smart Pianist 앱은 필요 없습니다. 연결 문제의 원인이 앱으로 모두 해결된다고 보장할 수는 없어요.").font(.footnote).foregroundStyle(.secondary)
         }

@@ -192,3 +192,19 @@ final class LearningPresentationTests: XCTestCase {
         for p in try ProtocolCatalog.loadBundled() { XCTAssertNotNil(LearningPrinciple.info(p.id), p.id) }
     }
 }
+
+final class LessonStepTests: XCTestCase {
+    func testNewPhraseIsListenThenHandsSeparatelyThenTogether() {
+        let s = LessonStepPlanner.steps(protocolID: "P01", mode: .wait, hand: .both, isNew: true, learned: false)
+        XCTAssertEqual(s.map(\.titleKo), ["듣기", "오른손", "왼손", "양손"])
+        XCTAssertEqual(s.first?.kind, .listen)
+    }
+    func testLearnedReviewIsUnaidedRecall() {
+        let s = LessonStepPlanner.steps(protocolID: "P14", mode: .assessment, hand: .both, isNew: false, learned: true)
+        XCTAssertEqual(s.count, 1); XCTAssertEqual(s[0].mode, .assessment)
+    }
+    func testFirstTimeCheckIsNotScored() {
+        let s = LessonStepPlanner.steps(protocolID: "P21", mode: .free, hand: .both, isNew: false, learned: false)
+        XCTAssertEqual(s.last?.mode, .free)
+    }
+}

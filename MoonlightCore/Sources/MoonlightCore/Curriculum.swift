@@ -576,3 +576,60 @@ public enum LearningPrinciple {
         }
     }
 }
+
+// MARK: - Guided lesson steps (listen → hands separately → together)
+
+/// One visible step inside a task. Mirrors how teachers and well-made lesson apps sequence new material:
+/// hear the target first (P24), then each hand (P08), then hands together (P09). Review tasks skip
+/// straight to unaided recall (P14/P21).
+public struct LessonStep: Hashable, Codable {
+    public enum Kind: String, Codable { case listen, play }
+    public let kind: Kind
+    public let hand: HandSelection
+    public let mode: PracticeMode
+    public let titleKo: String
+    public let instructionKo: String
+    public init(kind: Kind, hand: HandSelection, mode: PracticeMode, titleKo: String, instructionKo: String) {
+        self.kind = kind; self.hand = hand; self.mode = mode; self.titleKo = titleKo; self.instructionKo = instructionKo
+    }
+
+    public static let listen = LessonStep(kind: .listen, hand: .both, mode: .free, titleKo: "듣기",
+                                          instructionKo: "먼저 어떻게 들리는지 들어 보세요.")
+    public static func right(_ m: PracticeMode = .wait) -> LessonStep {
+        .init(kind: .play, hand: .right, mode: m, titleKo: "오른손", instructionKo: "오른손으로 파란 R 건반을 차례대로 누르세요.")
+    }
+    public static func left(_ m: PracticeMode = .wait) -> LessonStep {
+        .init(kind: .play, hand: .left, mode: m, titleKo: "왼손", instructionKo: "왼손으로 주황 L 건반을 차례대로 누르세요.")
+    }
+    public static func both(_ m: PracticeMode = .wait) -> LessonStep {
+        .init(kind: .play, hand: .both, mode: m,
+              titleKo: m == .assessment ? "힌트 없이" : m == .tempo ? "박자 맞춰" : "양손",
+              instructionKo: m == .assessment ? "건반 안내 없이 처음부터 끝까지 쳐 보세요."
+                : m == .tempo ? "카운트에 맞춰 멈추지 말고 쳐 보세요."
+                : m == .free ? "편하게 쳐 보세요. 채점하지 않아요."
+                : "양손으로 표시된 건반을 함께 누르세요.")
+    }
+}
+
+public enum LessonStepPlanner {
+    /// - learned: the phrase has had a stable success before.
+    public static func steps(protocolID: String?, mode: PracticeMode, hand: HandSelection, isNew: Bool, learned: Bool) -> [LessonStep] {
+        switch protocolID {
+        case "P14":
+            return learned ? [.both(.assessment)] : [.listen, .right(), .left(), .both()]
+        case "P21":
+            return learned ? [.both(.assessment)] : [.listen, .both(.free)]
+        case "P08": return [.listen, .right(), .left()]
+        case "P09": return [.both()]
+        case "P24": return [.listen, .right(), .left(), .both()]
+        case "P25": return [.both(.free)]
+        default: break
+        }
+        if !learned { return [.listen, .right(), .left(), .both()] }
+        switch hand {
+        case .right: return [.listen, .right(mode)]
+        case .left: return [.listen, .left(mode)]
+        case .both: return [.listen, .both(mode)]
+        }
+    }
+}

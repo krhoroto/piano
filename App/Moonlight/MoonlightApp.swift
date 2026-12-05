@@ -29,6 +29,9 @@ enum Theme {
     // Always paired with an "R"/"L" label, never colour alone.
     static let rightHand = Color(red: 0x1D / 255, green: 0x4E / 255, blue: 0xD8 / 255)   // #1D4ED8
     static let leftHand = Color(red: 0xC2 / 255, green: 0x41 / 255, blue: 0x0C / 255)    // #C2410C
+    // Feedback colours are always paired with ✓ / ✕ marks.
+    static let correct = Color(red: 0x15 / 255, green: 0x80 / 255, blue: 0x3D / 255)    // #15803D
+    static let wrong = Color(red: 0xB9 / 255, green: 0x1C / 255, blue: 0x1C / 255)      // #B91C1C
     static func title(_ s: CGFloat = 28) -> Font { .system(size: s, weight: .semibold, design: .serif) }
 }
 

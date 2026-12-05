@@ -2,7 +2,19 @@ import SwiftUI
 import WebKit
 import MoonlightCore
 
-/// Runs a daily plan task by task. Tab bar is hidden (full-screen cover).
+extension Phrase {
+    /// "1–4마디" — friendlier than the edition-style "m.1–4".
+    var barsKo: String {
+        let a = measures[0], b = measures.count > 1 ? measures[1] : measures[0]
+        let start = a == 0 ? "처음" : "\(a)"
+        return a == b ? "\(start)마디" : "\(start)–\(b)마디"
+    }
+}
+extension ScoreAsset {
+    var movementKo: String { movement == "I" ? "1악장" : movement == "II" ? "2악장" : "3악장" }
+}
+
+/// Runs a daily plan task by task (full-screen).
 struct LessonRunnerView: View {
     @EnvironmentObject var model: AppModel
     @Environment(\.dismiss) private var dismiss
@@ -10,7 +22,6 @@ struct LessonRunnerView: View {
     @State private var index = 0
     @State private var started = Date()
     @State private var finished = false
-    @State private var askedNotifications = false
 
     var body: some View {
         Group {
@@ -22,9 +33,9 @@ struct LessonRunnerView: View {
             } else {
                 let task = plan.tasks[index]
                 if task.phraseID == nil {
-                    FreePlayView(embeddedSeconds: task.seconds, reason: task.reason) { next() }
+                    FreePlayView(embeddedSeconds: task.seconds, reason: task.reason, taskLabel: "과제 \(index + 1)/\(plan.tasks.count)") { next() }
                 } else if let p = model.phrase(task.phraseID!), let s = model.score(for: p.id) {
-                    PracticeView(phrase: p, score: s, task: task, header: "과제 \(index + 1)/\(plan.tasks.count)",
+                    PracticeView(phrase: p, score: s, task: task, taskIndex: index, taskCount: plan.tasks.count,
                                  budgetSeconds: plan.totalSeconds, elapsedStart: started,
                                  onNext: { next() }, onExit: { finished = true })
                         .id(task.id)
@@ -42,61 +53,78 @@ struct LessonRunnerView: View {
     }
 }
 
+/// The practice screen. Layout follows the common pattern of well-made lesson apps:
+/// slim header with step progress → notation → one clear instruction → big keyboard → one primary action.
+/// Everything secondary (mode, hand, tempo) lives behind "옵션".
 struct PracticeView: View {
     @EnvironmentObject var model: AppModel
     let phrase: Phrase
     let score: ScoreAsset
     var task: LessonTask? = nil
-    var header = ""
+    var taskIndex = 0
+    var taskCount = 0
     var budgetSeconds = 0
     var elapsedStart = Date()
     var onNext: () -> Void = {}
     var onExit: () -> Void = {}
 
+    @State private var steps: [LessonStep] = []
+    @State private var stepIndex = 0
+    @State private var doneSteps: Set<Int> = []
     @State private var mode: PracticeMode = .wait
-    @State private var hand: HandSelection = .right
+    @State private var hand: HandSelection = .both
     @State private var qpm: Double = 72
     @State private var resultBox: ResultBox?
     @State private var showIntro = false
-    @State private var peekHint = false
-    @State private var showDetails = false
+    @State private var showOptions = false
+    @State private var peekKeyboard = false
     @State private var askComfort = false
     @State private var demoPlaying = false
+    @State private var listenedOnce = false
     @State private var cursorNoteIDs: [String] = []
     @State private var now = Date()
     @State private var countInBeat = 0
     private let timer = Timer.publish(every: 0.05, on: .main, in: .common).autoconnect()
 
-    var coordinator: PracticeSessionCoordinator? { model.session }
-    var protocolInfo: PracticeProtocol? { task.flatMap { t in model.protocols.first { $0.id == t.protocolID } } }
+    private var coordinator: PracticeSessionCoordinator? { model.session }
+    private var protocolInfo: PracticeProtocol? { task.flatMap { t in model.protocols.first { $0.id == t.protocolID } } }
+    private var step: LessonStep? { steps.indices.contains(stepIndex) ? steps[stepIndex] : nil }
+    private var learned: Bool { model.data.phraseStates[phrase.id]?.firstStableDate != nil }
+    private var practicedBefore: Bool { model.data.phraseStates[phrase.id] != nil }
+    private var stage: MasteryStage { model.data.phraseStates[phrase.id]?.stage ?? .unlearned }
+    private var phraseNotes: [ScoreNote] { score.notes(for: phrase) }
 
     var body: some View {
         VStack(spacing: 0) {
-            topBar
+            header
+            Divider().opacity(0.4)
             ScoreWebView(movement: score.id, phraseID: phrase.id, highlight: cursorNoteIDs, missing: missingIDs)
                 .frame(maxHeight: .infinity)
                 .layoutPriority(1)
-                .accessibilityLabel("악보 \(phrase.measureRangeLabel)")
-            hintBar
-            if guideVisible {
-                HandLegend().padding(.horizontal).padding(.top, 4)
-                KeyboardGuideView(targets: guideTargets, held: Set(model.heldKeys.held.keys))
-                    .frame(height: 120).padding(.horizontal)
-                    .opacity(hintLevel == 1 && !peekHint ? 0.45 : 1)
-            }
-            hintLine
-            controls
+                .padding(.horizontal, 8)
+                .accessibilityLabel("악보 \(score.movementKo) \(phrase.barsKo)")
+            instruction
+            keyboardArea
+            bottomBar
         }
-        .background(Theme.ivory.opacity(0.3))
-        .overlay { if showIntro, let t = task { TaskIntroCard(task: t, protocolInfo: protocolInfo, hintLevel: hintLevel, phraseLabel: "월광 \(score.movement) · \(phrase.measureRangeLabel)", practiced: practicedBefore, onListen: { showIntro = false; demo() }) { showIntro = false } } }
+        .background(Theme.ivory.opacity(0.35).ignoresSafeArea())
+        .overlay {
+            if showIntro, let t = task {
+                TaskIntroCard(task: t, protocolInfo: protocolInfo, steps: steps, practiced: practicedBefore,
+                              phraseLabel: "\(score.movementKo) · \(phrase.barsKo)",
+                              onListen: { showIntro = false; jump(to: 0); demo() },
+                              onStart: { showIntro = false })
+            }
+        }
         .onAppear(perform: setup)
         .onReceive(timer) { _ in tick() }
         .sheet(item: $resultBox) { box in
-            FeedbackSheet(result: box.result, showDetails: $showDetails,
+            FeedbackSheet(result: box.result, recorded: model.lastAttemptRecorded, isLastStep: stepIndex >= steps.count - 1,
+                          nextStepTitle: steps.indices.contains(stepIndex + 1) ? steps[stepIndex + 1].titleKo : nil,
                           retry: { resultBox = nil; restart() },
-                          next: { resultBox = nil; onNext() },
+                          next: { resultBox = nil; advance() },
                           applyTempo: { q in qpm = q; resultBox = nil; restart() })
-                .presentationDetents([.medium])
+                .presentationDetents([.medium, .large])
         }
         .confirmationDialog("지금 손과 팔은 어떤가요?", isPresented: $askComfort, titleVisibility: .visible) {
             Button("편안해요") { evaluate(.comfortable) }
@@ -107,126 +135,182 @@ struct PracticeView: View {
         }
     }
 
-    private var missingIDs: [String] {
-        guard let c = coordinator, c.mode == .wait, let w = c.wait, !w.isFinished else { return [] }
-        return c.exercise.groups[w.current].noteIDs
+    // MARK: Header — exit, where am I, step progress, time
+
+    private var header: some View {
+        VStack(spacing: 8) {
+            HStack(alignment: .center) {
+                Button { model.session?.pause(); model.audio.stop(); onExit() } label: {
+                    Label("나가기", systemImage: "xmark").labelStyle(.iconOnly).font(.title3.weight(.semibold))
+                        .frame(width: 44, height: 44)
+                }
+                .accessibilityLabel("연습 나가기")
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("\(score.movementKo) · \(phrase.barsKo)").font(.title3.weight(.semibold))
+                    HStack(spacing: 6) {
+                        if taskCount > 0 { Text("과제 \(taskIndex + 1)/\(taskCount)") }
+                        if let t = task, let info = LearningPrinciple.info(for: t, practicedBefore: practicedBefore) {
+                            Text("·"); Text(info.name)
+                        }
+                        if phrase.verificationStatus == .pending { Text("· 검토 대기 악보") }
+                    }
+                    .font(.subheadline).foregroundStyle(.secondary)
+                }
+                Spacer()
+                if task != nil {
+                    Button { showIntro = true } label: { Image(systemName: "info.circle").font(.title3) }
+                        .frame(width: 44, height: 44).accessibilityLabel("이 과제 설명 보기")
+                }
+                Text(timeLabel).font(.headline.monospacedDigit()).foregroundStyle(.secondary)
+                    .accessibilityLabel("연습 시간 \(timeLabel)")
+            }
+            if steps.count > 1 { stepPills }
+        }
+        .padding(.horizontal).padding(.top, 6).padding(.bottom, 8)
     }
 
-    private var topBar: some View {
-        HStack {
-            Button { model.session?.pause(); onExit() } label: { Label("마치기", systemImage: "xmark") }.frame(minWidth: 56, minHeight: 44)
-            Spacer()
-            VStack(spacing: 2) {
-                Text("월광 \(score.movement) · \(phrase.measureRangeLabel) \(header.isEmpty ? "" : "· \(header)")").font(.headline)
-                HStack(spacing: 6) {
-                    if phrase.verificationStatus == .pending { Text("검토 대기 악보").font(.caption).padding(.horizontal, 6).background(Theme.gold.opacity(0.3), in: Capsule()) }
-                    if phrase.fingeringStatus == "edition_unreviewed" && model.data.settings.showEditionFingering {
-                        Text("운지: 1908 판본(전문가 검토 전)").font(.caption).foregroundStyle(.secondary)
+    private var stepPills: some View {
+        HStack(spacing: 8) {
+            ForEach(Array(steps.enumerated()), id: \.offset) { i, s in
+                Button { jump(to: i) } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: doneSteps.contains(i) ? "checkmark.circle.fill" : (i == stepIndex ? "circle.inset.filled" : "circle"))
+                        Text("\(i + 1) \(s.titleKo)")
                     }
-                    Text("원곡").font(.caption).foregroundStyle(.secondary)
+                    .font(.callout.weight(i == stepIndex ? .semibold : .regular))
+                    .padding(.horizontal, 12).frame(minHeight: 36)
+                    .background(i == stepIndex ? Theme.forest.opacity(0.16) : Color.clear, in: Capsule())
+                    .overlay(Capsule().stroke(Theme.forest.opacity(i == stepIndex ? 0.5 : 0.18)))
                 }
+                .buttonStyle(.plain)
+                .foregroundStyle(doneSteps.contains(i) || i == stepIndex ? Theme.forest : .secondary)
+                .accessibilityLabel("단계 \(i + 1) \(s.titleKo)" + (doneSteps.contains(i) ? ", 완료" : i == stepIndex ? ", 현재" : ""))
+                if i < steps.count - 1 { Rectangle().fill(Theme.forest.opacity(0.2)).frame(width: 14, height: 2) }
             }
-            Spacer()
-            Text(timeLabel).monospacedDigit().font(.headline).frame(minWidth: 110, alignment: .trailing)
-                .accessibilityLabel("연습 시간 \(timeLabel)")
+            Spacer(minLength: 0)
         }
-        .padding(.horizontal).padding(.vertical, 8)
     }
 
     private var timeLabel: String {
         let e = Int(now.timeIntervalSince(elapsedStart))
-        let b = budgetSeconds
-        return b > 0 ? String(format: "%d:%02d / %d:%02d", e / 60, e % 60, b / 60, b % 60) : String(format: "%d:%02d", e / 60, e % 60)
+        return budgetSeconds > 0 ? String(format: "%d:%02d / %d분", e / 60, e % 60, budgetSeconds / 60) : String(format: "%d:%02d", e / 60, e % 60)
     }
 
-    private var hintLine: some View {
-        HStack {
-            if let c = coordinator {
-                switch c.state {
-                case .ready: Text(mode == .wait || mode == .free ? "첫 건반을 누르면 시작합니다." : "준비되면 ‘시작’을 누르세요. \(c.countInBeats)박 카운트인 후 시작합니다.")
-                case .countIn: Text("카운트인 \(countInBeat)…").font(.title2.monospacedDigit())
-                case .playing: Text(protocolInfo?.steps.first?.action ?? (mode == .wait ? "맞는 건반을 누르면 다음으로 넘어갑니다. 시간 제한은 없어요." : "틀려도 멈추지 말고 이어가세요."))
-                case .disconnected: Label("피아노 연결이 끊겼습니다. 이번 시도는 평가하지 않아요. 다시 연결되면 이어갈 수 있습니다.", systemImage: "cable.connector.slash")
-                case .paused: Text("일시정지")
-                case .interrupted: Text("중단되었습니다. 다시 시작할 수 있어요.")
-                default: Text(" ")
-                }
+    // MARK: Instruction — one sentence that tells you what to do now
+
+    private var instruction: some View {
+        HStack(alignment: .center, spacing: 12) {
+            Image(systemName: instructionIcon).font(.title2).foregroundStyle(Theme.forest).frame(width: 32)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(instructionText).font(.title3.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+                if let sub = instructionSub { Text(sub).font(.callout).foregroundStyle(.secondary) }
             }
             Spacer()
-            if let t = task, let info = LearningPrinciple.info(for: t, practicedBefore: practicedBefore) {
-                Button { showIntro = true } label: { Label(info.name, systemImage: "lightbulb") }
-                    .buttonStyle(.bordered).font(.callout)
-                    .accessibilityHint("이 과제를 하는 이유와 방법을 다시 봅니다")
+            if !model.pianoConnected && step?.kind == .play {
+                Label("화면 건반 연습 · 기록 안 됨", systemImage: "hand.tap")
+                    .font(.caption).padding(.horizontal, 10).padding(.vertical, 6)
+                    .background(Theme.gold.opacity(0.18), in: Capsule())
+                    .accessibilityHint("피아노가 연결되지 않아 화면 건반을 눌러 연습합니다. 진도와 연속 기록에는 반영되지 않습니다")
             }
         }
-        .padding(.horizontal).frame(minHeight: 44)
+        .padding(.horizontal).padding(.vertical, 10)
+        .frame(minHeight: 64)
     }
 
-    /// One row in landscape; two rows when the iPad is portrait so nothing is pushed off-screen.
-    private var controls: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 12) { listenButton; modePicker; handPicker; Spacer(minLength: 8); tempoStepper; resetButton; primaryButton }
-            VStack(spacing: 10) {
-                HStack(spacing: 12) { listenButton; modePicker; handPicker }
-                HStack(spacing: 12) { tempoStepper; Spacer(minLength: 8); resetButton; primaryButton }
+    private var instructionIcon: String {
+        guard let s = step else { return "music.note" }
+        if s.kind == .listen { return demoPlaying ? "speaker.wave.3.fill" : "ear" }
+        switch coordinator?.state {
+        case .countIn: return "metronome"
+        case .playing: return "hand.point.down"
+        case .disconnected: return "cable.connector.slash"
+        default: return "pianokeys"
+        }
+    }
+
+    private var instructionText: String {
+        guard let s = step else { return "" }
+        if s.kind == .listen { return demoPlaying ? "듣는 중…" : (listenedOnce ? "잘 들으셨나요? 다음 단계로 가요." : s.instructionKo) }
+        guard let c = coordinator else { return s.instructionKo }
+        switch c.state {
+        case .ready:
+            if mode == .tempo || mode == .assessment { return "준비되면 ‘시작’을 누르세요." }
+            return s.instructionKo
+        case .countIn: return "\(countInBeat)…"
+        case .playing:
+            if mode == .wait { return "표시된 건반을 누르세요. 천천히 해도 괜찮아요." }
+            return mode == .free ? "편하게 쳐 보세요." : "틀려도 멈추지 말고 이어 가세요."
+        case .disconnected: return "피아노 연결이 끊겼어요."
+        case .paused: return "일시정지"
+        case .interrupted: return "중단되었어요. 다시 시작할 수 있어요."
+        default: return s.instructionKo
+        }
+    }
+
+    private var instructionSub: String? {
+        guard let s = step else { return nil }
+        if s.kind == .listen { return "‘듣기’를 누르면 이 구간을 연주해 드려요. 몇 번이든 다시 들을 수 있어요." }
+        guard let c = coordinator else { return nil }
+        switch c.state {
+        case .ready where mode == .wait || mode == .free: return "첫 건반을 누르면 시작해요. 시간 제한은 없어요."
+        case .ready: return "\(c.countInBeats)박 세고 시작해요 · \(tempoLabel)"
+        case .disconnected: return "이번 시도는 평가하지 않아요. 다시 연결하면 이어 할 수 있어요."
+        default: return nil
+        }
+    }
+
+    // MARK: Keyboard — the main "where do I play" guide
+
+    private var hintLevel: Int {
+        guard model.data.settings.showKeyboardGuide else { return 0 }
+        return HintPolicy.level(stage: stage, mode: mode, protocolID: task?.protocolID, learned: learned)
+    }
+    private var keyboardShown: Bool { hintLevel >= 1 || peekKeyboard || !model.pianoConnected }
+    private var targetsShown: Bool { hintLevel >= 1 || peekKeyboard }
+
+    private var keyboardRange: ClosedRange<Int> {
+        let ps = phraseNotes.map(\.pitch)
+        return (ps.min() ?? 48)...(ps.max() ?? 72)
+    }
+
+    @ViewBuilder private var keyboardArea: some View {
+        VStack(spacing: 6) {
+            if keyboardShown {
+                HStack {
+                    KeyboardLegend(showFeedback: step?.kind == .play && mode == .wait)
+                    if hintLevel <= 1 {
+                        Button(peekKeyboard ? "안내 숨기기" : "건반 안내 보기") { peekKeyboard.toggle(); syncAssistance() }
+                            .buttonStyle(.bordered).font(.callout)
+                    }
+                }
+                PianoKeyboardView(range: keyboardRange,
+                                  targets: targetsShown ? guideTargets : [:],
+                                  held: Set(model.heldKeys.held.keys),
+                                  expected: (step?.kind == .play && mode == .wait && coordinator?.state == .playing) ? expectedNow : nil,
+                                  onPress: model.pianoConnected ? nil : { p, on in model.simulate(pitch: p, on: on) })
+                    .frame(height: keyboardHeight)
+                    .opacity(hintLevel == 1 && !peekKeyboard ? 0.55 : 1)
+            } else {
+                HStack {
+                    Label(HintPolicy.labelKo(hintLevel), systemImage: "brain.head.profile").font(.callout)
+                    Spacer()
+                    Button("건반 안내 보기") { peekKeyboard = true; syncAssistance() }.buttonStyle(.bordered)
+                }
+                .padding(.vertical, 8)
             }
         }
-        .padding()
+        .padding(.horizontal)
     }
 
-    private var listenButton: some View {
-        Button { demo() } label: {
-            Label(demoPlaying ? "정지" : "듣기", systemImage: demoPlaying ? "stop.fill" : "speaker.wave.2.fill")
-                .font(.title3.weight(.semibold)).fixedSize().frame(minWidth: 96, minHeight: 44)
-        }
-            .buttonStyle(.borderedProminent).tint(Theme.gold)
-            .accessibilityHint("선택한 손과 속도로 MIDI 시범을 재생합니다")
-    }
-    private var modePicker: some View {
-        Picker("모드", selection: $mode) { ForEach(PracticeMode.allCases, id: \.self) { Text($0.labelKo).tag($0) } }
-            .pickerStyle(.segmented).frame(minWidth: 300, maxWidth: 380)
-            .onChange(of: mode) { _, _ in restart() }
-    }
-    private var handPicker: some View {
-        Picker("손", selection: $hand) { Text("오른손").tag(HandSelection.right); Text("왼손").tag(HandSelection.left); Text("양손").tag(HandSelection.both) }
-            .pickerStyle(.segmented).frame(minWidth: 200, maxWidth: 240)
-            .onChange(of: hand) { _, _ in restart() }
-    }
-    private var tempoStepper: some View {
-        Stepper(value: $qpm, in: 20...260, step: 2) {
-            Text("\(score.beatUnit.labelKo)=\(Int(score.beatUnit.fromQPM(qpm).rounded()))").monospacedDigit().lineLimit(1).fixedSize()
-        }
-        .fixedSize()
-        .onChange(of: qpm) { _, q in model.session?.qpm = q }
-        .accessibilityLabel("속도")
-    }
-    private var resetButton: some View {
-        Button { restart() } label: { Image(systemName: "arrow.counterclockwise") }.frame(width: 56, height: 56).buttonStyle(.bordered)
-            .accessibilityLabel("다시")
-    }
+    private var keyboardHeight: CGFloat { 150 }
 
-    @ViewBuilder private var primaryButton: some View {
-        if let c = coordinator {
-            switch c.state {
-            case .ready where mode == .tempo || mode == .assessment:
-                Button("시작") { c.startCountIn() }.buttonStyle(.borderedProminent).frame(minWidth: 96, minHeight: 56)
-            case .playing, .countIn:
-                Button("완료") { finish() }.buttonStyle(.borderedProminent).frame(minWidth: 96, minHeight: 56)
-            case .disconnected, .interrupted:
-                Button("다시 시작") { restart() }.buttonStyle(.borderedProminent).frame(minWidth: 96, minHeight: 56)
-            default:
-                Button("건너뛰기") { onNext() }.buttonStyle(.bordered).fixedSize().frame(minWidth: 96, minHeight: 56)
-            }
-        }
-    }
-
-    /// Keys to show on the guide: the current group (or the first group before starting), each with its hand.
-    /// In wait mode only the keys still missing are shown.
+    /// Next keys: current group (or the first group before starting). In wait mode only the keys still missing.
     private var guideTargets: [Int: Hand?] {
+        guard step?.kind == .play else { return [:] }
         let ids = !cursorNoteIDs.isEmpty ? cursorNoteIDs : (coordinator?.exercise.groups.first?.noteIDs ?? [])
-        let notes = score.notes(for: phrase)
+        let byID = Dictionary(phraseNotes.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         var m: [Int: Hand?] = [:]
-        for id in ids { if let n = notes.first(where: { $0.id == id }) { m[n.pitch] = n.hand } }
+        for id in ids { if let n = byID[id] { m[n.pitch] = n.hand } }
         if mode == .wait, let w = coordinator?.wait, !w.isFinished, coordinator?.state == .playing {
             let miss = Set(w.missingPitches)
             m = m.filter { miss.contains($0.key) }
@@ -235,46 +319,147 @@ struct PracticeView: View {
         return m
     }
 
-    private var practicedBefore: Bool { model.data.phraseStates[phrase.id] != nil }
-    private var stage: MasteryStage { model.data.phraseStates[phrase.id]?.stage ?? .unlearned }
-    /// P20 fading: 2 = guide on, 1 = hidden but can be peeked, 0 = none. The settings switch can turn the guide off entirely.
-    private var hintLevel: Int {
-        guard model.data.settings.showKeyboardGuide else { return 0 }
-        return HintPolicy.level(stage: stage, mode: mode, protocolID: task?.protocolID,
-                                learned: model.data.phraseStates[phrase.id]?.firstStableDate != nil)
+    private var expectedNow: Set<Int> {
+        guard let c = coordinator, c.mode == .wait, let w = c.wait, !w.isFinished else { return [] }
+        let byID = Dictionary(phraseNotes.map { ($0.id, $0.pitch) }, uniquingKeysWith: { a, _ in a })
+        return Set(c.exercise.groups[w.current].noteIDs.compactMap { byID[$0] })
     }
-    private var guideVisible: Bool { hintLevel >= 1 || peekHint }
-    /// Any visible guide makes the attempt "assisted", so it can't count as unaided recall or target-tempo mastery.
-    private func syncAssistance() { model.session?.assistance = guideVisible ? 1 : 0 }
 
-    private var hintBar: some View {
-        HStack(spacing: 10) {
-            Image(systemName: ["brain.head.profile", "eye.trianglebadge.exclamationmark", "pianokeys"][hintLevel]).foregroundStyle(Theme.forest)
-            Text(HintPolicy.labelKo(hintLevel)).font(.callout)
-            if hintLevel <= 1 {
-                Button(peekHint ? "건반 숨기기" : "건반 보기") { peekHint.toggle(); if peekHint { syncAssistance() } }
-                    .buttonStyle(.bordered)
-                    .accessibilityHint("건반 안내를 봅니다. 이번 시도는 힌트 사용으로 기록됩니다")
-                if peekHint { Text("이번 시도는 힌트 사용으로 기록").font(.caption).foregroundStyle(.secondary) }
-            }
-            Spacer()
-        }
-        .padding(.horizontal).padding(.top, 6)
+    private var missingIDs: [String] {
+        guard let c = coordinator, c.mode == .wait, let w = c.wait, !w.isFinished else { return [] }
+        return c.exercise.groups[w.current].noteIDs
     }
+
+    /// Any visible key guide makes the attempt "assisted" (can't count as unaided recall / target-tempo mastery).
+    private func syncAssistance() {
+        guard let c = model.session, c.mode != .wait else { return }
+        c.assistance = targetsShown ? 1 : 0
+    }
+
+    // MARK: Bottom bar — listen, one primary action, options
+
+    private var bottomBar: some View {
+        HStack(spacing: 12) {
+            Button { demo() } label: {
+                Label(demoPlaying ? "멈춤" : "듣기", systemImage: demoPlaying ? "stop.fill" : "speaker.wave.2.fill")
+                    .font(.title3.weight(.semibold)).frame(minWidth: 120, minHeight: 52)
+            }
+            .buttonStyle(.borderedProminent).tint(Theme.gold)
+            .accessibilityHint("이 구간을 선택한 손과 속도로 들려 줍니다")
+
+            Spacer(minLength: 8)
+            primaryButton
+            Spacer(minLength: 8)
+
+            Button { showOptions = true } label: {
+                Label("옵션", systemImage: "slider.horizontal.3").font(.body.weight(.medium)).frame(minHeight: 52)
+            }
+            .buttonStyle(.bordered)
+            .popover(isPresented: $showOptions, arrowEdge: .bottom) { optionsPanel }
+        }
+        .padding(.horizontal).padding(.vertical, 12)
+        .background(.bar)
+    }
+
+    @ViewBuilder private var primaryButton: some View {
+        if step?.kind == .listen {
+            Button { advance() } label: { primaryLabel("다음 단계", "arrow.right") }
+                .buttonStyle(.borderedProminent).tint(Theme.forest)
+        } else if let c = coordinator {
+            switch c.state {
+            case .ready where mode == .tempo || mode == .assessment:
+                Button { c.startCountIn() } label: { primaryLabel("시작", "play.fill") }
+                    .buttonStyle(.borderedProminent).tint(Theme.forest)
+            case .playing, .countIn:
+                Button { finish() } label: { primaryLabel("다 쳤어요", "checkmark") }
+                    .buttonStyle(.borderedProminent).tint(Theme.forest)
+            case .disconnected, .interrupted:
+                Button { restart() } label: { primaryLabel("다시 시작", "arrow.counterclockwise") }
+                    .buttonStyle(.borderedProminent).tint(Theme.forest)
+            default:
+                Button { restart() } label: { primaryLabel("처음부터", "arrow.counterclockwise") }
+                    .buttonStyle(.bordered)
+            }
+        }
+    }
+
+    private func primaryLabel(_ t: String, _ icon: String) -> some View {
+        Label(t, systemImage: icon).font(.title3.weight(.semibold)).frame(minWidth: 180, minHeight: 52)
+    }
+
+    private var tempoLabel: String { "\(score.beatUnit.labelKo)=\(Int(score.beatUnit.fromQPM(qpm).rounded()))" }
+
+    private var optionsPanel: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    Picker("손", selection: $hand) {
+                        Text("오른손").tag(HandSelection.right); Text("왼손").tag(HandSelection.left); Text("양손").tag(HandSelection.both)
+                    }
+                    .pickerStyle(.segmented)
+                } header: { Text("손") }
+                Section {
+                    Picker("방식", selection: $mode) {
+                        ForEach(PracticeMode.allCases, id: \.self) { Text($0.labelKo).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                } header: { Text("연습 방식") } footer: { Text(modeHelp) }
+                Section {
+                    Stepper(value: $qpm, in: 20...260, step: 4) { Text("속도 \(tempoLabel)").monospacedDigit() }
+                } header: { Text("속도") } footer: { Text("느리게 정확히 치는 것이 먼저예요. 두 번 깨끗하게 성공하면 앱이 조금 올리자고 제안해요.") }
+                Section {
+                    Toggle("건반 안내 보기", isOn: $peekKeyboard)
+                } footer: { Text("익숙해진 악구는 안내가 줄어들어요. 켜면 이번 시도는 ‘도움 받음’으로 기록돼요.") }
+            }
+            .navigationTitle("연습 옵션").navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("완료") { showOptions = false } } }
+        }
+        .frame(minWidth: 380, minHeight: 520)
+        .onChange(of: mode) { _, _ in restart() }
+        .onChange(of: hand) { _, _ in restart() }
+        .onChange(of: qpm) { _, q in model.session?.qpm = q }
+        .onChange(of: peekKeyboard) { _, _ in syncAssistance() }
+    }
+
+    private var modeHelp: String {
+        switch mode {
+        case .wait: return "따라치기: 맞는 건반을 누를 때까지 기다려 줘요. 처음 배울 때 좋아요."
+        case .tempo: return "템포: 박자에 맞춰 멈추지 않고 칩니다. 음과 리듬을 함께 평가해요."
+        case .free: return "자유: 채점 없이 편하게 칩니다."
+        case .assessment: return "평가: 안내 없이 한 번에 쳐서 얼마나 익혔는지 확인해요."
+        }
+    }
+
+    // MARK: Flow
 
     private func setup() {
-        mode = task?.mode ?? .wait
-        hand = task?.hand ?? .right
         qpm = task?.qpm ?? model.defaultQPM(for: phrase, score: score)
-        restart()
+        steps = LessonStepPlanner.steps(protocolID: task?.protocolID, mode: task?.mode ?? .wait, hand: task?.hand ?? .both,
+                                        isNew: task?.isNew ?? !practicedBefore, learned: learned)
+        jump(to: 0)
         if task != nil { showIntro = true }
+    }
+
+    private func jump(to i: Int) {
+        guard steps.indices.contains(i) else { return }
+        stepIndex = i
+        let s = steps[i]
+        hand = s.hand
+        mode = s.kind == .listen ? .free : s.mode
+        listenedOnce = false
+        restart()
+    }
+
+    private func advance() {
+        doneSteps.insert(stepIndex)
+        model.audio.stop(); demoPlaying = false
+        if stepIndex + 1 < steps.count { jump(to: stepIndex + 1) } else { onNext() }
     }
 
     private func restart() {
         model.audio.stop(); demoPlaying = false
         _ = model.begin(phrase: phrase, score: score, hand: hand, mode: mode, protocolID: task?.protocolID, qpm: qpm)
         cursorNoteIDs = []
-        peekHint = false
         syncAssistance()
     }
 
@@ -288,67 +473,178 @@ struct PracticeView: View {
             let beat = c.countInBeats - Int(remaining / beatSec)
             if beat != countInBeat, beat >= 1 { countInBeat = beat; model.audio.click(accent: beat == 1) }
         }
+        guard step?.kind == .play else { return }
         if c.state == .playing, c.mode == .wait, let w = c.wait, !w.isFinished {
             cursorNoteIDs = c.exercise.groups[w.current].noteIDs
         } else if c.state == .playing, let a = c.anchor, c.mode != .wait {
             let pos = (SystemClock().nowSeconds - a) * qpm / 60
             if let g = c.exercise.groups.last(where: { $0.onset.double <= pos }) { cursorNoteIDs = g.noteIDs }
-            if let last = c.exercise.groups.last, pos > last.onset.double + 2 { finish() }   // auto end of range
+            if let last = c.exercise.groups.last, pos > last.onset.double + 2 { finish() }
         }
         if c.state == .evaluating { finish() }
     }
 
     private func finish() {
         model.session?.finishPlaying()
-        // safety question only for fast / repeated material (P06/P07 or mvt III), one tap
-        let needsComfort = protocolInfo?.require_comfort_confirmation == true || (score.movement == "III" && mode != .free)
+        let needsComfort = protocolInfo?.require_comfort_confirmation == true || (score.movement == "III" && mode != .free && mode != .wait)
         if needsComfort { askComfort = true } else { evaluate(nil) }
     }
 
     private func evaluate(_ comfort: Comfort?) {
         guard let r = model.evaluate(comfort: comfort) else { return }
-        resultBox = ResultBox(result: r)
         if comfort == .pain { model.audio.stop() }
+        if mode == .free && comfort == nil { advance(); return }       // free play is never judged
+        resultBox = ResultBox(result: r)
     }
 
     private func demo() {
         if demoPlaying { model.audio.stop(); demoPlaying = false; return }
         demoPlaying = true
-        model.playDemo(notes: score.notes(for: phrase), hand: hand, qpm: qpm) { demoPlaying = false }
+        let demoHand = step?.kind == .listen ? .both : hand
+        model.playDemo(notes: phraseNotes, hand: demoHand, qpm: qpm) { demoPlaying = false; listenedOnce = true }
     }
 }
 
 struct ResultBox: Identifiable { let id = UUID(); let result: AttemptResult }
 
+/// Result after an attempt: one headline, a clear number, one good thing / one issue / one next action,
+/// and a single obvious way forward.
 struct FeedbackSheet: View {
     let result: AttemptResult
-    @Binding var showDetails: Bool
+    var recorded: Bool
+    var isLastStep: Bool
+    var nextStepTitle: String?
     var retry: () -> Void
     var next: () -> Void
     var applyTempo: (Double) -> Void
+    @State private var showDetails = false
+
+    private var f1: Double? { result.summary.f1 }
+    private var headline: (String, String) {
+        guard let f = f1 else { return ("기록했어요", "checkmark.circle") }
+        if f >= Thresholds.stableF1 { return ("아주 좋아요!", "star.circle.fill") }
+        if f >= 0.85 { return ("거의 다 왔어요", "hand.thumbsup.circle") }
+        return ("천천히 한 번 더 해 봐요", "arrow.counterclockwise.circle")
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Label(result.feedback.good, systemImage: "checkmark.seal").font(.title3)
-            Label(result.feedback.issue, systemImage: "eye").font(.body)
-            Label(result.feedback.next, systemImage: "arrow.forward.circle").font(.body.weight(.semibold))
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(spacing: 16) {
+                Image(systemName: headline.1).font(.system(size: 44)).foregroundStyle(Theme.forest)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(headline.0).font(Theme.title(28))
+                    if !recorded { Text("화면 건반 연습이라 기록에는 남지 않아요.").font(.callout).foregroundStyle(.secondary) }
+                }
+                Spacer()
+                if let f = f1 { ScoreRing(value: f, label: "음") }
+                if let r = result.summary.rhythmInTolerance { ScoreRing(value: r, label: "리듬") }
+            }
+            VStack(alignment: .leading, spacing: 10) {
+                Label(result.feedback.good, systemImage: "checkmark.seal").font(.body)
+                Label(result.feedback.issue, systemImage: "eye").font(.body)
+                Label(result.feedback.next, systemImage: "arrow.forward.circle").font(.body.weight(.semibold))
+            }
             DisclosureGroup("자세히", isExpanded: $showDetails) {
                 VStack(alignment: .leading, spacing: 4) { ForEach(result.feedback.details, id: \.self) { Text($0).font(.callout.monospacedDigit()) } }
             }
-            HStack {
-                Button("다시", action: retry).buttonStyle(.bordered).frame(minHeight: 56)
-                if case .tempoUp(let q) = result.prescription { Button("속도 올려서 다시") { applyTempo(q) }.buttonStyle(.bordered).frame(minHeight: 56) }
-                if case .slowDown(let q, _) = result.prescription { Button("느리게 다시") { applyTempo(q) }.buttonStyle(.bordered).frame(minHeight: 56) }
+            HStack(spacing: 12) {
+                Button(action: retry) { Label("다시", systemImage: "arrow.counterclockwise").frame(minHeight: 52) }.buttonStyle(.bordered)
+                if case .tempoUp(let q) = result.prescription { Button("조금 빠르게") { applyTempo(q) }.buttonStyle(.bordered).frame(minHeight: 52) }
+                if case .slowDown(let q, _) = result.prescription { Button("느리게 다시") { applyTempo(q) }.buttonStyle(.bordered).frame(minHeight: 52) }
                 Spacer()
-                Button("다음 과제", action: next).buttonStyle(.borderedProminent).frame(minHeight: 56)
+                Button(action: next) {
+                    Label(isLastStep ? "다음 과제" : "다음: \(nextStepTitle ?? "")", systemImage: "arrow.right")
+                        .font(.title3.weight(.semibold)).frame(minWidth: 180, minHeight: 52)
+                }
+                .buttonStyle(.borderedProminent).tint(Theme.forest)
             }
         }
-        .padding(24)
+        .padding(28)
     }
 }
 
-/// Fixed notation for the phrase: pre-rendered Verovio SVG (bundled, offline). The cursor is moved
-/// by our stable noteIDs through a tiny local script. No network access is ever made.
+struct ScoreRing: View {
+    let value: Double
+    let label: String
+    var body: some View {
+        ZStack {
+            Circle().stroke(Theme.forest.opacity(0.15), lineWidth: 8)
+            Circle().trim(from: 0, to: max(0, min(1, value))).stroke(Theme.forest, style: StrokeStyle(lineWidth: 8, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+            VStack(spacing: 0) {
+                Text("\(Int((value * 100).rounded()))%").font(.headline.monospacedDigit())
+                Text(label).font(.caption2).foregroundStyle(.secondary)
+            }
+        }
+        .frame(width: 72, height: 72)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(label) \(Int((value * 100).rounded()))퍼센트")
+    }
+}
+
+/// Shown before each planned task: what, why (the learning principle), the steps, and the success criterion.
+struct TaskIntroCard: View {
+    let task: LessonTask
+    let protocolInfo: PracticeProtocol?
+    let steps: [LessonStep]
+    var practiced: Bool
+    let phraseLabel: String
+    var onListen: () -> Void
+    var onStart: () -> Void
+
+    var body: some View {
+        let info = LearningPrinciple.info(for: task, practicedBefore: practiced)
+        ZStack {
+            Color.black.opacity(0.35).ignoresSafeArea().onTapGesture(perform: onStart)
+            VStack(alignment: .leading, spacing: 18) {
+                HStack(spacing: 8) {
+                    Text(LearningPrinciple.slotKo(task, practicedBefore: practiced)).font(.callout.weight(.semibold))
+                        .padding(.horizontal, 10).padding(.vertical, 4).background(Theme.forest.opacity(0.15), in: Capsule())
+                    Text(phraseLabel).font(.callout).foregroundStyle(.secondary)
+                }
+                if let info {
+                    Text(info.name).font(Theme.title(30))
+                    Text(info.why).font(.title3)
+                }
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("이렇게 진행해요").font(.headline)
+                    HStack(spacing: 8) {
+                        ForEach(Array(steps.enumerated()), id: \.offset) { i, s in
+                            Text("\(i + 1) \(s.titleKo)").font(.callout.weight(.medium))
+                                .padding(.horizontal, 12).padding(.vertical, 6)
+                                .background(Theme.forest.opacity(0.1), in: Capsule())
+                            if i < steps.count - 1 { Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary) }
+                        }
+                    }
+                }
+                VStack(alignment: .leading, spacing: 6) {
+                    Label("성공 기준: \(LearningPrinciple.successKo(mode: steps.last?.mode ?? task.mode))", systemImage: "target")
+                    if let p = protocolInfo {
+                        Label("근거: \(LearningPrinciple.gradeKo(p.evidence.grade))", systemImage: "books.vertical").foregroundStyle(.secondary)
+                    }
+                }
+                .font(.callout)
+                HStack(spacing: 12) {
+                    Button(action: onListen) {
+                        Label("먼저 듣기", systemImage: "speaker.wave.2.fill").font(.title3.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 56)
+                    }
+                    .buttonStyle(.borderedProminent).tint(Theme.gold)
+                    Button(action: onStart) {
+                        Text("시작하기").font(.title3.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 56)
+                    }
+                    .buttonStyle(.borderedProminent).tint(Theme.forest)
+                }
+            }
+            .padding(32)
+            .frame(maxWidth: 600)
+            .background(.background, in: RoundedRectangle(cornerRadius: 24))
+            .shadow(radius: 20)
+            .padding()
+        }
+        .accessibilityAddTraits(.isModal)
+    }
+}
+
 struct ScoreWebView: UIViewRepresentable {
     let movement: String
     let phraseID: String
@@ -406,90 +702,32 @@ struct ScoreWebView: UIViewRepresentable {
 
 /// Optional on-screen keyboard guide (88 keys window around the phrase). Uses fill + outline + label,
 /// never color alone.
-struct KeyboardGuideView: View {
-    /// pitch -> hand (nil = hand not marked in the edition)
-    var targets: [Int: Hand?]
-    var held: Set<Int>
-
-    private func color(_ p: Int) -> Color? {
-        guard let h = targets[p] else { return nil }
-        switch h { case .some(.R): return Theme.rightHand; case .some(.L): return Theme.leftHand; default: return Theme.gold }
-    }
-    private func tag(_ p: Int) -> String? {
-        guard let h = targets[p] else { return nil }
-        switch h { case .some(.R): return "R"; case .some(.L): return "L"; default: return "•" }
-    }
-
-    var body: some View {
-        GeometryReader { geo in
-            let keys = Array(targets.keys)
-            let lo = max(21, (keys.min() ?? 60) - 12), hi = min(108, max(lo + 24, (keys.max() ?? 72) + 12))
-            let whites = (lo...hi).filter { ![1, 3, 6, 8, 10].contains($0 % 12) }
-            let w = geo.size.width / CGFloat(max(whites.count, 1))
-            ZStack(alignment: .topLeading) {
-                HStack(spacing: 0) {
-                    ForEach(whites, id: \.self) { p in
-                        Rectangle().fill(color(p) ?? (held.contains(p) ? Theme.muted.opacity(0.35) : .white))
-                            .overlay(Rectangle().stroke(.black.opacity(0.4)))
-                            .overlay(alignment: .bottom) {
-                                if let t = tag(p) { Text(t).font(.title3.weight(.heavy)).foregroundStyle(.white).padding(.bottom, 6) }
-                                else if p % 12 == 0 { Text("C\(p / 12 - 1)").font(.system(size: 9)).foregroundStyle(.secondary).padding(.bottom, 2) }
-                            }
-                            .overlay(alignment: .top) { if held.contains(p) { Circle().fill(Theme.midnight).frame(width: 8, height: 8).padding(.top, 4) } }
-                            .frame(width: w)
-                    }
-                }
-                ForEach(Array((lo...hi).filter { [1, 3, 6, 8, 10].contains($0 % 12) }), id: \.self) { p in
-                    let idx = whites.filter { $0 < p }.count
-                    Rectangle().fill(color(p) ?? .black)
-                        .overlay(alignment: .bottom) { if let t = tag(p) { Text(t).font(.callout.weight(.heavy)).foregroundStyle(.white).padding(.bottom, 4) } }
-                        .overlay(alignment: .top) { if held.contains(p) { Circle().fill(.white).frame(width: 7, height: 7).padding(.top, 4) } }
-                        .frame(width: w * 0.6, height: geo.size.height * 0.6)
-                        .offset(x: CGFloat(idx) * w - w * 0.3)
-                }
-            }
-        }
-        .accessibilityLabel("건반 가이드: 오른손 \(targets.values.filter { $0 == .R }.count)개, 왼손 \(targets.values.filter { $0 == .L }.count)개")
-    }
-}
-
-/// Small legend so the colours are never the only cue.
-struct HandLegend: View {
-    var body: some View {
-        HStack(spacing: 16) {
-            Label { Text("왼손 L").fontWeight(.semibold) } icon: { RoundedRectangle(cornerRadius: 3).fill(Theme.leftHand).frame(width: 18, height: 18) }
-            Label { Text("오른손 R").fontWeight(.semibold) } icon: { RoundedRectangle(cornerRadius: 3).fill(Theme.rightHand).frame(width: 18, height: 18) }
-            Label { Text("노랑: 판본에 손 표시 없음") } icon: { Circle().fill(Theme.gold).frame(width: 12, height: 12) }
-            Spacer()
-        }
-        .font(.callout)
-        .accessibilityElement(children: .combine)
-    }
-}
-
-/// Free play: never scored; recorded (hardware only) and counted as real practice time.
 struct FreePlayView: View {
     @EnvironmentObject var model: AppModel
     @Environment(\.dismiss) private var dismiss
     var embeddedSeconds: Int? = nil
     var reason: String = "좋아하는 부분을 채점 없이 자유롭게 연주하세요."
+    var taskLabel: String? = nil
     var onDone: (() -> Void)? = nil
     @State private var start = Date()
     @State private var recorded: [MIDIEventRecord] = []
 
     var body: some View {
         VStack(spacing: 24) {
-            Text("자유 연주").font(Theme.title(30))
-            Text(reason).foregroundStyle(.secondary)
-            KeyboardGuideView(targets: [:], held: Set(model.heldKeys.held.keys)).frame(height: 110).padding(.horizontal)
+            if let t = taskLabel { Text(t).font(.subheadline).foregroundStyle(.secondary) }
+            Text("자유 연주").font(Theme.title(34))
+            Text(reason).font(.title3).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            PianoKeyboardView(range: 36...84, held: Set(model.heldKeys.held.keys),
+                              onPress: model.pianoConnected ? nil : { p, on in model.simulate(pitch: p, on: on) })
+                .frame(height: 150).padding(.horizontal)
             TimelineView(.periodic(from: .now, by: 1)) { ctx in
                 let e = Int(ctx.date.timeIntervalSince(start))
                 Text(String(format: "%d:%02d", e / 60, e % 60)).font(.largeTitle.monospacedDigit())
             }
-            Button("마치기") {
+            Button {
                 if onDone != nil { onDone?() } else { model.endSession(); dismiss() }
-            }
-            .buttonStyle(.borderedProminent).frame(minWidth: 160, minHeight: 56)
+            } label: { Text(onDone != nil ? "다음" : "마치기").font(.title3.weight(.semibold)).frame(minWidth: 200, minHeight: 56) }
+            .buttonStyle(.borderedProminent).tint(Theme.forest)
         }
         .padding(40)
         .onAppear {
@@ -540,62 +778,3 @@ struct SessionSummaryView: View {
     }
 }
 
-/// Shown before each planned task: what, why (the learning principle), how, and what counts as success.
-struct TaskIntroCard: View {
-    let task: LessonTask
-    let protocolInfo: PracticeProtocol?
-    let hintLevel: Int
-    let phraseLabel: String
-    var practiced: Bool = false
-    var onListen: (() -> Void)? = nil
-    var onStart: () -> Void
-
-    var body: some View {
-        let info = LearningPrinciple.info(for: task, practicedBefore: practiced)
-        ZStack {
-            Color.black.opacity(0.35).ignoresSafeArea()
-            VStack(alignment: .leading, spacing: 16) {
-                HStack {
-                    Text(LearningPrinciple.slotKo(task, practicedBefore: practiced)).font(.callout.weight(.semibold)).padding(.horizontal, 10).padding(.vertical, 4)
-                        .background(Theme.forest.opacity(0.15), in: Capsule())
-                    Text(phraseLabel).font(.callout).foregroundStyle(.secondary)
-                }
-                if let info {
-                    Text(info.name).font(Theme.title(28))
-                    Label(info.why, systemImage: "lightbulb").font(.body)
-                }
-                if !task.reason.isEmpty { Text(task.reason).font(.callout).foregroundStyle(.secondary) }
-                if let p = protocolInfo, !p.steps.isEmpty {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("방법").font(.headline)
-                        ForEach(Array(p.steps.enumerated()), id: \.offset) { i, st in
-                            Text("\(i + 1). \(st.action)").font(.body)
-                        }
-                    }
-                }
-                VStack(alignment: .leading, spacing: 6) {
-                    Label("성공 기준: \(LearningPrinciple.successKo(mode: task.mode))", systemImage: "target")
-                    Label(HintPolicy.labelKo(hintLevel), systemImage: "eye")
-                    if let p = protocolInfo {
-                        Label("근거: \(LearningPrinciple.gradeKo(p.evidence.grade)) (\(p.evidence.grade))", systemImage: "books.vertical")
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                .font(.callout)
-                HStack(spacing: 12) {
-                    if let onListen {
-                        Button(action: onListen) { Label("먼저 듣기", systemImage: "speaker.wave.2.fill").font(.title3.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 56) }
-                            .buttonStyle(.borderedProminent).tint(Theme.gold)
-                    }
-                    Button(action: onStart) { Text("시작").font(.title3.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 56) }
-                        .buttonStyle(.borderedProminent).tint(Theme.forest)
-                }
-            }
-            .padding(28)
-            .frame(maxWidth: 560)
-            .background(.background, in: RoundedRectangle(cornerRadius: 20))
-            .padding()
-        }
-        .accessibilityAddTraits(.isModal)
-    }
-}

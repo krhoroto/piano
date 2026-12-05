@@ -1,58 +1,113 @@
 import XCTest
 
-/// T13 (partial, automatable on Simulator): launch, onboarding without a piano, tabs, 1–2 taps to start.
-/// Also captures screenshots of each main screen (kept as test attachments; CI exports them).
+/// Beginner walkthrough used for the usability review. Runs from a clean install (-uitest) with no piano,
+/// plays a hands-separate step on the on-screen keyboard, and saves a screenshot of every screen state.
 final class MoonlightUITests: XCTestCase {
-    private func shot(_ app: XCUIApplication, _ name: String) {
-        let a = XCTAttachment(screenshot: app.screenshot())
+    private var app: XCUIApplication!
+
+    override func setUp() {
+        continueAfterFailure = true
+        app = XCUIApplication()
+        app.launchArguments = ["-uitest"]
+        XCUIDevice.shared.orientation = .portrait
+    }
+
+    private func shot(_ name: String) {
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         a.name = name
         a.lifetime = .keepAlways
         add(a)
     }
 
-    /// iPadOS 18 shows TabView as a floating top bar whose items are not under `tabBars`,
-    /// so look the tab up as any button with that label.
-    private func tab(_ app: XCUIApplication, _ label: String) -> XCUIElement {
-        let inBar = app.tabBars.buttons[label]
-        return inBar.exists ? inBar : app.buttons[label].firstMatch
+    @discardableResult
+    private func tap(_ label: String, timeout: TimeInterval = 5) -> Bool {
+        let b = app.buttons[label].firstMatch
+        guard b.waitForExistence(timeout: timeout) else { XCTFail("missing button \(label)"); return false }
+        XCTAssertTrue(b.isHittable, "\(label) must be on screen")
+        b.tap()
+        return true
     }
 
-    func testOnboardingWithoutPianoAndStartLesson() {
-        let app = XCUIApplication()
+    private func tab(_ label: String) {
+        let inBar = app.tabBars.buttons[label]
+        (inBar.exists ? inBar : app.buttons[label].firstMatch).tap()
+    }
+
+    /// Tap the highlighted keys until the attempt finishes (feedback sheet appears).
+    private func playHighlightedKeys(max: Int = 80, midShot: String? = nil) {
+        let targets = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'key-' AND value BEGINSWITH 'target'"))
+        for i in 0..<max {
+            if app.buttons["다시"].exists { return }
+            let k = targets.firstMatch
+            guard k.waitForExistence(timeout: 2) else { return }
+            k.tap()
+            if i == 2, let n = midShot { shot(n) }
+        }
+    }
+
+    func testBeginnerWalkthrough() {
         app.launch()
-        shot(app, "01-onboarding")
-        if app.buttons["다음"].exists { app.buttons["다음"].tap() }
-        if app.buttons["나중에 연결 (악보·시범만)"].waitForExistence(timeout: 3) {
-            shot(app, "02-onboarding-connect")
-            app.buttons["나중에 연결 (악보·시범만)"].tap()
-        }
-        if app.buttons["시작하기"].waitForExistence(timeout: 3) {
-            shot(app, "03-onboarding-goal")
-            app.buttons["시작하기"].tap()
-        }
-        let names = ["오늘": "04-today", "연주": "05-play", "성장": "06-growth", "라이브러리": "07-library"]
-        for t in ["오늘", "연주", "성장", "라이브러리"] {
-            let b = tab(app, t)
-            XCTAssertTrue(b.waitForExistence(timeout: 5), t)
-            b.tap()
-            sleep(1)
-            shot(app, names[t]!)
-        }
-        tab(app, "오늘").tap()
-        XCTAssertTrue(app.buttons["오늘의 연습 시작"].waitForExistence(timeout: 5))
-        app.buttons["오늘의 연습 시작"].tap()                   // 1 tap from home to the first task
-        XCTAssertTrue(app.buttons["듣기"].waitForExistence(timeout: 5))
-        sleep(1)
-        shot(app, "08a-task-intro")                             // why / how / success criterion card
-        let startIntro = app.buttons["시작"].firstMatch
-        if startIntro.exists { startIntro.tap() }
-        sleep(2)                                                // let the score web view render
-        shot(app, "08-practice")
-        XCTAssertTrue(app.buttons["양손"].isHittable, "hand picker must be on screen")
-        XCTAssertTrue(app.buttons["듣기"].isHittable)
-        XCUIDevice.shared.orientation = .landscapeLeft
+        // Onboarding
+        XCTAssertTrue(app.buttons["시작하기"].waitForExistence(timeout: 10))
+        shot("01-onboarding-welcome")
+        tap("시작하기")
+        shot("02-onboarding-sound")
+        tap("잘 들려요")
+        shot("03-onboarding-connect")
+        tap("피아노 없이 먼저 둘러보기")
+        shot("04-onboarding-goal")
+        tap("첫 레슨 보러 가기")
+
+        // Home
+        XCTAssertTrue(app.buttons["레슨 시작"].waitForExistence(timeout: 5))
+        sleep(1); shot("05-home")
+        tap("레슨 시작")
+
+        // Lesson task 1: intro card → listen step → play step
+        XCTAssertTrue(app.buttons["먼저 듣기"].waitForExistence(timeout: 5))
+        sleep(2); shot("06-task-intro")
+        tap("시작하기")
+        sleep(2); shot("07-step-listen")
+        XCTAssertTrue(app.buttons["듣기"].isHittable, "Listen must be visible")
+        tap("다음 단계")
+        sleep(1); shot("08-step-play")
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "key-60").firstMatch.exists ||
+                      app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'key-'")).count > 10,
+                      "keyboard must be visible for a beginner")
+        tap("옵션")
+        sleep(1); shot("09-options")
+        app.buttons["완료"].firstMatch.tap()
+        app.buttons["연습 나가기"].tap()
+        sleep(1); shot("10-session-summary")
+        tap("완료")
+
+        // Play tab → pick a phrase → hands-separate learning on the on-screen keyboard
+        tab("연주")
+        sleep(1); shot("11-play-list")
+        app.cells.element(boundBy: 1).tap()
+        XCTAssertTrue(app.buttons["다음 단계"].waitForExistence(timeout: 5))
         sleep(2)
-        shot(app, "09-practice-landscape")
-        XCTAssertTrue(app.buttons["양손"].isHittable, "hand picker must be on screen (landscape)")
+        tap("다음 단계")
+        sleep(1); shot("12-right-hand-ready")
+        playHighlightedKeys(midShot: "13-right-hand-playing")
+        XCTAssertTrue(app.buttons["다시"].waitForExistence(timeout: 5), "feedback should appear after playing all keys")
+        sleep(1); shot("14-feedback")
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH '다음'")).firstMatch.tap()
+        sleep(1); shot("15-left-hand-ready")
+
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(2); shot("16-practice-landscape")
+        XCTAssertTrue(app.buttons["듣기"].isHittable, "Listen must be visible in landscape")
+        XCUIDevice.shared.orientation = .portrait
+        sleep(1)
+        app.buttons["연습 나가기"].tap()
+
+        // Other tabs
+        tab("성장"); sleep(1); shot("17-growth")
+        tab("라이브러리"); sleep(1); shot("18-library")
+        tab("오늘"); sleep(1)
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(2); shot("19-home-landscape")
+        XCUIDevice.shared.orientation = .portrait
     }
 }

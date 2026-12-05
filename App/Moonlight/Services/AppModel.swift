@@ -17,6 +17,12 @@ final class AppModel: ObservableObject {
     @Published var session: PracticeSessionCoordinator?
     @Published var saveError: String?
     @Published var simulatorEnabled = false                     // virtual MIDI: never counted
+    /// Whether the last evaluated attempt was saved to progress (only real piano input counts).
+    @Published var lastAttemptRecorded = true
+    /// A piano has been verified by an actual key press. Until then the on-screen keyboard is playable.
+    var pianoConnected: Bool { connection.state == .verified }
+    /// UI tests start from a clean install in a separate store and never touch real data.
+    static let isUITest = ProcessInfo.processInfo.arguments.contains("-uitest")
 
     let midi = CoreMIDITransport()
     let audio = AudioService()
@@ -27,8 +33,12 @@ final class AppModel: ObservableObject {
 
     init() {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        store = JSONStore(url: dir.appendingPathComponent("Moonlight/appdata.json"))
-        do { data = try store.load() } catch { saveError = "기록을 불러오지 못했습니다: \(error.localizedDescription)" }
+        store = JSONStore(url: dir.appendingPathComponent(Self.isUITest ? "Moonlight-uitest/appdata.json" : "Moonlight/appdata.json"))
+        if Self.isUITest {
+            data = AppData()
+        } else {
+            do { data = try store.load() } catch { saveError = "기록을 불러오지 못했습니다: \(error.localizedDescription)" }
+        }
         connection.preferred = data.settings.preferredDevice
         for id in ["moonlight_1", "moonlight_2", "moonlight_3"] { scores[id] = try? ScoreLibrary.loadBundled(id) }
         protocols = (try? ProtocolCatalog.loadBundled()) ?? []
@@ -129,7 +139,9 @@ final class AppModel: ObservableObject {
         let r = c.evaluate(phraseState: &st, now: Date(), comfort: comfort, targetQPM: phrase(pid)?.targetTempo,
                            isConnectionPhrase: phrase(pid)?.kind == "connection")
         if comfort == .pain { data.painReportedAt = Date() }
-        if r.saved {
+        let hardware = c.events.contains { $0.origin == .hardware }
+        lastAttemptRecorded = r.saved && hardware
+        if r.saved && hardware {                                     // on-screen / virtual input never changes progress
             data.phraseStates[pid] = st
             let hw = c.events.filter { $0.origin == .hardware }
             if !hw.isEmpty { data.recordings.append(Recording(id: UUID().uuidString, date: Date(), phraseID: pid, title: pid, events: hw)) }

@@ -24,30 +24,41 @@ jobs:
       - uses: actions/checkout@v4
       - run: brew install xcodegen
       - run: cd App && xcodegen
-      - name: Build and test on first available iPad simulator
+      - name: Beginner walkthrough on a small and a large iPad
         run: |
           cd App
-          UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for k,v in d.items() if "iOS" in k for x in v if "iPad" in x["name"]))')
-          xcrun simctl boot "$UDID" || true
-          xcrun simctl status_bar "$UDID" override --time 9:41 || true
-          xcodebuild -project Moonlight.xcodeproj -scheme Moonlight \
-            -destination "id=$UDID" -resultBundlePath ui.xcresult CODE_SIGNING_ALLOWED=NO test
-      - name: Export screenshots
-        if: always()
-        run: |
-          cd App
+          xcodebuild -project Moonlight.xcodeproj -scheme Moonlight -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build-for-testing
+          pick() { xcrun simctl list devices available -j | python3 -c 'import json,sys
+          want=sys.argv[1]; d=json.load(sys.stdin)["devices"]
+          c=[x for k,v in d.items() if "iOS" in k for x in v if want in x["name"]] or [x for k,v in d.items() if "iOS" in k for x in v if "iPad" in x["name"]]
+          print(c[-1]["udid"], c[-1]["name"], sep="|")' "$1"; }
           mkdir -p screenshots
-          xcrun xcresulttool export attachments --path ui.xcresult --output-path screenshots || true
-          ls -la screenshots
+          for want in "iPad mini" "iPad Pro 13"; do
+            IFS='|' read UDID NAME <<< "$(pick "$want")"
+            echo "== $NAME ($UDID)"
+            xcrun simctl boot "$UDID" || true
+            xcrun simctl status_bar "$UDID" override --time 9:41 || true
+            tag=$(echo "$want" | tr ' ' '-' | tr 'A-Z' 'a-z')
+            xcodebuild -project Moonlight.xcodeproj -scheme Moonlight -destination "id=$UDID" -derivedDataPath dd \
+              -resultBundlePath "ui-$tag.xcresult" CODE_SIGNING_ALLOWED=NO test-without-building || echo "UI test failed on $NAME" >> ui-failures.txt
+            mkdir -p "screenshots/$tag"
+            xcrun xcresulttool export attachments --path "ui-$tag.xcresult" --output-path "screenshots/$tag" || true
+            echo "$NAME" > "screenshots/$tag/DEVICE.txt"
+          done
+          if [ -f ui-failures.txt ]; then cp ui-failures.txt screenshots/; fi
+          find "ui-ipad-mini.xcresult" -maxdepth 0 >/dev/null 2>&1 && xcrun xcresulttool get test-results tests --path ui-ipad-mini.xcresult > screenshots/ipad-mini/tests.json || true
+          xcrun xcresulttool get test-results tests --path ui-ipad-pro-13.xcresult > screenshots/ipad-pro-13/tests.json || true
       - name: Publish screenshots to ci-screenshots branch
         if: always() && github.ref == 'refs/heads/main'
         run: |
-          cd App/screenshots
-          ls *.png >/dev/null 2>&1 || exit 0
+          cd App/screenshots || exit 0
           git init -q -b ci-screenshots
           git config user.name "ci"; git config user.email "ci@users.noreply.github.com"
           git add . && git commit -qm "UI screenshots ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-screenshots
+      - name: Fail if the walkthrough failed
+        run: test ! -f App/ui-failures.txt
 
   ios-unsigned-ipa:
     runs-on: macos-15
