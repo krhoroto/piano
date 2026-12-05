@@ -203,8 +203,8 @@ final class LessonStepTests: XCTestCase {
         let s = LessonStepPlanner.steps(protocolID: "P14", mode: .assessment, hand: .both, isNew: false, learned: true)
         XCTAssertEqual(s.count, 1); XCTAssertEqual(s[0].mode, .assessment)
     }
-    func testFirstTimeCheckIsNotScored() {
+    func testFirstTimeCheckIsGuidedFollowAlong() {
         let s = LessonStepPlanner.steps(protocolID: "P21", mode: .free, hand: .both, isNew: false, learned: false)
-        XCTAssertEqual(s.last?.mode, .free)
+        XCTAssertEqual(s.map(\.kind), [.listen, .play]); XCTAssertEqual(s.last?.mode, .wait)
     }
 }

@@ -618,7 +618,7 @@ public enum LessonStepPlanner {
         case "P14":
             return learned ? [.both(.assessment)] : [.listen, .right(), .left(), .both()]
         case "P21":
-            return learned ? [.both(.assessment)] : [.listen, .both(.free)]
+            return learned ? [.both(.assessment)] : [.listen, .both(.wait)]   // first time: follow along to find the starting point
         case "P08": return [.listen, .right(), .left()]
         case "P09": return [.both()]
         case "P24": return [.listen, .right(), .left(), .both()]

@@ -302,7 +302,8 @@ struct PracticeView: View {
         .padding(.horizontal)
     }
 
-    private var keyboardHeight: CGFloat { 150 }
+    /// Scales with the screen: ~150pt on iPad mini, up to 230pt on a 13-inch iPad.
+    private var keyboardHeight: CGFloat { max(140, min(230, UIScreen.main.bounds.height * 0.17)) }
 
     /// Next keys: current group (or the first group before starting). In wait mode only the keys still missing.
     private var guideTargets: [Int: Hand?] {
@@ -376,6 +377,9 @@ struct PracticeView: View {
             case .disconnected, .interrupted:
                 Button { restart() } label: { primaryLabel("다시 시작", "arrow.counterclockwise") }
                     .buttonStyle(.borderedProminent).tint(Theme.forest)
+            case .ready:
+                Button { advance() } label: { primaryLabel(stepIndex + 1 < steps.count ? "이 단계 건너뛰기" : "다음으로", "forward.end") }
+                    .buttonStyle(.bordered)
             default:
                 Button { restart() } label: { primaryLabel("처음부터", "arrow.counterclockwise") }
                     .buttonStyle(.bordered)
@@ -747,34 +751,69 @@ struct SessionSummaryView: View {
     @State private var rating: Int? = nil
 
     var body: some View {
-        VStack(spacing: 18) {
-            Text("오늘 연습을 마쳤어요").font(Theme.title(30))
-            let mins = Int(Date().timeIntervalSince(started) / 60)
-            Text("\(mins)분 · 누적 연습일 \(model.data.streak.totalPracticeDays + 1)일").foregroundStyle(.secondary)
-            let newly = plan.tasks.compactMap(\.phraseID).filter { (model.data.phraseStates[$0]?.stage ?? .unlearned) >= .slowStable }
-            if !newly.isEmpty { Text("느린 안정 이상 악구: \(newly.count)개").font(.headline) }
-            Text("다음 목표: 내일 첫 과제는 오늘 익힌 악구를 힌트 없이 확인하는 것으로 시작해요.").multilineTextAlignment(.center)
-            HStack { ForEach(1...5, id: \.self) { i in Button { rating = i } label: { Image(systemName: (rating ?? 0) >= i ? "star.fill" : "star") }.frame(width: 44, height: 44).accessibilityLabel("즐거움 \(i)점") } }
-            Text("즐거움 평가 (선택)").font(.caption).foregroundStyle(.secondary)
-            Button("완료") { done(rating) }.buttonStyle(.borderedProminent).frame(minWidth: 160, minHeight: 56)
-        }
-        .padding(40)
-        .overlay(alignment: .bottom) {
-            // notification permission: asked only after a lesson, with context first (spec §3.2)
-            if !model.data.settings.reminder.enabled {
+        let mins = max(0, Int(Date().timeIntervalSince(started) / 60))
+        let doneCount = plan.tasks.filter { $0.state == "done" }.count
+        ScrollView {
+            VStack(spacing: 22) {
+                Image(systemName: "checkmark.seal.fill").font(.system(size: 64)).foregroundStyle(Theme.forest)
+                Text(doneCount > 0 ? "수고했어요!" : "다음에 이어서 해요").font(Theme.title(34))
+                HStack(spacing: 14) {
+                    stat("\(mins)분", "오늘 연습")
+                    stat("\(doneCount)/\(plan.tasks.count)", "끝낸 과제")
+                    stat("\(model.data.streak.totalPracticeDays)일", "누적 연습일")
+                }
+                if !model.pianoConnected {
+                    Label("피아노 없이 화면 건반으로 한 연습은 진도와 연속 기록에 들어가지 않아요.", systemImage: "info.circle")
+                        .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                }
+                Text("내일은 오늘 익힌 구간을 힌트 없이 떠올려 보는 것부터 시작해요.").font(.title3).multilineTextAlignment(.center)
+
                 VStack(spacing: 8) {
-                    Text("매일 정한 시간에 한 번만 알려 드릴까요? 이미 연습한 날은 알리지 않아요.").font(.callout)
-                    Button("알림 켜기") {
-                        Task {
-                            if await NotificationService.requestPermission() {
-                                model.data.settings.reminder.enabled = true; model.persist()
-                                await NotificationService.reschedule(settings: model.data.settings.reminder, todayMet: model.todayMetMinimum)
+                    Text("오늘 연습은 즐거웠나요? (선택)").font(.callout).foregroundStyle(.secondary)
+                    HStack(spacing: 6) {
+                        ForEach(1...5, id: \.self) { i in
+                            Button { rating = i } label: { Image(systemName: (rating ?? 0) >= i ? "star.fill" : "star").font(.title2) }
+                                .frame(width: 48, height: 48).accessibilityLabel("즐거움 \(i)점")
+                        }
+                    }
+                    .foregroundStyle(Theme.gold)
+                }
+
+                if !model.data.settings.reminder.enabled {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Label("하루 한 번 알림 받기", systemImage: "bell").font(.headline)
+                        Text("정한 시간에 한 번만 알려 드려요. 이미 연습한 날은 알리지 않아요.").font(.callout).foregroundStyle(.secondary)
+                        Button("알림 켜기") {
+                            Task {
+                                if await NotificationService.requestPermission() {
+                                    model.data.settings.reminder.enabled = true; model.persist()
+                                    await NotificationService.reschedule(settings: model.data.settings.reminder, todayMet: model.todayMetMinimum)
+                                }
                             }
                         }
-                    }.buttonStyle(.bordered).frame(minHeight: 44)
-                }.padding()
+                        .buttonStyle(.bordered).frame(minHeight: 44)
+                    }
+                    .padding(18).frame(maxWidth: 520, alignment: .leading)
+                    .background(.background, in: RoundedRectangle(cornerRadius: 16))
+                }
+
+                Button { done(rating) } label: { Text("완료").font(.title3.weight(.semibold)).frame(minWidth: 240, minHeight: 60) }
+                    .buttonStyle(.borderedProminent).tint(Theme.forest)
             }
+            .padding(40)
+            .frame(maxWidth: 680)
+            .frame(maxWidth: .infinity)
         }
+        .background(Theme.ivory.opacity(0.35).ignoresSafeArea())
+    }
+
+    private func stat(_ value: String, _ label: String) -> some View {
+        VStack(spacing: 4) {
+            Text(value).font(.title2.weight(.semibold).monospacedDigit())
+            Text(label).font(.caption).foregroundStyle(.secondary)
+        }
+        .frame(minWidth: 110).padding(.vertical, 14)
+        .background(.background, in: RoundedRectangle(cornerRadius: 14))
+        .accessibilityElement(children: .combine)
     }
 }
-
