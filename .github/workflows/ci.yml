@@ -44,6 +44,8 @@ jobs:
             echo "== $NAME ($UDID)"
             xcrun simctl boot "$UDID" || true
             xcrun simctl status_bar "$UDID" override --time 9:41 || true
+            # The user's own iPad runs in dark mode-capable iPadOS; prove the app stays readable there.
+            case "$want" in *9th*) xcrun simctl ui "$UDID" appearance dark || true ;; esac
             tag=$(echo "$want" | tr -d '()' | tr ' ' '-' | tr 'A-Z' 'a-z')
             xcodebuild -project Moonlight.xcodeproj -scheme Moonlight -destination "id=$UDID" -derivedDataPath dd \
               -resultBundlePath "ui-$tag.xcresult" CODE_SIGNING_ALLOWED=NO test-without-building || echo "UI test failed on $NAME" >> ui-failures.txt

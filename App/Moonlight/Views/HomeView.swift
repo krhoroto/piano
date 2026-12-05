@@ -24,7 +24,7 @@ struct HomeView: View {
                 .frame(maxWidth: 1000)
                 .frame(maxWidth: .infinity)
             }
-            .background(Theme.ivory.opacity(0.35))
+            .background(Theme.canvas)
             .fullScreenCover(item: $runningPlan) { plan in LessonRunnerView(plan: plan) }
             .fullScreenCover(isPresented: $freePlay) { FreePlayView() }
             .onAppear { minutes = model.data.settings.dailyMinutes }
@@ -35,7 +35,7 @@ struct HomeView: View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(Date.now.formatted(.dateTime.month().day().weekday(.wide).locale(Locale(identifier: "ko_KR"))))
-                    .font(.subheadline).foregroundStyle(.secondary)
+                    .font(.subheadline).foregroundStyle(Theme.muted)
                 Text("오늘도 한 걸음").font(Theme.title(34))
             }
             Spacer()
@@ -85,14 +85,13 @@ struct HomeView: View {
                 Label(resumable ? "이어서 하기" : "레슨 시작", systemImage: "play.fill")
                     .font(.title3.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 60)
             }
-            .buttonStyle(.borderedProminent).tint(Theme.forest)
+            .buttonStyle(PrimaryButtonStyle())
             .accessibilityHint("오늘 계획의 첫 과제를 엽니다. 피아노가 없어도 화면 건반으로 해 볼 수 있어요.")
             Text("복습은 간격을 두고, 다른 악장과 섞어서 배치했어요. 과제마다 왜 하는지 먼저 알려 드려요.")
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(Theme.muted)
         }
         .padding(24)
-        .background(.background, in: RoundedRectangle(cornerRadius: 20))
-        .shadow(color: .black.opacity(0.05), radius: 10, y: 4)
+        .cardSurface(20)
     }
 
     private var freePlayCard: some View {
@@ -102,13 +101,13 @@ struct HomeView: View {
                     .frame(width: 48, height: 48).background(Theme.forest.opacity(0.1), in: Circle())
                 VStack(alignment: .leading, spacing: 2) {
                     Text("자유 연주").font(.headline)
-                    Text("채점 없이 마음대로").font(.subheadline).foregroundStyle(.secondary)
+                    Text("채점 없이 마음대로").font(.subheadline).foregroundStyle(Theme.muted)
                 }
                 Spacer()
-                Image(systemName: "chevron.right").foregroundStyle(.secondary)
+                Image(systemName: "chevron.right").foregroundStyle(Theme.muted)
             }
             .padding(16).frame(maxWidth: .infinity, minHeight: 84)
-            .background(.background, in: RoundedRectangle(cornerRadius: 16))
+            .cardSurface(16)
         }
         .buttonStyle(.plain)
     }
@@ -127,7 +126,7 @@ struct StreakWeekView: View {
         HStack(spacing: 10) {
             VStack(alignment: .leading) {
                 Text("\(cur.days)일 연속").font(.headline)
-                Text("연습 \(cur.practiceDays)일 · 보호 \(cur.frozenDays)일").font(.caption).foregroundStyle(.secondary)
+                Text("연습 \(cur.practiceDays)일 · 보호 \(cur.frozenDays)일").font(.caption).foregroundStyle(Theme.muted)
             }
             Spacer()
             ForEach((0..<7).reversed(), id: \.self) { k in
@@ -142,7 +141,7 @@ struct StreakWeekView: View {
                 .accessibilityLabel("\(d): " + (log?.metGoal == true ? "15분 목표 달성" : log?.countsAsPractice == true ? "연습함" : log?.frozen == true ? "보호일" : "기록 없음"))
             }
         }
-        .padding(16).background(.background, in: RoundedRectangle(cornerRadius: 16))
+        .padding(16).cardSurface(16)
     }
 }
 
@@ -156,10 +155,10 @@ struct MovementProgressRow: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(label).font(.subheadline.weight(.semibold))
                     ProgressView(value: Double(stable), total: Double(max(ps.count, 1)))
-                    Text("익힌 구간 \(stable) / \(ps.count)").font(.caption).foregroundStyle(.secondary)
+                    Text("익힌 구간 \(stable) / \(ps.count)").font(.caption).foregroundStyle(Theme.muted)
                 }
                 .padding(14).frame(maxWidth: .infinity, alignment: .leading)
-                .background(.background, in: RoundedRectangle(cornerRadius: 14))
+                .cardSurface(14)
             }
         }
     }
@@ -196,9 +195,9 @@ struct TaskPlanRow: View {
                         .background(badgeColor.opacity(0.18), in: Capsule())
                     Text(place).font(.body.weight(.semibold))
                     Spacer()
-                    Text("\(max(1, task.seconds / 60))분").font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                    Text("\(max(1, task.seconds / 60))분").font(.caption.monospacedDigit()).foregroundStyle(Theme.muted)
                 }
-                if let info { Text("\(info.name) — \(info.why)").font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
+                if let info { Text("\(info.name) — \(info.why)").font(.callout).foregroundStyle(Theme.muted).fixedSize(horizontal: false, vertical: true) }
             }
             .padding(.bottom, isLast ? 0 : 14)
         }
@@ -206,6 +205,6 @@ struct TaskPlanRow: View {
         .accessibilityValue(state == .done ? "완료" : state == .current ? "다음 과제" : "")
     }
     private var badgeColor: Color {
-        switch task.slot { case .review: return Theme.gold; case .technique: return Theme.leftHand; case .music: return Theme.forest; case .free: return Theme.muted }
+        switch task.slot { case .review: return Theme.goldInk; case .technique: return Theme.leftHand; case .music: return Theme.forest; case .free: return Theme.muted }
     }
 }

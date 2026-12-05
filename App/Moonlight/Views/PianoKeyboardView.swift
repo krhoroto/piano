@@ -63,7 +63,7 @@ struct PianoKeyboardView: View {
                     Circle().fill(black ? Color.white : Theme.midnight).frame(width: 8, height: 8)
                 }
                 if !black && p % 12 == 0 {
-                    Text("C\(p / 12 - 1)").font(.system(size: 10)).foregroundStyle(st == .none ? Color.secondary : Color.white)
+                    Text("C\(p / 12 - 1)").font(.system(size: 10)).foregroundStyle(st == .none ? Theme.muted : Color.white)
                 }
             }
             .padding(.bottom, black ? 6 : 8)
@@ -98,7 +98,7 @@ struct PianoKeyboardView: View {
         switch s {
         case .targetR: return Theme.rightHand
         case .targetL: return Theme.leftHand
-        case .targetAny: return Theme.gold
+        case .targetAny: return Theme.forest
         case .correct: return Theme.correct
         case .wrong: return Theme.wrong
         case .held: return black ? Theme.muted : Theme.muted.opacity(0.45)

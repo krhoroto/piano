@@ -22,7 +22,7 @@ struct PlayView: View {
                         }
                         let hidden = s.phrases.filter { $0.kind == "music" && !$0.isLessonEligible }.count
                         if hidden > 0 && !model.data.settings.developerMode {
-                            Text("판본 대조에서 차이가 나서 검토 대기 중인 구간 \(hidden)개는 숨겼어요.").font(.footnote).foregroundStyle(.secondary)
+                            Text("판본 대조에서 차이가 나서 검토 대기 중인 구간 \(hidden)개는 숨겼어요.").font(.footnote).foregroundStyle(Theme.muted)
                         }
                     } header: {
                         Text("연습할 구간을 고르세요").font(.headline).textCase(nil)
@@ -51,13 +51,13 @@ struct PhraseRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(phrase.barsKo).font(.headline).foregroundStyle(.primary)
                 Text(phrase.skillIDs.prefix(3).map { model.skillNames[$0] ?? $0 }.joined(separator: " · "))
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundStyle(Theme.muted)
             }
             Spacer()
             if phrase.verificationStatus == .pending { Label("검토 대기", systemImage: "exclamationmark.circle").font(.caption) }
-            if st?.retention == "stale" { Text("오랜만").font(.caption).foregroundStyle(.secondary) }
-            Text(st?.stage.labelKo ?? "처음").font(.subheadline).foregroundStyle(.secondary)
-            Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+            if st?.retention == "stale" { Text("오랜만").font(.caption).foregroundStyle(Theme.muted) }
+            Text(st?.stage.labelKo ?? "처음").font(.subheadline).foregroundStyle(Theme.muted)
+            Image(systemName: "chevron.right").font(.caption).foregroundStyle(Theme.muted)
         }
         .padding(.vertical, 4)
     }
@@ -84,7 +84,7 @@ struct GrowthView: View {
                                 }
                                 let measured = ps.filter { model.data.phraseStates[$0.id] != nil }.count
                                 Text(measured == 0 ? "아직 측정 데이터가 없습니다" : "측정된 악구 \(measured)개 · 신뢰도는 시도 횟수와 다음날 재현 여부에 따라 달라집니다")
-                                    .font(.caption).foregroundStyle(.secondary)
+                                    .font(.caption).foregroundStyle(Theme.muted)
                             }
                         }
                     }
@@ -93,15 +93,15 @@ struct GrowthView: View {
                     let upcoming = Array(model.data.phraseStates.values.filter { $0.reviewDue != nil }
                         .sorted { $0.reviewDue! < $1.reviewDue! }.prefix(12))
                     if upcoming.isEmpty {
-                        Text("아직 복습 예정인 악구가 없습니다. 악구를 처음 안정적으로 치면 다음 날 복습이 잡힙니다.").foregroundStyle(.secondary)
+                        Text("아직 복습 예정인 악구가 없습니다. 악구를 처음 안정적으로 치면 다음 날 복습이 잡힙니다.").foregroundStyle(Theme.muted)
                     }
                     ForEach(upcoming, id: \.phraseID) { st in
                         let due = st.reviewDue ?? Date()
                         HStack {
                             Text(phraseLabel(st.phraseID))
-                            Text(st.stage.labelKo).font(.caption).foregroundStyle(.secondary)
+                            Text(st.stage.labelKo).font(.caption).foregroundStyle(Theme.muted)
                             Spacer()
-                            Text(dueLabel(due)).font(.callout.monospacedDigit()).foregroundStyle(due <= Date() ? Theme.leftHand : .secondary)
+                            Text(dueLabel(due)).font(.callout.monospacedDigit()).foregroundStyle(due <= Date() ? Theme.leftHand : Theme.muted)
                         }
                     }
                 }
@@ -111,7 +111,7 @@ struct GrowthView: View {
                     Text("실제 연주 시간 \(Int(mins))분 (MIDI 입력 기준)")
                 }
                 Section("MIDI 재생 — 첫날과 지금 비교 (녹음이 아니라 MIDI 재생입니다)") {
-                    if model.data.recordings.isEmpty { Text("아직 기록이 없습니다.").foregroundStyle(.secondary) }
+                    if model.data.recordings.isEmpty { Text("아직 기록이 없습니다.").foregroundStyle(Theme.muted) }
                     ForEach(model.data.recordings.suffix(30).reversed()) { r in
                         HStack {
                             VStack(alignment: .leading) { Text(r.title); Text(r.date.formatted(date: .abbreviated, time: .shortened)).font(.caption) }
@@ -163,14 +163,14 @@ struct LibraryView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("Beethoven · Sonata Op.27 No.2 · \(s.movement). \(s.tempoText)").font(.headline)
                                 Text("\(s.edition) · \(s.license) · 검증 마디 \(s.verification.verifiedMeasures)/\(s.verification.totalMeasures)").font(.caption)
-                                Text(s.attribution).font(.caption2).foregroundStyle(.secondary)
+                                Text(s.attribution).font(.caption2).foregroundStyle(Theme.muted)
                             }
                         }
                     }
                 }
                 Section("보조곡·다음 목표 후보 (악보 검증 전 — 레슨에 노출하지 않음)") {
                     ForEach(repertoire.filter { $0.scope != "core" && (query.isEmpty || "\($0.composer) \($0.title) \($0.provisional_skill_ids.joined(separator: " "))".localizedCaseInsensitiveContains(query)) }, id: \.id) { r in
-                        HStack { Text("\(r.composer) · \(r.title)"); Spacer(); Text(r.scope == "future" ? "후속 목표" : "보조곡").font(.caption).foregroundStyle(.secondary) }
+                        HStack { Text("\(r.composer) · \(r.title)"); Spacer(); Text(r.scope == "future" ? "후속 목표" : "보조곡").font(.caption).foregroundStyle(Theme.muted) }
                             .accessibilityHint("검증 전 후보입니다")
                     }
                 }
@@ -280,13 +280,13 @@ struct OnboardingView: View {
             Spacer(minLength: 16)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Theme.ivory.opacity(0.5).ignoresSafeArea())
+        .background(Theme.canvas.ignoresSafeArea())
         .animation(.easeInOut(duration: 0.2), value: step)
     }
 
     private var welcome: some View {
         VStack(spacing: 20) {
-            Image(systemName: "moon.stars.fill").font(.system(size: 64)).foregroundStyle(Theme.gold)
+            Image(systemName: "moon.stars.fill").font(.system(size: 64)).foregroundStyle(Theme.gold).accessibilityHidden(true)
             Text("Moonlight").font(Theme.title(44))
             Text("월광 소나타를 하루 15분씩, 끝까지 칠 수 있게 도와 드려요.").font(.title3).multilineTextAlignment(.center)
             VStack(alignment: .leading, spacing: 12) {
@@ -295,14 +295,14 @@ struct OnboardingView: View {
                 Label("잊을 때쯤 다시 꺼내 보는 복습 일정을 앱이 짜 드려요", systemImage: "calendar")
             }
             .font(.body)
-            .padding(20).background(.background, in: RoundedRectangle(cornerRadius: 16))
+            .padding(20).cardSurface(16)
             primary("시작하기") { step = 1 }
         }
     }
 
     private var soundCheck: some View {
         VStack(spacing: 20) {
-            Image(systemName: "speaker.wave.2.fill").font(.system(size: 56)).foregroundStyle(Theme.gold)
+            Image(systemName: "speaker.wave.2.fill").font(.system(size: 56)).foregroundStyle(Theme.forest).accessibilityHidden(true)
             Text("소리 확인").font(Theme.title(32))
             Text("‘듣기’를 누르면 앱이 연주를 들려 드려요. 소리가 들리는지 확인해 주세요.").font(.title3).multilineTextAlignment(.center)
             Button {
@@ -313,8 +313,8 @@ struct OnboardingView: View {
             } label: {
                 Label(soundPlaying ? "재생 중…" : "듣기", systemImage: "speaker.wave.2.fill").font(.title2.weight(.semibold)).frame(minWidth: 220, minHeight: 64)
             }
-            .buttonStyle(.borderedProminent).tint(Theme.gold)
-            Text("안 들리면 iPad 볼륨을 올려 보세요. 무음 스위치와 상관없이 재생돼요.").font(.callout).foregroundStyle(.secondary)
+            .buttonStyle(SecondaryButtonStyle())
+            Text("안 들리면 iPad 볼륨을 올려 보세요. 무음 스위치와 상관없이 재생돼요.").font(.callout).foregroundStyle(Theme.muted)
             primary("잘 들려요") { step = 2 }
         }
     }
@@ -329,7 +329,7 @@ struct OnboardingView: View {
             } else {
                 ConnectionGuide()
                 Text("연결한 뒤 피아노 건반 하나를 눌러 보세요. 자동으로 확인돼요.").font(.callout.weight(.semibold))
-                Text("상태: \(model.connection.userLabelKo)").font(.callout).foregroundStyle(.secondary)
+                Text("상태: \(model.connection.userLabelKo)").font(.callout).foregroundStyle(Theme.muted)
             }
             PianoKeyboardView(range: 48...72, held: Set(model.heldKeys.held.keys)).frame(height: 90)
             if model.pianoConnected {
@@ -337,7 +337,7 @@ struct OnboardingView: View {
             } else {
                 primary("피아노 없이 먼저 둘러보기") { step = 3 }
                 Text("케이블이 없어도 화면 건반으로 연습 흐름을 해 볼 수 있어요. 이때는 기록에 남지 않아요.")
-                    .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                    .font(.footnote).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
             }
         }
     }
@@ -356,7 +356,7 @@ struct OnboardingView: View {
 
     private func primary(_ title: String, action: @escaping () -> Void) -> some View {
         Button(action: action) { Text(title).font(.title3.weight(.semibold)).frame(minWidth: 280, minHeight: 60) }
-            .buttonStyle(.borderedProminent).tint(Theme.forest)
+            .buttonStyle(PrimaryButtonStyle())
             .padding(.top, 8)
     }
 }
@@ -368,7 +368,7 @@ struct ConnectionGuide: View {
             Label("USB-C iPad: A-B 케이블 + 호환 USB-C 어댑터/허브 (USB-C↔B 단일 케이블은 실물 확인 후 권장)", systemImage: "ipad.landscape")
             Label("Lightning iPad: Lightning-USB 3 카메라 어댑터(충전 단자 있는 것)", systemImage: "bolt")
             Label("헤드폰은 피아노에 직접 연결하세요. 앱은 내 연주를 다시 소리 내지 않습니다.", systemImage: "headphones")
-            Text("Smart Pianist 앱은 필요 없습니다. 연결 문제의 원인이 앱으로 모두 해결된다고 보장할 수는 없어요.").font(.footnote).foregroundStyle(.secondary)
+            Text("Smart Pianist 앱은 필요 없습니다. 연결 문제의 원인이 앱으로 모두 해결된다고 보장할 수는 없어요.").font(.footnote).foregroundStyle(Theme.muted)
         }
         .frame(maxWidth: 640, alignment: .leading)
     }
@@ -391,7 +391,7 @@ struct DiagnosticsView: View {
                 ForEach(model.connection.sources, id: \.uniqueID) { s in
                     HStack { Text(s.name); Spacer(); Text(model.connection.connected.contains(s.uniqueID) ? "연결됨" : "대기").font(.caption) }
                 }
-                if model.connection.sources.isEmpty { Text("감지된 소스 없음").foregroundStyle(.secondary) }
+                if model.connection.sources.isEmpty { Text("감지된 소스 없음").foregroundStyle(Theme.muted) }
             }
             Section("페달 (CC 값, 실물 지원 여부 미확인)") {
                 Text("CC64 서스테인 \(model.heldKeys.pedal[64] ?? 0) · CC66 소스테누토 \(model.heldKeys.pedal[66] ?? 0) · CC67 소프트 \(model.heldKeys.pedal[67] ?? 0)").monospacedDigit()
@@ -408,7 +408,7 @@ struct DiagnosticsView: View {
                 Text(model.audio.route().isBuiltInSpeaker ? "iPad 스피커: 시범음은 기본적으로 꺼져 있습니다 (갑작스러운 소리 방지)." : "외부 출력 감지됨").font(.footnote)
             }
             Section("가상 MIDI (실물 없이 테스트 — 진도/Streak에 반영 안 됨)") {
-                HStack { ForEach([60, 62, 64, 65, 67], id: \.self) { p in Button("\(p)") { model.simulate(pitch: p, on: true); DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { model.simulate(pitch: p, on: false) } }.buttonStyle(.bordered) } }
+                HStack { ForEach([60, 62, 64, 65, 67], id: \.self) { p in Button("\(p)") { model.simulate(pitch: p, on: true); DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { model.simulate(pitch: p, on: false) } }.buttonStyle(SecondaryButtonStyle()) } }
             }
             Section("연결 안내") { ConnectionGuide() }
         }
