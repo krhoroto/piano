@@ -81,6 +81,22 @@ struct GrowthView: View {
                         }
                     }
                 }
+                Section("복습 일정 — 잊을 때쯤 힌트 없이 다시 꺼내 봅니다 (1·3·7·14일 간격)") {
+                    let upcoming = Array(model.data.phraseStates.values.filter { $0.reviewDue != nil }
+                        .sorted { $0.reviewDue! < $1.reviewDue! }.prefix(12))
+                    if upcoming.isEmpty {
+                        Text("아직 복습 예정인 악구가 없습니다. 악구를 처음 안정적으로 치면 다음 날 복습이 잡힙니다.").foregroundStyle(.secondary)
+                    }
+                    ForEach(upcoming, id: \.phraseID) { st in
+                        let due = st.reviewDue ?? Date()
+                        HStack {
+                            Text(phraseLabel(st.phraseID))
+                            Text(st.stage.labelKo).font(.caption).foregroundStyle(.secondary)
+                            Spacer()
+                            Text(dueLabel(due)).font(.callout.monospacedDigit()).foregroundStyle(due <= Date() ? Theme.leftHand : .secondary)
+                        }
+                    }
+                }
                 Section("이번 주") {
                     let today = LocalDay.string(Date(), timeZone: .current)
                     let mins = (0..<7).map { model.data.streak.logs[LocalDay.add(today, days: -$0)]?.activeSeconds ?? 0 }.reduce(0, +) / 60
@@ -111,6 +127,19 @@ struct GrowthView: View {
 }
 
 // MARK: 라이브러리 탭
+
+extension GrowthView {
+    func phraseLabel(_ id: String) -> String {
+        guard let ph = model.phrase(id) else { return id }
+        let mv = ph.scoreID.hasSuffix("1") ? "1악장" : ph.scoreID.hasSuffix("2") ? "2악장" : "3악장"
+        return "\(mv) \(ph.measureRangeLabel)"
+    }
+    func dueLabel(_ d: Date) -> String {
+        let cal = Calendar.current
+        let n = cal.dateComponents([.day], from: cal.startOfDay(for: Date()), to: cal.startOfDay(for: d)).day ?? 0
+        return n <= 0 ? "오늘" : n == 1 ? "내일" : "\(n)일 후"
+    }
+}
 
 struct LibraryView: View {
     @EnvironmentObject var model: AppModel

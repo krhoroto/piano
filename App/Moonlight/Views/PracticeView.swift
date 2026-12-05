@@ -57,6 +57,8 @@ struct PracticeView: View {
     @State private var hand: HandSelection = .right
     @State private var qpm: Double = 72
     @State private var resultBox: ResultBox?
+    @State private var showIntro = false
+    @State private var peekHint = false
     @State private var showDetails = false
     @State private var askComfort = false
     @State private var demoPlaying = false
@@ -75,8 +77,9 @@ struct PracticeView: View {
                 .frame(maxHeight: .infinity)
                 .layoutPriority(1)
                 .accessibilityLabel("악보 \(phrase.measureRangeLabel)")
-            if model.data.settings.showKeyboardGuide {
-                HandLegend().padding(.horizontal).padding(.top, 6)
+            hintBar
+            if guideVisible {
+                HandLegend().padding(.horizontal).padding(.top, 4)
                 KeyboardGuideView(targets: guideTargets, held: Set(model.heldKeys.held.keys))
                     .frame(height: 120).padding(.horizontal)
             }
@@ -84,6 +87,7 @@ struct PracticeView: View {
             controls
         }
         .background(Theme.ivory.opacity(0.3))
+        .overlay { if showIntro, let t = task { TaskIntroCard(task: t, protocolInfo: protocolInfo, hintLevel: hintLevel, phraseLabel: "월광 \(score.movement) · \(phrase.measureRangeLabel)") { showIntro = false } } }
         .onAppear(perform: setup)
         .onReceive(timer) { _ in tick() }
         .sheet(item: $resultBox) { box in
@@ -148,9 +152,10 @@ struct PracticeView: View {
                 }
             }
             Spacer()
-            if let p = protocolInfo {
-                Text("\(p.id) \(p.name_ko) · 근거 \(p.evidence.grade)").font(.caption).foregroundStyle(.secondary)
-                    .accessibilityLabel("연습법 \(p.name_ko), 근거 등급 \(p.evidence.grade)")
+            if task != nil, let info = LearningPrinciple.info(task?.protocolID) {
+                Button { showIntro = true } label: { Label(info.name, systemImage: "lightbulb") }
+                    .buttonStyle(.bordered).font(.callout)
+                    .accessibilityHint("이 과제를 하는 이유와 방법을 다시 봅니다")
             }
         }
         .padding(.horizontal).frame(minHeight: 44)
@@ -226,17 +231,45 @@ struct PracticeView: View {
         return m
     }
 
+    private var stage: MasteryStage { model.data.phraseStates[phrase.id]?.stage ?? .unlearned }
+    /// P20 fading: 2 = guide on, 1 = hidden but can be peeked, 0 = none. The settings switch can turn the guide off entirely.
+    private var hintLevel: Int {
+        guard model.data.settings.showKeyboardGuide else { return 0 }
+        return HintPolicy.level(stage: stage, mode: mode, protocolID: task?.protocolID)
+    }
+    private var guideVisible: Bool { hintLevel == 2 || (hintLevel == 1 && peekHint) }
+    /// Any visible guide makes the attempt "assisted", so it can't count as unaided recall or target-tempo mastery.
+    private func syncAssistance() { model.session?.assistance = guideVisible ? 1 : 0 }
+
+    private var hintBar: some View {
+        HStack(spacing: 10) {
+            Image(systemName: ["brain.head.profile", "eye.slash", "eye"][hintLevel]).foregroundStyle(Theme.forest)
+            Text(HintPolicy.labelKo(hintLevel)).font(.callout)
+            if hintLevel == 1 {
+                Button(peekHint ? "힌트 숨기기" : "힌트 보기") { peekHint.toggle(); if peekHint { syncAssistance() } }
+                    .buttonStyle(.bordered)
+                    .accessibilityHint("건반 안내를 봅니다. 이번 시도는 힌트 사용으로 기록됩니다")
+                if peekHint { Text("이번 시도는 힌트 사용으로 기록").font(.caption).foregroundStyle(.secondary) }
+            }
+            Spacer()
+        }
+        .padding(.horizontal).padding(.top, 6)
+    }
+
     private func setup() {
         mode = task?.mode ?? .wait
         hand = task?.hand ?? .right
         qpm = task?.qpm ?? model.defaultQPM(for: phrase, score: score)
         restart()
+        if task != nil { showIntro = true }
     }
 
     private func restart() {
         model.audio.stop(); demoPlaying = false
         _ = model.begin(phrase: phrase, score: score, hand: hand, mode: mode, protocolID: task?.protocolID, qpm: qpm)
         cursorNoteIDs = []
+        peekHint = false
+        syncAssistance()
     }
 
     private func tick() {
@@ -498,5 +531,57 @@ struct SessionSummaryView: View {
                 }.padding()
             }
         }
+    }
+}
+
+/// Shown before each planned task: what, why (the learning principle), how, and what counts as success.
+struct TaskIntroCard: View {
+    let task: LessonTask
+    let protocolInfo: PracticeProtocol?
+    let hintLevel: Int
+    let phraseLabel: String
+    var onStart: () -> Void
+
+    var body: some View {
+        let info = LearningPrinciple.info(task.protocolID)
+        ZStack {
+            Color.black.opacity(0.35).ignoresSafeArea()
+            VStack(alignment: .leading, spacing: 16) {
+                HStack {
+                    Text(LearningPrinciple.slotKo(task)).font(.callout.weight(.semibold)).padding(.horizontal, 10).padding(.vertical, 4)
+                        .background(Theme.forest.opacity(0.15), in: Capsule())
+                    Text(phraseLabel).font(.callout).foregroundStyle(.secondary)
+                }
+                if let info {
+                    Text(info.name).font(Theme.title(28))
+                    Label(info.why, systemImage: "lightbulb").font(.body)
+                }
+                if !task.reason.isEmpty { Text(task.reason).font(.callout).foregroundStyle(.secondary) }
+                if let p = protocolInfo, !p.steps.isEmpty {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("방법").font(.headline)
+                        ForEach(Array(p.steps.enumerated()), id: \.offset) { i, st in
+                            Text("\(i + 1). \(st.action)").font(.body)
+                        }
+                    }
+                }
+                VStack(alignment: .leading, spacing: 6) {
+                    Label("성공 기준: \(LearningPrinciple.successKo(mode: task.mode))", systemImage: "target")
+                    Label(HintPolicy.labelKo(hintLevel), systemImage: "eye")
+                    if let p = protocolInfo {
+                        Label("근거: \(LearningPrinciple.gradeKo(p.evidence.grade)) (\(p.evidence.grade))", systemImage: "books.vertical")
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .font(.callout)
+                Button(action: onStart) { Text("시작").font(.title3.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 56) }
+                    .buttonStyle(.borderedProminent).tint(Theme.forest)
+            }
+            .padding(28)
+            .frame(maxWidth: 560)
+            .background(.background, in: RoundedRectangle(cornerRadius: 20))
+            .padding()
+        }
+        .accessibilityAddTraits(.isModal)
     }
 }

@@ -42,6 +42,10 @@ final class MoonlightUITests: XCTestCase {
         XCTAssertTrue(app.buttons["오늘의 연습 시작"].waitForExistence(timeout: 5))
         app.buttons["오늘의 연습 시작"].tap()                   // 1 tap from home to the first task
         XCTAssertTrue(app.buttons["듣기"].waitForExistence(timeout: 5))
+        sleep(1)
+        shot(app, "08a-task-intro")                             // why / how / success criterion card
+        let startIntro = app.buttons["시작"].firstMatch
+        if startIntro.exists { startIntro.tap() }
         sleep(2)                                                // let the score web view render
         shot(app, "08-practice")
         XCTAssertTrue(app.buttons["양손"].isHittable, "hand picker must be on screen")

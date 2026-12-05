@@ -481,3 +481,85 @@ public enum LessonPlanner {
                           message: inp.minutes >= 60 ? "60분 연습: 중간에 쉬는 시간을 넣어요." : "오늘도 음악과 함께")
     }
 }
+
+// MARK: - Learning-science presentation (shown to the learner)
+
+/// Fading of guidance (P20, "scaffolding fade"): how much on-screen help a task gets.
+/// 2 = keyboard guide always on, 1 = guide hidden but can be peeked (peeking counts as assisted),
+/// 0 = no guide (retrieval / assessment). Retention and target-tempo credit need an unassisted attempt.
+public enum HintPolicy {
+    public static func level(stage: MasteryStage, mode: PracticeMode, protocolID: String?) -> Int {
+        if mode == .assessment || protocolID == "P14" || protocolID == "P21" || protocolID == "P20" && stage >= .slowStable { return 0 }
+        if mode == .free { return stage >= .slowStable ? 0 : 1 }
+        switch stage {
+        case .unlearned, .patternAcquired: return 2
+        case .slowStable, .speedBuilding: return 1
+        default: return 0
+        }
+    }
+    public static func labelKo(_ level: Int) -> String {
+        ["힌트 없음 · 스스로 떠올리기", "힌트 줄임 · 필요할 때만 보기", "힌트 전체 · 건반 안내"][max(0, min(2, level))]
+    }
+}
+
+/// Plain-language learning principle behind each protocol. Wording is deliberately modest:
+/// evidence grades come from practice_protocols.json and are not upgraded here.
+public enum LearningPrinciple {
+    public struct Info: Hashable { public let name: String; public let why: String }
+    public static let table: [String: Info] = [
+        "P01": .init(name: "정확성 먼저", why: "느린 속도에서 정확한 동작을 먼저 몸에 익힙니다."),
+        "P02": .init(name: "덩어리로 나누기", why: "짧은 음형으로 나누면 한 번에 기억할 양이 줄어듭니다."),
+        "P03": .init(name: "앞에서부터 잇기", why: "익힌 조각을 순서대로 이어 붙입니다."),
+        "P04": .init(name: "뒤에서부터 잇기", why: "끝부분을 가장 많이 반복하게 되어 뒤가 약해지지 않습니다."),
+        "P05": .init(name: "리듬 바꿔 치기", why: "리듬을 바꾸면 고르지 않은 손가락이 드러나고 고르게 다듬어집니다."),
+        "P06": .init(name: "짧게 빠르게", why: "짧은 구간만 목표 속도로 쳐 봅니다. 몸이 편할 때만 합니다."),
+        "P07": .init(name: "속도 오가기", why: "느린·빠른 속도를 오가며 안정적인 범위를 넓힙니다."),
+        "P08": .init(name: "한 손씩", why: "한 손씩 익히면 신경 쓸 것이 줄어듭니다."),
+        "P09": .init(name: "양손 맞추기", why: "동시에 누르는 지점부터 양손을 맞춥니다."),
+        "P10": .init(name: "화음으로 보기", why: "펼친 음을 화음으로 묶어 손 모양을 기억합니다."),
+        "P11": .init(name: "강세 옮기기", why: "강세 위치를 바꿔 치면 모든 음을 고르게 다루게 됩니다."),
+        "P12": .init(name: "비슷한 음형", why: "비슷한 음형을 함께 연습해 다른 곳에도 쓸 수 있게 합니다."),
+        "P13": .init(name: "섞어서 연습", why: "다른 과제를 섞으면 당장은 어렵지만 더 오래 남습니다."),
+        "P14": .init(name: "간격 두고 떠올리기", why: "잊을 때쯤 힌트 없이 꺼내 보면 기억이 단단해집니다."),
+        "P15": .init(name: "틀리는 곳 집중", why: "자주 틀리는 2~4음만 떼어 집중적으로 고칩니다."),
+        "P16": .init(name: "전체-부분-전체", why: "고친 부분을 다시 전체 흐름 안에 넣어 봅니다."),
+        "P17": .init(name: "선율 살리기", why: "선율이 반주보다 잘 들리게 손별 세기를 나눕니다."),
+        "P18": .init(name: "음 끊기와 잇기", why: "레가토와 스타카토를 구분해 칩니다."),
+        "P19": .init(name: "페달", why: "페달 밟는 때를 화음 바뀌는 곳에 맞춥니다."),
+        "P20": .init(name: "도움 줄여 가기", why: "건반 안내를 조금씩 줄여 스스로 할 수 있게 합니다."),
+        "P21": .init(name: "기억 점검", why: "며칠 뒤에도 되는지 확인해야 진짜 익힌 것입니다."),
+        "P22": .init(name: "다른 곳에 써 보기", why: "익힌 기술이 다른 악구에서도 되는지 확인합니다."),
+        "P23": .init(name: "머릿속 연습", why: "건반 없이 소리와 손 움직임을 떠올려 봅니다."),
+        "P24": .init(name: "듣고 따라 하기", why: "먼저 들어서 목표 소리를 귀에 담습니다."),
+        "P25": .init(name: "자유롭게", why: "평가 없이 즐겁게 칩니다. 꾸준함에 도움이 됩니다."),
+    ]
+    public static func info(_ protocolID: String?) -> Info? { protocolID.flatMap { table[$0] } }
+
+    public static func gradeKo(_ grade: String) -> String {
+        switch grade {
+        case "A": return "연구 근거 비교적 강함"
+        case "B": return "일부 연구 근거"
+        case "C": return "교육 현장 관행 (전문가 검토 전)"
+        default: return "제품 가설"
+        }
+    }
+
+    /// What counts as success for this attempt, in words, from the current thresholds.
+    public static func successKo(mode: PracticeMode) -> String {
+        switch mode {
+        case .wait: return "시간 제한 없이 모든 음을 순서대로 누르기"
+        case .tempo: return "멈추지 않고 음 \(Int(Thresholds.stableF1 * 100))% · 리듬 \(Int(Thresholds.stableRhythm * 100))% 이상"
+        case .assessment: return "힌트 없이 음 \(Int(Thresholds.stableF1 * 100))% · 리듬 \(Int(Thresholds.stableRhythm * 100))% 이상"
+        case .free: return "채점 없음 — 편하게 쳐 보기"
+        }
+    }
+
+    public static func slotKo(_ t: LessonTask) -> String {
+        switch t.slot {
+        case .review: return t.protocolID == "P21" ? "점검" : "복습"
+        case .technique: return "기술"
+        case .music: return t.isNew ? "새로 배우기" : "이어 배우기"
+        case .free: return "자유"
+        }
+    }
+}

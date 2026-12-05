@@ -46,8 +46,12 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 14) {
             Text("월광 소나타").font(Theme.title(22))
             if let p = model.todayPlan {
-                Text(summary(p)).foregroundStyle(.secondary)
                 if p.restSuggested { Label(p.message, systemImage: "leaf").font(.callout) }
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(Array(p.tasks.enumerated()), id: \.element.id) { i, t in TaskPlanRow(index: i + 1, task: t, place: place(t)) }
+                }
+                Text("복습은 간격을 두고, 과제는 섞어서 배치했습니다. 각 과제를 시작할 때 이유와 방법을 보여 드려요.")
+                    .font(.caption).foregroundStyle(.secondary)
             }
             Picker("연습 시간", selection: $minutes) {
                 Text("5분").tag(5); Text("15분 기본").tag(15); Text("30분").tag(30); Text("60분").tag(60)
@@ -63,6 +67,12 @@ struct HomeView: View {
             .accessibilityHint("오늘 계획의 첫 과제를 엽니다. 피아노 연결이 없어도 악보와 시범은 볼 수 있습니다.")
         }
         .padding(20).background(.background, in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    private func place(_ t: LessonTask) -> String {
+        guard let id = t.phraseID, let ph = model.phrase(id) else { return "자유 연주" }
+        let mv = ph.scoreID.hasSuffix("1") ? "1악장" : ph.scoreID.hasSuffix("2") ? "2악장" : "3악장"
+        return "\(mv) \(ph.measureRangeLabel)"
     }
 
     private func summary(_ p: LessonPlan) -> String {
@@ -122,3 +132,29 @@ struct MovementProgressRow: View {
 }
 
 extension LessonPlan: Identifiable {}
+
+struct TaskPlanRow: View {
+    let index: Int
+    let task: LessonTask
+    let place: String
+    var body: some View {
+        let info = LearningPrinciple.info(task.protocolID)
+        HStack(spacing: 12) {
+            Text("\(index)").font(.callout.monospacedDigit()).foregroundStyle(.secondary).frame(width: 18)
+            Text(LearningPrinciple.slotKo(task)).font(.caption.weight(.semibold))
+                .padding(.horizontal, 8).padding(.vertical, 3)
+                .background(badgeColor.opacity(0.18), in: Capsule())
+                .frame(minWidth: 76, alignment: .leading)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(place).font(.body.weight(.medium))
+                if let info { Text("\(info.name) — \(info.why)").font(.caption).foregroundStyle(.secondary).lineLimit(2) }
+            }
+            Spacer()
+            Text("\(max(1, task.seconds / 60))분").font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
+    }
+    private var badgeColor: Color {
+        switch task.slot { case .review: return Theme.gold; case .technique: return Theme.leftHand; case .music: return Theme.forest; case .free: return Theme.muted }
+    }
+}

@@ -173,3 +173,19 @@ final class PlannerTests: XCTestCase {
         XCTAssertEqual(plan.tasks.first?.phraseID, target.id); XCTAssertEqual(plan.tasks.first?.protocolID, "P14")
     }
 }
+
+final class LearningPresentationTests: XCTestCase {
+    func testHintsFadeWithMastery() {
+        XCTAssertEqual(HintPolicy.level(stage: .unlearned, mode: .wait, protocolID: "P01"), 2)
+        XCTAssertEqual(HintPolicy.level(stage: .slowStable, mode: .tempo, protocolID: "P07"), 1)
+        XCTAssertEqual(HintPolicy.level(stage: .connected, mode: .tempo, protocolID: "P16"), 0)
+    }
+    func testRetrievalTasksNeverShowHints() {
+        XCTAssertEqual(HintPolicy.level(stage: .unlearned, mode: .assessment, protocolID: nil), 0)
+        XCTAssertEqual(HintPolicy.level(stage: .patternAcquired, mode: .wait, protocolID: "P14"), 0)
+        XCTAssertEqual(HintPolicy.level(stage: .unlearned, mode: .free, protocolID: "P21"), 0)
+    }
+    func testEveryBundledProtocolHasAPrinciple() throws {
+        for p in try ProtocolCatalog.loadBundled() { XCTAssertNotNil(LearningPrinciple.info(p.id), p.id) }
+    }
+}
