@@ -132,6 +132,8 @@ def main(asset_path, out_dir):
     cover = sum(1 for i in scorable if i in mapped) / max(1, len(scorable))
     total = 0
     index = []
+    # Phrase pages wrap to ~2 bars per system so notes are large enough to read at the piano.
+    tk.setOptions({"breaks": "auto", "pageWidth": 1500, "pageHeight": 60000, "adjustPageHeight": True})
     for p in asset["phrases"]:
         a, b = p["measures"]
         tk.select({"measureRange": f"{a + bar_offset}-{b + bar_offset}"})

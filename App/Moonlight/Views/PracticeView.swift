@@ -161,14 +161,14 @@ struct PracticeView: View {
                 .frame(minWidth: 88, minHeight: 56).buttonStyle(.bordered)
                 .accessibilityHint("선택한 손과 속도로 MIDI 시범을 재생합니다")
             Picker("모드", selection: $mode) { ForEach(PracticeMode.allCases, id: \.self) { Text($0.labelKo).tag($0) } }
-                .pickerStyle(.segmented).frame(maxWidth: 320)
+                .pickerStyle(.segmented).frame(minWidth: 340, maxWidth: 400)
                 .onChange(of: mode) { _, _ in restart() }
             Picker("손", selection: $hand) { Text("오른손").tag(HandSelection.right); Text("왼손").tag(HandSelection.left); Text("양손").tag(HandSelection.both) }
                 .pickerStyle(.segmented).frame(maxWidth: 240)
                 .onChange(of: hand) { _, _ in restart() }
             Spacer()
             Stepper(value: $qpm, in: 20...260, step: 2) {
-                Text("\(score.beatUnit.labelKo)=\(Int(score.beatUnit.fromQPM(qpm).rounded()))").monospacedDigit().frame(minWidth: 70)
+                Text("\(score.beatUnit.labelKo)=\(Int(score.beatUnit.fromQPM(qpm).rounded()))").monospacedDigit().lineLimit(1).fixedSize().frame(minWidth: 70)
             }
             .frame(maxWidth: 190).onChange(of: qpm) { _, q in model.session?.qpm = q }
             .accessibilityLabel("속도")

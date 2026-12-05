@@ -63,10 +63,10 @@ public enum BeatUnit: String, Codable, CaseIterable {
     public var labelKo: String {
         switch self {
         case .quarter: return "♩"
-        case .half: return "𝅗𝅥"
+        case .half: return "2분음표"
         case .dottedQuarter: return "♩."
         case .eighth: return "♪"
-        case .dottedHalf: return "𝅗𝅥."
+        case .dottedHalf: return "점2분음표"
         }
     }
 }
