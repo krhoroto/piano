@@ -17,12 +17,13 @@ struct PlayView: View {
                 }.pickerStyle(.segmented)
                 if let s = model.scores[movement] {
                     Section {
-                        ForEach(s.phrases.filter { $0.kind == "music" && (model.data.settings.developerMode || $0.isLessonEligible) }) { p in
-                            Button { selected = p } label: { PhraseRow(phrase: p) }.frame(minHeight: 44)
-                        }
-                        let hidden = s.phrases.filter { $0.kind == "music" && !$0.isLessonEligible }.count
-                        if hidden > 0 && !model.data.settings.developerMode {
-                            Text("판본 대조에서 차이가 나서 검토 대기 중인 구간 \(hidden)개는 숨겼어요.").font(.footnote).foregroundStyle(Theme.muted)
+                        // Pending phrases stay in order (no confusing gaps such as 5–8 → 13–16) but cannot be opened.
+                        ForEach(s.phrases.filter { $0.kind == "music" }) { p in
+                            let open = model.data.settings.developerMode || p.isLessonEligible
+                            Button { selected = p } label: { PhraseRow(phrase: p, locked: !open) }
+                                .frame(minHeight: 44)
+                                .disabled(!open)
+                                .accessibilityIdentifier(open ? "phrase-row" : "phrase-row-pending")
                         }
                     } header: {
                         Text("연습할 구간을 고르세요").font(.headline).textCase(nil)
@@ -43,6 +44,7 @@ struct PlayView: View {
 struct PhraseRow: View {
     @EnvironmentObject var model: AppModel
     let phrase: Phrase
+    var locked = false
     var body: some View {
         let st = model.data.phraseStates[phrase.id]
         HStack(spacing: 14) {
@@ -54,12 +56,18 @@ struct PhraseRow: View {
                     .font(.caption).foregroundStyle(Theme.muted)
             }
             Spacer()
-            if phrase.verificationStatus == .pending { Label("검토 대기", systemImage: "exclamationmark.circle").font(.caption) }
-            if st?.retention == "stale" { Text("오랜만").font(.caption).foregroundStyle(Theme.muted) }
-            Text(st?.stage.labelKo ?? "처음").font(.subheadline).foregroundStyle(Theme.muted)
-            Image(systemName: "chevron.right").font(.caption).foregroundStyle(Theme.muted)
+            if locked {
+                Label("악보 검토 중", systemImage: "lock").font(.subheadline).foregroundStyle(Theme.muted)
+            } else {
+                if phrase.verificationStatus == .pending { Label("검토 대기", systemImage: "exclamationmark.circle").font(.caption) }
+                if st?.retention == "stale" { Text("오랜만").font(.caption).foregroundStyle(Theme.muted) }
+                Text(st?.stage.labelKo ?? "처음").font(.subheadline).foregroundStyle(Theme.muted)
+                Image(systemName: "chevron.right").font(.caption).foregroundStyle(Theme.muted)
+            }
         }
         .padding(.vertical, 4)
+        .contentShape(Rectangle())
+        .accessibilityHint(locked ? "두 판본 악보가 서로 달라 확인 중이라 아직 연습할 수 없어요" : "")
     }
 }
 

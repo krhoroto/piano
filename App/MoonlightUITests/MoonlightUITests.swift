@@ -84,7 +84,9 @@ final class MoonlightUITests: XCTestCase {
         // Play tab → pick a phrase → hands-separate learning on the on-screen keyboard
         tab("연주")
         sleep(1); shot("11-play-list")
-        app.cells.element(boundBy: 1).tap()
+        let row = app.buttons.matching(identifier: "phrase-row").firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "an open phrase must be listed")
+        row.tap()
         XCTAssertTrue(app.buttons["다음 단계"].waitForExistence(timeout: 5))
         sleep(2)
         tap("다음 단계")
