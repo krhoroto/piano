@@ -535,6 +535,17 @@ public enum LearningPrinciple {
     ]
     public static func info(_ protocolID: String?) -> Info? { protocolID.flatMap { table[$0] } }
 
+    /// A first-ever P21 on a phrase is a baseline check, not a retention check.
+    public static func info(for task: LessonTask, practicedBefore: Bool) -> Info? {
+        if task.protocolID == "P21" && !practicedBefore {
+            return .init(name: "출발점 확인", why: "지금 어느 정도 치는지 먼저 확인해 연습 계획의 출발점을 잡습니다.")
+        }
+        return info(task.protocolID)
+    }
+    public static func slotKo(_ t: LessonTask, practicedBefore: Bool) -> String {
+        t.protocolID == "P21" && !practicedBefore ? "출발점" : slotKo(t)
+    }
+
     public static func gradeKo(_ grade: String) -> String {
         switch grade {
         case "A": return "연구 근거 비교적 강함"

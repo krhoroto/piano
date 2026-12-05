@@ -87,7 +87,7 @@ struct PracticeView: View {
             controls
         }
         .background(Theme.ivory.opacity(0.3))
-        .overlay { if showIntro, let t = task { TaskIntroCard(task: t, protocolInfo: protocolInfo, hintLevel: hintLevel, phraseLabel: "월광 \(score.movement) · \(phrase.measureRangeLabel)") { showIntro = false } } }
+        .overlay { if showIntro, let t = task { TaskIntroCard(task: t, protocolInfo: protocolInfo, hintLevel: hintLevel, phraseLabel: "월광 \(score.movement) · \(phrase.measureRangeLabel)", practiced: practicedBefore) { showIntro = false } } }
         .onAppear(perform: setup)
         .onReceive(timer) { _ in tick() }
         .sheet(item: $resultBox) { box in
@@ -152,7 +152,7 @@ struct PracticeView: View {
                 }
             }
             Spacer()
-            if task != nil, let info = LearningPrinciple.info(task?.protocolID) {
+            if let t = task, let info = LearningPrinciple.info(for: t, practicedBefore: practicedBefore) {
                 Button { showIntro = true } label: { Label(info.name, systemImage: "lightbulb") }
                     .buttonStyle(.bordered).font(.callout)
                     .accessibilityHint("이 과제를 하는 이유와 방법을 다시 봅니다")
@@ -231,6 +231,7 @@ struct PracticeView: View {
         return m
     }
 
+    private var practicedBefore: Bool { model.data.phraseStates[phrase.id] != nil }
     private var stage: MasteryStage { model.data.phraseStates[phrase.id]?.stage ?? .unlearned }
     /// P20 fading: 2 = guide on, 1 = hidden but can be peeked, 0 = none. The settings switch can turn the guide off entirely.
     private var hintLevel: Int {
@@ -540,15 +541,16 @@ struct TaskIntroCard: View {
     let protocolInfo: PracticeProtocol?
     let hintLevel: Int
     let phraseLabel: String
+    var practiced: Bool = false
     var onStart: () -> Void
 
     var body: some View {
-        let info = LearningPrinciple.info(task.protocolID)
+        let info = LearningPrinciple.info(for: task, practicedBefore: practiced)
         ZStack {
             Color.black.opacity(0.35).ignoresSafeArea()
             VStack(alignment: .leading, spacing: 16) {
                 HStack {
-                    Text(LearningPrinciple.slotKo(task)).font(.callout.weight(.semibold)).padding(.horizontal, 10).padding(.vertical, 4)
+                    Text(LearningPrinciple.slotKo(task, practicedBefore: practiced)).font(.callout.weight(.semibold)).padding(.horizontal, 10).padding(.vertical, 4)
                         .background(Theme.forest.opacity(0.15), in: Capsule())
                     Text(phraseLabel).font(.callout).foregroundStyle(.secondary)
                 }

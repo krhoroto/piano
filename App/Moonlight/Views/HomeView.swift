@@ -48,7 +48,7 @@ struct HomeView: View {
             if let p = model.todayPlan {
                 if p.restSuggested { Label(p.message, systemImage: "leaf").font(.callout) }
                 VStack(alignment: .leading, spacing: 8) {
-                    ForEach(Array(p.tasks.enumerated()), id: \.element.id) { i, t in TaskPlanRow(index: i + 1, task: t, place: place(t)) }
+                    ForEach(Array(p.tasks.enumerated()), id: \.element.id) { i, t in TaskPlanRow(index: i + 1, task: t, place: place(t), practiced: t.phraseID.map { model.data.phraseStates[$0] != nil } ?? false) }
                 }
                 Text("복습은 간격을 두고, 과제는 섞어서 배치했습니다. 각 과제를 시작할 때 이유와 방법을 보여 드려요.")
                     .font(.caption).foregroundStyle(.secondary)
@@ -137,11 +137,12 @@ struct TaskPlanRow: View {
     let index: Int
     let task: LessonTask
     let place: String
+    var practiced: Bool = false
     var body: some View {
-        let info = LearningPrinciple.info(task.protocolID)
+        let info = LearningPrinciple.info(for: task, practicedBefore: practiced)
         HStack(spacing: 12) {
             Text("\(index)").font(.callout.monospacedDigit()).foregroundStyle(.secondary).frame(width: 18)
-            Text(LearningPrinciple.slotKo(task)).font(.caption.weight(.semibold))
+            Text(LearningPrinciple.slotKo(task, practicedBefore: practiced)).font(.caption.weight(.semibold))
                 .padding(.horizontal, 8).padding(.vertical, 3)
                 .background(badgeColor.opacity(0.18), in: Capsule())
                 .frame(minWidth: 76, alignment: .leading)
