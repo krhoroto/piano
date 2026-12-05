@@ -156,28 +156,44 @@ struct PracticeView: View {
         .padding(.horizontal).frame(minHeight: 44)
     }
 
+    /// One row in landscape; two rows when the iPad is portrait so nothing is pushed off-screen.
     private var controls: some View {
-        HStack(spacing: 12) {
-            Button { demo() } label: { Label(demoPlaying ? "정지" : "듣기", systemImage: demoPlaying ? "stop.fill" : "speaker.wave.2") }
-                .frame(minWidth: 88, minHeight: 56).buttonStyle(.bordered)
-                .accessibilityHint("선택한 손과 속도로 MIDI 시범을 재생합니다")
-            Picker("모드", selection: $mode) { ForEach(PracticeMode.allCases, id: \.self) { Text($0.labelKo).tag($0) } }
-                .pickerStyle(.segmented).frame(minWidth: 340, maxWidth: 400)
-                .onChange(of: mode) { _, _ in restart() }
-            Picker("손", selection: $hand) { Text("오른손").tag(HandSelection.right); Text("왼손").tag(HandSelection.left); Text("양손").tag(HandSelection.both) }
-                .pickerStyle(.segmented).frame(maxWidth: 240)
-                .onChange(of: hand) { _, _ in restart() }
-            Spacer()
-            Stepper(value: $qpm, in: 20...260, step: 2) {
-                Text("\(score.beatUnit.labelKo)=\(Int(score.beatUnit.fromQPM(qpm).rounded()))").monospacedDigit().lineLimit(1).fixedSize().frame(minWidth: 70)
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) { listenButton; modePicker; handPicker; Spacer(minLength: 8); tempoStepper; resetButton; primaryButton }
+            VStack(spacing: 10) {
+                HStack(spacing: 12) { listenButton; modePicker; handPicker }
+                HStack(spacing: 12) { tempoStepper; Spacer(minLength: 8); resetButton; primaryButton }
             }
-            .frame(maxWidth: 190).onChange(of: qpm) { _, q in model.session?.qpm = q }
-            .accessibilityLabel("속도")
-            Button { restart() } label: { Image(systemName: "arrow.counterclockwise") }.frame(width: 56, height: 56).buttonStyle(.bordered)
-                .accessibilityLabel("다시")
-            primaryButton
         }
         .padding()
+    }
+
+    private var listenButton: some View {
+        Button { demo() } label: { Label(demoPlaying ? "정지" : "듣기", systemImage: demoPlaying ? "stop.fill" : "speaker.wave.2").fixedSize() }
+            .frame(minWidth: 88, minHeight: 56).buttonStyle(.bordered)
+            .accessibilityHint("선택한 손과 속도로 MIDI 시범을 재생합니다")
+    }
+    private var modePicker: some View {
+        Picker("모드", selection: $mode) { ForEach(PracticeMode.allCases, id: \.self) { Text($0.labelKo).tag($0) } }
+            .pickerStyle(.segmented).frame(minWidth: 300, maxWidth: 380)
+            .onChange(of: mode) { _, _ in restart() }
+    }
+    private var handPicker: some View {
+        Picker("손", selection: $hand) { Text("오른손").tag(HandSelection.right); Text("왼손").tag(HandSelection.left); Text("양손").tag(HandSelection.both) }
+            .pickerStyle(.segmented).frame(minWidth: 200, maxWidth: 240)
+            .onChange(of: hand) { _, _ in restart() }
+    }
+    private var tempoStepper: some View {
+        Stepper(value: $qpm, in: 20...260, step: 2) {
+            Text("\(score.beatUnit.labelKo)=\(Int(score.beatUnit.fromQPM(qpm).rounded()))").monospacedDigit().lineLimit(1).fixedSize()
+        }
+        .fixedSize()
+        .onChange(of: qpm) { _, q in model.session?.qpm = q }
+        .accessibilityLabel("속도")
+    }
+    private var resetButton: some View {
+        Button { restart() } label: { Image(systemName: "arrow.counterclockwise") }.frame(width: 56, height: 56).buttonStyle(.bordered)
+            .accessibilityLabel("다시")
     }
 
     @ViewBuilder private var primaryButton: some View {
@@ -190,7 +206,7 @@ struct PracticeView: View {
             case .disconnected, .interrupted:
                 Button("다시 시작") { restart() }.buttonStyle(.borderedProminent).frame(minWidth: 96, minHeight: 56)
             default:
-                Button("건너뛰기") { onNext() }.buttonStyle(.bordered).frame(minWidth: 96, minHeight: 56)
+                Button("건너뛰기") { onNext() }.buttonStyle(.bordered).fixedSize().frame(minWidth: 96, minHeight: 56)
             }
         }
     }

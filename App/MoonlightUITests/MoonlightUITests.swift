@@ -44,5 +44,11 @@ final class MoonlightUITests: XCTestCase {
         XCTAssertTrue(app.buttons["듣기"].waitForExistence(timeout: 5))
         sleep(2)                                                // let the score web view render
         shot(app, "08-practice")
+        XCTAssertTrue(app.buttons["양손"].isHittable, "hand picker must be on screen")
+        XCTAssertTrue(app.buttons["듣기"].isHittable)
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(2)
+        shot(app, "09-practice-landscape")
+        XCTAssertTrue(app.buttons["양손"].isHittable, "hand picker must be on screen (landscape)")
     }
 }
