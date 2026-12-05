@@ -159,7 +159,9 @@ final class AppModel: ObservableObject {
         let evs = DemoScheduler.events(for: notes, hand: hand, qpm: qpm)
         let out: ((MIDIEventRecord) -> Void)? = data.settings.demoOutput == .pianoMIDIOut ? { [weak self] e in self?.midi.send(e, to: nil) } : nil
         if data.settings.demoOutput == .silentVisual { onFinish(); return }
-        audio.allowSpeaker = false
+        // 듣기 is an explicit tap, so the built-in speaker is allowed here (only the metronome stays
+        // silent on the speaker by default, to avoid sudden clicks).
+        audio.allowSpeaker = true
         audio.demoVolume = Float(data.settings.demoVolume)
         audio.play(evs, midiOut: out) { [weak self] in
             if out != nil { self?.midi.panic(destinationName: nil) }

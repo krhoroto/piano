@@ -3,8 +3,8 @@ import AVFoundation
 import MoonlightCore
 
 /// Demo playback + metronome. The user's own playing is never monitored through the app.
-/// If the current route is the iPad's built-in speaker the app stays silent by default and
-/// shows a visual metronome instead (no sudden loud sound).
+/// On the iPad's built-in speaker the metronome stays silent by default (visual beat instead);
+/// demo playback (듣기) is user-initiated and plays through any route, including the speaker.
 final class AudioService {
     private let engine = AVAudioEngine()
     private let sampler = AVAudioUnitSampler()
