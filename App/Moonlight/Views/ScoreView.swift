@@ -135,7 +135,9 @@ struct ScoreWebView: UIViewRepresentable {
         const S={sys:[],bands:[]};
         function abs(e){const r=e.getBoundingClientRect();return {l:r.left+scrollX,t:r.top+scrollY,r:r.right+scrollX,b:r.bottom+scrollY}}
         function measure(){
-          const st=[...document.querySelectorAll('g.st')].map(abs).sort((a,b)=>a.t-b.t);
+          // a staff can be drawn in several segments (clef or key change mid-line): merge them per line first
+          const seg=[...document.querySelectorAll('g.st')].map(abs).sort((a,b)=>a.t-b.t||a.l-b.l);
+          const st=[];for(const s of seg){const p=st[st.length-1];if(p&&Math.abs(p.t-s.t)<3){p.l=Math.min(p.l,s.l);p.r=Math.max(p.r,s.r);p.b=Math.max(p.b,s.b)}else st.push({...s})}
           S.sys=[];for(let i=0;i+1<st.length;i+=2){const a=st[i],b=st[i+1];S.sys.push({t:a.t,b:b.b,l:Math.min(a.l,b.l),r:Math.max(a.r,b.r)})}
         }
         // Keep a whole system (plus ledger-line room) inside the view, so short landscape views
@@ -179,11 +181,15 @@ struct ScoreWebView: UIViewRepresentable {
           document.querySelectorAll('g.nh.wait').forEach(e=>e.classList.remove('wait'));
           const ph=document.getElementById('ph');
           if(!items.length){ph.style.display='none';return}
-          let l=1e9,r=-1e9,y=0,colors=new Set();
+          let l=1e9,r=-1e9,y=null,colors=new Set();
           for(const [id,c] of items){const e=document.getElementById(id);if(!e)continue;
             e.classList.add('cur');e.style.setProperty('--c',c);colors.add(c);
-            const b=abs(e);l=Math.min(l,b.l);r=Math.max(r,b.r);y=(b.t+b.b)/2}
+            // notes LilyPond did not print (a unison merged into another head) have an empty box at
+            // the top of the page: they must not pull the marker and the scroll back to the first line
+            const b=abs(e);if(b.r-b.l<0.5&&b.b-b.t<0.5)continue;
+            l=Math.min(l,b.l);r=Math.max(r,b.r);y=(b.t+b.b)/2}
           for(const id of wait){const e=document.getElementById(id);if(e)e.classList.add('wait')}
+          if(y===null)return;
           const s=sysOf(y);if(!s)return;
           const c=colors.size==1?[...colors][0]:'#365B55';
           const x=(l+r)/2;ph.style.display='block';ph.style.left=(x-15)+'px';ph.style.width='30px';

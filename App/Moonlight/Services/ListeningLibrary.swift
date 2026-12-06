@@ -11,7 +11,9 @@ struct ListenItem: Identifiable, Hashable {
     let order: Int
     let durationHint: Double?
     let entry: LibraryEntry?     // nil for the Moonlight movements (their data is in ScoreAsset)
-    var isMoonlight: Bool { entry == nil }
+    var fileURL: URL? = nil      // a MIDI file the user imported (내 파일): played as recorded, no score
+    var isMoonlight: Bool { entry == nil && fileURL == nil }
+    var isImported: Bool { fileURL != nil }
 }
 
 struct ListenCollection: Identifiable, Hashable {
@@ -25,7 +27,7 @@ struct ListeningLibrary {
     let collections: [ListenCollection]
     var items: [ListenItem] { collections.flatMap(\.items) }
 
-    static let collectionOrder = ["베토벤 월광 소나타", "쇼팽 녹턴", "쇼팽 발라드", "리스트 파가니니 대연습곡", "라흐마니노프 전주곡", "바흐 평균율 1권"]
+    static let collectionOrder = ["내 파일", "베토벤 월광 소나타", "베토벤 비창 소나타", "베토벤 소품", "쇼팽 녹턴", "쇼팽 발라드", "쇼팽 소품", "리스트 파가니니 대연습곡", "슈만·리스트·브람스", "슈베르트·라흐마니노프", "라흐마니노프 전주곡", "드뷔시·사티", "모차르트", "조플린 래그타임", "바흐 평균율 1권"]
 
     static func load(scores: [String: ScoreAsset]) -> ListeningLibrary {
         var items: [ListenItem] = []
@@ -39,11 +41,15 @@ struct ListeningLibrary {
            let d = try? Data(contentsOf: url), let m = try? JSONDecoder().decode(LibraryManifest.self, from: d) {
             for e in m.pieces {
                 var short = e.title
-                for prefix in ["평균율 1권 "] where short.hasPrefix(prefix) { short = String(short.dropFirst(prefix.count)) }
+                for prefix in ["평균율 1권 ", "비창 소나타 "] where short.hasPrefix(prefix) { short = String(short.dropFirst(prefix.count)) }
                 let coll = e.id == "liszt_campanella" ? "리스트 파가니니 대연습곡" : e.collection
                 items.append(ListenItem(id: e.id, title: short, fullTitle: e.title, composer: e.composer, collection: coll,
                                         order: e.order, durationHint: e.durationHintSec, entry: e))
             }
+        }
+        for (k, f) in ImportedMIDI.list().enumerated() {
+            items.append(ListenItem(id: "import:" + f.lastPathComponent, title: ImportedMIDI.displayName(f), fullTitle: ImportedMIDI.displayName(f),
+                                    composer: "내 파일", collection: "내 파일", order: k, durationHint: nil, entry: nil, fileURL: f))
         }
         let grouped = Dictionary(grouping: items, by: \.collection)
         let names = grouped.keys.sorted { a, b in
@@ -71,6 +77,7 @@ struct ListeningLibrary {
 
     /// Notes + markings for the expressive renderer.
     static func music(for item: ListenItem, scores: [String: ScoreAsset]) -> PlayableMusic? {
+        if item.isImported { return nil }
         if item.isMoonlight {
             guard let a = scores[item.id] else { return nil }
             let marks = Bundle.main.url(forResource: "marks", withExtension: "json", subdirectory: "Notation/\(item.id)")
@@ -81,4 +88,36 @@ struct ListeningLibrary {
               let d = try? Data(contentsOf: url) else { return nil }
         return try? PlayableMusic.library(d)
     }
+}
+
+/// MIDI files the user imports into 감상. They stay in the app's Documents/Imported folder on this
+/// iPad only — never uploaded, never bundled (copyrighted music such as film or anime scores).
+enum ImportedMIDI {
+    static var folder: URL {
+        let d = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Imported", isDirectory: true)
+        try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
+        return d
+    }
+    static func list() -> [URL] {
+        let fs = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: [.creationDateKey])) ?? []
+        return fs.filter { ["mid", "midi", "smf", "kar"].contains($0.pathExtension.lowercased()) }
+            .sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
+    }
+    static func displayName(_ url: URL) -> String { url.deletingPathExtension().lastPathComponent }
+
+    /// Copies a picked file in (checking it is a readable MIDI first). Returns the stored URL.
+    static func add(_ picked: URL) throws -> URL {
+        let scoped = picked.startAccessingSecurityScopedResource()
+        defer { if scoped { picked.stopAccessingSecurityScopedResource() } }
+        let data = try Data(contentsOf: picked)
+        _ = try MIDIFileReader.performance(data)
+        var dest = folder.appendingPathComponent(picked.lastPathComponent)
+        var n = 2
+        while FileManager.default.fileExists(atPath: dest.path) {
+            dest = folder.appendingPathComponent("\(picked.deletingPathExtension().lastPathComponent) \(n).\(picked.pathExtension)"); n += 1
+        }
+        try data.write(to: dest)
+        return dest
+    }
+    static func remove(_ url: URL) { try? FileManager.default.removeItem(at: url) }
 }

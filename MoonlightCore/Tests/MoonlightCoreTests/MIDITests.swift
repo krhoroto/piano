@@ -93,3 +93,26 @@ final class ConnectionTests: XCTestCase {
         XCTAssertEqual(c.state, .verified)
     }
 }
+
+/// 감상 → 내 파일: a MIDI file the user brings (copyrighted music is never bundled).
+final class MIDIFileReaderTests: XCTestCase {
+    func testTwoTrackFileWithTempoChangeAndPedal() throws {
+        let url = try XCTUnwrap(Bundle.module.url(forResource: "import_test", withExtension: "mid", subdirectory: "Fixtures"))
+        let (p, s) = try MIDIFileReader.performance(Data(contentsOf: url))
+        XCTAssertEqual(s.tracks, 2); XCTAssertEqual(s.notes, 9); XCTAssertEqual(s.title, "Test Song")
+        let r = p.notes.filter { $0.hand == .R }, l = p.notes.filter { $0.hand == .L }
+        XCTAssertEqual(r.count, 6); XCTAssertEqual(l.count, 3)
+        // 120 bpm for 3 beats, then 60 bpm: the 4th right-hand note starts at 1.5 s, the 5th at 2.5 s
+        XCTAssertEqual(r[3].onSec, 1.5, accuracy: 0.001); XCTAssertEqual(r[4].onSec, 2.5, accuracy: 0.001)
+        XCTAssertEqual(p.pedals.first?.down, true); XCTAssertEqual(p.pedals.count, 2)
+        XCTAssertEqual(p.barTimes.first?.bar, 1); XCTAssertEqual(p.barTimes[1].sec, 1.5, accuracy: 0.001)   // 3/4 bars
+        let left = try MIDIFileReader.performance(Data(contentsOf: url), hand: .left).0
+        XCTAssertEqual(left.notes.count, 3)
+        let slow = try MIDIFileReader.performance(Data(contentsOf: url), speed: 0.5).0
+        XCTAssertEqual(slow.duration, (p.duration - 0.5) * 2 + 0.5, accuracy: 0.01)
+    }
+
+    func testRejectsNonMIDI() {
+        XCTAssertThrowsError(try MIDIFileReader.performance(Data("hello".utf8)))
+    }
+}

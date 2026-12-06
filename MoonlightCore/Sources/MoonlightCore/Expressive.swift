@@ -124,7 +124,10 @@ struct SplitMix64 {
 ///  * pedal: the edition's marks (syncopated: lift on the beat, press just after), or a harmony pedal
 ///    with the bass where romantic music prints none
 public enum ExpressiveRenderer {
-    static let levels: [String: Double] = ["ppp": 30, "pp": 40, "p": 52, "mp": 63, "mf": 74, "f": 88, "ff": 100, "fff": 110]
+    /// MIDI velocity per printed dynamic. A concert grand spans far more than this, but on a recording,
+    /// iPad speakers or headphones that range sounds like jumps (reported: p→f too abrupt), so the
+    /// steps are kept moderate — about what a well-mastered piano recording leaves.
+    static let levels: [String: Double] = ["ppp": 38, "pp": 46, "p": 56, "mp": 65, "mf": 74, "f": 85, "ff": 95, "fff": 104]
     static let accentMarks: Set<String> = ["sf", "sfz", "fz", "rfz", "sffz", "fp", "sfp"]
 
     public static func render(_ music: PlayableMusic, style: InterpretationStyle, hand: HandSelection = .both,
@@ -164,8 +167,9 @@ public enum ExpressiveRenderer {
         }
 
         // ---- tempo factor per position
-        let rubato = style.rubato * (baroque ? 0.4 : 1)
-        let agogic = music.agogic.sorted { $0.q < $1.q }
+        let measured = music.tempoFromPerformances
+        let rubato = style.rubato * (baroque ? 0.4 : 1) * (measured ? 0.25 : 1)
+        let agogic = measured ? [] : music.agogic.sorted { $0.q < $1.q }
         func agogicFactor(_ q: Double) -> Double {
             guard let i = lastIndex(agogic.map(\.q), q) else { return 1 }
             let e = agogic[i]
@@ -187,7 +191,7 @@ public enum ExpressiveRenderer {
             var f = 1 + rubato * (0.6 * sin(.pi * x) - 0.25) - rubato * 1.2 * pow(max(0, (x - 0.8) / 0.2), 2)
             f *= agogicFactor(q)
             let toEnd = endQ - q
-            if toEnd < finalSpan { f *= 1 - style.finalRit * smooth(1 - toEnd / finalSpan) }
+            if toEnd < finalSpan && !measured { f *= 1 - style.finalRit * smooth(1 - toEnd / finalSpan) }
             return max(0.3, f)
         }
         let tmap = music.tempoMap.isEmpty ? [TempoPoint(q: 0, qpm: 80)] : music.tempoMap.sorted { $0.q < $1.q }
@@ -196,7 +200,7 @@ public enum ExpressiveRenderer {
 
         // fermatas: extra time after the held note
         var holds: [(q: Double, sec: Double)] = []
-        for n in all where n.has(NoteFlag.fermata) && !n.has(NoteFlag.grace) {
+        for n in all where n.has(NoteFlag.fermata) && !n.has(NoteFlag.grace) && !measured {
             let beat = 60 / baseQPM(n.q)
             let endAt = n.q + n.dur
             if !holds.contains(where: { abs($0.q - endAt) < 0.01 }) { holds.append((endAt, beat * 1.2 / speed)) }

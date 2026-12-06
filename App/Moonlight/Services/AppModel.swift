@@ -13,6 +13,8 @@ final class AppModel: ObservableObject {
     @Published var scores: [String: ScoreAsset] = [:]
     /// 감상 library: Moonlight movements + Resources/Library pieces (ADR-007)
     private(set) var library = ListeningLibrary(collections: [])
+    /// after a MIDI import or removal (내 파일)
+    func reloadLibrary() { objectWillChange.send(); library = ListeningLibrary.load(scores: scores) }
     @Published var protocols: [PracticeProtocol] = []
     var skillNames: [String: String] = [:]      // skill id -> Korean name (skills.json)
     @Published var todayPlan: LessonPlan?

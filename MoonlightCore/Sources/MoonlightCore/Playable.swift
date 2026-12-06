@@ -66,6 +66,9 @@ public struct PlayableMusic {
     public var slurs: [SpanMark] = []
     public var tempoMap: [TempoPoint] = []
     public var agogic: [TimedMark] = []        // rit | accel | atempo | fermata
+    /// true when tempoMap is per-bar timing measured from real pianists' recordings (rubato, held
+    /// cadenzas and fermatas included), so the renderer adds no rule-based tempo shaping on top
+    public var tempoFromPerformances = false
     public var bars: [BarStart] = []
     public var meters: [MeterChange] = []
     public var trills: [SpanMark] = []
@@ -157,6 +160,7 @@ public extension PlayableMusic {
         m.trills = rows("trill").compactMap { r in d(r.first).map { SpanMark(q: $0, q2: d(r.count > 1 ? r[1] : nil), text: "tr") } }
         m.arpeggios = rows("arpeggio").compactMap { r in d(r.first).map { TimedMark(q: $0, text: "\(i(r.count > 1 ? r[1] : nil))") } }
         m.startDynamic = (o["startDyn"] as? String) ?? "mf"
+        m.tempoFromPerformances = s(o["tempoSource"]).hasPrefix("performances")
         let composer = s(o["composer"])
         m.period = composer.contains("바흐") ? .baroque : composer.contains("베토벤") ? .classical : .romantic
         if m.tempoMap.isEmpty { m.tempoMap = [TempoPoint(q: 0, qpm: d(o["defaultQPM"]) ?? 80)] }

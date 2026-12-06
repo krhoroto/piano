@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 import MoonlightCore
 
 /// 감상: a small concert library. Pick a piece or movement on the left, the connected piano (or the iPad)
@@ -26,6 +27,8 @@ struct ListeningView: View {
     @State private var showInfo = false
     @State private var showListSheet = false
     @State private var sidebar = true
+    @State private var importing = false
+    @State private var importError: String?
     @State private var scoreLoading = true
     @State private var playToken = 0          // ignores finish callbacks of replaced performances
     private let timer = Timer.publish(every: 0.05, on: .main, in: .common).autoconnect()
@@ -38,7 +41,8 @@ struct ListeningView: View {
             let wide = geo.size.width >= 900
             HStack(spacing: 0) {
                 if wide && sidebar {
-                    LibraryList(library: library, current: current?.id, playing: playback.isPlaying) { select($0, play: true) }
+                    LibraryList(library: library, current: current?.id, playing: playback.isPlaying,
+                                onImport: { importing = true }, onRemove: remove) { select($0, play: true) }
                         .frame(width: min(340, geo.size.width * 0.3))
                     Divider()
                 }
@@ -63,10 +67,23 @@ struct ListeningView: View {
         .onChange(of: hand) { _, _ in rerender(keepPlace: true) }
         .onChange(of: speed) { _, _ in rerender(keepPlace: true) }
         .onChange(of: styleID) { _, _ in rerender(keepPlace: true) }
+        .fileImporter(isPresented: $importing, allowedContentTypes: [.midi, UTType(filenameExtension: "mid") ?? .midi], allowsMultipleSelection: true) { r in
+            guard case .success(let urls) = r else { return }
+            var last: URL?
+            for u in urls {
+                do { last = try ImportedMIDI.add(u) } catch { importError = "‘\(u.lastPathComponent)’을(를) 읽지 못했어요. 표준 MIDI 파일(.mid)인지 확인해 주세요." }
+            }
+            model.reloadLibrary()
+            if let last, let item = library.items.first(where: { $0.fileURL?.lastPathComponent == last.lastPathComponent }) { select(item, play: false) }
+        }
+        .alert("가져오기 실패", isPresented: Binding(get: { importError != nil }, set: { if !$0 { importError = nil } })) {
+            Button("확인", role: .cancel) { importError = nil }
+        } message: { Text(importError ?? "") }
         .sheet(isPresented: $showInfo) { if let c = current { PieceInfoSheet(item: c, style: style) } }
         .sheet(isPresented: $showListSheet) {
             NavigationStack {
-                LibraryList(library: library, current: current?.id, playing: playback.isPlaying) { select($0, play: true); showListSheet = false }
+                LibraryList(library: library, current: current?.id, playing: playback.isPlaying,
+                            onImport: { showListSheet = false; importing = true }, onRemove: remove) { select($0, play: true); showListSheet = false }
                     .navigationTitle("곡 목록").navigationBarTitleDisplayMode(.inline)
                     .toolbar { ToolbarItem(placement: .confirmationAction) { Button("닫기") { showListSheet = false } } }
             }
@@ -104,6 +121,7 @@ struct ListeningView: View {
     private var subtitle: String {
         guard let c = current else { return "" }
         var s = c.composer
+        if c.isImported { return "내 파일 · 파일에 기록된 연주 그대로 · " + routeText }
         if style.id != "score" { s += " · \(style.name) — 실제 녹음이 아닌 특징 근사" }
         else { s += " · " + routeText }
         return s
@@ -125,6 +143,7 @@ struct ListeningView: View {
                 .background(Theme.forest.opacity(0.1), in: Capsule())
         }
         .accessibilityIdentifier("style-menu")
+        .disabled(current?.isImported ?? false)
     }
 
     private func styleButton(_ s: InterpretationStyle) -> some View {
@@ -157,7 +176,9 @@ struct ListeningView: View {
 
     private var scoreArea: some View {
         ZStack(alignment: .bottom) {
-            if let c = current {
+            if let c = current, c.isImported {
+                if let p = perf { PianoRollView(performance: p, position: position).padding(12) }
+            } else if let c = current {
                 ScoreWebView(movement: c.id, cursor: cursor.map { (id: $0, hand: handOf[$0]) }, follow: !scrubbing,
                              onTapMarking: { k in withAnimation(.easeOut(duration: 0.2)) { marking = k } }, tappedMarking: marking,
                              onLoading: { done in scoreLoading = !done })
@@ -166,14 +187,14 @@ struct ListeningView: View {
             } else {
                 Text("왼쪽 목록에서 곡을 고르세요").foregroundStyle(Theme.muted).frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-            if current != nil && scoreLoading {
+            if let c = current, !c.isImported, scoreLoading {
                 ProgressView("악보 불러오는 중…").controlSize(.large).tint(Theme.forest)
                     .foregroundStyle(Theme.muted).frame(maxWidth: .infinity, maxHeight: .infinity)
                     .allowsHitTesting(false)
             }
             if let k = marking {
                 MarkingCard(key: k) { withAnimation { marking = nil } }
-            } else if !playback.isPlaying {
+            } else if !playback.isPlaying && !(current?.isImported ?? false) {
                 TapHint().padding(.horizontal, 14).padding(.vertical, 8)
                     .background(Capsule().fill(Theme.surface).shadow(color: .black.opacity(0.12), radius: 6, y: 2))
                     .overlay(Capsule().stroke(Theme.muted.opacity(0.25)))
@@ -266,8 +287,15 @@ struct ListeningView: View {
         let t = playback.elapsed() ?? position
         let ratio = (perf?.duration ?? 0) > 0 ? t / perf!.duration : 0
         if wasPlaying { model.stopPlayback() }
-        guard let m = music else { perf = nil; return }
-        perf = ExpressiveRenderer.render(m, style: style, hand: hand, speed: speed)
+        if let url = current?.fileURL {
+            perf = (try? Data(contentsOf: url)).flatMap { try? MIDIFileReader.performance($0, speed: speed, hand: hand).0 }
+            var hm: [String: Hand] = [:]
+            for n in perf?.notes ?? [] { if let h = n.hand { hm[n.noteID] = h } }
+            handOf = hm
+        } else {
+            guard let m = music else { perf = nil; return }
+            perf = ExpressiveRenderer.render(m, style: style, hand: hand, speed: speed)
+        }
         if keepPlace, let p = perf {
             position = min(p.duration, ratio * p.duration)
             if wasPlaying { start(from: position) }
@@ -284,6 +312,13 @@ struct ListeningView: View {
             position = 0; cursor = []
             if autoAdvance, let c = current, let n = library.next(after: c.id) { select(n, play: true) }
         }
+    }
+
+    private func remove(_ item: ListenItem) {
+        guard let url = item.fileURL else { return }
+        if current?.id == item.id { model.stopPlayback(); current = nil; perf = nil }
+        ImportedMIDI.remove(url)
+        model.reloadLibrary()
     }
 
     private func pause() {
@@ -312,12 +347,29 @@ struct LibraryList: View {
     let library: ListeningLibrary
     let current: String?
     let playing: Bool
+    var onImport: () -> Void = {}
+    var onRemove: (ListenItem) -> Void = { _ in }
     var onSelect: (ListenItem) -> Void
 
     var body: some View {
         ScrollViewReader { proxy in
             List {
-                ForEach(library.collections) { c in
+                Section {
+                    ForEach(library.collections.first(where: { $0.id == "내 파일" })?.items ?? []) { item in
+                        Button { onSelect(item) } label: { row(item) }
+                            .listRowBackground(item.id == current ? Theme.forest.opacity(0.12) : Theme.surface)
+                            .id(item.id)
+                            .swipeActions { Button(role: .destructive) { onRemove(item) } label: { Label("삭제", systemImage: "trash") } }
+                    }
+                    Button(action: onImport) { Label("MIDI 파일 가져오기", systemImage: "square.and.arrow.down") .frame(minHeight: 44) }
+                        .accessibilityIdentifier("import-midi")
+                } header: {
+                    Text("내 파일").font(.headline).foregroundStyle(Theme.midnight).textCase(nil)
+                } footer: {
+                    Text("저작권이 있는 곡(영화·애니메이션 음악 등)은 앱에 넣을 수 없어요. 직접 구한 MIDI 파일을 가져오면 이 iPad에만 저장되고, 파일에 기록된 연주 그대로 재생돼요.")
+                        .font(.caption).foregroundStyle(Theme.muted)
+                }
+                ForEach(library.collections.filter { $0.id != "내 파일" }) { c in
                     Section {
                         ForEach(c.items) { item in
                             Button { onSelect(item) } label: { row(item) }
@@ -343,8 +395,9 @@ struct LibraryList: View {
                 Text(item.title).font(.body.weight(item.id == current ? .semibold : .regular)).foregroundStyle(Theme.midnight)
                     .multilineTextAlignment(.leading)
                 HStack(spacing: 6) {
-                    if let d = item.durationHint { Text(String(format: "약 %d분", max(1, Int((d / 60).rounded())))) }
-                    if let v = item.entry?.verification {
+                    if item.isImported { Text("MIDI 파일 · 피아노 롤로 표시") }
+                    else if let d = item.durationHint { Text(String(format: "약 %d분", max(1, Int((d / 60).rounded())))) }
+                    if item.isImported { } else if let v = item.entry?.verification {
                         if let c = v.notesConfirmed { Text("· 검증 \(String(format: "%.1f", c * 100))%") } else { Text("· 단일 출처") }
                     } else { Text("· 3개 판본 대조") }
                 }
@@ -374,6 +427,8 @@ struct PieceInfoSheet: View {
                         LabeledContent("라이선스", value: e.source.license.isEmpty ? "—" : e.source.license)
                         if !e.source.mutopiaId.isEmpty { LabeledContent("출처", value: "Mutopia Project \(e.source.mutopiaId)") }
                         Text(e.verification.summaryKo).font(.callout)
+                    } else if item.isImported {
+                        Text("직접 가져온 MIDI 파일이에요. 이 iPad에만 저장되고, 파일에 기록된 빠르기·셈여림·페달 그대로 재생돼요. 악보는 없어서 피아노 롤로 보여 줘요.").font(.callout)
                     } else {
                         Text("Mutopia Project 판본을 kern(Durand)·DCML 자료와 마디마다 대조해 검증했어요. 라이브러리 탭에서 자세한 출처를 볼 수 있어요.").font(.callout)
                     }
