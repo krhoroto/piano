@@ -1,0 +1,175 @@
+import Foundation
+
+/// A pedal mark from the edition (asset `pedal`).
+public struct PedalMark: Codable, Hashable {
+    public let onset: Rational
+    public let type: String    // "down" | "up"
+}
+
+/// One sounding note of a rendered performance.
+public struct RenderedNote: Hashable {
+    public let noteID: String
+    public let pitch: Int
+    public let hand: Hand?
+    public let onSec: Double
+    public let offSec: Double
+    public let velocity: Int
+    /// Printed score position (quarters from the start of the movement) — used to follow the score.
+    public let scoreQ: Double
+}
+
+public struct PerformedPedal: Hashable {
+    public let atSec: Double
+    public let down: Bool
+}
+
+/// A score rendered into time: notes with dynamics-based velocity, voicing, articulation,
+/// tie chains, grace notes and pedal. Used for 듣기 (phrase) and 감상 (whole movement),
+/// through the app synth or the connected piano (MIDI out).
+public struct Performance: Hashable {
+    public let notes: [RenderedNote]        // sorted by onSec
+    public let pedals: [PerformedPedal]
+    public let qpm: Double
+    public let duration: Double
+    public let pedalSource: String           // "edition" | "auto (bass changes)" | "none"
+
+    /// Note IDs sounding / just struck at time t (for the score cursor), newest onset group.
+    public func cursor(at t: Double) -> [String] {
+        guard let i = lastOnsetIndex(atOrBefore: t) else { return [] }
+        let on = notes[i].onSec
+        return notes.filter { abs($0.onSec - on) < 0.0005 }.map(\.noteID)
+    }
+
+    /// Score position (quarters) of the most recent onset at time t.
+    public func scorePosition(at t: Double) -> Double? {
+        guard let i = lastOnsetIndex(atOrBefore: t) else { return nil }
+        let n = notes[i]
+        return n.scoreQ + max(0, t - n.onSec) * qpm / 60
+    }
+
+    func lastOnsetIndex(atOrBefore t: Double) -> Int? {
+        var lo = 0, hi = notes.count - 1, ans: Int? = nil
+        while lo <= hi {
+            let mid = (lo + hi) / 2
+            if notes[mid].onSec <= t + 0.0005 { ans = mid; lo = mid + 1 } else { hi = mid - 1 }
+        }
+        return ans
+    }
+
+    /// MIDI 1.0 bytes in time order (channel 1). Note-offs before note-ons at equal times.
+    public func midiMessages(channel: UInt8 = 0) -> [(sec: Double, bytes: [UInt8])] {
+        var out: [(Double, Int, [UInt8])] = []
+        for n in notes {
+            out.append((n.onSec, 2, [0x90 | channel, UInt8(n.pitch), UInt8(max(1, min(127, n.velocity)))]))
+            out.append((n.offSec, 0, [0x80 | channel, UInt8(n.pitch), 0]))
+        }
+        for p in pedals { out.append((p.atSec, p.down ? 1 : 0, [0xB0 | channel, 64, p.down ? 127 : 0])) }
+        return out.sorted { ($0.0, $0.1) < ($1.0, $1.1) }.map { ($0.0, $0.2) }
+    }
+}
+
+public enum PerformanceBuilder {
+    static let dynamicVelocity: [String: Int] = ["ppp": 28, "pp": 38, "p": 50, "mp": 62, "mf": 74, "f": 88, "ff": 102, "fff": 112]
+    static let accents: Set<String> = ["sf", "sfz", "fz", "rfz", "fp", "sfp"]
+
+    /// 듣기 for one phrase (or any note list), hands filtered.
+    public static func phrase(_ notes: [ScoreNote], hand: HandSelection, qpm: Double, autoPedal: Bool = false) -> Performance {
+        let sel = notes.filter { n in
+            switch hand { case .both: return true; case .right: return n.hand == .R; case .left: return n.hand == .L }
+        }
+        let start = notes.map(\.onset).min() ?? .zero
+        return render(sel, all: notes, segments: [(start, (notes.map { $0.onset + $0.duration }.max() ?? start))],
+                      qpm: qpm, pedalMarks: [], autoPedal: autoPedal)
+    }
+
+    /// 감상: the whole movement in performance order (repeats unfolded), edition pedalling,
+    /// or pedal changes with the bass where the edition prints none (1st movement: "senza sordini").
+    public static func movement(_ asset: ScoreAsset, qpm: Double) -> Performance {
+        let segs = asset.performanceSegments.compactMap { s -> (Rational, Rational)? in s.count == 2 ? (s[0], s[1]) : nil }
+        let marks = asset.pedal ?? []
+        return render(asset.notes, all: asset.notes, segments: segs, qpm: qpm, pedalMarks: marks, autoPedal: marks.isEmpty && asset.movement == "I")
+    }
+
+    static func render(_ sel: [ScoreNote], all: [ScoreNote], segments: [(Rational, Rational)], qpm: Double,
+                       pedalMarks: [PedalMark], autoPedal: Bool) -> Performance {
+        let spq = 60.0 / qpm
+        // running dynamic level per staff, in printed order
+        var level: [String: Int] = [:]
+        var velocityOf: [String: Int] = [:]
+        for n in all.sorted(by: { $0.onset < $1.onset }) {
+            var accent = 0
+            for d in n.dynamics {
+                if let v = dynamicVelocity[d] { level[n.staff] = v; level["*"] = v }
+                if accents.contains(d) { accent = 20; if d == "fp" || d == "sfp" { level[n.staff] = dynamicVelocity["p"] } }
+            }
+            var v = (level[n.staff] ?? level["*"] ?? 56) + accent
+            if n.articulations.contains("accent") { v += 12 }
+            velocityOf[n.id] = v
+        }
+        // voicing: the top note of the right hand sings a little above the rest; a separate melody voice more
+        let topOfRH: Set<String> = {
+            var best: [Rational: ScoreNote] = [:]
+            for n in sel where n.hand == .R && !n.grace { if let b = best[n.onset], b.pitch >= n.pitch { continue }; best[n.onset] = n }
+            return Set(best.values.map(\.id))
+        }()
+        let voices = Set(sel.filter { $0.hand == .R }.map(\.voice))
+        let melodyVoice: String? = voices.count > 1 ? voices.sorted().first : nil
+        // tie chains: duration of a struck note includes its continuations
+        let contByKey = Dictionary(grouping: all.filter(\.tieContinuation), by: { "\($0.pitch)@\($0.onset)" })
+        func tiedDuration(_ n: ScoreNote) -> Rational {
+            var d = n.duration, end = n.onset + n.duration
+            while let c = contByKey["\(n.pitch)@\(end)"]?.first { d = d + c.duration; end = end + c.duration }
+            return d
+        }
+
+        var notes: [RenderedNote] = []
+        var pedals: [PerformedPedal] = []
+        var t0 = 0.0
+        let fermataOnsets = Set(sel.filter { $0.articulations.contains("fermata") }.map(\.onset))
+        for (a, b) in segments {
+            let segNotes = sel.filter { $0.onset >= a && $0.onset < b && !$0.tieContinuation }
+            // fermata: hold the bar a little longer — every later onset in the segment shifts
+            let fermatas = fermataOnsets.filter { $0 >= a && $0 < b }.sorted()
+            func shift(_ q: Rational) -> Double { Double(fermatas.filter { $0 < q }.count) * 0.8 * spq * 2 }
+            for n in segNotes {
+                let base = t0 + (n.onset - a).double * spq + shift(n.onset)
+                var dur = tiedDuration(n).double * spq
+                if n.articulations.contains("staccato") { dur *= 0.45 } else { dur *= 0.94 }
+                if n.articulations.contains("fermata") { dur += 0.8 * spq * 2 }
+                var v = velocityOf[n.id] ?? 56
+                if n.hand == .R {
+                    if let m = melodyVoice, n.voice == m { v += 14 } else if topOfRH.contains(n.id) { v += 6 }
+                } else { v -= 4 }
+                let on = n.grace ? max(0, base - 0.07) : base
+                let off = n.grace ? on + 0.06 : on + max(0.04, dur)
+                notes.append(RenderedNote(noteID: n.id, pitch: n.pitch, hand: n.hand, onSec: on, offSec: off,
+                                           velocity: v, scoreQ: n.onset.double))
+            }
+            // pedal
+            if !pedalMarks.isEmpty {
+                for p in pedalMarks where p.onset >= a && p.onset < b {
+                    let at = t0 + (p.onset - a).double * spq + shift(p.onset)
+                    pedals.append(PerformedPedal(atSec: p.type == "down" ? at + 0.03 : max(0, at - 0.01), down: p.type == "down"))
+                }
+            } else if autoPedal {
+                let bassOnsets = Set(sel.filter { $0.staff == "down" && $0.onset >= a && $0.onset < b && !$0.tieContinuation && !$0.grace }.map(\.onset)).sorted()
+                for q in bassOnsets {
+                    let at = t0 + (q - a).double * spq + shift(q)
+                    pedals.append(PerformedPedal(atSec: max(0, at - 0.02), down: false))
+                    pedals.append(PerformedPedal(atSec: at + 0.05, down: true))
+                }
+            }
+            t0 += (b - a).double * spq + shift(b)
+        }
+        if pedals.last?.down == true { pedals.append(PerformedPedal(atSec: t0 + 0.3, down: false)) }
+        notes.sort { ($0.onSec, $0.pitch) < ($1.onSec, $1.pitch) }
+        return Performance(notes: notes, pedals: pedals.sorted { $0.atSec < $1.atSec }, qpm: qpm,
+                           duration: max(t0, notes.map(\.offSec).max() ?? 0),
+                           pedalSource: !pedalMarks.isEmpty ? "edition" : autoPedal ? "auto (bass changes)" : "none")
+    }
+
+    /// Typical performance tempo (quarters per minute) for 감상; the user can change it.
+    public static func concertQPM(_ movement: String) -> Double {
+        switch movement { case "I": return 60; case "II": return 160; default: return 168 }
+    }
+}

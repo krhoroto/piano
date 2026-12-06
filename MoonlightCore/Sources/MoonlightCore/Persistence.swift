@@ -6,7 +6,7 @@ public struct AppSettings: Codable, Hashable {
     public var preferredDevice: MIDISourceInfo?
     public var metronomeVolume: Double = 0.6
     public var demoVolume: Double = 0.8
-    public var demoOutput: DemoOutput = .appSynth
+    public var demoOutput: DemoOutput = .auto
     public var showKeyboardGuide = true
     public var showEditionFingering = true
     public var latencyCalibrationMs: Double? = nil     // only set after a measured calibration
@@ -16,11 +16,13 @@ public struct AppSettings: Codable, Hashable {
     public init() {}
 }
 
-public enum DemoOutput: String, Codable, CaseIterable { case appSynth, pianoMIDIOut, silentVisual }
+/// Where 듣기 / 감상 sound comes from. `auto` = the connected piano's own sound when a piano is
+/// connected (MIDI out), otherwise the iPad.
+public enum DemoOutput: String, Codable, CaseIterable { case auto, appSynth, pianoMIDIOut, silentVisual }
 
 /// Everything the app persists. Versioned for migration (T17).
 public struct AppData: Codable {
-    public static let currentSchema = 2
+    public static let currentSchema = 3
     public var schemaVersion = AppData.currentSchema
     public var createdAt = Date()
     public var settings = AppSettings()
@@ -74,6 +76,16 @@ public enum Migration {
         let v = obj["schemaVersion"] as? Int ?? 1
         if v > AppData.currentSchema { throw PersistenceError.unsupportedSchema(v) }
         if v == AppData.currentSchema { return try dec.decode(AppData.self, from: data) }
+        if v == 2 {
+            // v2 → v3: 듣기 defaults to the piano's own sound when a piano is connected ("auto").
+            // Only the untouched default (appSynth) moves; an explicit piano / silent choice is kept.
+            var o = obj
+            var settings = o["settings"] as? [String: Any] ?? [:]
+            if (settings["demoOutput"] as? String) == "appSynth" { settings["demoOutput"] = "auto" }
+            o["settings"] = settings
+            o["schemaVersion"] = AppData.currentSchema
+            return try dec.decode(AppData.self, from: JSONSerialization.data(withJSONObject: o))
+        }
         // v1 migration
         var out = AppData()
         if let created = obj["createdAt"] as? String, let d = ISO8601DateFormatter().date(from: created) { out.createdAt = d }

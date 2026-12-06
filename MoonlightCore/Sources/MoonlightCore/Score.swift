@@ -159,6 +159,7 @@ public struct ScoreAsset: Codable, Identifiable {
     public let verification: ScoreVerification
     public let verificationStatus: String
     public let performanceSegments: [[Rational]]
+    public let pedal: [PedalMark]?
     public let notes: [ScoreNote]
     public let phrases: [Phrase]
 
