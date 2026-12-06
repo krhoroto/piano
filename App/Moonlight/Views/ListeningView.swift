@@ -26,6 +26,7 @@ struct ListeningView: View {
     @State private var showInfo = false
     @State private var showListSheet = false
     @State private var sidebar = true
+    @State private var scoreLoading = true
     @State private var playToken = 0          // ignores finish callbacks of replaced performances
     private let timer = Timer.publish(every: 0.05, on: .main, in: .common).autoconnect()
 
@@ -158,11 +159,17 @@ struct ListeningView: View {
         ZStack(alignment: .bottom) {
             if let c = current {
                 ScoreWebView(movement: c.id, cursor: cursor.map { (id: $0, hand: handOf[$0]) }, follow: !scrubbing,
-                             onTapMarking: { k in withAnimation(.easeOut(duration: 0.2)) { marking = k } }, tappedMarking: marking)
+                             onTapMarking: { k in withAnimation(.easeOut(duration: 0.2)) { marking = k } }, tappedMarking: marking,
+                             onLoading: { done in scoreLoading = !done })
                     .padding(.horizontal, 8)
                     .accessibilityLabel("악보 \(c.fullTitle)")
             } else {
                 Text("왼쪽 목록에서 곡을 고르세요").foregroundStyle(Theme.muted).frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+            if current != nil && scoreLoading {
+                ProgressView("악보 불러오는 중…").controlSize(.large).tint(Theme.forest)
+                    .foregroundStyle(Theme.muted).frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .allowsHitTesting(false)
             }
             if let k = marking {
                 MarkingCard(key: k) { withAnimation { marking = nil } }

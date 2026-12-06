@@ -117,6 +117,7 @@ public enum TeacherCoach {
     /// practice and the direction. `measureOfGroup` maps an onset group to its bar.
     public static func afterPlay(_ r: AttemptResult, exercise: Exercise, hand: HandSelection, qpm: Double,
                                  targetQPM: Double?, previous: [AttemptSummary], expectsSoft: Bool,
+                                 touchInput: Bool = false,
                                  measureOfGroup: (Int) -> Int?) -> TeacherFeedback {
         let s = r.summary
         let a = r.analysis
@@ -128,7 +129,9 @@ public enum TeacherCoach {
             guard !ms.isEmpty else { return "" }
             return ms.prefix(3).map { "\($0)" }.joined(separator: "·") + "마디"
         }
-        if s.stopped || a == nil || (a?.judgmentWithheld ?? false) {
+        // Too little to judge only when the attempt stopped or the alignment is unreliable. Follow mode
+        // (따라치기) has no timing to judge, but its notes are judged normally.
+        if s.stopped || a == nil || (a?.confidenceLow ?? true) {
             return TeacherFeedback(praise: "끝까지 시도한 것만으로도 좋아요.", improve: ["이번 연주는 판단하기에 음이 너무 적었어요."],
                                    practiceNext: ["따라치기 모드로 처음부터 천천히 한 번 더 쳐 보세요."], direction: "먼저 음을 손에 익히는 것이 목표예요.")
         }
@@ -157,11 +160,12 @@ public enum TeacherCoach {
             improve.append("두 손이 함께 눌러야 할 음이 평균 \(Int(hs))ms 어긋나요.")
             practice.append("양손이 같이 시작하는 화음만 뽑아서 '하나-둘'에 동시에 누르기")
         }
-        if let sd = an.velocitySD, sd > 16 {
+        // the on-screen keyboard has no touch velocity, so loudness is not judged there
+        if !touchInput, let sd = an.velocitySD, sd > 16 {
             improve.append("소리 크기가 들쭉날쭉해요 (편차 \(Int(sd))). 손가락마다 무게가 다르기 때문이에요.")
             practice.append("아주 여리게(pp) 한 번, 보통 크기로 한 번 — 모든 음을 같은 크기로")
         }
-        if expectsSoft, let mv = an.meanVelocity, mv > 72 {
+        if !touchInput, expectsSoft, let mv = an.meanVelocity, mv > 72 {
             improve.append("악보는 여린 소리(p/pp)인데 조금 크게 쳤어요. 손목을 낮추고 건반을 천천히 눌러요.")
         }
         // praise: the best measured thing

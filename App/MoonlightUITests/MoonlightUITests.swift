@@ -143,7 +143,8 @@ final class MoonlightUITests: XCTestCase {
         if styleMenu.exists {
             styleMenu.tap(); sleep(1); shot("17d-style-menu")
             let kissin = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '키신'")).firstMatch
-            if kissin.exists { kissin.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.95)).tap() }
+            // menu rows can report no hit point; tap Kissin's row by its place in the portrait menu
+            if kissin.exists && kissin.isHittable { kissin.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.77, dy: 0.285)).tap() }
             sleep(3); shot("17e-listen-kissin")
         }
         if app.buttons["일시정지"].exists { app.buttons["일시정지"].tap() }

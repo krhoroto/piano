@@ -42,4 +42,21 @@ final class TeacherTests: XCTestCase {
         XCTAssertTrue(g.praise.contains("완벽"))
         XCTAssertTrue(g.direction.contains("♩=84"), g.direction)
     }
+
+    /// Seen on the iPad: a perfect follow-mode run on the screen keyboard got "too few notes to judge".
+    func testFollowModeOnScreenKeyboardIsJudgedByNotes() throws {
+        let ex = Exercise(id: "e", parentPhraseID: "p", protocolID: nil, hand: .right, groups: [], excludedNoteIDs: [], variant: "original")
+        let a = AttemptAnalysis(pitch: PitchMetrics(tp: 48, fn: 0, fp: 0), timing: nil, handSync: nil, meanVelocity: 90, velocitySD: 0,
+                                missedGroups: [], extraNoteCount: 0, alignmentConfidence: 1, confidenceLow: false,
+                                judgmentWithheld: true, notes: [])
+        let s = AttemptSummary(date: Date(), phraseID: "x", mode: .wait, hand: .right, qpm: 60, f1: 1, rhythmInTolerance: nil,
+                               extraNotes: 0, stopped: false, assistance: 0, comfort: nil, confidenceLow: false, worstGroup: nil, handSyncMs: nil, variant: "original")
+        let r = AttemptResult(summary: s, analysis: a, prescription: .shortDiagnostic, feedback: Feedback(good: "", issue: "", next: "", details: []), saved: false)
+        let f = TeacherCoach.afterPlay(r, exercise: ex, hand: .right, qpm: 60, targetQPM: 56, previous: [], expectsSoft: true,
+                                       touchInput: true, measureOfGroup: { _ in 1 })
+        XCTAssertTrue(f.praise.contains("완벽"), f.praise)
+        XCTAssertFalse(f.improve.joined().contains("너무 적었"), f.improve.joined())
+        XCTAssertFalse(f.improve.joined().contains("크게 쳤"), "no loudness verdict from screen taps")
+        XCTAssertTrue(f.direction.contains("양손"), f.direction)
+    }
 }

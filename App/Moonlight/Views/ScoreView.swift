@@ -21,6 +21,8 @@ struct ScoreWebView: UIViewRepresentable {
     var onTapMarking: ((String) -> Void)? = nil
     /// the tapped marking stays outlined until this changes to nil
     var tappedMarking: String? = nil
+    /// false when a new score starts loading, true once it is on screen (a long score takes a moment)
+    var onLoading: ((Bool) -> Void)? = nil
 
     /// WKUserContentController retains its handlers: a weak hop avoids a cycle.
     final class WeakHandler: NSObject, WKScriptMessageHandler {
@@ -31,6 +33,7 @@ struct ScoreWebView: UIViewRepresentable {
 
     final class Coordinator: NSObject, WKNavigationDelegate {
         var onTap: ((String) -> Void)?
+        var onLoading: ((Bool) -> Void)?
         var lastTapped: String?
         func received(_ m: WKScriptMessage) {
             if let k = m.body as? String { DispatchQueue.main.async { self.onTap?(k) } }
@@ -50,7 +53,8 @@ struct ScoreWebView: UIViewRepresentable {
         }
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             ready = true
-            webView.evaluateJavaScript("init()", completionHandler: nil)
+            let cb = onLoading
+            webView.evaluateJavaScript("init()") { _, _ in DispatchQueue.main.async { cb?(true) } }
             for js in pending { webView.evaluateJavaScript(js, completionHandler: nil) }
             pending = []
         }
@@ -73,7 +77,10 @@ struct ScoreWebView: UIViewRepresentable {
     func updateUIView(_ v: WKWebView, context: Context) {
         let c = context.coordinator
         c.onTap = onTapMarking
+        c.onLoading = onLoading
         if c.loaded != movement {
+            let cb = onLoading
+            DispatchQueue.main.async { cb?(false) }
             c.loaded = movement; c.ready = false; c.lastFocus = nil; c.lastCursor = nil; c.pending = []; c.idmap = [:]; c.lastTapped = nil
             let dir = Bundle.main.url(forResource: movement, withExtension: nil, subdirectory: "Notation")
                 ?? Bundle.main.url(forResource: movement, withExtension: nil, subdirectory: "Library")

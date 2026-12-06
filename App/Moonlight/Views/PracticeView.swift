@@ -643,6 +643,7 @@ struct PracticeView: View {
             let soft = score.movement == "I" || phraseNotes.flatMap(\.dynamics).contains { $0 == "p" || $0 == "pp" }
             teacher = TeacherCoach.afterPlay(r, exercise: ex, hand: hand, qpm: qpm, targetQPM: phrase.targetTempo,
                                              previous: Array(history.dropLast()), expectsSoft: soft,
+                                             touchInput: !model.pianoConnected,
                                              measureOfGroup: { g in ex.groups.indices.contains(g) ? ex.groups[g].noteIDs.first.flatMap { by[$0]?.measure } : nil })
         } else { teacher = nil }
         resultBox = ResultBox(result: r)
