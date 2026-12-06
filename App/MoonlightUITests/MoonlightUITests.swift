@@ -139,12 +139,15 @@ final class MoonlightUITests: XCTestCase {
         let noc = app.buttons.matching(identifier: "listen-chopin_noc_9_2").firstMatch
         if !(noc.exists && noc.isHittable) {
             app.buttons.matching(identifier: "library-toggle").firstMatch.tap(); sleep(1); shot("17b-listen-list")
+            // 60+ pieces: find it with the search field
+            let search = app.textFields.matching(identifier: "library-search").firstMatch
+            if search.waitForExistence(timeout: 3) { search.tap(); search.typeText("녹턴 9-2"); sleep(1); shot("17b2-listen-search") }
         }
         if noc.waitForExistence(timeout: 3) { noc.tap() } else { XCTFail("nocturne missing from the library") }
         sleep(5); shot("17c-listen-playing")
         let styleMenu = app.buttons.matching(identifier: "style-menu").firstMatch
         if styleMenu.exists {
-            styleMenu.tap(); sleep(1); shot("17d-style-menu")
+            styleMenu.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); sleep(1); shot("17d-style-menu")
             let kissin = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '키신'")).firstMatch
             // menu rows can report no hit point; tap Kissin's row by its place in the portrait menu
             if kissin.exists && kissin.isHittable { kissin.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.77, dy: 0.285)).tap() }

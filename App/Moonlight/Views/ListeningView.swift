@@ -350,10 +350,33 @@ struct LibraryList: View {
     var onImport: () -> Void = {}
     var onRemove: (ListenItem) -> Void = { _ in }
     var onSelect: (ListenItem) -> Void
+    @State private var query = ""
+
+    /// 60+ pieces: a search over title, composer and collection ("녹턴", "쇼팽", "Clair") filters the list.
+    private func matches(_ item: ListenItem) -> Bool {
+        let q = query.trimmingCharacters(in: .whitespaces)
+        if q.isEmpty { return true }
+        let hay = [item.title, item.fullTitle, item.composer, item.collection, item.entry?.titleEn ?? ""].joined(separator: " ")
+        return q.split(separator: " ").allSatisfy { hay.localizedCaseInsensitiveContains($0) }
+    }
 
     var body: some View {
         ScrollViewReader { proxy in
             List {
+                Section {
+                    HStack(spacing: 8) {
+                        Image(systemName: "magnifyingglass").foregroundStyle(Theme.muted)
+                        TextField("곡 찾기 (예: 녹턴, 쇼팽, 달빛)", text: $query)
+                            .textInputAutocapitalization(.never).autocorrectionDisabled()
+                            .accessibilityIdentifier("library-search")
+                        if !query.isEmpty {
+                            Button { query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.muted) }
+                                .buttonStyle(.plain).accessibilityLabel("검색어 지우기")
+                        }
+                    }
+                    .frame(minHeight: 44)
+                }
+                if query.isEmpty {
                 Section {
                     ForEach(library.collections.first(where: { $0.id == "내 파일" })?.items ?? []) { item in
                         Button { onSelect(item) } label: { row(item) }
@@ -369,9 +392,10 @@ struct LibraryList: View {
                     Text("저작권이 있는 곡(영화·애니메이션 음악 등)은 앱에 넣을 수 없어요. 직접 구한 MIDI 파일을 가져오면 이 iPad에만 저장되고, 파일에 기록된 연주 그대로 재생돼요.")
                         .font(.caption).foregroundStyle(Theme.muted)
                 }
-                ForEach(library.collections.filter { $0.id != "내 파일" }) { c in
+                }
+                ForEach(library.collections.filter { c in c.items.contains(where: matches) && (c.id != "내 파일" || !query.isEmpty) }) { c in
                     Section {
-                        ForEach(c.items) { item in
+                        ForEach(c.items.filter(matches)) { item in
                             Button { onSelect(item) } label: { row(item) }
                                 .listRowBackground(item.id == current ? Theme.forest.opacity(0.12) : Theme.surface)
                                 .id(item.id)
@@ -394,19 +418,22 @@ struct LibraryList: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.title).font(.body.weight(item.id == current ? .semibold : .regular)).foregroundStyle(Theme.midnight)
                     .multilineTextAlignment(.leading)
-                HStack(spacing: 6) {
-                    if item.isImported { Text("MIDI 파일 · 피아노 롤로 표시") }
-                    else if let d = item.durationHint { Text(String(format: "약 %d분", max(1, Int((d / 60).rounded())))) }
-                    if item.isImported { } else if let v = item.entry?.verification {
-                        if let c = v.notesConfirmed { Text("· 검증 \(String(format: "%.1f", c * 100))%") } else { Text("· 단일 출처") }
-                    } else { Text("· 3개 판본 대조") }
-                }
-                .font(.caption).foregroundStyle(Theme.muted)
+                Text(meta(item)).font(.caption).foregroundStyle(Theme.muted)
             }
             Spacer(minLength: 0)
         }
         .frame(minHeight: 44)
         .contentShape(Rectangle())
+    }
+
+    private func meta(_ item: ListenItem) -> String {
+        if item.isImported { return "MIDI 파일 · 피아노 롤로 표시" }
+        var parts: [String] = []
+        if let d = item.durationHint { parts.append(String(format: "약 %d분", max(1, Int((d / 60).rounded())))) }
+        if let v = item.entry?.verification {
+            parts.append(v.notesConfirmed.map { "검증 \(String(format: "%.1f", $0 * 100))%" } ?? "단일 출처")
+        } else if item.isMoonlight { parts.append("3개 판본 대조") }
+        return parts.joined(separator: " · ")
     }
 }
 
