@@ -138,8 +138,34 @@ struct ScoreWebView: UIViewRepresentable {
           // a staff can be drawn in several segments (clef or key change mid-line): merge them per line first
           const seg=[...document.querySelectorAll('g.st')].map(abs).sort((a,b)=>a.t-b.t||a.l-b.l);
           const st=[];for(const s of seg){const p=st[st.length-1];if(p&&Math.abs(p.t-s.t)<3){p.l=Math.min(p.l,s.l);p.r=Math.max(p.r,s.r);p.b=Math.max(p.b,s.b)}else st.push({...s})}
-          S.sys=[];for(let i=0;i+1<st.length;i+=2){const a=st[i],b=st[i+1];S.sys.push({t:a.t,b:b.b,l:Math.min(a.l,b.l),r:Math.max(a.r,b.r)})}
+          // systems: the staves under each line-start brace/bracket (a system can have 3–4 staves, e.g.
+          // Rachmaninoff's climaxes); older engravings without those tags: staves in pairs
+          const sb=[...document.querySelectorAll('g.sb')].map(abs).sort((a,b)=>a.t-b.t);
+          const grp=[];for(const x of sb){const p=grp[grp.length-1];if(p&&x.t<p.b-2){p.b=Math.max(p.b,x.b)}else grp.push({t:x.t,b:x.b})}
+          S.staffH=st.length?st.reduce((a,s)=>a+(s.b-s.t),0)/st.length:20;
+          S.sys=[];
+          if(grp.length){for(const g of grp){const in_=st.filter(s=>s.t>=g.t-6&&s.b<=g.b+6);if(!in_.length)continue;
+              S.sys.push({t:Math.min(...in_.map(s=>s.t)),b:Math.max(...in_.map(s=>s.b)),l:Math.min(...in_.map(s=>s.l)),r:Math.max(...in_.map(s=>s.r))})}}
+          else{for(let i=0;i+1<st.length;i+=2){const a=st[i],b=st[i+1];S.sys.push({t:a.t,b:b.b,l:Math.min(a.l,b.l),r:Math.max(a.r,b.r)})}}
+          // which system each score time is printed on, from note heads that sit inside a system's staves
+          S.tSys=new Map();
+          for(const e of document.querySelectorAll('g.nh')){const r=abs(e);
+            if(r.r-r.l<0.5&&r.b-r.t<0.5||e.dataset.t==null)continue;const y=(r.t+r.b)/2;
+            const s=S.sys.find(s=>y>=s.t&&y<=s.b);if(!s)continue;
+            const set=S.tSys.get(e.dataset.t)||new Set();set.add(s);S.tSys.set(e.dataset.t,set)}
         }
+        // a note head outside every system's staves sits in the gap between two systems; far out (many
+        // ledger lines) a high note belongs to the system below it and a low note to the one above it
+        function sysFor(e,y){const set=e&&e.dataset.t!=null?S.tSys.get(e.dataset.t):null;
+          if(set&&set.size==1)return [...set][0];
+          const inside=S.sys.find(s=>y>=s.t&&y<=s.b);if(inside)return inside;
+          const below=S.sys.find(s=>s.t>y),above=[...S.sys].reverse().find(s=>s.b<y);
+          if(!below)return above||null;if(!above)return below;
+          const da=y-above.b,db=below.t-y,near=da<db?above:below;
+          // within about half a staff of one of them: that one; farther out it is ambiguous, so the pitch decides
+          const p=e&&e.dataset.p!=null?+e.dataset.p:NaN,staff=S.staffH||20;
+          if(Math.min(da,db)<staff*0.6||isNaN(p))return near;
+          return p>=60?below:above}
         // Keep a whole system (plus ledger-line room) inside the view, so short landscape views
         // shrink the page instead of showing half a system.
         function init(){
@@ -154,7 +180,7 @@ struct ScoreWebView: UIViewRepresentable {
           S.bands.forEach(x=>x.remove());S.bands=[];
           const hs=[...document.querySelectorAll('g.nh')].filter(e=>{const m=+e.dataset.m;return m>=a&&m<=b});
           const per=new Map();
-          for(const e of hs){const r=abs(e);const s=sysOf((r.t+r.b)/2);if(!s)continue;
+          for(const e of hs){const r=abs(e);if(r.r-r.l<0.5&&r.b-r.t<0.5)continue;const s=sysFor(e,(r.t+r.b)/2);if(!s)continue;
             const o=per.get(s)||{l:1e9,r:-1e9};o.l=Math.min(o.l,r.l);o.r=Math.max(o.r,r.r);per.set(s,o)}
           let first=null;
           for(const [s,o] of per){const d=document.createElement('div');d.className='band';
@@ -181,16 +207,16 @@ struct ScoreWebView: UIViewRepresentable {
           document.querySelectorAll('g.nh.wait').forEach(e=>e.classList.remove('wait'));
           const ph=document.getElementById('ph');
           if(!items.length){ph.style.display='none';return}
-          let l=1e9,r=-1e9,y=null,colors=new Set();
+          let l=1e9,r=-1e9,y=null,ye=null,colors=new Set();
           for(const [id,c] of items){const e=document.getElementById(id);if(!e)continue;
             e.classList.add('cur');e.style.setProperty('--c',c);colors.add(c);
             // notes LilyPond did not print (a unison merged into another head) have an empty box at
             // the top of the page: they must not pull the marker and the scroll back to the first line
             const b=abs(e);if(b.r-b.l<0.5&&b.b-b.t<0.5)continue;
-            l=Math.min(l,b.l);r=Math.max(r,b.r);y=(b.t+b.b)/2}
+            l=Math.min(l,b.l);r=Math.max(r,b.r);y=(b.t+b.b)/2;ye=e}
           for(const id of wait){const e=document.getElementById(id);if(e)e.classList.add('wait')}
           if(y===null)return;
-          const s=sysOf(y);if(!s)return;
+          const s=sysFor(ye,y);if(!s)return;
           const c=colors.size==1?[...colors][0]:'#365B55';
           const x=(l+r)/2;ph.style.display='block';ph.style.left=(x-15)+'px';ph.style.width='30px';
           ph.style.top=(s.t-20)+'px';ph.style.height=(s.b-s.t+40)+'px';

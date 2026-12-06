@@ -14,37 +14,21 @@
    "diff": {
     "CCARH Humdrum": {
      "onlyOurs": [
-      60
+      58
      ],
      "onlyRef": []
     },
     "ASAP MusicXML": {
      "onlyOurs": [
-      60
+      58
      ],
      "onlyRef": []
     }
    },
    "unconfirmed": [
-    60
+    58
    ]
   }
  ],
- "proposedCorrections": [
-  {
-   "k": 3,
-   "bar": 1,
-   "from": 60,
-   "to": 58,
-   "octave": -1,
-   "step": 6,
-   "alter": -0.5,
-   "refs": [
-    "CCARH Humdrum",
-    "ASAP MusicXML"
-   ],
-   "agree": 2,
-   "of": 2
-  }
- ]
+ "proposedCorrections": []
 }

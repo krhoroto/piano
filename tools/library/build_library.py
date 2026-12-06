@@ -62,9 +62,15 @@ def drop_scheme_forms(text, start):
 
 def legacy_fixups(text):
     text = re.sub(r"#\(set-octavation\s+(-?\d+)\)", r"\\ottava #\1", text)
-    # the source's own line/page breaks were made for A4; neutralise them without breaking definitions like `mb = \break`
-    text = re.sub(r"\\break\b", r"\\noBreak", text)
-    text = re.sub(r"\\pageBreak\b", r"\\noPageBreak", text)
+    # The source's own line/page breaks were made for A4: drop them, leaving `{}` so definitions like
+    # `mb = \break` stay valid. (They used to become \noBreak, which forbade a break at every line end of
+    # an encoding that marks them all — La Campanella's last section came out as one 7000-px system.)
+    text = re.sub(r"\\break\b", " {} ", text)          # spaced: "%\\break" must not become a "%{" block comment
+    text = re.sub(r"\\applyMusic\s*#unfold-repeats", r"\\unfoldRepeats", text)  # old syntax; 2.24's unfold-repeats takes 2 args
+    text = re.sub(r"\\noBreak\b", " {} ", text)        # the edition's fixed line layout overflows our narrower page
+    text = re.sub(r"\\pageBreak\b", " {} ", text)
+    text = re.sub(r"(?<![\w-])(systems-per-page|max-systems-per-page|min-systems-per-page|system-count|page-count)\s*=\s*#?\s*\d+", "", text)  # one tall page, our line breaks
+    text = re.sub(r"^\s*(line-width|ragged-right)\s*=[^\n]*$", "", text, flags=re.M)
     text = re.sub(r"^\s*#\(set-paper-size[^\n]*$", "", text, flags=re.M)
     text = re.sub(r"^\s*#\(set-global-staff-size[^\n]*$", "", text, flags=re.M)
     for start in ("#(override-auto-beam-setting", "#(revert-auto-beam-setting", "#(if (equal? paper-width"):
@@ -94,7 +100,7 @@ def prepare_dir(piece, td):
     return work, main
 
 
-def make_pass(main, original, dump, unfold, text_unfold=False):
+def make_pass(main, original, dump, unfold, text_unfold=False, free_breaks=False):
     """Write the pass into the main file itself (same name and line numbers in both passes,
     so source locations match between the engraved and the unfolded dump)."""
     t = original
@@ -105,6 +111,15 @@ def make_pass(main, original, dump, unfold, text_unfold=False):
     pre = f'#(define moonlight-dump-path "{dump}") \\include "corrections.ly" '
     pre += ('#(define moonlight-tag-svg #f) \\include "unfold.ly" ' if unfold else '')
     pre += '\\include "hooks.ly"'
+    # (top-level \layout must come before the \score to apply.) Notes held across a bar line and tuplets
+    # written across bars forbid a line break there; a bar longer than a line (written-out cadenza) has
+    # none: both made over-wide systems on our narrow page. Allow those breaks, as editions do.
+    lay = '\\context { \\Score \\remove "Forbid_line_break_engraver" } \\context { \\Voice \\override TupletBracket.breakable = ##t }'
+    if free_breaks:   # only inside the bars that did not fit: elsewhere lines still end at bar lines
+        bars = " ".join(str(b) for b in free_breaks)
+        lay += (' \\context { \\Score \\override Beam.breakable = ##t '
+                f'\\consists #(moonlight-free-breaks (list {bars})) }}')
+    pre += ' \\layout { ' + lay + ' }'
     m = re.search(r'\\version\s+"[^"]*"', t)
     t = (t[:m.end()] + " " + pre + t[m.end():]) if m else pre + " " + t
     t += PAPER
@@ -121,6 +136,69 @@ def load_corrections(pid):
         a = F(c["alter"])
         out.append({**c, "alter": f"{a.numerator}/{a.denominator}" if a.denominator != 1 else str(a.numerator)})
     return out
+
+
+STAFF_GROUP = re.compile(r'<g class="st">((?:\s*<g transform="translate\([^)]*\)">\s*<line [^>]*/>\s*</g>)+)')
+STAFF_LINE = re.compile(r'<g transform="translate\(([\d.\-]+), [\d.\-]+\)">\s*<line [^>]*x2="([\d.]+)" y2="0"\s*/>')
+
+
+def overflow_of(svg):
+    """How far (staff spaces) the widest system runs past the page's right margin; 0 if none does."""
+    vb = re.search(r'viewBox="[\d.\-]+ [\d.\-]+ ([\d.]+)', svg)
+    right = [float(x) + float(x2) for g in STAFF_GROUP.findall(svg) for x, x2 in STAFF_LINE.findall(g)]
+    if not vb or not right:
+        return 0.0
+    return max(0.0, max(right) - (float(vb.group(1)) - 1.5))
+
+
+def overflow(td):
+    return max([overflow_of(open(os.path.join(td, f), encoding="utf-8").read())
+                for f in os.listdir(td) if f.startswith("out1") and f.endswith(".svg")] or [0.0])
+
+
+NOTE_HEAD = re.compile(r'<g class="nh"[^>]*data-m="(\d+)"[^>]*>\s*<g transform="translate\(([\d.\-]+), ([\d.\-]+)\)">')
+
+
+def wide_bars(td):
+    """Bar numbers printed on systems that run past the right margin."""
+    out = set()
+    for f in os.listdir(td):
+        if not (f.startswith("out1") and f.endswith(".svg")):
+            continue
+        svg = open(os.path.join(td, f), encoding="utf-8").read()
+        vbw = float(re.search(r'viewBox="[\d.\-]+ [\d.\-]+ ([\d.]+)', svg).group(1))
+        staves = []
+        for g in STAFF_GROUP.findall(svg):
+            ys = [float(y) for y in re.findall(r'translate\([\d.\-]+, ([\d.\-]+)\)', g)]
+            right = max(float(x) + float(x2) for x, x2 in STAFF_LINE.findall(g))
+            staves.append([min(ys), max(ys), right])
+        staves.sort()
+        merged = []
+        for st in staves:
+            if merged and abs(merged[-1][0] - st[0]) < 0.5:
+                merged[-1][1] = max(merged[-1][1], st[1]); merged[-1][2] = max(merged[-1][2], st[2])
+            else:
+                merged.append(st)
+        systems = [(merged[i][0], merged[i + 1][1], max(merged[i][2], merged[i + 1][2]))
+                   for i in range(0, len(merged) - 1, 2)]
+        for m, x, y in NOTE_HEAD.findall(svg):
+            y = float(y)
+            s_ = min(systems, key=lambda s: 0 if s[0] <= y <= s[1] else min(abs(y - s[0]), abs(y - s[1])))
+            if s_[2] > vbw - 1.5:
+                out.add(int(m))
+    return sorted(out)
+
+
+def fit_width(svg):
+    """Last resort for a bar that cannot be broken: widen the page so nothing is cut off (scales it down)."""
+    ex = overflow_of(svg)
+    if ex <= 0:
+        return svg
+    m = re.search(r'width="([\d.]+)mm"(.*?)viewBox="([\d.\-]+) ([\d.\-]+) ([\d.]+) ([\d.]+)"', svg, re.S)
+    w_mm, vbw = float(m.group(1)), float(m.group(5))
+    nw = vbw + ex + 0.5
+    return (svg[:m.start()] + f'width="{w_mm * nw / vbw:.2f}mm"{m.group(2)}viewBox="{m.group(3)} {m.group(4)} {nw:.2f} {m.group(6)}"'
+            + svg[m.end():])
 
 
 def run_ly(path, outdir, backend):
@@ -239,20 +317,57 @@ def build(piece, verbose=True):
         original = open(main, encoding="utf-8").read()
         p1 = make_pass(main, original, d1, False)
         r1, e1 = run_ly(p1, os.path.join(td, "out1"), "svg")
+        ex1 = overflow(td) if not e1 else 0.0
+        if not e1 and ("cannot find line breaking" in r1.stderr or ex1 > 0):
+            # a bar wider than the page (written-out cadenza): try again allowing breaks inside bars; keep
+            # whichever engraving overflows less (some encodings break worse that way)
+            wide = wide_bars(td) or [0]
+            keep = os.path.join(td, "keep1"); os.makedirs(keep, exist_ok=True)
+            first = [f for f in os.listdir(td) if f.startswith("out1")] + ([os.path.basename(d1)] if os.path.exists(d1) else [])
+            for f in first: shutil.move(os.path.join(td, f), os.path.join(keep, f))
+            p1 = make_pass(main, original, d1, False, free_breaks=wide)
+            r1b, e1b = run_ly(p1, os.path.join(td, "out1"), "svg")
+            ex2 = overflow(td) if not e1b and os.path.exists(d1) else float("inf")
+            if ex2 < ex1:
+                r1 = r1b
+                print(f"{piece['id']}: a bar wider than the page; breaks allowed inside bars {wide[:12]} (overflow {ex1:.1f} -> {ex2:.1f})")
+            else:
+                for f in [f for f in os.listdir(td) if f.startswith("out1")] + ([os.path.basename(d1)] if os.path.exists(d1) else []):
+                    os.remove(os.path.join(td, f))
+                for f in first: shutil.move(os.path.join(keep, f), os.path.join(td, f))
+                make_pass(main, original, d1, False)
+                print(f"{piece['id']}: a bar wider than the page; kept bar-line breaks (overflow {ex1:.1f}, free {ex2:.1f})")
         if e1 or not os.path.exists(d1):
             print(r1.stderr[-4000:]); raise SystemExit(f"engraving failed: {piece['id']}")
-        p2 = make_pass(main, original, d2, True, piece.get("textUnfold", False))
-        r2, e2 = run_ly(p2, os.path.join(td, "out2"), "null")
-        if e2 or not os.path.exists(d2):
-            print(r2.stderr[-4000:]); raise SystemExit(f"unfold pass failed: {piece['id']}")
+        # Performance order: unfold the repeats. Some sources defeat LilyPond's unfold (measurePosition
+        # tricks in volta endings, "Moment is not increasing"); then try unfolding the text, and as a last
+        # resort play the music once as printed (repeats not taken) — recorded as piece["repeats"].
+        A0 = read_dump(d1)
+        nA = sum(1 for r in A0 if r["kind"] == "note")
+        B0, repeats = None, "none"
+        for tu in ([True] if piece.get("textUnfold") else [False, True]):
+            if os.path.exists(d2): os.remove(d2)
+            p2 = make_pass(main, original, d2, True, tu)
+            r2, e2 = run_ly(p2, os.path.join(td, "out2"), "null")
+            if e2 or not os.path.exists(d2):
+                continue
+            cand = read_dump(d2)
+            if sum(1 for r in cand if r["kind"] == "note") >= nA * 0.98:
+                B0, repeats = cand, ("textUnfold" if tu else "unfold")
+                break
+        if B0 is None:
+            print(f"{piece['id']}: repeats could not be unfolded; played once as printed")
+            B0 = A0
         svgs = sorted(f for f in os.listdir(td) if f.startswith("out1") and f.endswith(".svg"))
         if not svgs:
             print(sorted(os.listdir(td)), r1.stderr[-1500:])
         if len(svgs) != 1:
             raise SystemExit(f"{piece['id']}: expected one SVG page, got {svgs}")
         svg = open(os.path.join(td, svgs[0]), encoding="utf-8").read()
+        svg = fit_width(svg)
         warnings = [l for l in r1.stderr.splitlines() if "warning" in l]
-        A, B = read_dump(d1), read_dump(d2)
+        if os.environ.get("LYWARN"): print("\n".join(warnings))
+        A, B = A0, B0
 
     notesA = [r for r in A if r["kind"] == "note"]
     notesB = [r for r in B if r["kind"] == "note"]
@@ -323,7 +438,7 @@ def build(piece, verbose=True):
         "collection": piece["collection"], "order": piece.get("order", 0), "durationHintSec": None,
         "source": piece.get("sourceInfo", {}), "verification": piece.get("verification", {"status": "pending"}),
         "defaultQPM": piece.get("qpm"), "character": piece.get("character", ""),
-        "engraved": engraved, "perf": perf, "bars": bars, **mB,
+        "engraved": engraved, "perf": perf, "bars": bars, "repeats": repeats, **mB,
         "stats": {"engravedNotes": len(notesA), "performedNotes": len(notesB), "mappedRatio": round(mapped, 4),
                   "unmapped": unmapped, "warnings": len(warnings)},
     }

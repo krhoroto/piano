@@ -1,0 +1,128 @@
+{
+ "piece": "chopin_etude_10_12",
+ "summary": {
+  "notes": 2082,
+  "unconfirmedNotes": 1,
+  "refCoverage": 0.999,
+  "exact": 80,
+  "pitches": 1,
+  "variant": 2,
+  "differs": 1
+ },
+ "detail": [
+  {
+   "bar": 31,
+   "status": "variant",
+   "diff": {
+    "NIFC 010-1b-Sm-012": {
+     "onlyOurs": [
+      54,
+      54,
+      54,
+      57,
+      61,
+      66
+     ],
+     "onlyRef": [
+      53,
+      53,
+      53,
+      56,
+      60,
+      65
+     ]
+    },
+    "NIFC 010_7-12-1-KI-012": {
+     "onlyOurs": [
+      30
+     ],
+     "onlyRef": [
+      29
+     ]
+    }
+   },
+   "unconfirmed": [
+    57
+   ]
+  },
+  {
+   "bar": 62,
+   "status": "differs",
+   "diff": {
+    "NIFC 010-1b-Sm-012": {
+     "onlyOurs": [],
+     "onlyRef": [
+      72,
+      75
+     ]
+    },
+    "NIFC 010_7-12-1-KI-012": {
+     "onlyOurs": [],
+     "onlyRef": [
+      72,
+      75
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 82,
+   "status": "variant",
+   "diff": {
+    "NIFC 010-1b-Sm-012": {
+     "onlyOurs": [
+      37,
+      49,
+      67
+     ],
+     "onlyRef": [
+      38,
+      50,
+      65
+     ]
+    },
+    "NIFC 010_7-12-1-KI-012": {
+     "onlyOurs": [
+      67
+     ],
+     "onlyRef": [
+      65
+     ]
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 782,
+   "bar": 31,
+   "from": 30,
+   "to": 29,
+   "octave": -3,
+   "step": 3,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 010_7-12-1-KI-012"
+   ],
+   "agree": 1,
+   "of": 2
+  },
+  {
+   "k": 2056,
+   "bar": 82,
+   "from": 67,
+   "to": 65,
+   "octave": 0,
+   "step": 3,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 010-1b-Sm-012",
+    "NIFC 010_7-12-1-KI-012"
+   ],
+   "agree": 2,
+   "of": 2
+  }
+ ]
+}

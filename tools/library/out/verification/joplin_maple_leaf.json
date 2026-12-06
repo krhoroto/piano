@@ -1,0 +1,84 @@
+{
+ "piece": "joplin_maple_leaf",
+ "summary": {
+  "notes": 1489,
+  "unconfirmedNotes": 1,
+  "refCoverage": 0.998,
+  "differs": 4,
+  "exact": 80
+ },
+ "detail": [
+  {
+   "bar": 1,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition mapleleaf": {
+     "onlyOurs": [
+      39,
+      51
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 44,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition mapleleaf": {
+     "onlyOurs": [],
+     "onlyRef": [
+      80
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 46,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition mapleleaf": {
+     "onlyOurs": [],
+     "onlyRef": [
+      63
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 67,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition mapleleaf": {
+     "onlyOurs": [
+      65,
+      73
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    73
+   ]
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 14,
+   "bar": 1,
+   "from": 56,
+   "to": 57,
+   "octave": -1,
+   "step": 5,
+   "alter": 0.0,
+   "refs": [
+    "Joplin digital edition mapleleaf"
+   ],
+   "agree": 1,
+   "of": 1
+  }
+ ]
+}

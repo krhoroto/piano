@@ -1,0 +1,15 @@
+{
+ "piece": "joplin_entertainer",
+ "corrections": [
+  {
+   "o": "entertainer.ly:137:15",
+   "bar": 70,
+   "from": 71,
+   "to": 70,
+   "octave": 0,
+   "step": 6,
+   "alter": -0.5,
+   "why": "1 of 1 references (Joplin digital edition entertainer) read this note as MIDI 70"
+  }
+ ]
+}

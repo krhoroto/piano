@@ -1,0 +1,15 @@
+{
+ "piece": "chopin_prelude_28_4",
+ "corrections": [
+  {
+   "o": "Chop-28-4.ly:111:63",
+   "bar": 16,
+   "from": 81,
+   "to": 79,
+   "octave": 1,
+   "step": 4,
+   "alter": 0.0,
+   "why": "2 of 2 references (NIFC 028-1-BH-004, NIFC 028_1-12-1a-C-004) read this note as MIDI 79"
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "piece": "beethoven_pathetique_1",
+ "summary": {
+  "notes": 4287,
+  "unconfirmedNotes": 0,
+  "refCoverage": 1.0,
+  "exact": 306,
+  "pitches": 2,
+  "differs": 3
+ },
+ "detail": [
+  {
+   "bar": 138,
+   "status": "differs",
+   "diff": {
+    "kernScores Beethoven sonata08-1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      59
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 258,
+   "status": "differs",
+   "diff": {
+    "kernScores Beethoven sonata08-1": {
+     "onlyOurs": [
+      73
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 270,
+   "status": "differs",
+   "diff": {
+    "kernScores Beethoven sonata08-1": {
+     "onlyOurs": [
+      73
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 129,
+   "bar": 4,
+   "from": 82,
+   "to": 80,
+   "octave": 1,
+   "step": 5,
+   "alter": -0.5,
+   "refs": [
+    "kernScores Beethoven sonata08-1"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 140,
+   "bar": 4,
+   "from": 63,
+   "to": 65,
+   "octave": 0,
+   "step": 3,
+   "alter": 0.0,
+   "refs": [
+    "kernScores Beethoven sonata08-1"
+   ],
+   "agree": 1,
+   "of": 1
+  }
+ ]
+}

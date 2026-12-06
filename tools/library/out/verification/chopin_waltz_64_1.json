@@ -1,0 +1,79 @@
+{
+ "piece": "chopin_waltz_64_1",
+ "summary": {
+  "notes": 1198,
+  "unconfirmedNotes": 2,
+  "refCoverage": 0.9992,
+  "exact": 119,
+  "differs": 2,
+  "variant": 1
+ },
+ "detail": [
+  {
+   "bar": 37,
+   "status": "differs",
+   "diff": {
+    "NIFC 064-1a-BH-001": {
+     "onlyOurs": [
+      68
+     ],
+     "onlyRef": []
+    },
+    "NIFC 064_1-1-BR-001": {
+     "onlyOurs": [
+      68
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 42,
+   "status": "variant",
+   "diff": {
+    "NIFC 064-1a-BH-001": {
+     "onlyOurs": [],
+     "onlyRef": [
+      77
+     ]
+    },
+    "NIFC 064_1-1-BR-001": {
+     "onlyOurs": [
+      60,
+      60
+     ],
+     "onlyRef": [
+      77
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 68,
+   "status": "differs",
+   "diff": {
+    "NIFC 064-1a-BH-001": {
+     "onlyOurs": [
+      56,
+      60
+     ],
+     "onlyRef": []
+    },
+    "NIFC 064_1-1-BR-001": {
+     "onlyOurs": [
+      56,
+      60
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    56,
+    60
+   ]
+  }
+ ],
+ "proposedCorrections": []
+}

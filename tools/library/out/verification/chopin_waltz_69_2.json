@@ -1,0 +1,391 @@
+{
+ "piece": "chopin_waltz_69_2",
+ "summary": {
+  "notes": 1605,
+  "unconfirmedNotes": 13,
+  "refCoverage": 0.8173,
+  "differs": 15,
+  "exact": 128,
+  "variant": 1
+ },
+ "detail": [
+  {
+   "bar": 1,
+   "status": "differs",
+   "diff": {
+    "NIFC 069-1a-Sam-002": {
+     "onlyOurs": [
+      78
+     ],
+     "onlyRef": []
+    },
+    "NIFC 069-1-MEIf-002": {
+     "onlyOurs": [
+      78
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    78
+   ]
+  },
+  {
+   "bar": 3,
+   "status": "differs",
+   "diff": {
+    "NIFC 069-1a-Sam-002": {
+     "onlyOurs": [
+      61
+     ],
+     "onlyRef": [
+      58
+     ]
+    },
+    "NIFC 069-1-MEIf-002": {
+     "onlyOurs": [
+      61
+     ],
+     "onlyRef": [
+      58
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 15,
+   "status": "differs",
+   "diff": {
+    "NIFC 069-1a-Sam-002": {
+     "onlyOurs": [],
+     "onlyRef": [
+      54
+     ]
+    },
+    "NIFC 069-1-MEIf-002": {
+     "onlyOurs": [],
+     "onlyRef": [
+      54
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 31,
+   "status": "differs",
+   "diff": {
+    "NIFC 069-1a-Sam-002": {
+     "onlyOurs": [],
+     "onlyRef": [
+      54
+     ]
+    },
+    "NIFC 069-1-MEIf-002": {
+     "onlyOurs": [],
+     "onlyRef": [
+      54
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 35,
+   "status": "differs",
+   "diff": {
+    "NIFC 069-1a-Sam-002": {
+     "onlyOurs": [
+      64
+     ],
+     "onlyRef": [
+      61
+     ]
+    },
+    "NIFC 069-1-MEIf-002": {
+     "onlyOurs": [
+      64
+     ],
+     "onlyRef": [
+      61
+     ]
+    }
+   },
+   "unconfirmed": [
+    64
+   ]
+  },
+  {
+   "bar": 40,
+   "status": "differs",
+   "diff": {
+    "NIFC 069-1a-Sam-002": {
+     "onlyOurs": [
+      67
+     ],
+     "onlyRef": []
+    },
+    "NIFC 069-1-MEIf-002": {
+     "onlyOurs": [
+      67
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    67
+   ]
+  },
+  {
+   "bar": 63,
+   "status": "differs",
+   "diff": {
+    "NIFC 069-1a-Sam-002": {
+     "onlyOurs": [],
+     "onlyRef": [
+      54
+     ]
+    },
+    "NIFC 069-1-MEIf-002": {
+     "onlyOurs": [],
+     "onlyRef": [
+      54
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 64,
+   "status": "differs",
+   "diff": {
+    "NIFC 069-1a-Sam-002": {
+     "onlyOurs": [
+      47,
+      59,
+      62,
+      66,
+      71
+     ],
+     "onlyRef": []
+    },
+    "NIFC 069-1-MEIf-002": {
+     "onlyOurs": [
+      47,
+      59,
+      62,
+      66,
+      71
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    47,
+    62,
+    66,
+    71
+   ]
+  },
+  {
+   "bar": 86,
+   "status": "differs",
+   "diff": {
+    "NIFC 069-1a-Sam-002": {
+     "onlyOurs": [
+      58,
+      58
+     ],
+     "onlyRef": [
+      61,
+      61
+     ]
+    },
+    "NIFC 069-1-MEIf-002": {
+     "onlyOurs": [
+      58,
+      58
+     ],
+     "onlyRef": [
+      61,
+      61
+     ]
+    }
+   },
+   "unconfirmed": [
+    58,
+    58
+   ]
+  },
+  {
+   "bar": 92,
+   "status": "variant",
+   "diff": {
+    "NIFC 069-1a-Sam-002": {
+     "onlyOurs": [
+      61,
+      61
+     ],
+     "onlyRef": [
+      79
+     ]
+    },
+    "NIFC 069-1-MEIf-002": {
+     "onlyOurs": [
+      61,
+      61
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    61,
+    61
+   ]
+  },
+  {
+   "bar": 93,
+   "status": "differs",
+   "diff": {
+    "NIFC 069-1a-Sam-002": {
+     "onlyOurs": [
+      59
+     ],
+     "onlyRef": []
+    },
+    "NIFC 069-1-MEIf-002": {
+     "onlyOurs": [
+      59
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 99,
+   "status": "differs",
+   "diff": {
+    "NIFC 069-1a-Sam-002": {
+     "onlyOurs": [
+      61
+     ],
+     "onlyRef": [
+      58
+     ]
+    },
+    "NIFC 069-1-MEIf-002": {
+     "onlyOurs": [
+      61
+     ],
+     "onlyRef": [
+      58
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 111,
+   "status": "differs",
+   "diff": {
+    "NIFC 069-1a-Sam-002": {
+     "onlyOurs": [],
+     "onlyRef": [
+      54
+     ]
+    },
+    "NIFC 069-1-MEIf-002": {
+     "onlyOurs": [],
+     "onlyRef": [
+      54
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 115,
+   "status": "differs",
+   "diff": {
+    "NIFC 069-1a-Sam-002": {
+     "onlyOurs": [
+      64
+     ],
+     "onlyRef": [
+      61
+     ]
+    },
+    "NIFC 069-1-MEIf-002": {
+     "onlyOurs": [
+      64
+     ],
+     "onlyRef": [
+      61
+     ]
+    }
+   },
+   "unconfirmed": [
+    64
+   ]
+  },
+  {
+   "bar": 120,
+   "status": "differs",
+   "diff": {
+    "NIFC 069-1a-Sam-002": {
+     "onlyOurs": [
+      67
+     ],
+     "onlyRef": []
+    },
+    "NIFC 069-1-MEIf-002": {
+     "onlyOurs": [
+      67
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    67
+   ]
+  },
+  {
+   "bar": 143,
+   "status": "differs",
+   "diff": {
+    "NIFC 069-1a-Sam-002": {
+     "onlyOurs": [],
+     "onlyRef": [
+      54
+     ]
+    },
+    "NIFC 069-1-MEIf-002": {
+     "onlyOurs": [],
+     "onlyRef": [
+      54
+     ]
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 9,
+   "bar": 1,
+   "from": 73,
+   "to": 71,
+   "octave": 0,
+   "step": 6,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 069-1a-Sam-002",
+    "NIFC 069-1-MEIf-002"
+   ],
+   "agree": 2,
+   "of": 2
+  }
+ ]
+}

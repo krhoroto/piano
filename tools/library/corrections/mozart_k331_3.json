@@ -1,0 +1,25 @@
+{
+ "piece": "mozart_k331_3",
+ "corrections": [
+  {
+   "o": "KV331_3_RondoAllaTurcaNotes.ly:34:2",
+   "bar": 1,
+   "from": 71,
+   "to": 72,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.0,
+   "why": "1 of 1 references (kernScores Mozart sonata11-3) read this note as MIDI 72"
+  },
+  {
+   "o": "KV331_3_RondoAllaTurcaNotes.ly:35:2",
+   "bar": 1,
+   "from": 72,
+   "to": 74,
+   "octave": 1,
+   "step": 1,
+   "alter": 0.0,
+   "why": "1 of 1 references (kernScores Mozart sonata11-3) read this note as MIDI 74"
+  }
+ ]
+}

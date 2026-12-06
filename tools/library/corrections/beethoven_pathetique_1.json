@@ -1,0 +1,15 @@
+{
+ "piece": "beethoven_pathetique_1",
+ "corrections": [
+  {
+   "o": "pathetique-1.ly:694:77",
+   "bar": 299,
+   "from": 64,
+   "to": 63,
+   "octave": 0,
+   "step": 2,
+   "alter": -0.5,
+   "why": "1 of 1 references (kernScores Beethoven sonata08-1) read this note as MIDI 63"
+  }
+ ]
+}

@@ -1,6 +1,81 @@
 {
  "pieces": [
   {
+   "id": "beethoven_pathetique_3",
+   "title": "비창 소나타 3악장 · Rondo. Allegro",
+   "titleEn": "Piano Sonata No.8 Op.13 \"Pathétique\" III",
+   "composer": "베토벤",
+   "collection": "베토벤 비창 소나타",
+   "order": 3,
+   "verification": {
+    "status": "checked",
+    "notesConfirmed": 0.9992,
+    "refCoverage": 0.9987,
+    "against": [
+     "kernScores Beethoven sonata08-3"
+    ],
+    "corrections": 4
+   },
+   "durationHintSec": 270.0,
+   "character": "론도. 애수 어린 주제가 여러 번 돌아오고, 사이사이 밝은 에피소드가 끼어들어요.",
+   "source": {
+    "edition": "Berners, 1908 (edited by A. Winterberger)",
+    "license": "Public Domain",
+    "encoder": "Chris Sawer",
+    "mutopiaId": "2013/01/08-296"
+   }
+  },
+  {
+   "id": "beethoven_pathetique_2",
+   "title": "비창 소나타 2악장 · Adagio cantabile",
+   "titleEn": "Piano Sonata No.8 Op.13 \"Pathétique\" II",
+   "composer": "베토벤",
+   "collection": "베토벤 비창 소나타",
+   "order": 2,
+   "verification": {
+    "status": "checked",
+    "notesConfirmed": 1.0,
+    "refCoverage": 0.9994,
+    "against": [
+     "kernScores Beethoven sonata08-2"
+    ],
+    "corrections": 0
+   },
+   "durationHintSec": 309.5,
+   "character": "베토벤의 가장 사랑받는 선율 중 하나. 노래하듯 이어지는 가운데 선율을 안쪽 반주 위로 또렷하게 띄워요.",
+   "source": {
+    "edition": "Berners, 1908 (edited by A. Winterberger); Peters, 1910",
+    "license": "Public Domain",
+    "encoder": "Chris Sawer",
+    "mutopiaId": "2011/10/25-295"
+   }
+  },
+  {
+   "id": "beethoven_pathetique_1",
+   "title": "비창 소나타 1악장 · Grave – Allegro di molto e con brio",
+   "titleEn": "Piano Sonata No.8 Op.13 \"Pathétique\" I",
+   "composer": "베토벤",
+   "collection": "베토벤 비창 소나타",
+   "order": 1,
+   "verification": {
+    "status": "checked",
+    "notesConfirmed": 1.0,
+    "refCoverage": 1.0,
+    "against": [
+     "kernScores Beethoven sonata08-1"
+    ],
+    "corrections": 1
+   },
+   "durationHintSec": 560.1,
+   "character": "장엄하고 비극적인 느린 서주(Grave)가 빠르고 격렬한 알레그로를 여는 악장. 서주의 화음이 곡 중간에 다시 돌아와요.",
+   "source": {
+    "edition": "G. Schirmer, 1894 and Berners, 1908",
+    "license": "Public Domain",
+    "encoder": "Chris Sawer",
+    "mutopiaId": "2009/09/13-299"
+   }
+  },
+  {
    "id": "chopin_noc_9_1",
    "title": "녹턴 1번 내림나단조 Op.9-1",
    "titleEn": "Nocturne Op.9 No.1",
@@ -646,7 +721,7 @@
      "CCARH Humdrum",
      "ASAP MusicXML"
     ],
-    "corrections": 2
+    "corrections": 3
    },
    "durationHintSec": 70.0,
    "character": "지그(gigue) 리듬의 3성 푸가예요.",
@@ -981,13 +1056,488 @@
     ],
     "corrections": 0
    },
-   "durationHintSec": 255.3,
+   "durationHintSec": 255.0,
    "character": "파가니니 주제에 의한 연습곡. 오른손이 먼 도약으로 '작은 종'의 높은 음을 반복해 울려요.",
    "source": {
     "edition": "ASAP dataset score (MuseScore user encoding)",
     "license": "CC BY-NC-SA 4.0",
     "encoder": "ASAP (Foscarin et al. 2020)",
     "mutopiaId": ""
+   }
+  },
+  {
+   "id": "chopin_fantaisie_impromptu",
+   "title": "환상 즉흥곡 올림다단조 Op.66",
+   "titleEn": "Fantaisie-Impromptu Op.66",
+   "composer": "쇼팽",
+   "collection": "쇼팽 소품",
+   "order": 1,
+   "verification": {
+    "status": "checked",
+    "notesConfirmed": 0.9947,
+    "refCoverage": 0.9967,
+    "against": [
+     "NIFC 066-1-Sam"
+    ],
+    "corrections": 1
+   },
+   "durationHintSec": 299.9,
+   "character": "빠르게 휘몰아치는 바깥 부분과, 느리게 노래하는 가운데 부분(모데라토 칸타빌레)의 대비.",
+   "source": {
+    "edition": "Herrmann Scholtz (1845-1918)",
+    "license": "Public Domain",
+    "encoder": "Guy D. Lederfein",
+    "mutopiaId": "2009/09/05-1693"
+   }
+  },
+  {
+   "id": "chopin_prelude_28_4",
+   "title": "전주곡 4번 마단조 Op.28-4",
+   "titleEn": "Prelude Op.28 No.4",
+   "composer": "쇼팽",
+   "collection": "쇼팽 소품",
+   "order": 2,
+   "verification": {
+    "status": "checked",
+    "notesConfirmed": 0.9967,
+    "refCoverage": 0.9967,
+    "against": [
+     "NIFC 028-1-BH-004",
+     "NIFC 028_1-12-1a-C-004"
+    ],
+    "corrections": 1
+   },
+   "durationHintSec": 105.2,
+   "character": "오른손의 긴 탄식 같은 선율 아래 왼손 화음이 반음씩 천천히 내려가요.",
+   "source": {
+    "edition": "Peters, 1879",
+    "license": "Public Domain",
+    "encoder": "Magnus Lewis-Smith",
+    "mutopiaId": "2016/10/28-468"
+   }
+  },
+  {
+   "id": "chopin_prelude_28_15",
+   "title": "빗방울 전주곡 내림라장조 Op.28-15",
+   "titleEn": "Prelude Op.28 No.15 \"Raindrop\"",
+   "composer": "쇼팽",
+   "collection": "쇼팽 소품",
+   "order": 3,
+   "verification": {
+    "status": "checked",
+    "notesConfirmed": 0.9884,
+    "refCoverage": 0.998,
+    "against": [
+     "NIFC 028-1-BH-015",
+     "NIFC 028_13-24-1a-C-015"
+    ],
+    "corrections": 0
+   },
+   "durationHintSec": 330.1,
+   "character": "끊임없이 떨어지는 빗방울 같은 반복음 위로 평온한 선율, 가운데는 어둡게 고조돼요.",
+   "source": {
+    "edition": "Edition Peters",
+    "license": "Public Domain",
+    "encoder": "Magnus Lewis-Smith",
+    "mutopiaId": "2015/01/16-471"
+   }
+  },
+  {
+   "id": "chopin_etude_10_12",
+   "title": "혁명 에튀드 다단조 Op.10-12",
+   "titleEn": "Étude Op.10 No.12 \"Revolutionary\"",
+   "composer": "쇼팽",
+   "collection": "쇼팽 소품",
+   "order": 4,
+   "verification": {
+    "status": "checked",
+    "notesConfirmed": 0.9995,
+    "refCoverage": 0.999,
+    "against": [
+     "NIFC 010-1b-Sm-012",
+     "NIFC 010_7-12-1-KI-012"
+    ],
+    "corrections": 0
+   },
+   "durationHintSec": 160.1,
+   "character": "왼손이 폭풍처럼 몰아치고 오른손은 옥타브로 외쳐요.",
+   "source": {
+    "edition": "Peters, Herrmann Scholtz, 1900b",
+    "license": "Public Domain",
+    "encoder": "Roland Goretzki",
+    "mutopiaId": "2018/05/15-743"
+   }
+  },
+  {
+   "id": "chopin_waltz_64_1",
+   "title": "왈츠 내림라장조 Op.64-1 '강아지'",
+   "titleEn": "Waltz Op.64 No.1 \"Minute\"",
+   "composer": "쇼팽",
+   "collection": "쇼팽 소품",
+   "order": 5,
+   "verification": {
+    "status": "checked",
+    "notesConfirmed": 0.9983,
+    "refCoverage": 0.9992,
+    "against": [
+     "NIFC 064-1a-BH-001",
+     "NIFC 064_1-1-BR-001"
+    ],
+    "corrections": 1
+   },
+   "durationHintSec": 110.0,
+   "character": "꼬리를 쫓는 강아지처럼 빙글빙글 도는 빠른 왈츠.",
+   "source": {
+    "edition": "Edition Peters",
+    "license": "Public Domain",
+    "encoder": "Magnus Lewis-Smith",
+    "mutopiaId": "2015/01/17-483"
+   }
+  },
+  {
+   "id": "chopin_waltz_69_2",
+   "title": "왈츠 나단조 Op.69-2",
+   "titleEn": "Waltz Op.69 No.2",
+   "composer": "쇼팽",
+   "collection": "쇼팽 소품",
+   "order": 6,
+   "verification": {
+    "status": "checked",
+    "notesConfirmed": 0.9919,
+    "refCoverage": 0.8173,
+    "against": [
+     "NIFC 069-1a-Sam-002",
+     "NIFC 069-1-MEIf-002"
+    ],
+    "corrections": 0
+   },
+   "durationHintSec": 230.0,
+   "character": "쓸쓸하고 그리운 분위기의 느린 왈츠.",
+   "source": {
+    "edition": "Peters, Herrmann Scholtz, 1900a",
+    "license": "Public Domain",
+    "encoder": "Roland Goretzki",
+    "mutopiaId": "2013/03/23-511"
+   }
+  },
+  {
+   "id": "mozart_k331_3",
+   "title": "터키 행진곡 (소나타 K.331 3악장)",
+   "titleEn": "Sonata K.331 III \"Rondo alla Turca\"",
+   "composer": "모차르트",
+   "collection": "모차르트",
+   "order": 1,
+   "verification": {
+    "status": "checked",
+    "notesConfirmed": 0.9902,
+    "refCoverage": 0.9803,
+    "against": [
+     "kernScores Mozart sonata11-3"
+    ],
+    "corrections": 2
+   },
+   "durationHintSec": 209.9,
+   "character": "터키 군악대를 흉내 낸 경쾌한 론도. 왼손의 '쿵짝' 화음이 북소리예요.",
+   "source": {
+    "edition": "IMSLP",
+    "license": "Public Domain",
+    "encoder": "Rune Zedeler and Chris Sawer",
+    "mutopiaId": "2015/08/13-108"
+   }
+  },
+  {
+   "id": "mozart_k545_1",
+   "title": "소나타 다장조 K.545 1악장",
+   "titleEn": "Sonata K.545 I",
+   "composer": "모차르트",
+   "collection": "모차르트",
+   "order": 2,
+   "verification": {
+    "status": "checked",
+    "notesConfirmed": 0.9945,
+    "refCoverage": 0.9867,
+    "against": [
+     "kernScores Mozart sonata15-1"
+    ],
+    "corrections": 0
+   },
+   "durationHintSec": 290.0,
+   "character": "'쉬운 소나타'로 불리지만 맑고 고른 소리가 생명인 악장.",
+   "source": {
+    "edition": "IMSLP",
+    "license": "Creative Commons Attribution-ShareAlike 3.0",
+    "encoder": "Alejandro Sierra",
+    "mutopiaId": "2013/09/01-998"
+   }
+  },
+  {
+   "id": "joplin_entertainer",
+   "title": "디 엔터테이너",
+   "titleEn": "The Entertainer",
+   "composer": "조플린",
+   "collection": "조플린 래그타임",
+   "order": 1,
+   "verification": {
+    "status": "checked",
+    "notesConfirmed": 0.9981,
+    "refCoverage": 0.9987,
+    "against": [
+     "Joplin digital edition entertainer"
+    ],
+    "corrections": 1
+   },
+   "durationHintSec": 250.1,
+   "character": "당김음 리듬의 래그타임. '빠르지 않게' 쳐야 맛이 살아요.",
+   "source": {
+    "edition": "Reproduction of original edition (1902)",
+    "license": "Public Domain",
+    "encoder": "Chris Sawer",
+    "mutopiaId": "2016/11/25-263"
+   }
+  },
+  {
+   "id": "joplin_maple_leaf",
+   "title": "메이플 리프 래그",
+   "titleEn": "Maple Leaf Rag",
+   "composer": "조플린",
+   "collection": "조플린 래그타임",
+   "order": 2,
+   "verification": {
+    "status": "checked",
+    "notesConfirmed": 0.9993,
+    "refCoverage": 0.998,
+    "against": [
+     "Joplin digital edition mapleleaf"
+    ],
+    "corrections": 0
+   },
+   "durationHintSec": 190.1,
+   "character": "래그타임의 대표곡. 왼손의 도약과 오른손 당김음이 함께 춤춰요.",
+   "source": {
+    "edition": "Reproduction of original edition (1899)",
+    "license": "Public Domain",
+    "encoder": "Chris Sawer",
+    "mutopiaId": "2011/11/13-23"
+   }
+  },
+  {
+   "id": "debussy_clair_de_lune",
+   "title": "달빛 (베르가마스크 모음곡)",
+   "titleEn": "Suite bergamasque: Clair de lune",
+   "composer": "드뷔시",
+   "collection": "드뷔시·사티",
+   "order": 1,
+   "verification": {
+    "status": "singleSource",
+    "notesConfirmed": null,
+    "against": [],
+    "corrections": 0
+   },
+   "durationHintSec": 282.9,
+   "character": "잔잔한 달빛처럼 번지는 화음과 부드러운 아르페지오.",
+   "source": {
+    "edition": "E. Fromont (1905)",
+    "license": "Public Domain",
+    "encoder": "Keith OHara",
+    "mutopiaId": "2010/12/21-1778"
+   }
+  },
+  {
+   "id": "debussy_arabesque_1",
+   "title": "아라베스크 1번",
+   "titleEn": "Arabesque No.1",
+   "composer": "드뷔시",
+   "collection": "드뷔시·사티",
+   "order": 2,
+   "verification": {
+    "status": "singleSource",
+    "notesConfirmed": null,
+    "against": [],
+    "corrections": 0
+   },
+   "durationHintSec": 250.0,
+   "character": "물결처럼 흐르는 셋잇단 아르페지오 위의 우아한 선율.",
+   "source": {
+    "edition": "Durand et Fils (1904)",
+    "license": "Public Domain",
+    "encoder": "Keith OHara",
+    "mutopiaId": "2011/10/25-1777"
+   }
+  },
+  {
+   "id": "satie_gymnopedie_1",
+   "title": "짐노페디 1번",
+   "titleEn": "Gymnopédie No.1",
+   "composer": "사티",
+   "collection": "드뷔시·사티",
+   "order": 3,
+   "verification": {
+    "status": "singleSource",
+    "notesConfirmed": null,
+    "against": [],
+    "corrections": 0
+   },
+   "durationHintSec": 200.0,
+   "character": "느리고 고요하게, 슬픔을 담아. 단순한 왼손 위로 떠도는 선율.",
+   "source": {
+    "edition": "Dover Edition",
+    "license": "Public Domain",
+    "encoder": "Evin Robertson",
+    "mutopiaId": "2014/12/14-37"
+   }
+  },
+  {
+   "id": "satie_gnossienne_1",
+   "title": "그노시엔 1번",
+   "titleEn": "Gnossienne No.1",
+   "composer": "사티",
+   "collection": "드뷔시·사티",
+   "order": 4,
+   "verification": {
+    "status": "singleSource",
+    "notesConfirmed": null,
+    "against": [],
+    "corrections": 0
+   },
+   "durationHintSec": 229.9,
+   "character": "마디줄 없이 이어지는 신비롭고 이국적인 선율.",
+   "source": {
+    "edition": "EDITIONS SALABERT, 22, Rue Chauchat. Paris, 1913",
+    "license": "Creative Commons Attribution-ShareAlike 4.0",
+    "encoder": "Knute Snortum",
+    "mutopiaId": "2015/07/23-2035"
+   }
+  },
+  {
+   "id": "schumann_traumerei",
+   "title": "트로이메라이 (어린이 정경 7번)",
+   "titleEn": "Kinderszenen Op.15 No.7 \"Träumerei\"",
+   "composer": "슈만",
+   "collection": "슈만·리스트·브람스",
+   "order": 1,
+   "verification": {
+    "status": "singleSource",
+    "notesConfirmed": null,
+    "against": [],
+    "corrections": 0
+   },
+   "durationHintSec": 170.1,
+   "character": "'꿈'. 짧지만 따뜻한 노래가 여러 목소리로 겹쳐 흘러요.",
+   "source": {
+    "edition": "Leichte Stucke, 1900",
+    "license": "Public Domain",
+    "encoder": "Ying-Chun Liu",
+    "mutopiaId": "2005/12/27-504"
+   }
+  },
+  {
+   "id": "liszt_consolation_3",
+   "title": "위안 3번 내림라장조",
+   "titleEn": "Consolation S.172 No.3",
+   "composer": "리스트",
+   "collection": "슈만·리스트·브람스",
+   "order": 2,
+   "verification": {
+    "status": "singleSource",
+    "notesConfirmed": null,
+    "against": [],
+    "corrections": 0
+   },
+   "durationHintSec": 270.0,
+   "character": "잔잔한 왼손 물결 위로 노래하는 녹턴 같은 곡.",
+   "source": {
+    "edition": "Breitkopf & Härtel, 1850",
+    "license": "Creative Commons Attribution 3.0",
+    "encoder": "Ryan Prince",
+    "mutopiaId": "2019/06/23-1647"
+   }
+  },
+  {
+   "id": "brahms_intermezzo_118_2",
+   "title": "인터메조 가장조 Op.118-2",
+   "titleEn": "Intermezzo Op.118 No.2",
+   "composer": "브람스",
+   "collection": "슈만·리스트·브람스",
+   "order": 3,
+   "verification": {
+    "status": "singleSource",
+    "notesConfirmed": null,
+    "against": [],
+    "corrections": 0
+   },
+   "durationHintSec": 350.2,
+   "character": "노년의 브람스가 쓴 다정하고 그리운 노래.",
+   "source": {
+    "edition": "N. Simrock, 1892",
+    "license": "Public Domain",
+    "encoder": "Aron Fay",
+    "mutopiaId": "2013/03/23-535"
+   }
+  },
+  {
+   "id": "schubert_impromptu_90_3",
+   "title": "즉흥곡 내림사장조 Op.90-3",
+   "titleEn": "Impromptu D.899 No.3",
+   "composer": "슈베르트",
+   "collection": "슈베르트·라흐마니노프",
+   "order": 1,
+   "verification": {
+    "status": "singleSource",
+    "notesConfirmed": null,
+    "against": [],
+    "corrections": 0
+   },
+   "durationHintSec": 330.0,
+   "character": "끊임없이 흐르는 셋잇단 반주 위로 길게 노래하는 선율.",
+   "source": {
+    "edition": "Breitkopf & Härtel, 1888",
+    "license": "Public Domain",
+    "encoder": "Ph. Raynaud",
+    "mutopiaId": "2015/11/26-1193"
+   }
+  },
+  {
+   "id": "rach_prelude_3_2",
+   "title": "전주곡 올림다단조 Op.3-2",
+   "titleEn": "Prelude Op.3 No.2",
+   "composer": "라흐마니노프",
+   "collection": "라흐마니노프 전주곡",
+   "order": 0,
+   "verification": {
+    "status": "singleSource",
+    "notesConfirmed": null,
+    "against": [],
+    "corrections": 0
+   },
+   "durationHintSec": 211.1,
+   "character": "'종'. 묵직한 세 음 동기가 종소리처럼 울리고 가운데가 격렬해져요.",
+   "source": {
+    "edition": "Bosworth & Co. 1896; Universal Edition 1910",
+    "license": "Creative Commons Attribution-ShareAlike 4.0",
+    "encoder": "Petro Kostandy",
+    "mutopiaId": "2015/07/09-2033"
+   }
+  },
+  {
+   "id": "beethoven_fur_elise",
+   "title": "엘리제를 위하여",
+   "titleEn": "Für Elise WoO 59",
+   "composer": "베토벤",
+   "collection": "베토벤 소품",
+   "order": 1,
+   "verification": {
+    "status": "singleSource",
+    "notesConfirmed": null,
+    "against": [],
+    "corrections": 0
+   },
+   "durationHintSec": 180.1,
+   "character": "누구나 아는 주제와 대조되는 두 에피소드로 된 작은 론도.",
+   "source": {
+    "edition": "Breitkopf & Härtel, 1888",
+    "license": "Public Domain",
+    "encoder": "Stelios Samelis",
+    "mutopiaId": "2015/08/18-931"
    }
   }
  ]

@@ -114,6 +114,47 @@ def build_tempo(d, cur):
     return tm, round(dur(tm), 1)
 
 
+def performance_tempo(perf_dir, end, target):
+    """Per-bar tempo from real performances (ASAP: aligned downbeats of many pianists' MIDI recordings).
+    Each bar gets the median of the pianists' durations for that bar, so the rubato, the rushed runs and
+    the held cadenzas are theirs, not rules; the whole is scaled to the curated typical duration."""
+    import glob, statistics
+    import mido
+    d = os.path.join(HERE, perf_dir)
+    m = mido.MidiFile(os.path.join(d, "midi_score.mid"))
+    tempos = sorted((t, msg.tempo) for tr in m.tracks for t, msg in _abs(tr) if msg.type == "set_tempo")
+    def sec2q(sec):
+        acc, prev, cur = 0.0, 0, 500000
+        for tick, tempo in tempos + [(10 ** 12, None)]:
+            seg = (tick - prev) / m.ticks_per_beat * cur / 1e6
+            if acc + seg >= sec:
+                return (prev + (sec - acc) * 1e6 / cur * m.ticks_per_beat) / m.ticks_per_beat
+            acc += seg; prev = tick; cur = tempo or cur
+    def downbeats(f):
+        return [float(l.split("\t")[0]) for l in open(f) if l.strip() and l.split("\t")[2].startswith("db")]
+    Q = [round(sec2q(s), 3) for s in downbeats(os.path.join(d, "midi_score_annotations.txt"))]
+    perfs = [downbeats(f) for f in sorted(glob.glob(os.path.join(d, "*_annotations.txt")))
+             if not os.path.basename(f).startswith("midi_score")]
+    perfs = [p for p in perfs if len(p) == len(Q)]
+    marks = []
+    for k in range(len(Q) - 1):
+        sec = statistics.median(p[k + 1] - p[k] for p in perfs)
+        marks.append([Q[k], (Q[k + 1] - Q[k]) * 60 / sec])
+    marks.insert(0, [0.0, marks[0][1]])
+    def dur(ms):
+        return sum(max(0.0, (ms[i + 1][0] if i + 1 < len(ms) else end) - t) * 60.0 / q for i, (t, q) in enumerate(ms))
+    scale = dur(marks) / target if target else 1.0
+    tm = [[round(t, 4), round(q * scale, 1)] for t, q in marks]
+    return tm, round(dur(tm), 1), len(perfs)
+
+
+def _abs(track):
+    t = 0
+    for msg in track:
+        t += msg.time
+        yield t, msg
+
+
 def agogic(d):
     ev = []
     for t, text in [(x[0], x[1]) for x in d["text"]] + [(x[0], x[1]) for x in d["tempo"] if x[1]]:
@@ -162,8 +203,15 @@ def main():
         else:
             d["verification"] = {"status": "singleSource", "notesConfirmed": None, "against": [], "corrections": 0}
         d["text"] = [x for x in d["text"] if not NOISE.match(x[1].strip())]
-        d["tempoMap"], d["durationHintSec"] = build_tempo(d, cur)
-        d["agogic"] = agogic(d)
+        if p.get("performances"):
+            end = max(n[1] + n[3] for n in d["perf"])
+            d["tempoMap"], d["durationHintSec"], npf = performance_tempo(p["performances"], end, cur.get("durationSec"))
+            d["tempoSource"] = f"performances:{npf}"
+            d["agogic"] = [e for e in agogic(d) if e[1] == "fermata"]   # the pianists' timing already holds the rest
+        else:
+            d["tempoMap"], d["durationHintSec"] = build_tempo(d, cur)
+            d["tempoSource"] = "score"
+            d["agogic"] = agogic(d)
         d["defaultQPM"] = d["tempoMap"][0][1]
         d["startDyn"] = cur.get("startDyn", "mf")
         d["character"] = cur.get("character", "")

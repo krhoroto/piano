@@ -1,0 +1,15 @@
+{
+ "piece": "chopin_waltz_64_1",
+ "corrections": [
+  {
+   "o": "sec4.ly:100:22",
+   "bar": 85,
+   "from": 71,
+   "to": 70,
+   "octave": 0,
+   "step": 6,
+   "alter": -0.5,
+   "why": "2 of 2 references (NIFC 064-1a-BH-001, NIFC 064_1-1-BR-001) read this note as MIDI 70"
+  }
+ ]
+}

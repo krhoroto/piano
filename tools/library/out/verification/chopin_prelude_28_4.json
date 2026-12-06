@@ -1,0 +1,37 @@
+{
+ "piece": "chopin_prelude_28_4",
+ "summary": {
+  "notes": 598,
+  "unconfirmedNotes": 2,
+  "refCoverage": 0.9967,
+  "differs": 1,
+  "exact": 24
+ },
+ "detail": [
+  {
+   "bar": 1,
+   "status": "differs",
+   "diff": {
+    "NIFC 028-1-BH-004": {
+     "onlyOurs": [
+      59,
+      71
+     ],
+     "onlyRef": []
+    },
+    "NIFC 028_1-12-1a-C-004": {
+     "onlyOurs": [
+      59,
+      71
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    59,
+    71
+   ]
+  }
+ ],
+ "proposedCorrections": []
+}

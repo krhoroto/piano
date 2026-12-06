@@ -355,5 +355,121 @@
    "path": "bach-wtc/kern/wtc1f24.krn",
    "format": "humdrum"
   }
+ ],
+ "beethoven_pathetique_1": [
+  {
+   "name": "kernScores Beethoven sonata08-1",
+   "path": "beethoven/sonata08-1.krn",
+   "format": "humdrum"
+  }
+ ],
+ "beethoven_pathetique_2": [
+  {
+   "name": "kernScores Beethoven sonata08-2",
+   "path": "beethoven/sonata08-2.krn",
+   "format": "humdrum"
+  }
+ ],
+ "beethoven_pathetique_3": [
+  {
+   "name": "kernScores Beethoven sonata08-3",
+   "path": "beethoven/sonata08-3.krn",
+   "format": "humdrum"
+  }
+ ],
+ "chopin_fantaisie_impromptu": [
+  {
+   "name": "NIFC 066-1-Sam",
+   "path": "nifc/krn/066-1-Sam.krn",
+   "format": "humdrum"
+  }
+ ],
+ "chopin_prelude_28_4": [
+  {
+   "name": "NIFC 028-1-BH-004",
+   "path": "nifc/krn/028-1-BH-004.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "NIFC 028_1-12-1a-C-004",
+   "path": "nifc/krn/028_1-12-1a-C-004.krn",
+   "format": "humdrum"
+  }
+ ],
+ "chopin_prelude_28_15": [
+  {
+   "name": "NIFC 028-1-BH-015",
+   "path": "nifc/krn/028-1-BH-015.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "NIFC 028_13-24-1a-C-015",
+   "path": "nifc/krn/028_13-24-1a-C-015.krn",
+   "format": "humdrum"
+  }
+ ],
+ "chopin_etude_10_12": [
+  {
+   "name": "NIFC 010-1b-Sm-012",
+   "path": "nifc/krn/010-1b-Sm-012.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "NIFC 010_7-12-1-KI-012",
+   "path": "nifc/krn/010_7-12-1-KI-012.krn",
+   "format": "humdrum"
+  }
+ ],
+ "chopin_waltz_64_1": [
+  {
+   "name": "NIFC 064-1a-BH-001",
+   "path": "nifc/krn/064-1a-BH-001.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "NIFC 064_1-1-BR-001",
+   "path": "nifc/krn/064_1-1-BR-001.krn",
+   "format": "humdrum"
+  }
+ ],
+ "chopin_waltz_69_2": [
+  {
+   "name": "NIFC 069-1a-Sam-002",
+   "path": "nifc/krn/069-1a-Sam-002.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "NIFC 069-1-MEIf-002",
+   "path": "nifc/krn/069-1-MEIf-002.krn",
+   "format": "humdrum"
+  }
+ ],
+ "mozart_k331_3": [
+  {
+   "name": "kernScores Mozart sonata11-3",
+   "path": "mozart/sonata11-3.krn",
+   "format": "humdrum"
+  }
+ ],
+ "mozart_k545_1": [
+  {
+   "name": "kernScores Mozart sonata15-1",
+   "path": "mozart/sonata15-1.krn",
+   "format": "humdrum"
+  }
+ ],
+ "joplin_entertainer": [
+  {
+   "name": "Joplin digital edition entertainer",
+   "path": "joplin/entertainer.krn",
+   "format": "humdrum"
+  }
+ ],
+ "joplin_maple_leaf": [
+  {
+   "name": "Joplin digital edition mapleleaf",
+   "path": "joplin/mapleleaf.krn",
+   "format": "humdrum"
+  }
  ]
 }

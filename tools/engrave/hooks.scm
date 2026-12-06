@@ -144,7 +144,7 @@
                                               (ml-voice-of (ly:translator-context source-engraver))
                                               (symbol->string* (grob::name grob))) moonlight-spanners)))
        ((tie-interface engraver grob source-engraver)
-         (set! moonlight-spanners (cons (list grob "tie" #f #f #f #f) moonlight-spanners)))
+         (if (ly:spanner? grob) (set! moonlight-spanners (cons (list grob "tie" #f #f #f #f) moonlight-spanners))))
        ((trill-spanner-interface engraver grob source-engraver)
          (ml-tag! grob "art" "trill")
          (set! moonlight-spanners (cons (list grob "trill" (ly:context-current-moment context) (ly:context-property context 'currentBarNumber)
@@ -171,6 +171,9 @@
            (if (and (string? g) (string-contains g ":")) (ml-tag! grob "repeat" g))))
        ((staff-symbol-interface engraver grob source-engraver)
          (if moonlight-tag-svg (ly:grob-set-property! grob 'output-attributes '((class . "st")))))
+       ;; the brace/bracket at the start of each line spans exactly one system's staves
+       ((system-start-delimiter-interface engraver grob source-engraver)
+         (if moonlight-tag-svg (ly:grob-set-property! grob 'output-attributes '((class . "sb")))))
        ((rest-interface engraver grob source-engraver)
          (ml-write "{\"kind\":\"rest\"," (ml-time context) ",\"s\":" (number->string (ml-staff-of (ly:translator-context source-engraver))) "}")))
      ((finalize engraver)
@@ -234,3 +237,12 @@
 (set! toplevel-score-handler (lambda (score) (collect-scores-for-book (ml-transform score))))
 (set! book-score-handler (lambda (book score) (ly:book-add-score! book (ml-transform score))))
 (set! bookpart-score-handler (lambda (book score) (ly:book-add-score! book (ml-transform score))))
+
+;; Allow line breaks between bar lines only inside the given bars (ones wider than a line, e.g. written-out
+;; cadenzas); everywhere else lines still end at bar lines.
+(define (moonlight-free-breaks bars)
+  (lambda (context)
+    (make-engraver
+      ((start-translation-timestep engraver)
+        (ly:context-set-property! context 'forbidBreakBetweenBarLines
+          (not (memv (ly:context-property context 'currentBarNumber) bars)))))))

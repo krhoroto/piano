@@ -1,0 +1,325 @@
+{
+ "piece": "chopin_fantaisie_impromptu",
+ "summary": {
+  "notes": 3017,
+  "unconfirmedNotes": 16,
+  "refCoverage": 0.9967,
+  "exact": 118,
+  "pitches": 7,
+  "differs": 12
+ },
+ "detail": [
+  {
+   "bar": 16,
+   "status": "differs",
+   "diff": {
+    "NIFC 066-1-Sam": {
+     "onlyOurs": [
+      54,
+      54
+     ],
+     "onlyRef": [
+      51,
+      51
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 34,
+   "status": "differs",
+   "diff": {
+    "NIFC 066-1-Sam": {
+     "onlyOurs": [
+      49
+     ],
+     "onlyRef": [
+      52
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 45,
+   "status": "differs",
+   "diff": {
+    "NIFC 066-1-Sam": {
+     "onlyOurs": [
+      61,
+      63,
+      65,
+      66
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    61,
+    63,
+    66
+   ]
+  },
+  {
+   "bar": 50,
+   "status": "differs",
+   "diff": {
+    "NIFC 066-1-Sam": {
+     "onlyOurs": [
+      58
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    58
+   ]
+  },
+  {
+   "bar": 53,
+   "status": "differs",
+   "diff": {
+    "NIFC 066-1-Sam": {
+     "onlyOurs": [
+      61,
+      63,
+      65,
+      66
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    61,
+    63,
+    66
+   ]
+  },
+  {
+   "bar": 65,
+   "status": "differs",
+   "diff": {
+    "NIFC 066-1-Sam": {
+     "onlyOurs": [
+      61,
+      63,
+      65,
+      66
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    61,
+    63,
+    66
+   ]
+  },
+  {
+   "bar": 76,
+   "status": "differs",
+   "diff": {
+    "NIFC 066-1-Sam": {
+     "onlyOurs": [
+      68
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 77,
+   "status": "differs",
+   "diff": {
+    "NIFC 066-1-Sam": {
+     "onlyOurs": [
+      61,
+      63,
+      65,
+      66
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    61,
+    63,
+    66
+   ]
+  },
+  {
+   "bar": 94,
+   "status": "differs",
+   "diff": {
+    "NIFC 066-1-Sam": {
+     "onlyOurs": [
+      54,
+      54
+     ],
+     "onlyRef": [
+      51,
+      51
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 112,
+   "status": "differs",
+   "diff": {
+    "NIFC 066-1-Sam": {
+     "onlyOurs": [
+      49
+     ],
+     "onlyRef": [
+      52
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 118,
+   "status": "differs",
+   "diff": {
+    "NIFC 066-1-Sam": {
+     "onlyOurs": [
+      61
+     ],
+     "onlyRef": [
+      60
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 136,
+   "status": "differs",
+   "diff": {
+    "NIFC 066-1-Sam": {
+     "onlyOurs": [
+      56,
+      56,
+      56,
+      56
+     ],
+     "onlyRef": [
+      54,
+      54,
+      54,
+      54
+     ]
+    }
+   },
+   "unconfirmed": [
+    56,
+    56,
+    56
+   ]
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 664,
+   "bar": 27,
+   "from": 90,
+   "to": 88,
+   "octave": 2,
+   "step": 2,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 066-1-Sam"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 666,
+   "bar": 27,
+   "from": 85,
+   "to": 87,
+   "octave": 2,
+   "step": 1,
+   "alter": 0.5,
+   "refs": [
+    "NIFC 066-1-Sam"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 881,
+   "bar": 35,
+   "from": 82,
+   "to": 83,
+   "octave": 1,
+   "step": 6,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 066-1-Sam"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 882,
+   "bar": 35,
+   "from": 81,
+   "to": 82,
+   "octave": 1,
+   "step": 5,
+   "alter": 0.5,
+   "refs": [
+    "NIFC 066-1-Sam"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 883,
+   "bar": 35,
+   "from": 80,
+   "to": 81,
+   "octave": 1,
+   "step": 5,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 066-1-Sam"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 884,
+   "bar": 35,
+   "from": 79,
+   "to": 80,
+   "octave": 1,
+   "step": 4,
+   "alter": 0.5,
+   "refs": [
+    "NIFC 066-1-Sam"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 2667,
+   "bar": 118,
+   "from": 61,
+   "to": 60,
+   "octave": -1,
+   "step": 6,
+   "alter": 0.5,
+   "refs": [
+    "NIFC 066-1-Sam"
+   ],
+   "agree": 1,
+   "of": 1
+  }
+ ]
+}

@@ -14,7 +14,11 @@ public struct InterpretationStyle: Hashable, Identifiable {
     public var rubato = 0.05           // phrase-arc tempo flexibility (0…0.12)
     public var ritDepth = 0.22         // how much rit./rall. slows (fraction)
     public var finalRit = 0.25         // slowing over the last bars
-    public var dynRange = 1.0          // × distance from mf
+    /// × distance from mf. Placed inside the spread real pianists show (ASAP, 44 performances: p→f
+    /// 10th/25th/50th/75th/90th percentile = 4/7.5/12/16/19 velocity steps): 1.0 ≈ the median pianist,
+    /// 0.55 ≈ the narrow quarter, 1.25–1.35 ≈ the widest tenth. Which pianist sits where is an
+    /// approximation from published descriptions; these famous pianists are not in the data.
+    public var dynRange = 1.0
     public var dynOffset = 0.0         // velocity shift
     public var phraseDyn = 5.0         // velocity swell to the middle of a phrase
     public var melody = 10.0           // top voice above the rest
@@ -46,14 +50,14 @@ public struct InterpretationStyle: Hashable, Identifiable {
 
     public static let kissin: InterpretationStyle = {
         var s = InterpretationStyle(id: "kissin", name: "키신 스타일 (근사)", traits: "넓은 셈여림 폭, 깊고 단단한 저음, 오케스트라처럼 큰 소리와 또렷한 선율, 극적인 리타르단도.", suits: ["쇼팽", "리스트", "라흐마니노프", "베토벤"])
-        s.dynRange = 1.3; s.bass = 8; s.melody = 12; s.rubato = 0.06; s.ritDepth = 0.3; s.finalRit = 0.32
+        s.dynRange = 1.25; s.bass = 8; s.melody = 12; s.rubato = 0.06; s.ritDepth = 0.3; s.finalRit = 0.32
         s.accent = 18; s.metric = 4; s.phraseDyn = 7
         return s
     }()
 
     public static let cho: InterpretationStyle = {
         var s = InterpretationStyle(id: "cho", name: "조성진 스타일 (근사)", traits: "투명한 음색과 절제된 페달, 우아하고 유연한 루바토, 섬세한 여린 소리, 노래하는 선율.", suits: ["쇼팽", "드뷔시", "모차르트", "베토벤"])
-        s.tempo = 1.02; s.rubato = 0.075; s.dynRange = 1.1; s.dynOffset = -3; s.melody = 12; s.inner = 8
+        s.tempo = 1.02; s.rubato = 0.075; s.dynRange = 1.05; s.dynOffset = -3; s.melody = 12; s.inner = 8
         s.pedalLift = 0.05; s.legato = 0.025; s.phraseDyn = 6; s.melodyLead = 0.022
         return s
     }()
@@ -67,13 +71,13 @@ public struct InterpretationStyle: Hashable, Identifiable {
 
     public static let rubinstein: InterpretationStyle = {
         var s = InterpretationStyle(id: "rubinstein", name: "루빈스타인 스타일 (근사)", traits: "감상에 빠지지 않는 고귀한 쇼팽: 안정된 빠르기, 절제된 루바토, 따뜻하고 꽉 찬 음색.", suits: ["쇼팽"])
-        s.tempo = 1.03; s.rubato = 0.035; s.ritDepth = 0.15; s.finalRit = 0.18; s.dynOffset = 3; s.melody = 11; s.bass = 6
+        s.tempo = 1.03; s.rubato = 0.035; s.ritDepth = 0.15; s.finalRit = 0.18; s.dynRange = 0.9; s.dynOffset = 3; s.melody = 11; s.bass = 6
         return s
     }()
 
     public static let gould: InterpretationStyle = {
         var s = InterpretationStyle(id: "gould", name: "굴드 스타일 (근사)", traits: "페달 없이 또렷하게 끊는 터치, 흔들림 없는 박, 모든 성부를 대등하게 들려주는 바흐.", suits: ["바흐"])
-        s.tempo = 1.1; s.rubato = 0.008; s.ritDepth = 0.08; s.finalRit = 0.08; s.dynRange = 0.75; s.phraseDyn = 1.5
+        s.tempo = 1.1; s.rubato = 0.008; s.ritDepth = 0.08; s.finalRit = 0.08; s.dynRange = 0.55; s.phraseDyn = 1.5
         s.melody = 3; s.bass = 3; s.inner = 1; s.legato = 0; s.detached = 0.55; s.pedal = 0; s.metric = 2
         s.melodyLead = 0; s.timeJitter = 0.003
         return s
@@ -81,7 +85,7 @@ public struct InterpretationStyle: Hashable, Identifiable {
 
     public static let horowitz: InterpretationStyle = {
         var s = InterpretationStyle(id: "horowitz", name: "호로비츠 스타일 (근사)", traits: "벼락같은 저음과 날카로운 악센트, 갑작스러운 여린 소리, 대담한 루바토와 빠른 손놀림.", suits: ["리스트", "라흐마니노프", "쇼팽"])
-        s.tempo = 1.05; s.rubato = 0.085; s.dynRange = 1.45; s.bass = 10; s.accent = 22; s.melody = 12
+        s.tempo = 1.05; s.rubato = 0.085; s.dynRange = 1.35; s.bass = 10; s.accent = 22; s.melody = 12
         s.ritDepth = 0.28; s.arpeggioStep = 0.024; s.trillRate = 15
         return s
     }()
@@ -124,10 +128,17 @@ struct SplitMix64 {
 ///  * pedal: the edition's marks (syncopated: lift on the beat, press just after), or a harmony pedal
 ///    with the bass where romantic music prints none
 public enum ExpressiveRenderer {
-    /// MIDI velocity per printed dynamic. A concert grand spans far more than this, but on a recording,
-    /// iPad speakers or headphones that range sounds like jumps (reported: p→f too abrupt), so the
-    /// steps are kept moderate — about what a well-mastered piano recording leaves.
-    static let levels: [String: Double] = ["ppp": 38, "pp": 46, "p": 56, "mp": 65, "mf": 74, "f": 85, "ff": 95, "fff": 104]
+    /// MIDI velocity per printed dynamic, measured from real performances: ASAP's aligned Disklavier
+    /// recordings (Yamaha e-Competition; 44 performances of Chopin Ballades 1 & 4, Etude op. 10/12,
+    /// Beethoven op. 13 & 27/2), median note velocity under each printed level, per pianist, then the
+    /// median across pianists: pp 50, p 63, f 75, ff 78.5, fff 84 (mp/mf too rare to measure: interpolated).
+    /// Pianists keep p→f far narrower than the printed signs suggest (median 12 velocity steps;
+    /// 10th–90th percentile 4–19). Rendering adds ≈4 on average (melody, accents, phrasing), so the
+    /// table sits that much under the measured medians. tools/dyncal reproduces the numbers.
+    static let levels: [String: Double] = ["ppp": 37, "pp": 45, "p": 56, "mp": 62, "mf": 66, "f": 71, "ff": 75, "fff": 81]
+    static let center = 66.0          // mf: dynRange scales distances from here
+    /// a hairpin with no printed goal moves about one level step
+    static let rampStep = 7.0
     static let accentMarks: Set<String> = ["sf", "sfz", "fz", "rfz", "sffz", "fp", "sfp"]
 
     public static func render(_ music: PlayableMusic, style: InterpretationStyle, hand: HandSelection = .both,
@@ -227,8 +238,8 @@ public enum ExpressiveRenderer {
         func secPerQ(_ q: Double) -> Double { (time(q + 0.25) - time(q)) * 4 }
 
         // ---- dynamics: breakpoints shared by both hands
-        func scaled(_ v: Double) -> Double { 74 + (v - 74) * style.dynRange + style.dynOffset }
-        var points: [(q: Double, v: Double)] = [(0, scaled(levels[music.startDynamic] ?? 74))]
+        func scaled(_ v: Double) -> Double { center + (v - center) * style.dynRange + style.dynOffset }
+        var points: [(q: Double, v: Double)] = [(0, scaled(levels[music.startDynamic] ?? center))]
         var accentsAt: [Double: Double] = [:]
         let dyn = music.dynamics.sorted { $0.q < $1.q }
         let levelMarks = dyn.filter { levels[$0.text] != nil || $0.text == "fp" || $0.text == "sfp" }
@@ -252,18 +263,18 @@ public enum ExpressiveRenderer {
             }
         }
         for m in levelMarks {
-            let v = scaled(levels[m.text == "fp" || m.text == "sfp" ? "p" : m.text] ?? 74)
+            let v = scaled(levels[m.text == "fp" || m.text == "sfp" ? "p" : m.text] ?? center)
             points.append((m.q, v))
             if m.text == "fp" || m.text == "sfp" { accentsAt[m.q] = style.accent * 1.2 }
         }
         for m in dyn where accentMarks.contains(m.text) && m.text != "fp" && m.text != "sfp" { accentsAt[m.q] = style.accent * 1.3 }
         points.sort { $0.q < $1.q }
-        // insert ramps: from the level at the start to the next printed level in that direction, else ±12
+        // insert ramps: from the level at the start to the next printed level in that direction, else ± one step
         var rampPoints: [(q: Double, v: Double)] = []
         for r in ramps.sorted(by: { $0.q < $1.q }) {
             let v0 = levelBefore(r.q)
             let nextMark = levelMarks.first { $0.q > r.q + 0.01 && $0.q <= r.q2 + barLength(at: r.q2) * 2 }
-            var target = r.cresc ? v0 + 12 * style.dynRange : v0 - 12 * style.dynRange
+            var target = r.cresc ? v0 + rampStep * style.dynRange : v0 - rampStep * style.dynRange
             var end = r.q2
             if let n = nextMark, let lv = levels[n.text] {
                 let v = scaled(lv)
@@ -276,7 +287,7 @@ public enum ExpressiveRenderer {
         env.sort { ($0.q, $0.step ? 0 : 1) < ($1.q, $1.step ? 0 : 1) }
         let envQ = env.map(\.q)
         func level(_ q: Double) -> Double {
-            guard let i = lastIndex(envQ, q) else { return env.first?.v ?? 74 }
+            guard let i = lastIndex(envQ, q) else { return env.first?.v ?? center }
             let a = env[i]
             if i + 1 < env.count, !env[i + 1].step, env[i + 1].q > a.q {
                 let b = env[i + 1]

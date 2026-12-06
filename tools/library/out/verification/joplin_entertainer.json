@@ -1,0 +1,88 @@
+{
+ "piece": "joplin_entertainer",
+ "summary": {
+  "notes": 1574,
+  "unconfirmedNotes": 3,
+  "refCoverage": 0.9987,
+  "exact": 87,
+  "differs": 5
+ },
+ "detail": [
+  {
+   "bar": 30,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition entertainer": {
+     "onlyOurs": [],
+     "onlyRef": [
+      76
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 69,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition entertainer": {
+     "onlyOurs": [
+      70
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    70
+   ]
+  },
+  {
+   "bar": 80,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition entertainer": {
+     "onlyOurs": [
+      47
+     ],
+     "onlyRef": [
+      50
+     ]
+    }
+   },
+   "unconfirmed": [
+    47
+   ]
+  },
+  {
+   "bar": 86,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition entertainer": {
+     "onlyOurs": [],
+     "onlyRef": [
+      67
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 92,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition entertainer": {
+     "onlyOurs": [
+      64,
+      67,
+      72
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    72
+   ]
+  }
+ ],
+ "proposedCorrections": []
+}

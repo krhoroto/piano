@@ -7,8 +7,16 @@ cd "$(dirname "$0")"
 mkdir -p sources refs
 [ -d /tmp/mutopia ] || git clone -q --depth 1 --filter=blob:none --sparse https://github.com/MutopiaProject/MutopiaProject /tmp/mutopia
 git -C /tmp/mutopia sparse-checkout set ftp/ChopinFF/O9 ftp/ChopinFF/O27 ftp/ChopinFF/O72 ftp/ChopinFF/O23 ftp/ChopinFF/O52 \
-  ftp/RachmaninoffS/O23/rach-prelude23-05 $(for b in 846 847 848 849 850 851 853 855 856 857 860 861 862 865 869; do echo ftp/BachJS/BWV$b; done)
+  ftp/RachmaninoffS/O23/rach-prelude23-05 ftp/BeethovenLv/O13/pathetique-1 ftp/BeethovenLv/O13/pathetique-2 ftp/BeethovenLv/O13/pathetique-3 \
+  ftp/BeethovenLv/WoO59 ftp/BrahmsJ/O118/intermezzo ftp/ChopinFF/O10/op-10-12-wfi ftp/ChopinFF/O28/Chop-28-15 ftp/ChopinFF/O28/Chop-28-4 \
+  ftp/ChopinFF/O64/chopin_valse_op64_no1 ftp/ChopinFF/O66 ftp/ChopinFF/O69/w10-h-moll-cfi ftp/DebussyC/L66 ftp/DebussyC/L75 \
+  ftp/JoplinS/entertainer ftp/JoplinS/maple ftp/LisztF/S.172/liszt-consolation-no3 ftp/MozartWA/KV331 ftp/MozartWA/KV545 \
+  ftp/RachmaninoffS/O3 ftp/SatieE/Gnossienne ftp/SatieE/gymnopedie_1 ftp/SchubertF/D899 ftp/SchumannR/O15 \
+  $(for b in 846 847 848 849 850 851 853 855 856 857 860 861 862 865 869; do echo ftp/BachJS/BWV$b; done)
 mkdir -p sources/mutopia && cp -r /tmp/mutopia/ftp/. sources/mutopia/
+mkdir -p refs/mozart && for f in sonata11-3 sonata15-1; do [ -f refs/mozart/$f.krn ] || curl -sfL -o refs/mozart/$f.krn https://raw.githubusercontent.com/craigsapp/mozart-piano-sonatas/master/kern/$f.krn; done
+mkdir -p refs/joplin && for f in entertainer mapleleaf; do [ -f refs/joplin/$f.krn ] || curl -sfL -o refs/joplin/$f.krn https://raw.githubusercontent.com/craigsapp/joplin/master/kern/$f.krn; done
+mkdir -p refs/beethoven && for i in 1 2 3; do [ -f refs/beethoven/sonata08-$i.krn ] || curl -sfL -o refs/beethoven/sonata08-$i.krn https://raw.githubusercontent.com/craigsapp/beethoven-piano-sonatas/master/kern/sonata08-$i.krn; done
 [ -d refs/nifc ] || git clone -q --depth 1 https://github.com/craigsapp/chopin-humdrum-nifc refs/nifc
 [ -d refs/bach-wtc ] || git clone -q --depth 1 https://github.com/humdrum-tools/bach-wtc refs/bach-wtc
 if [ ! -d refs/asap ]; then

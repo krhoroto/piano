@@ -1,0 +1,15 @@
+{
+ "piece": "chopin_fantaisie_impromptu",
+ "corrections": [
+  {
+   "o": "chopin_fantaisie-impromptu.ly:117:73",
+   "bar": 40,
+   "from": 60,
+   "to": 61,
+   "octave": -1,
+   "step": 6,
+   "alter": 1.0,
+   "why": "1 of 1 references (NIFC 066-1-Sam) read this note as MIDI 61"
+  }
+ ]
+}

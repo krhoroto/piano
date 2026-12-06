@@ -1,0 +1,26 @@
+{
+ "piece": "beethoven_pathetique_2",
+ "summary": {
+  "notes": 1625,
+  "unconfirmedNotes": 0,
+  "refCoverage": 0.9994,
+  "exact": 72,
+  "differs": 1
+ },
+ "detail": [
+  {
+   "bar": 14,
+   "status": "differs",
+   "diff": {
+    "kernScores Beethoven sonata08-2": {
+     "onlyOurs": [],
+     "onlyRef": [
+      48
+     ]
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": []
+}

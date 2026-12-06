@@ -1,0 +1,45 @@
+{
+ "piece": "beethoven_pathetique_3",
+ "corrections": [
+  {
+   "o": "pathetique-3.ly:36:10",
+   "bar": 1,
+   "from": 74,
+   "to": 75,
+   "octave": 1,
+   "step": 2,
+   "alter": -0.5,
+   "why": "1 of 1 references (kernScores Beethoven sonata08-3) read this note as MIDI 75"
+  },
+  {
+   "o": "pathetique-3.ly:411:18",
+   "bar": 109,
+   "from": 47,
+   "to": 46,
+   "octave": -2,
+   "step": 6,
+   "alter": -0.5,
+   "why": "1 of 1 references (kernScores Beethoven sonata08-3) read this note as MIDI 46"
+  },
+  {
+   "o": "pathetique-3.ly:269:26",
+   "bar": 189,
+   "from": 65,
+   "to": 66,
+   "octave": 0,
+   "step": 3,
+   "alter": 0.5,
+   "why": "1 of 1 references (kernScores Beethoven sonata08-3) read this note as MIDI 66"
+  },
+  {
+   "o": "pathetique-3.ly:36:1",
+   "bar": 1,
+   "from": 75,
+   "to": 77,
+   "octave": 1,
+   "step": 3,
+   "alter": 0.0,
+   "why": "1 of 1 references (kernScores Beethoven sonata08-3) read this note as MIDI 77"
+  }
+ ]
+}
