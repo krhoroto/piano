@@ -5,15 +5,20 @@ import MoonlightCore
 /// stable range for the whole phrase so it never jumps around between notes.
 ///
 /// Every state uses shape/text as well as colour:
-///  - next key: filled with the hand colour + "R"/"L"
+///  - next key: filled with the hand colour + "R"/"L" and the finger number (1 thumb … 5 little finger)
 ///  - you pressed the right key: green with a check
 ///  - you pressed a key that isn't expected: red with an ✕
 ///  - other keys you are holding: dot
+struct KeyTarget: Hashable {
+    var hand: Hand?
+    var finger: Int?
+}
+
 struct PianoKeyboardView: View {
     /// Lowest/highest MIDI pitch to show (the view widens it to whole octaves C…B).
     var range: ClosedRange<Int>
-    /// Next keys to play, with the hand (nil = edition gives no hand).
-    var targets: [Int: Hand?] = [:]
+    /// Next keys to play, with the hand (nil = edition gives no hand) and finger.
+    var targets: [Int: KeyTarget] = [:]
     /// Keys currently held down (hardware or on-screen).
     var held: Set<Int> = []
     /// Keys that count as correct right now (the current group). Held keys outside this set are shown as wrong.
@@ -55,8 +60,12 @@ struct PianoKeyboardView: View {
             RoundedRectangle(cornerRadius: black ? 3 : 4)
                 .fill(fill(st, black: black))
                 .overlay(RoundedRectangle(cornerRadius: black ? 3 : 4).stroke(Color.black.opacity(0.35), lineWidth: 1))
-            VStack(spacing: 2) {
-                if let t = label(st) {
+            VStack(spacing: 0) {
+                if let f = targets[p]?.finger, [.targetR, .targetL, .targetAny].contains(st) {
+                    if !black, let t = label(st) { Text(t).font(.caption2.weight(.heavy)).foregroundStyle(.white.opacity(0.85)) }
+                    Text("\(f)").font(black ? .title3.weight(.heavy) : .title.weight(.heavy)).foregroundStyle(.white)
+                        .minimumScaleFactor(0.5)
+                } else if let t = label(st) {
                     Text(t).font(black ? .callout.weight(.heavy) : .title3.weight(.heavy))
                         .foregroundStyle(.white)
                 } else if st == .held {
@@ -77,7 +86,7 @@ struct PianoKeyboardView: View {
         .accessibilityElement()
         .accessibilityIdentifier("key-\(p)")
         .accessibilityValue(st.rawValue)
-        .accessibilityLabel(noteName(p) + (label(st).map { " \($0)" } ?? ""))
+        .accessibilityLabel(noteName(p) + (label(st).map { " \($0)" } ?? "") + (targets[p]?.finger.map { " \($0)번 손가락" } ?? ""))
         .accessibilityAddTraits(onPress != nil ? .isButton : [])
     }
 
@@ -88,8 +97,8 @@ struct PianoKeyboardView: View {
             if let e = expected { return e.contains(p) ? .correct : .wrong }
             return .held
         }
-        if let h = targets[p] {
-            switch h { case .some(.R): return .targetR; case .some(.L): return .targetL; default: return .targetAny }
+        if let t = targets[p] {
+            switch t.hand { case .some(.R): return .targetR; case .some(.L): return .targetL; default: return .targetAny }
         }
         return .none
     }
@@ -123,7 +132,7 @@ struct PianoKeyboardView: View {
     }
 
     private var accessibilitySummary: String {
-        let r = targets.values.filter { $0 == .R }.count, l = targets.values.filter { $0 == .L }.count
+        let r = targets.values.filter { $0.hand == .R }.count, l = targets.values.filter { $0.hand == .L }.count
         return targets.isEmpty ? "피아노 건반" : "피아노 건반. 다음에 칠 건반: 오른손 \(r)개, 왼손 \(l)개"
     }
 }
@@ -131,6 +140,7 @@ struct PianoKeyboardView: View {
 /// Small legend that sits right above the keyboard.
 struct KeyboardLegend: View {
     var showFeedback = true
+    var showFingers = true
     var body: some View {
         HStack(spacing: 14) {
             legend(Theme.leftHand, "L", "왼손")
@@ -138,6 +148,9 @@ struct KeyboardLegend: View {
             if showFeedback {
                 legend(Theme.correct, "✓", "맞음")
                 legend(Theme.wrong, "✕", "다른 건반")
+            }
+            if showFingers {
+                Text("숫자 = 손가락 (1 엄지 … 5 새끼)").foregroundStyle(Theme.muted)
             }
             Spacer()
         }

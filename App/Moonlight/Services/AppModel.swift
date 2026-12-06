@@ -26,6 +26,7 @@ final class AppModel: ObservableObject {
 
     let midi = CoreMIDITransport()
     let audio = AudioService()
+    let playback = PlaybackEngine()
     private let store: JSONStore
     private var activity = ActivityTracker()
     private var sessionStart: Date?
@@ -49,6 +50,10 @@ final class AppModel: ObservableObject {
         midi.onEvents = { [weak self] evs in self?.handle(evs) }
         midi.onError = { [weak self] msg in self?.connection.failed(msg) }
         midi.start()
+        playback.sendMIDI = { [midi] b in midi.sendRaw(b) }
+        playback.synth = { [audio] b in audio.handle(b) }
+        playback.silenceMIDI = { [midi] in midi.panic(destinationName: nil) }
+        playback.silenceSynth = { [audio] in audio.stop() }
         refreshPlan()
     }
 
@@ -167,19 +172,39 @@ final class AppModel: ObservableObject {
 
     var todayMetMinimum: Bool { data.streak.logs[LocalDay.string(Date(), timeZone: .current)]?.countsAsPractice ?? false }
 
-    func playDemo(notes: [ScoreNote], hand: HandSelection, qpm: Double, onFinish: @escaping () -> Void) {
-        let evs = DemoScheduler.events(for: notes, hand: hand, qpm: qpm)
-        let out: ((MIDIEventRecord) -> Void)? = data.settings.demoOutput == .pianoMIDIOut ? { [weak self] e in self?.midi.send(e, to: nil) } : nil
-        if data.settings.demoOutput == .silentVisual { onFinish(); return }
-        // 듣기 is an explicit tap, so the built-in speaker is allowed here (only the metronome stays
-        // silent on the speaker by default, to avoid sudden clicks).
-        audio.allowSpeaker = true
-        audio.demoVolume = Float(data.settings.demoVolume)
-        audio.play(evs, midiOut: out) { [weak self] in
-            if out != nil { self?.midi.panic(destinationName: nil) }
-            onFinish()
+    /// Where 듣기 / 감상 sound goes right now.
+    var playbackSink: PlaybackEngine.Sink {
+        switch data.settings.demoOutput {
+        case .silentVisual: return .silent
+        case .pianoMIDIOut: return midi.hasDestination ? .piano : .iPad
+        case .auto: return pianoConnected && midi.hasDestination ? .piano : .iPad
+        case .appSynth: return .iPad
         }
     }
+    var playsOnPiano: Bool { playbackSink == .piano }
+
+    /// 듣기 for a phrase: dynamics, pedal (1st movement: with the bass), through the piano when connected.
+    @discardableResult
+    func playDemo(notes: [ScoreNote], hand: HandSelection, qpm: Double, movement: String = "", onFinish: @escaping () -> Void) -> Performance {
+        let perf = PerformanceBuilder.phrase(notes, hand: hand, qpm: qpm, autoPedal: movement == "I")
+        play(perf, onFinish: onFinish)
+        return perf
+    }
+
+    /// 감상: a whole movement (repeats unfolded).
+    func play(_ perf: Performance, from: Double = 0, onFinish: @escaping () -> Void) {
+        let sink = playbackSink
+        if sink == .iPad {
+            // 듣기 is an explicit tap, so the built-in speaker is allowed here (only the metronome stays
+            // silent on the speaker by default, to avoid sudden clicks).
+            audio.allowSpeaker = true
+            audio.demoVolume = Float(data.settings.demoVolume)
+            try? audio.start()
+        }
+        playback.play(perf, sink: sink, from: from, onFinish: onFinish)
+    }
+
+    func stopPlayback() { playback.stop(); audio.stop() }
 
     // MARK: Persistence
 

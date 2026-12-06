@@ -84,6 +84,9 @@ struct PracticeView: View {
     @State private var cursorNoteIDs: [String] = []
     @State private var now = Date()
     @State private var countInBeat = 0
+    @State private var lane = LaneClock()
+    @State private var laneGroup = -1
+    @State private var demoPerf: Performance?
     private let timer = Timer.publish(every: 0.05, on: .main, in: .common).autoconnect()
 
     private var coordinator: PracticeSessionCoordinator? { model.session }
@@ -93,17 +96,99 @@ struct PracticeView: View {
     private var practicedBefore: Bool { model.data.phraseStates[phrase.id] != nil }
     private var stage: MasteryStage { model.data.phraseStates[phrase.id]?.stage ?? .unlearned }
     private var phraseNotes: [ScoreNote] { score.notes(for: phrase) }
+    private var phraseRange: ClosedRange<Int> { phrase.measures[0]...(phrase.measures.last ?? phrase.measures[0]) }
+    private var noteByID: [String: ScoreNote] { Dictionary(phraseNotes.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a }) }
+    private var phraseStartQ: Double { phraseNotes.map(\.onset).min()?.double ?? 0 }
+    private var showFingers: Bool { model.data.settings.showEditionFingering }
+
+    /// What the score highlights: the notes being played now, or (before starting) the first notes.
+    private var scoreCursor: [(id: String, hand: Hand?)] {
+        let by = noteByID
+        var ids = cursorNoteIDs
+        if ids.isEmpty, step?.kind == .play, let c = coordinator, c.state == .ready { ids = c.exercise.groups.first?.noteIDs ?? [] }
+        return ids.map { ($0, by[$0]?.hand ?? nil) }
+    }
+
+    // MARK: Rhythm lane + hands — when, how long, which fingers
+
+    private var compactHeight: Bool { UIScreen.main.bounds.height < 900 && UIScreen.main.bounds.width > UIScreen.main.bounds.height }
+
+    @ViewBuilder private var rhythmRow: some View {
+        if step != nil {
+            let t = guideTargets
+            let fingersR = Set(t.values.filter { $0.hand == .R }.compactMap(\.finger))
+            let fingersL = Set(t.values.filter { $0.hand == .L }.compactMap(\.finger))
+            HStack(spacing: 10) {
+                if showFingers && !compactHeight {
+                    HandFingerView(hand: .L, fingers: fingersL, dimmed: hand == .right).frame(width: 84)
+                }
+                RhythmLaneView(blocks: laneBlocks, clock: lane, beatQ: score.beatUnit.quarters, barQ: score.measureLength.double,
+                               firstBarOffsetQ: phraseNotes.min(by: { $0.onset < $1.onset })?.offsetInMeasure.double ?? 0,
+                               firstBarNumber: phrase.measures[0],
+                               paused: step?.kind == .listen && !demoPlaying,
+                               waitingHint: coordinator?.state == .ready ? "첫 음을 누르면 시작" : "누르면 계속")
+                if showFingers && !compactHeight {
+                    HandFingerView(hand: .R, fingers: fingersR, dimmed: hand == .left).frame(width: 84)
+                }
+            }
+            .frame(height: compactHeight ? 62 : 84)
+            .padding(.horizontal).padding(.bottom, 6)
+        }
+    }
+
+    private var laneBlocks: [LaneBlock] {
+        let start = phraseStartQ
+        let cont = Dictionary(grouping: phraseNotes.filter(\.tieContinuation), by: { "\($0.pitch)@\($0.onset)" })
+        return phraseNotes.filter { $0.isScorableOnset }.map { n in
+            var len = n.duration, end = n.onset + n.duration
+            while n.tieStart, let c = cont["\(n.pitch)@\(end)"]?.first { len = len + c.duration; end = end + c.duration }
+            let active: Bool = {
+                switch hand { case .both: return true; case .right: return n.hand == .R; case .left: return n.hand == .L }
+            }()
+            return LaneBlock(start: n.onset.double - start, length: len.double, hand: n.hand,
+                             finger: showFingers ? n.finger : nil, active: active)
+        }
+    }
+
+    private func syncLane() {
+        let rateQ = qpm / 60
+        if demoPlaying, let p = demoPerf, let t = model.playback.elapsed(), let pos = p.scorePosition(at: t) {
+            lane.set(q: pos - phraseStartQ, rate: rateQ); laneGroup = -3; return
+        }
+        guard step?.kind == .play, let c = coordinator else { lane.set(q: lane.now(), rate: 0); return }
+        let groups = c.exercise.groups
+        switch c.state {
+        case .ready:
+            let first = groups.first?.onset.double ?? 0
+            if laneGroup != -2 { lane.set(q: first, rate: 0, limit: (c.mode == .wait || c.mode == .free) ? first : .infinity); laneGroup = -2 }
+        case .playing where c.mode == .wait:
+            guard let w = c.wait, !w.isFinished, groups.indices.contains(w.current) else { lane.set(q: lane.now(), rate: 0); return }
+            if w.current != laneGroup {
+                let target = groups[w.current].onset.double
+                let prev = w.current > 0 ? groups[w.current - 1].onset.double : target
+                let from = min(target, max(lane.now(), prev))
+                lane.set(q: from, rate: rateQ, limit: target)
+                laneGroup = w.current
+            }
+        case .countIn, .playing:
+            if c.mode == .free { lane.set(q: lane.now(), rate: 0); return }
+            if let a = c.anchor { lane.set(q: (SystemClock().nowSeconds - a) * rateQ, rate: rateQ); laneGroup = -4 }
+        default:
+            lane.set(q: lane.now(), rate: 0)
+        }
+    }
 
     var body: some View {
         VStack(spacing: 0) {
             header
             Divider().opacity(0.4)
-            ScoreWebView(movement: score.id, phraseID: phrase.id, highlight: cursorNoteIDs, missing: missingIDs)
+            ScoreWebView(movement: score.id, focus: phraseRange, cursor: scoreCursor, waiting: missingIDs, follow: true)
                 .frame(maxHeight: .infinity)
                 .layoutPriority(1)
                 .padding(.horizontal, 8)
                 .accessibilityLabel("악보 \(score.movementKo) \(phrase.barsKo)")
             instruction
+            rhythmRow
             keyboardArea
             bottomBar
         }
@@ -140,7 +225,7 @@ struct PracticeView: View {
     private var header: some View {
         VStack(spacing: 8) {
             HStack(alignment: .center) {
-                Button { model.session?.pause(); model.audio.stop(); onExit() } label: {
+                Button { model.session?.pause(); model.stopPlayback(); onExit() } label: {
                     Label("나가기", systemImage: "xmark").labelStyle(.iconOnly).font(.title3.weight(.semibold))
                         .frame(width: 44, height: 44)
                 }
@@ -277,7 +362,7 @@ struct PracticeView: View {
         VStack(spacing: 6) {
             if keyboardShown {
                 HStack {
-                    KeyboardLegend(showFeedback: step?.kind == .play && mode == .wait)
+                    KeyboardLegend(showFeedback: step?.kind == .play && mode == .wait, showFingers: showFingers)
                     if hintLevel <= 1 {
                         Button(peekKeyboard ? "안내 숨기기" : "건반 안내 보기") { peekKeyboard.toggle(); syncAssistance() }
                             .buttonStyle(SecondaryButtonStyle()).font(.callout)
@@ -306,16 +391,16 @@ struct PracticeView: View {
     private var keyboardHeight: CGFloat { max(140, min(230, UIScreen.main.bounds.height * 0.17)) }
 
     /// Next keys: current group (or the first group before starting). In wait mode only the keys still missing.
-    private var guideTargets: [Int: Hand?] {
+    private var guideTargets: [Int: KeyTarget] {
         guard step?.kind == .play else { return [:] }
         let ids = !cursorNoteIDs.isEmpty ? cursorNoteIDs : (coordinator?.exercise.groups.first?.noteIDs ?? [])
-        let byID = Dictionary(phraseNotes.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
-        var m: [Int: Hand?] = [:]
-        for id in ids { if let n = byID[id] { m[n.pitch] = n.hand } }
+        let byID = noteByID
+        var m: [Int: KeyTarget] = [:]
+        for id in ids { if let n = byID[id] { m[n.pitch] = KeyTarget(hand: n.hand, finger: showFingers ? n.finger : nil) } }
         if mode == .wait, let w = coordinator?.wait, !w.isFinished, coordinator?.state == .playing {
             let miss = Set(w.missingPitches)
             m = m.filter { miss.contains($0.key) }
-            for p in miss where m[p] == nil { m[p] = .some(nil) }
+            for p in miss where m[p] == nil { m[p] = KeyTarget(hand: nil, finger: nil) }
         }
         return m
     }
@@ -342,7 +427,8 @@ struct PracticeView: View {
     private var bottomBar: some View {
         HStack(spacing: 12) {
             Button { demo() } label: {
-                Label(demoPlaying ? "멈춤" : "듣기", systemImage: demoPlaying ? "stop.fill" : "speaker.wave.2.fill")
+                Label(demoPlaying ? "멈춤" : (model.playsOnPiano ? "피아노로 듣기" : "듣기"),
+                      systemImage: demoPlaying ? "stop.fill" : (model.playsOnPiano ? "pianokeys" : "speaker.wave.2.fill"))
                     .font(.title3.weight(.semibold)).frame(minWidth: 120, minHeight: 52)
             }
             .buttonStyle(SecondaryButtonStyle())
@@ -412,6 +498,12 @@ struct PracticeView: View {
                     Stepper(value: $qpm, in: 20...260, step: 4) { Text("속도 \(tempoLabel)").monospacedDigit() }
                 } header: { Text("속도") } footer: { Text("느리게 정확히 치는 것이 먼저예요. 두 번 깨끗하게 성공하면 앱이 조금 올리자고 제안해요.") }
                 Section {
+                    Picker("듣기 소리", selection: $model.data.settings.demoOutput) {
+                        Text("자동").tag(DemoOutput.auto); Text("iPad").tag(DemoOutput.appSynth); Text("피아노").tag(DemoOutput.pianoMIDIOut)
+                    }
+                    .pickerStyle(.segmented)
+                } header: { Text("듣기 소리") } footer: { Text("자동: 피아노가 연결되어 있으면 피아노가 직접 연주해요 (전자피아노 음색).") }
+                Section {
                     Toggle("건반 안내 보기", isOn: $peekKeyboard)
                 } footer: { Text("익숙해진 악구는 안내가 줄어들어요. 켜면 이번 시도는 ‘도움 받음’으로 기록돼요.") }
             }
@@ -456,19 +548,25 @@ struct PracticeView: View {
 
     private func advance() {
         doneSteps.insert(stepIndex)
-        model.audio.stop(); demoPlaying = false
+        model.stopPlayback(); demoPlaying = false
         if stepIndex + 1 < steps.count { jump(to: stepIndex + 1) } else { onNext() }
     }
 
     private func restart() {
-        model.audio.stop(); demoPlaying = false
+        model.stopPlayback(); demoPlaying = false
         _ = model.begin(phrase: phrase, score: score, hand: hand, mode: mode, protocolID: task?.protocolID, qpm: qpm)
         cursorNoteIDs = []
+        laneGroup = -1
         syncAssistance()
     }
 
     private func tick() {
         now = Date()
+        defer { syncLane() }
+        if demoPlaying, let p = demoPerf, let t = model.playback.elapsed() {
+            cursorNoteIDs = p.cursor(at: t)
+            return
+        }
         guard let c = coordinator else { return }
         c.tick()
         if c.state == .countIn, let a = c.anchor {
@@ -496,16 +594,18 @@ struct PracticeView: View {
 
     private func evaluate(_ comfort: Comfort?) {
         guard let r = model.evaluate(comfort: comfort) else { return }
-        if comfort == .pain { model.audio.stop() }
+        if comfort == .pain { model.stopPlayback() }
         if mode == .free && comfort == nil { advance(); return }       // free play is never judged
         resultBox = ResultBox(result: r)
     }
 
     private func demo() {
-        if demoPlaying { model.audio.stop(); demoPlaying = false; return }
+        if demoPlaying { model.stopPlayback(); demoPlaying = false; cursorNoteIDs = []; return }
         demoPlaying = true
         let demoHand = step?.kind == .listen ? .both : hand
-        model.playDemo(notes: phraseNotes, hand: demoHand, qpm: qpm) { demoPlaying = false; listenedOnce = true }
+        demoPerf = model.playDemo(notes: phraseNotes, hand: demoHand, qpm: qpm, movement: score.movement) {
+            demoPlaying = false; listenedOnce = true; cursorNoteIDs = []; laneGroup = -1
+        }
     }
 }
 

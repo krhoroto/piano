@@ -69,6 +69,9 @@ final class MoonlightUITests: XCTestCase {
         tap("시작하기")
         sleep(2); shot("07-step-listen")
         XCTAssertTrue(app.buttons["듣기"].isHittable, "Listen must be visible")
+        tap("듣기")
+        sleep(3); shot("07b-listen-playing")
+        if app.buttons["멈춤"].exists { app.buttons["멈춤"].tap() }
         tap("다음 단계")
         sleep(1); shot("08-step-play")
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "key-60").firstMatch.exists ||
@@ -84,6 +87,16 @@ final class MoonlightUITests: XCTestCase {
         // Play tab → pick a phrase → hands-separate learning on the on-screen keyboard
         tab("연주")
         sleep(1); shot("11-play-list")
+        // 감상: whole movement, score follows
+        let concertRow = app.buttons.matching(identifier: "concert-row").firstMatch
+        XCTAssertTrue(concertRow.waitForExistence(timeout: 5), "listening entry must be on the play tab")
+        concertRow.tap()
+        XCTAssertTrue(app.buttons["재생"].waitForExistence(timeout: 5))
+        sleep(2); shot("11b-concert")
+        tap("재생")
+        sleep(6); shot("11c-concert-playing")
+        if app.buttons["일시정지"].exists { app.buttons["일시정지"].tap() }
+        tap("감상 닫기")
         let row = app.buttons.matching(identifier: "phrase-row").firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 5), "an open phrase must be listed")
         row.tap()

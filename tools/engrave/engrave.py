@@ -35,6 +35,11 @@ ENGRAVER = r'''
                      (cons 'data-g (number->string (ly:moment-grace m)))
                      (cons 'data-p (number->string (+ 60 (ly:pitch-semitones p))))
                      (cons 'data-m (number->string bar))))))))))
+#(define (moonlight-staff-engraver context)
+   (make-engraver
+     (acknowledgers
+       ((staff-symbol-interface engraver grob source-engraver)
+         (ly:grob-set-property! grob 'output-attributes '((class . "st")))))))
 #(define (moonlight-bar-engraver context)
    (make-engraver
      (acknowledgers

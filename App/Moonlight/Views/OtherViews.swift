@@ -8,6 +8,7 @@ struct PlayView: View {
     @EnvironmentObject var model: AppModel
     @State private var movement = "moonlight_1"
     @State private var selected: Phrase?
+    @State private var concert: String?
 
     var body: some View {
         NavigationStack {
@@ -16,6 +17,24 @@ struct PlayView: View {
                     Text("1악장 · Adagio").tag("moonlight_1"); Text("2악장 · Allegretto").tag("moonlight_2"); Text("3악장 · Presto").tag("moonlight_3")
                 }.pickerStyle(.segmented)
                 if let s = model.scores[movement] {
+                    Section {
+                        Button { concert = movement } label: {
+                            HStack(spacing: 14) {
+                                Image(systemName: model.playsOnPiano ? "pianokeys" : "play.circle").font(.title2).foregroundStyle(Theme.forest)
+                                    .frame(width: 44, height: 44).background(Theme.forest.opacity(0.1), in: Circle())
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(model.playsOnPiano ? "피아노로 \(s.movementKo) 감상하기" : "\(s.movementKo) 감상하기").font(.headline).foregroundStyle(Theme.midnight)
+                                    Text(model.playsOnPiano ? "연결된 피아노가 직접 연주하고 악보가 따라 넘어가요. 한 손만 맡기고 다른 손은 직접 칠 수도 있어요."
+                                                            : "악보가 따라 넘어가며 전곡을 들려줘요. 피아노를 연결하면 피아노 소리로 들을 수 있어요.")
+                                        .font(.caption).foregroundStyle(Theme.muted)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right").font(.caption).foregroundStyle(Theme.muted)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .accessibilityIdentifier("concert-row")
+                    }
                     Section {
                         // Pending phrases stay in order (no confusing gaps such as 5–8 → 13–16) but cannot be opened.
                         ForEach(s.phrases.filter { $0.kind == "music" }) { p in
@@ -34,6 +53,11 @@ struct PlayView: View {
             }
             .navigationTitle("연주")
             .toolbar { ToolbarItem(placement: .topBarTrailing) { ConnectionChip() } }
+            .fullScreenCover(isPresented: Binding(get: { concert != nil }, set: { if !$0 { concert = nil } })) {
+                if let id = concert, let s = model.scores[id] {
+                    ConcertView(playback: model.playback, score: s) { concert = nil }
+                }
+            }
             .fullScreenCover(item: $selected) { p in
                 PracticeView(phrase: p, score: model.score(for: p.id)!, onNext: { selected = nil }, onExit: { model.endSession(); selected = nil })
             }
@@ -303,9 +327,10 @@ struct SettingsView: View {
             Section("연습") {
                 Picker("기본 연습 시간", selection: $model.data.settings.dailyMinutes) { Text("5분").tag(5); Text("15분").tag(15); Text("30분").tag(30); Text("60분").tag(60) }
                 Toggle("건반 가이드 표시", isOn: $model.data.settings.showKeyboardGuide)
-                Toggle("1908 판본 운지 표시 (전문가 검토 전)", isOn: $model.data.settings.showEditionFingering)
-                Picker("시범 소리", selection: $model.data.settings.demoOutput) {
-                    Text("앱 소리 (헤드폰/USB)").tag(DemoOutput.appSynth); Text("피아노 소리 (MIDI OUT)").tag(DemoOutput.pianoMIDIOut); Text("소리 없이 화면만").tag(DemoOutput.silentVisual)
+                Toggle("손가락 번호 표시 (판본 운지 + 자동 추천)", isOn: $model.data.settings.showEditionFingering)
+                Picker("듣기·감상 소리", selection: $model.data.settings.demoOutput) {
+                    Text("자동 (피아노 연결 시 피아노)").tag(DemoOutput.auto); Text("iPad 소리").tag(DemoOutput.appSynth)
+                    Text("피아노 소리 (MIDI)").tag(DemoOutput.pianoMIDIOut); Text("소리 없이 화면만").tag(DemoOutput.silentVisual)
                 }
                 Slider(value: $model.data.settings.demoVolume, in: 0...1) { Text("시범 음량") }
                 Slider(value: $model.data.settings.metronomeVolume, in: 0...1) { Text("메트로놈 음량") }

@@ -61,6 +61,18 @@ final class AudioService {
         DispatchQueue.main.asyncAfter(deadline: .now() + end, execute: fin)
     }
 
+    /// Raw MIDI 1.0 message to the iPad sampler (from PlaybackEngine's queue).
+    func handle(_ b: [UInt8]) {
+        guard b.count >= 3 else { return }
+        guard started else { return }   // AppModel starts the engine before playback
+        switch b[0] & 0xF0 {
+        case 0x90: sampler.startNote(b[1], withVelocity: b[2], onChannel: 0)
+        case 0x80: sampler.stopNote(b[1], onChannel: 0)
+        case 0xB0: sampler.sendController(b[1], withValue: b[2], onChannel: 0)
+        default: break
+        }
+    }
+
     func click(accent: Bool) {
         guard canMakeSound else { return }
         try? start()

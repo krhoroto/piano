@@ -109,6 +109,18 @@ final class CoreMIDITransport {
         }
     }
 
+    /// Raw MIDI 1.0 bytes to every destination (the connected piano). Called from the playback queue.
+    func sendRaw(_ bytes: [UInt8]) {
+        guard outPort != 0 else { return }
+        var packetList = MIDIPacketList()
+        let pkt = MIDIPacketListInit(&packetList)
+        MIDIPacketListAdd(&packetList, MemoryLayout<MIDIPacketList>.size, pkt, 0, bytes.count, bytes)
+        for i in 0..<MIDIGetNumberOfDestinations() { MIDISend(outPort, MIDIGetDestination(i), &packetList) }
+    }
+
+    /// Is there anywhere to send to (the piano's MIDI in)?
+    var hasDestination: Bool { MIDIGetNumberOfDestinations() > 0 }
+
     /// All Notes Off + sustain off on every channel (after demo end / interruption).
     func panic(destinationName: String?) {
         for ch in UInt8(0)..<16 {

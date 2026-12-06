@@ -84,10 +84,14 @@ public enum PerformanceBuilder {
 
     /// 감상: the whole movement in performance order (repeats unfolded), edition pedalling,
     /// or pedal changes with the bass where the edition prints none (1st movement: "senza sordini").
-    public static func movement(_ asset: ScoreAsset, qpm: Double) -> Performance {
+    /// `hand` lets the app play one hand while you play the other (반주).
+    public static func movement(_ asset: ScoreAsset, qpm: Double, hand: HandSelection = .both) -> Performance {
         let segs = asset.performanceSegments.compactMap { s -> (Rational, Rational)? in s.count == 2 ? (s[0], s[1]) : nil }
         let marks = asset.pedal ?? []
-        return render(asset.notes, all: asset.notes, segments: segs, qpm: qpm, pedalMarks: marks, autoPedal: marks.isEmpty && asset.movement == "I")
+        let sel = asset.notes.filter { n in
+            switch hand { case .both: return true; case .right: return n.hand != .L; case .left: return n.hand == .L }
+        }
+        return render(sel, all: asset.notes, segments: segs, qpm: qpm, pedalMarks: marks, autoPedal: marks.isEmpty && asset.movement == "I")
     }
 
     static func render(_ sel: [ScoreNote], all: [ScoreNote], segments: [(Rational, Rational)], qpm: Double,
