@@ -20,34 +20,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 
 ENGRAVER = r'''
-#(define (moonlight-nh-engraver context)
-   (make-engraver
-     (acknowledgers
-       ((note-head-interface engraver grob source-engraver)
-         (let* ((ev (event-cause grob))
-                (p (and (ly:stream-event? ev) (ly:event-property ev 'pitch #f)))
-                (m (ly:context-current-moment context))
-                (bar (ly:context-property context 'currentBarNumber)))
-           (if (ly:pitch? p)
-             (ly:grob-set-property! grob 'output-attributes
-               (list (cons 'class "nh")
-                     (cons 'data-t (number->string (ly:moment-main m)))
-                     (cons 'data-g (number->string (ly:moment-grace m)))
-                     (cons 'data-p (number->string (+ 60 (ly:pitch-semitones p))))
-                     (cons 'data-m (number->string bar))))))))))
-#(define (moonlight-staff-engraver context)
-   (make-engraver
-     (acknowledgers
-       ((staff-symbol-interface engraver grob source-engraver)
-         (ly:grob-set-property! grob 'output-attributes '((class . "st")))))))
-#(define (moonlight-bar-engraver context)
-   (make-engraver
-     (acknowledgers
-       ((bar-line-interface engraver grob source-engraver)
-         (ly:grob-set-property! grob 'output-attributes
-           (list (cons 'class "bl")
-                 (cons 'data-m (number->string (ly:context-property context 'currentBarNumber)))))))))
+#(define moonlight-dump-path "%(dump)s")
+\include "hooks.ly"
+%% the shared hooks (hooks.scm) tag note heads (class nh, id nK, data-t/g/p/m), staves (st) and every
+%% marking (class mk, data-k kind:key) for tap-to-explain; the old per-movement engravers become no-ops
+#(define (moonlight-nh-engraver context) (make-engraver))
+#(define (moonlight-bar-engraver context) (make-engraver))
+#(define (moonlight-staff-engraver context) (make-engraver))
 '''
+
 
 PAPER = r'''
 \header { title = ##f subtitle = ##f composer = ##f opus = ##f piece = ##f copyright = ##f tagline = ##f footer = ##f }
@@ -67,7 +48,7 @@ PAPER = r'''
 #(set-global-staff-size %(staff)s)
 '''
 
-def prepare(src_text, music_block, width, staff, errata):
+def prepare(src_text, music_block, width, staff, errata, dump="dump.jsonl"):
     lines = src_text.split("\n")
     # 1. errata on the ORIGINAL file (line/col refer to the Mutopia source, like the app's note `source` field)
     for e in sorted(errata, key=lambda e: (e["line"], e["col"]), reverse=True):
@@ -86,7 +67,7 @@ def prepare(src_text, music_block, width, staff, errata):
     text = text[:cut]
     text = re.sub(r"^.*override-auto-beam-setting.*$", "", text, flags=re.M)
     text = re.sub(r"\\(break|pageBreak|noBreak)\b", "", text)
-    return text + ENGRAVER + PAPER % {"width": width, "staff": staff} + music_block
+    return text + ENGRAVER % {"dump": dump} + PAPER % {"width": width, "staff": staff} + music_block
 
 def map_ids(svg, asset):
     """Return (svg with element ids, {elementId: [noteIDs]}, coverage)."""
@@ -105,9 +86,10 @@ def map_ids(svg, asset):
         p = int(attrs["data-p"])
         ids = by.get((t, p, g))
         k += 1
-        eid = f"h{k}"
+        mid = re.search(r'id="([^"]+)"', m.group(0))
+        eid = mid.group(1) if mid else f"h{k}"
         if ids: vmap[eid] = ids
-        return m.group(0).replace('class="nh"', f'class="nh" id="{eid}"', 1)
+        return m.group(0) if mid else m.group(0).replace('class="nh"', f'class="nh" id="{eid}"', 1)
     svg2 = re.sub(r'<g[^>]*class="nh"[^>]*>', repl, svg)
     mapped = {i for v in vmap.values() for i in v}
     scorable = [n["id"] for n in asset["notes"] if not n["grace"] and not n["tieContinuation"]]
@@ -119,11 +101,15 @@ def main():
     out_root = os.path.join(ROOT, "App/Moonlight/Resources/Notation")
     for mv in cfg["movements"]:
         src = open(os.path.join(ROOT, "tools/ingest", mv["ly"]), encoding="utf-8").read()
-        ly = prepare(src, mv["score"], cfg["paperWidthMM"], cfg["staffSize"], [])   # errata already applied (sources/patched)
+        # the edition's tempo heading (the source keeps it in \header piece, which we do not print)
+        mv = dict(mv, score=mv["score"].replace('\\new Staff = "up" <<', '\\new Staff = "up" << { \\tempo "%s" }' % mv["tempo"], 1))
+        td_keep = tempfile.mkdtemp()
         with tempfile.TemporaryDirectory() as td:
+            ly = prepare(src, mv["score"], cfg["paperWidthMM"], cfg["staffSize"], [],   # errata already applied (sources/patched)
+                         os.path.join(td_keep, "dump.jsonl"))
             lp = os.path.join(td, mv["id"] + ".ly")
             open(lp, "w").write(ly)
-            r = subprocess.run(["lilypond", "-dbackend=svg", "-dno-point-and-click", "-o", os.path.join(td, "out"), lp],
+            r = subprocess.run(["lilypond", "-I", HERE, "-dbackend=svg", "-dno-point-and-click", "-o", os.path.join(td, "out"), lp],
                                capture_output=True, text=True)
             errs = [l for l in r.stderr.splitlines() if re.search(r"(^|: )(fatal )?error:", l)]
             for l in r.stderr.splitlines():
@@ -135,11 +121,31 @@ def main():
             svg = open(os.path.join(td, svgs[0])).read()
         asset = json.load(open(os.path.join(ROOT, "MoonlightCore/Sources/MoonlightCore/Resources/Scores", mv["id"] + ".json")))
         svg, vmap, cover = map_ids(svg, asset)
+        sys.path.insert(0, os.path.join(ROOT, "tools", "library"))
+        from build_library import minify_svg      # same number rounding + finger/pedal tap kinds as the library
+        svg = minify_svg(svg)
+        # markings with their score time (quarters) for the expressive playback engine (ADR-007)
+        from build_library import read_dump, hand_of_staff, extract_marks
+        rows = read_dump(os.path.join(td_keep, "dump.jsonl"))
+        hands = hand_of_staff([r for r in rows if r["kind"] == "note"])
+        marks = extract_marks(rows, hands)
+        from stamp_library import agogic, word_tempo, NOISE
+        marks["text"] = [x for x in marks["text"] if not NOISE.match(x[1].strip())]
+        marks["agogic"] = agogic({"text": marks["text"], "tempo": [], "perf": []})
+        # tempo words inside the movement (mvt.3 "Adagio" … "Tempo I") as factors of the heading tempo
+        head = word_tempo(mv["tempo"]); fac = [[0.0, 1.0]]
+        for t, text in marks["text"]:
+            w = word_tempo(text)
+            if isinstance(w, (int, float)) and head: fac.append([t, round(w / head, 3)])
+            elif re.search(r"tempo i\b|tempo primo", text.lower()): fac.append([t, 1.0])
+        marks["tempoFactors"] = fac
+        marks["startDyn"] = mv.get("startDyn", "p")
         d = os.path.join(out_root, mv["id"]); os.makedirs(d, exist_ok=True)
         for f in os.listdir(d): os.remove(os.path.join(d, f))
         open(os.path.join(d, "score.svg"), "w").write(svg)
         json.dump({"movement": mv["id"], "engraver": "LilyPond " + subprocess.run(["lilypond", "--version"], capture_output=True, text=True).stdout.split("\n")[0].split()[2],
                    "noteIdCoverage": round(cover, 4), "elementToNoteIDs": vmap}, open(os.path.join(d, "idmap.json"), "w"))
+        json.dump(marks, open(os.path.join(d, "marks.json"), "w"), separators=(",", ":"), ensure_ascii=False)
         print(mv["id"], "bytes", len(svg), "heads", svg.count('class="nh"'), "coverage", round(cover, 4))
 
 if __name__ == "__main__":

@@ -1,0 +1,508 @@
+import Foundation
+
+/// How a performance is shaped. "악보대로" follows the edition with a modest, generic musicianship;
+/// the named presets are *approximations* built from traits that critics and the pianists themselves
+/// have publicly described (tempo choices, dynamic range, rubato, pedalling, voicing). They are rules,
+/// not copies of recordings, and the app says so wherever they appear.
+public struct InterpretationStyle: Hashable, Identifiable {
+    public let id: String
+    public let name: String            // Korean display name
+    public let traits: String          // what the preset models, Korean
+    public let suits: [String]         // composers this preset is best known for (Korean names)
+
+    public var tempo = 1.0             // × the edition / typical tempo
+    public var rubato = 0.05           // phrase-arc tempo flexibility (0…0.12)
+    public var ritDepth = 0.22         // how much rit./rall. slows (fraction)
+    public var finalRit = 0.25         // slowing over the last bars
+    public var dynRange = 1.0          // × distance from mf
+    public var dynOffset = 0.0         // velocity shift
+    public var phraseDyn = 5.0         // velocity swell to the middle of a phrase
+    public var melody = 10.0           // top voice above the rest
+    public var bass = 4.0              // lowest left-hand note
+    public var inner = 6.0             // inner voices below the level
+    public var metric = 3.0            // downbeat weight
+    public var accent = 14.0           // > sf marcato
+    public var legato = 0.03           // overlap (s) inside slurs
+    public var detached = 0.94         // duration ratio outside slurs
+    public var pedal = 1.0             // 0 = never, 1 = edition marks (+ harmony pedal for romantic music without marks)
+    public var pedalLift = 0.0         // lift this much earlier (s) — cleaner pedalling
+    public var melodyLead = 0.018      // melody sounds this much before the beat (s)
+    public var velJitter = 3.0
+    public var timeJitter = 0.006
+    public var arpeggioStep = 0.035    // s between notes of a rolled chord
+    public var trillRate = 13.0        // notes per second
+
+    public init(id: String, name: String, traits: String, suits: [String]) {
+        self.id = id; self.name = name; self.traits = traits; self.suits = suits
+    }
+
+    public static let disclaimer = "피아니스트 스타일은 평론과 인터뷰로 널리 알려진 연주 특징(빠르기, 셈여림 폭, 루바토, 페달, 성부 균형)을 규칙으로 흉내 낸 근사치예요. 실제 녹음을 복제하거나 본인이 연주한 것이 아니에요."
+
+    public static let score: InterpretationStyle = {
+        var s = InterpretationStyle(id: "score", name: "악보대로", traits: "판본의 빠르기·셈여림·페달을 따르고, 프레이즈 끝을 자연스럽게 늦추는 정도의 기본 표현만 더해요.", suits: [])
+        s.rubato = 0.035; s.phraseDyn = 4
+        return s
+    }()
+
+    public static let kissin: InterpretationStyle = {
+        var s = InterpretationStyle(id: "kissin", name: "키신 스타일 (근사)", traits: "넓은 셈여림 폭, 깊고 단단한 저음, 오케스트라처럼 큰 소리와 또렷한 선율, 극적인 리타르단도.", suits: ["쇼팽", "리스트", "라흐마니노프", "베토벤"])
+        s.dynRange = 1.3; s.bass = 8; s.melody = 12; s.rubato = 0.06; s.ritDepth = 0.3; s.finalRit = 0.32
+        s.accent = 18; s.metric = 4; s.phraseDyn = 7
+        return s
+    }()
+
+    public static let cho: InterpretationStyle = {
+        var s = InterpretationStyle(id: "cho", name: "조성진 스타일 (근사)", traits: "투명한 음색과 절제된 페달, 우아하고 유연한 루바토, 섬세한 여린 소리, 노래하는 선율.", suits: ["쇼팽", "드뷔시", "모차르트", "베토벤"])
+        s.tempo = 1.02; s.rubato = 0.075; s.dynRange = 1.1; s.dynOffset = -3; s.melody = 12; s.inner = 8
+        s.pedalLift = 0.05; s.legato = 0.025; s.phraseDyn = 6; s.melodyLead = 0.022
+        return s
+    }()
+
+    public static let tsujii: InterpretationStyle = {
+        var s = InterpretationStyle(id: "tsujii", name: "츠지이 노부유키 스타일 (근사)", traits: "따뜻하고 고른 레가토, 풍부한 페달, 서두르지 않는 안정된 빠르기, 자연스럽게 부풀었다 가라앉는 프레이즈.", suits: ["쇼팽", "리스트", "베토벤", "라흐마니노프"])
+        s.tempo = 0.97; s.rubato = 0.05; s.legato = 0.05; s.detached = 0.98; s.phraseDyn = 8; s.melody = 10
+        s.pedalLift = -0.02; s.velJitter = 2; s.timeJitter = 0.004
+        return s
+    }()
+
+    public static let rubinstein: InterpretationStyle = {
+        var s = InterpretationStyle(id: "rubinstein", name: "루빈스타인 스타일 (근사)", traits: "감상에 빠지지 않는 고귀한 쇼팽: 안정된 빠르기, 절제된 루바토, 따뜻하고 꽉 찬 음색.", suits: ["쇼팽"])
+        s.tempo = 1.03; s.rubato = 0.035; s.ritDepth = 0.15; s.finalRit = 0.18; s.dynOffset = 3; s.melody = 11; s.bass = 6
+        return s
+    }()
+
+    public static let gould: InterpretationStyle = {
+        var s = InterpretationStyle(id: "gould", name: "굴드 스타일 (근사)", traits: "페달 없이 또렷하게 끊는 터치, 흔들림 없는 박, 모든 성부를 대등하게 들려주는 바흐.", suits: ["바흐"])
+        s.tempo = 1.1; s.rubato = 0.008; s.ritDepth = 0.08; s.finalRit = 0.08; s.dynRange = 0.75; s.phraseDyn = 1.5
+        s.melody = 3; s.bass = 3; s.inner = 1; s.legato = 0; s.detached = 0.55; s.pedal = 0; s.metric = 2
+        s.melodyLead = 0; s.timeJitter = 0.003
+        return s
+    }()
+
+    public static let horowitz: InterpretationStyle = {
+        var s = InterpretationStyle(id: "horowitz", name: "호로비츠 스타일 (근사)", traits: "벼락같은 저음과 날카로운 악센트, 갑작스러운 여린 소리, 대담한 루바토와 빠른 손놀림.", suits: ["리스트", "라흐마니노프", "쇼팽"])
+        s.tempo = 1.05; s.rubato = 0.085; s.dynRange = 1.45; s.bass = 10; s.accent = 22; s.melody = 12
+        s.ritDepth = 0.28; s.arpeggioStep = 0.024; s.trillRate = 15
+        return s
+    }()
+
+    public static let all: [InterpretationStyle] = [.score, .kissin, .cho, .tsujii, .rubinstein, .gould, .horowitz]
+    public static func named(_ id: String) -> InterpretationStyle { all.first { $0.id == id } ?? .score }
+}
+
+/// Deterministic random numbers, so the same piece and style always sound the same.
+struct SplitMix64 {
+    var state: UInt64
+    init(seed: String) {
+        var h: UInt64 = 0xcbf29ce484222325
+        for b in seed.utf8 { h = (h ^ UInt64(b)) &* 0x100000001b3 }
+        state = h
+    }
+    mutating func next() -> UInt64 {
+        state &+= 0x9E3779B97F4A7C15
+        var z = state
+        z = (z ^ (z >> 30)) &* 0xBF58476D1CE4E5B9
+        z = (z ^ (z >> 27)) &* 0x94D049BB133111EB
+        return z ^ (z >> 31)
+    }
+    /// roughly normal, mean 0, sd 1 (sum of uniforms)
+    mutating func gauss() -> Double {
+        var s = 0.0
+        for _ in 0..<4 { s += Double(next() % 10_000) / 10_000 }
+        return (s - 2) * 1.73
+    }
+}
+
+/// Turns notes + markings into a human-shaped performance (ADR-007):
+///  * tempo: the edition's tempo map × phrase arcs (push to the middle, relax into the cadence),
+///    rit./accel./a tempo, fermatas, a final ritardando
+///  * dynamics: one level shared by both hands (so the left hand is never left behind), hairpins and
+///    cresc./dim. as ramps, a swell inside each phrase, accents
+///  * balance: melody on top, bass supported, inner voices softer, metric weight
+///  * touch: legato overlap inside slurs, staccato/tenuto, melody lead, rolled chords, ornaments,
+///    small human timing and velocity variance
+///  * pedal: the edition's marks (syncopated: lift on the beat, press just after), or a harmony pedal
+///    with the bass where romantic music prints none
+public enum ExpressiveRenderer {
+    static let levels: [String: Double] = ["ppp": 30, "pp": 40, "p": 52, "mp": 63, "mf": 74, "f": 88, "ff": 100, "fff": 110]
+    static let accentMarks: Set<String> = ["sf", "sfz", "fz", "rfz", "sffz", "fp", "sfp"]
+
+    public static func render(_ music: PlayableMusic, style: InterpretationStyle, hand: HandSelection = .both,
+                              speed: Double = 1.0) -> Performance {
+        let all = music.notes.sorted { ($0.q, $0.graceQ, $0.pitch) < ($1.q, $1.graceQ, $1.pitch) }
+        guard !all.isEmpty else {
+            return Performance(notes: [], pedals: [], qpm: 60, duration: 0, pedalSource: "none")
+        }
+        var rng = SplitMix64(seed: music.id + style.id)
+        let endQ = all.map { $0.q + $0.dur }.max() ?? 0
+        let baroque = music.period == .baroque
+
+        // ---- structure: bars, beats, phrases
+        let bars = music.bars.isEmpty ? [BarStart(q: 0, bar: 1)] : music.bars
+        let barQs = bars.map(\.q)
+        func barLength(at q: Double) -> Double {
+            let i = lastIndex(barQs, q)
+            if let i, i + 1 < barQs.count { return barQs[i + 1] - barQs[i] }
+            let m = meter(music.meters, q); return Double(m.num) * 4 / Double(m.den)
+        }
+        // phrases: groups of 4 bars (2 when bars are long), refined to end where slurs end
+        var phraseStarts: [Double] = []
+        do {
+            var i = 0
+            if barQs.count > 1, barQs[0] < 0.01, barQs[1] - barQs[0] < barLength(at: barQs[1]) * 0.75 { phraseStarts.append(0); i = 1 }
+            while i < barQs.count {
+                phraseStarts.append(barQs[i])
+                let long = barLength(at: barQs[i]) >= 6
+                i += long ? 2 : 4
+            }
+            if phraseStarts.first.map({ $0 > 0.01 }) ?? true { phraseStarts.insert(0, at: 0) }
+        }
+        func phrasePos(_ q: Double) -> Double {
+            guard let i = lastIndex(phraseStarts, q) else { return 0 }
+            let a = phraseStarts[i], b = i + 1 < phraseStarts.count ? phraseStarts[i + 1] : endQ
+            return b > a ? min(1, max(0, (q - a) / (b - a))) : 0
+        }
+
+        // ---- tempo factor per position
+        let rubato = style.rubato * (baroque ? 0.4 : 1)
+        let agogic = music.agogic.sorted { $0.q < $1.q }
+        func agogicFactor(_ q: Double) -> Double {
+            guard let i = lastIndex(agogic.map(\.q), q) else { return 1 }
+            let e = agogic[i]
+            let span = max(2.0, barLength(at: e.q) * 2)
+            let x = min(1, (q - e.q) / span)
+            switch e.text {
+            case "rit":
+                if x >= 1 && q - e.q > span * 2.5 { return 1 }          // never stuck slow without an "a tempo"
+                return 1 - style.ritDepth * smooth(x)
+            case "accel":
+                if q - e.q > span * 2.5 { return 1 }
+                return 1 + 0.12 * smooth(x)
+            default: return 1
+            }
+        }
+        let finalSpan = max(2.0, barLength(at: endQ - 0.01) * 1.5)
+        func tempoFactor(_ q: Double) -> Double {
+            let x = phrasePos(q)
+            var f = 1 + rubato * (0.6 * sin(.pi * x) - 0.25) - rubato * 1.2 * pow(max(0, (x - 0.8) / 0.2), 2)
+            f *= agogicFactor(q)
+            let toEnd = endQ - q
+            if toEnd < finalSpan { f *= 1 - style.finalRit * smooth(1 - toEnd / finalSpan) }
+            return max(0.3, f)
+        }
+        let tmap = music.tempoMap.isEmpty ? [TempoPoint(q: 0, qpm: 80)] : music.tempoMap.sorted { $0.q < $1.q }
+        let tq = tmap.map(\.q)
+        func baseQPM(_ q: Double) -> Double { tmap[lastIndex(tq, q) ?? 0].qpm }
+
+        // fermatas: extra time after the held note
+        var holds: [(q: Double, sec: Double)] = []
+        for n in all where n.has(NoteFlag.fermata) && !n.has(NoteFlag.grace) {
+            let beat = 60 / baseQPM(n.q)
+            let endAt = n.q + n.dur
+            if !holds.contains(where: { abs($0.q - endAt) < 0.01 }) { holds.append((endAt, beat * 1.2 / speed)) }
+        }
+        holds.sort { $0.q < $1.q }
+
+        // time grid
+        let h = 0.0625
+        let steps = Int((endQ + 4) / h) + 2
+        var T = [Double](repeating: 0, count: steps + 1)
+        var hi = 0
+        for i in 0..<steps {
+            let q = Double(i) * h
+            let qpm = baseQPM(q) * style.tempo * speed * tempoFactor(q + h / 2)
+            var dt = h * 60 / max(10, qpm)
+            while hi < holds.count, holds[hi].q >= q, holds[hi].q < q + h { dt += holds[hi].sec; hi += 1 }
+            T[i + 1] = T[i] + dt
+        }
+        func time(_ q: Double) -> Double {
+            let x = max(0, q) / h
+            let i = min(steps - 1, Int(x))
+            return T[i] + (T[i + 1] - T[i]) * (x - Double(i))
+        }
+        func secPerQ(_ q: Double) -> Double { (time(q + 0.25) - time(q)) * 4 }
+
+        // ---- dynamics: breakpoints shared by both hands
+        func scaled(_ v: Double) -> Double { 74 + (v - 74) * style.dynRange + style.dynOffset }
+        var points: [(q: Double, v: Double)] = [(0, scaled(levels[music.startDynamic] ?? 74))]
+        var accentsAt: [Double: Double] = [:]
+        let dyn = music.dynamics.sorted { $0.q < $1.q }
+        let levelMarks = dyn.filter { levels[$0.text] != nil || $0.text == "fp" || $0.text == "sfp" }
+        func levelBefore(_ q: Double) -> Double {
+            var v = points[0].v
+            for p in points where p.q <= q + 1e-9 { v = p.v }
+            return v
+        }
+        // ramps (hairpins, cresc./dim. words) end at the next printed level if it goes their way
+        var ramps: [(q: Double, q2: Double, cresc: Bool)] = []
+        for hp in music.hairpins {
+            let c = hp.text.lowercased().hasPrefix("cresc")
+            ramps.append((hp.q, hp.q2 ?? hp.q + 4, c))
+        }
+        for t in music.texts {
+            let s = t.text.lowercased()
+            if s.hasPrefix("cresc") || s.contains("crescendo") || s.hasPrefix("molto cresc") || s.hasPrefix("poco cresc") || s.contains("rinforz") {
+                ramps.append((t.q, t.q + barLength(at: t.q) * 2, true))
+            } else if s.hasPrefix("dim") || s.hasPrefix("decresc") || s.hasPrefix("descresc") || s.hasPrefix("smorz") || s.hasPrefix("calando") || s.hasPrefix("morendo") || s.hasPrefix("perdendo") {
+                ramps.append((t.q, t.q + barLength(at: t.q) * 2, false))
+            }
+        }
+        for m in levelMarks {
+            let v = scaled(levels[m.text == "fp" || m.text == "sfp" ? "p" : m.text] ?? 74)
+            points.append((m.q, v))
+            if m.text == "fp" || m.text == "sfp" { accentsAt[m.q] = style.accent * 1.2 }
+        }
+        for m in dyn where accentMarks.contains(m.text) && m.text != "fp" && m.text != "sfp" { accentsAt[m.q] = style.accent * 1.3 }
+        points.sort { $0.q < $1.q }
+        // insert ramps: from the level at the start to the next printed level in that direction, else ±12
+        var rampPoints: [(q: Double, v: Double)] = []
+        for r in ramps.sorted(by: { $0.q < $1.q }) {
+            let v0 = levelBefore(r.q)
+            let nextMark = levelMarks.first { $0.q > r.q + 0.01 && $0.q <= r.q2 + barLength(at: r.q2) * 2 }
+            var target = r.cresc ? v0 + 12 * style.dynRange : v0 - 12 * style.dynRange
+            var end = r.q2
+            if let n = nextMark, let lv = levels[n.text] {
+                let v = scaled(lv)
+                if (r.cresc && v > v0) || (!r.cresc && v < v0) { target = v; end = min(max(r.q2, r.q + 0.5), n.q - 0.01) }
+            }
+            rampPoints.append((r.q, v0)); rampPoints.append((max(end, r.q + 0.25), target))
+        }
+        // merged envelope: step at printed levels, linear inside ramps, held otherwise
+        var env = points.map { (q: $0.q, v: $0.v, step: true) } + rampPoints.map { (q: $0.q, v: $0.v, step: false) }
+        env.sort { ($0.q, $0.step ? 0 : 1) < ($1.q, $1.step ? 0 : 1) }
+        let envQ = env.map(\.q)
+        func level(_ q: Double) -> Double {
+            guard let i = lastIndex(envQ, q) else { return env.first?.v ?? 74 }
+            let a = env[i]
+            if i + 1 < env.count, !env[i + 1].step, env[i + 1].q > a.q {
+                let b = env[i + 1]
+                return a.v + (b.v - a.v) * (q - a.q) / (b.q - a.q)
+            }
+            return a.v
+        }
+
+        // ---- voices: melody (top of the right hand), bass (bottom of the left hand)
+        var topRH: [Double: Int] = [:], bottomLH: [Double: Int] = [:]
+        for n in all where !n.has(NoteFlag.grace) && !n.has(NoteFlag.tieContinuation) {
+            if n.hand != .L { topRH[n.q] = max(topRH[n.q] ?? -1, n.pitch) } else { bottomLH[n.q] = min(bottomLH[n.q] ?? 999, n.pitch) }
+        }
+        // a held melody note keeps its role while the accompaniment moves below it (Moonlight I triplets):
+        // the top struck note is melody only if nothing higher in the right hand is still sounding
+        do {
+            var held: [(end: Double, pitch: Int)] = []
+            var lastQ = -1.0
+            for n in all where n.hand != .L && !n.has(NoteFlag.grace) && !n.has(NoteFlag.tieContinuation) {
+                if n.q > lastQ + 1e-6 {
+                    held.removeAll { $0.end <= n.q + 1e-6 }
+                    if let top = topRH[n.q], let hmax = held.map(\.pitch).max(), hmax > top { topRH[n.q] = -1 }
+                    lastQ = n.q
+                }
+                held.append((n.q + n.dur, n.pitch))
+            }
+        }
+        let melodyBoost = style.melody * (baroque ? 0.35 : 1)
+        let bassBoost = style.bass * (baroque ? 0.6 : 1)
+
+        // ---- slurs: is this note inside one (and not its last note)?
+        let slurs = music.slurs.compactMap { s -> (Double, Double)? in s.q2.map { (s.q, $0) } }
+        func inSlur(_ q: Double) -> Bool { slurs.contains { q >= $0.0 - 1e-6 && q < $0.1 - 1e-6 } }
+
+        // ---- tie chains (performance order): struck note → full duration
+        var tieExtra: [Int: Double] = [:]
+        do {
+            var open: [String: Int] = [:]          // "hand|pitch|endQ" → index of struck note
+            for (i, n) in all.enumerated() where !n.has(NoteFlag.grace) {
+                let key = { (q: Double) in "\(n.hand?.rawValue ?? "-")|\(n.pitch)|\(Int((q * 96).rounded()))" }
+                if n.has(NoteFlag.tieContinuation), let j = open[key(n.q)] {
+                    tieExtra[j, default: 0] += n.dur
+                    open.removeValue(forKey: key(n.q))
+                    open[key(n.q + n.dur)] = j
+                } else if !n.has(NoteFlag.tieContinuation) {
+                    open[key(n.q + n.dur)] = i
+                }
+            }
+        }
+
+        // ---- trills etc.: which pitch is the upper neighbour here? (diatonic guess from nearby notes)
+        func upper(_ n: PlayableNote) -> Int {
+            var c1 = 0, c2 = 0
+            for m in all where abs(m.q - n.q) < 8 {
+                let pc = ((m.pitch - n.pitch) % 12 + 12) % 12
+                if pc == 1 { c1 += 1 } else if pc == 2 { c2 += 1 }
+            }
+            return n.pitch + (c1 > c2 ? 1 : 2)
+        }
+        func lower(_ n: PlayableNote) -> Int {
+            var c1 = 0, c2 = 0
+            for m in all where abs(m.q - n.q) < 8 {
+                let pc = ((n.pitch - m.pitch) % 12 + 12) % 12
+                if pc == 1 { c1 += 1 } else if pc == 2 { c2 += 1 }
+            }
+            return n.pitch - (c1 >= c2 ? 1 : 2)
+        }
+        let trillStarts = Set(music.trills.map { Int(($0.q * 96).rounded()) })
+
+        // rolled chords
+        var arpAt: [String: Bool] = [:]
+        for a in music.arpeggios { arpAt["\(Int((a.q * 96).rounded()))|\(a.text)"] = true }
+
+        // ---- render notes
+        var out: [RenderedNote] = []
+        func keep(_ n: PlayableNote) -> Bool {
+            switch hand { case .both: return true; case .right: return n.hand != .L; case .left: return n.hand == .L }
+        }
+        // chord groups for rolling
+        let groups = Dictionary(grouping: all.indices.filter { !all[$0].has(NoteFlag.grace) && !all[$0].has(NoteFlag.tieContinuation) },
+                                by: { "\(Int((all[$0].q * 96).rounded()))|\(all[$0].hand == .L ? 1 : 0)" })
+        for (i, n) in all.enumerated() where !n.has(NoteFlag.tieContinuation) {
+            let qk = Int((n.q * 96).rounded())
+            let beatSec = secPerQ(n.q)
+            var on = time(n.q)
+            // grace notes: just before the beat
+            if n.has(NoteFlag.grace) {
+                let g = n.graceQ < 0 ? n.graceQ : -0.25
+                on = time(n.q) + max(-0.35, g * beatSec * 0.55)
+                let v = level(n.q) - 6 + rng.gauss() * style.velJitter
+                if keep(n) {
+                    out.append(RenderedNote(noteID: n.id, pitch: n.pitch, hand: n.hand, onSec: max(0, on), offSec: max(0, on) + 0.09,
+                                            velocity: clampVel(v), scoreQ: n.scoreQ))
+                }
+                continue
+            }
+            let isMelody = n.hand != .L && topRH[n.q] == n.pitch
+            let isBass = n.hand == .L && bottomLH[n.q] == n.pitch
+            // velocity
+            var v = level(n.q)
+            let x = phrasePos(n.q)
+            v += style.phraseDyn * (sin(.pi * x) - 0.35) * (baroque ? 0.4 : 1)
+            // a single running line (Moonlight triplets, Bach figuration) is texture, not a tune:
+            // short notes get only a little of the melody lift, long ones all of it
+            let tune = max(0.25, min(1, (n.dur + (tieExtra[i] ?? 0) - 0.3) / 0.45))
+            if isMelody { v += melodyBoost * tune } else if isBass { v += bassBoost } else { v -= style.inner * (n.hand == .L ? 0.35 : 1) }
+            if let bi = lastIndex(barQs, n.q), abs(barQs[bi] - n.q) < 0.01 { v += style.metric }
+            if n.has(NoteFlag.accent) { v += style.accent }
+            if n.has(NoteFlag.marcato) { v += style.accent * 1.3 }
+            if let a = accentsAt[n.q] { v += a }
+            if n.has(NoteFlag.staccato) || n.has(NoteFlag.staccatissimo) { v -= 2 }
+            v += rng.gauss() * style.velJitter
+            // timing
+            on += rng.gauss() * style.timeJitter
+            if isMelody && !baroque && tune > 0.6 { on -= style.melodyLead }
+            if let ids = groups["\(qk)|\(n.hand == .L ? 1 : 0)"], ids.count > 1, arpAt["\(qk)|\(n.hand == .L ? 1 : 0)"] == true {
+                let sorted = ids.map { all[$0].pitch }.sorted()
+                if let r = sorted.firstIndex(of: n.pitch) { on += Double(r) * style.arpeggioStep }
+            }
+            // duration
+            let writtenQ = n.dur + (tieExtra[i] ?? 0)
+            var ratio = inSlur(n.q) ? 1.0 : style.detached
+            if baroque && !inSlur(n.q) && style.id == "score" { ratio = min(ratio, 0.86) }
+            if n.has(NoteFlag.staccato) { ratio = 0.45 }
+            if n.has(NoteFlag.staccatissimo) { ratio = 0.3 }
+            if n.has(NoteFlag.portato) { ratio = 0.75 }
+            if n.has(NoteFlag.tenuto) { ratio = 1.0 }
+            var off = time(n.q + writtenQ * ratio)
+            if ratio >= 1 && inSlur(n.q) { off += style.legato }
+            if n.has(NoteFlag.fermata) { off = time(n.q + writtenQ) + 60 / baseQPM(n.q) * 1.1 / speed }
+            off = max(off, on + 0.05)
+            guard keep(n) else { continue }
+            let vel = clampVel(v)
+            // ornaments
+            let isTrill = n.has(NoteFlag.trill) || trillStarts.contains(qk) && isMelody
+            if isTrill && off - on > 0.2 {
+                let up = upper(n)
+                let step = 1 / style.trillRate
+                var t = on, k = 0
+                let stop = off - 0.06
+                let startUpper = baroque
+                while t < stop - step * 0.5 {
+                    let p = (k % 2 == 0) == !startUpper ? n.pitch : up
+                    out.append(RenderedNote(noteID: n.id, pitch: p, hand: n.hand, onSec: t, offSec: t + step * 0.9,
+                                            velocity: clampVel(Double(vel) - (k == 0 ? 0 : 6) + rng.gauss() * 2), scoreQ: n.scoreQ))
+                    t += step; k += 1
+                }
+                out.append(RenderedNote(noteID: n.id, pitch: n.pitch, hand: n.hand, onSec: t, offSec: max(off, t + 0.08),
+                                        velocity: clampVel(Double(vel) - 8), scoreQ: n.scoreQ))
+                continue
+            }
+            if n.has(NoteFlag.prall) || n.has(NoteFlag.mordent) {
+                let aux = n.has(NoteFlag.prall) ? upper(n) : lower(n)
+                let s = min(0.06, (off - on) / 4)
+                out.append(RenderedNote(noteID: n.id, pitch: n.pitch, hand: n.hand, onSec: on, offSec: on + s * 0.9, velocity: vel, scoreQ: n.scoreQ))
+                out.append(RenderedNote(noteID: n.id, pitch: aux, hand: n.hand, onSec: on + s, offSec: on + 2 * s * 0.95, velocity: clampVel(Double(vel) - 8), scoreQ: n.scoreQ))
+                out.append(RenderedNote(noteID: n.id, pitch: n.pitch, hand: n.hand, onSec: on + 2 * s, offSec: off, velocity: clampVel(Double(vel) - 4), scoreQ: n.scoreQ))
+                continue
+            }
+            if n.has(NoteFlag.turn) && off - on > 0.25 {
+                let s = min(0.07, (off - on) / 6)
+                let seq = [upper(n), n.pitch, lower(n)]
+                for (j, p) in seq.enumerated() {
+                    let t = on + Double(j) * s
+                    out.append(RenderedNote(noteID: n.id, pitch: p, hand: n.hand, onSec: t, offSec: t + s * 0.95, velocity: clampVel(Double(vel) - Double(j) * 3), scoreQ: n.scoreQ))
+                }
+                out.append(RenderedNote(noteID: n.id, pitch: n.pitch, hand: n.hand, onSec: on + 3 * s, offSec: off, velocity: clampVel(Double(vel) - 4), scoreQ: n.scoreQ))
+                continue
+            }
+            out.append(RenderedNote(noteID: n.id, pitch: n.pitch, hand: n.hand, onSec: max(0, on), offSec: off, velocity: vel, scoreQ: n.scoreQ))
+        }
+
+        // ---- pedal
+        var pedals: [PerformedPedal] = []
+        var source = "none"
+        if style.pedal > 0 {
+            if !music.pedal.isEmpty {
+                source = "edition"
+                for p in music.pedal.sorted(by: { ($0.q, $0.down ? 1 : 0) < ($1.q, $1.down ? 1 : 0) }) {
+                    let at = time(p.q)
+                    if p.down { pedals.append(PerformedPedal(atSec: at + 0.06, down: true)) }
+                    else { pedals.append(PerformedPedal(atSec: max(0, at - 0.01 - style.pedalLift), down: false)) }
+                }
+            } else if music.pedalWithBass || music.period == .romantic {
+                source = "auto (bass changes)"
+                // change with each new bass note (and at least once per bar), like a pianist's legato pedal
+                var changes = Set<Int>()
+                var lastBass = -1
+                for n in all where n.hand == .L && !n.has(NoteFlag.grace) && !n.has(NoteFlag.tieContinuation) {
+                    if bottomLH[n.q] == n.pitch && (n.pitch != lastBass || barQs.contains(where: { abs($0 - n.q) < 0.01 })) {
+                        changes.insert(Int((n.q * 96).rounded())); lastBass = n.pitch
+                    }
+                }
+                for c in changes.sorted() {
+                    let at = time(Double(c) / 96)
+                    pedals.append(PerformedPedal(atSec: max(0, at - 0.01 - style.pedalLift), down: false))
+                    pedals.append(PerformedPedal(atSec: at + 0.07, down: true))
+                }
+            }
+        }
+        // clean: drop a lift that lands after the press it should precede, keep alternation
+        pedals.sort { ($0.atSec, $0.down ? 1 : 0) < ($1.atSec, $1.down ? 1 : 0) }
+        var clean: [PerformedPedal] = []
+        for p in pedals { if clean.last?.down != p.down || clean.isEmpty { clean.append(p) } }
+        while clean.first?.down == false { clean.removeFirst() }
+        let lastOff = out.map(\.offSec).max() ?? 0
+        if clean.last?.down == true { clean.append(PerformedPedal(atSec: lastOff + 0.4, down: false)) }
+
+        out.sort { ($0.onSec, $0.pitch) < ($1.onSec, $1.pitch) }
+        let avgQPM = endQ / max(0.001, time(endQ)) * 60
+        var bt: [BarTime] = []
+        for b in bars { bt.append(BarTime(sec: time(b.q), bar: b.bar)) }
+        return Performance(notes: out, pedals: clean, qpm: avgQPM, duration: max(time(endQ), lastOff) + 0.3,
+                           pedalSource: source, barTimes: bt)
+    }
+
+    static func clampVel(_ v: Double) -> Int { Int(max(24, min(118, v.rounded()))) }
+    static func smooth(_ x: Double) -> Double { let t = max(0, min(1, x)); return t * t * (3 - 2 * t) }
+    static func meter(_ ms: [MeterChange], _ q: Double) -> MeterChange {
+        var m = ms.first ?? MeterChange(q: 0, num: 4, den: 4)
+        for x in ms where x.q <= q + 1e-9 { m = x }
+        return m
+    }
+    /// index of the last element ≤ x in an ascending array
+    static func lastIndex(_ xs: [Double], _ x: Double) -> Int? {
+        var lo = 0, hi = xs.count - 1, ans: Int? = nil
+        while lo <= hi {
+            let mid = (lo + hi) / 2
+            if xs[mid] <= x + 1e-9 { ans = mid; lo = mid + 1 } else { hi = mid - 1 }
+        }
+        return ans
+    }
+}

@@ -5,17 +5,23 @@
   {
    "id": "moonlight_1",
    "ly": "sources/patched/moonlight1.ly",
-   "score": "\\score { \\new PianoStaff << \\new Staff = \"up\" << \\context Voice = VA { \\voiceOne \\override Fingering.avoid-slur = #'none \\topmain } \\context Voice = VB { \\voiceTwo \\override Fingering.avoid-slur = #'none \\topsecondary } >> \\new Staff = \"down\" << \\bottom >> >> \\layout { \\context { \\Score \\consists #moonlight-nh-engraver \\consists #moonlight-bar-engraver } \\context { \\Staff \\consists #moonlight-staff-engraver } } }"
+   "score": "\\score { \\new PianoStaff << \\new Staff = \"up\" << \\context Voice = VA { \\voiceOne \\override Fingering.avoid-slur = #'none \\topmain } \\context Voice = VB { \\voiceTwo \\override Fingering.avoid-slur = #'none \\topsecondary } >> \\new Staff = \"down\" << \\bottom >> >> \\layout { \\context { \\Score \\consists #moonlight-nh-engraver \\consists #moonlight-bar-engraver } \\context { \\Staff \\consists #moonlight-staff-engraver } } }",
+   "tempo": "Adagio sostenuto",
+   "startDyn": "pp"
   },
   {
    "id": "moonlight_2",
    "ly": "sources/patched/moonlight2.ly",
-   "score": "\\score { \\new PianoStaff << \\new Staff = \"up\" << \\context Voice = \"main\" { \\override Fingering.avoid-slur = #'none \\top } >> \\new Staff = \"down\" << \\override Fingering.avoid-slur = #'none \\bottom >> >> \\layout { \\context { \\Score \\consists #moonlight-nh-engraver \\consists #moonlight-bar-engraver } \\context { \\Staff \\consists #moonlight-staff-engraver } } }"
+   "score": "\\score { \\new PianoStaff << \\new Staff = \"up\" << \\context Voice = \"main\" { \\override Fingering.avoid-slur = #'none \\top } >> \\new Staff = \"down\" << \\override Fingering.avoid-slur = #'none \\bottom >> >> \\layout { \\context { \\Score \\consists #moonlight-nh-engraver \\consists #moonlight-bar-engraver } \\context { \\Staff \\consists #moonlight-staff-engraver } } }",
+   "tempo": "Allegretto",
+   "startDyn": "p"
   },
   {
    "id": "moonlight_3",
    "ly": "sources/patched/moonlight3.ly",
-   "score": "\\score { \\new PianoStaff << \\new Staff = \"up\" << \\topmain \\topsecondary >> \\new Staff = \"down\" << \\bottom \\bottomsecondary \\sustain >> >> \\layout { \\context { \\Score \\consists #moonlight-nh-engraver \\consists #moonlight-bar-engraver } \\context { \\Staff \\consists #moonlight-staff-engraver } } }"
+   "score": "\\score { \\new PianoStaff << \\new Staff = \"up\" << \\topmain \\topsecondary >> \\new Staff = \"down\" << \\bottom \\bottomsecondary \\sustain >> >> \\layout { \\context { \\Score \\consists #moonlight-nh-engraver \\consists #moonlight-bar-engraver } \\context { \\Staff \\consists #moonlight-staff-engraver } } }",
+   "tempo": "Presto agitato",
+   "startDyn": "p"
   }
  ]
 }

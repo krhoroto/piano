@@ -1,0 +1,272 @@
+art:staccato
+key:
+slur:slur
+pedal:sustain
+slur:phrasing
+art:accent
+finger:4
+finger:3
+finger:1
+finger:2
+finger:5
+art:portato
+hairpin:cresc
+hairpin:dim
+art:arpeggio
+art:marcato
+art:staccatissimo
+dyn:p
+art:tenuto
+art:fermata
+text:cresc.
+pedal:release
+art:trill
+dyn:f
+time:4/4
+dyn:sf
+art:prall
+tempo:
+ottava:8
+dyn:pp
+dyn:fz
+text:dim.
+dyn:ff
+art:mordent
+finger:1 2
+finger:2 4
+time:6/8
+text:a tempo
+finger:4 - 5
+finger:1 5
+finger:5 - 4
+finger:4 2
+finger:1 3
+dyn:fp
+finger:2 5
+time:3/4
+text:poco cresc.
+text:Tempo I.
+text:smorz.
+dyn:mf
+art:turn
+time:2/4
+text:riten.
+text:rallent.
+text:dolce
+text:decresc.
+text:con forza
+repeat::|.
+repeat::..:
+finger:3 1
+finger:2 3
+dyn:ppp
+art:upprall
+text:poco rallent.
+text:fz scripts.sforzato
+text:
+finger:5 2
+art:downprall
+time:6/4
+time:3/8
+time:3/2
+time:2/2
+time:12/8
+text:ten.
+text:sempre pp
+text:p
+text:dimin.
+text:accidentals.natural
+text:2~1
+text: ten.
+repeat:.|:
+text:sf scripts.sforzato
+text:sempre legato
+text:molto cresc.
+text:mezza voce
+text:legato
+text:fz p
+text:fz
+text:espress.
+text:dolciss.
+text:con forza.
+text:accidentals.sharp
+finger:5 3
+finger:4 1
+finger:3 - 2
+finger:2 1
+finger:2 - 1
+finger:1 4
+finger:1 - 2
+volta:
+time:9/8
+text:stretto
+text:sotto voce
+text:smorzando.
+text:sempre più f
+text:scherz.
+text:ritard.
+text:rit.
+text:risoluto.
+text:poco riten.
+text:poco
+text:più f
+text:p cresc.
+text:m.d.
+text:leggiero
+text:legatissimo
+text:ffz
+text:f poco stretto
+text:f
+text:dim. e rit.
+text:calando
+text:accidentals.sharp scripts.prall
+text:accel.
+text:Presto
+text:Adagio
+text:3~5
+text:( f )
+text: più f
+text: con forza
+finger:54
+finger:5 1
+finger:23
+dyn:mp
+dyn:fff
+art:prallup
+text:tenuto
+text:stretto. e cresc.
+text:stretto e cresc.
+text:staccato
+text:sostenuto.
+text:smorzando
+text:smorz. e poco rit.
+text:sf dim.
+text:senza Tempo e legatissimo.
+text:sempre staccato e
+text:sempre più mosso
+text:sempre più f
+text:sempre pianissimo e senza sordini
+text:sempre pianissimo
+text:sempre legato.
+text:sempre ff
+text:sempre f
+text:sempre cresc.
+text:sempre pp
+text:sempre
+text:scripts.ufermata
+text:scripts.dfermata
+text:scherzando.
+text:ritenuto.
+text:ritenuto ppp
+text:rf
+text:rallent. smorz.
+text:rall. e dolciss.
+text:ppp legatissimo
+text:ppp
+text:pp dolcissimo
+text:pp aspiratamente
+text:pp
+text:poco rubato
+text:poco rit. - - - -
+text:poco rit.
+text:poco rall.
+text:poco dimin.
+text:poco accel.
+text:poco a poco cresc.
+text:più rit.
+text:più rinforzando
+text:più animato
+text:p molto legato
+text:p espress.
+text:p (pesante)
+text:p dolce
+text:p cresc. poco a poco
+text:molto rf
+text:molto
+text:marcato
+text:ma sempre
+text:leggiermente
+text:leggierissimo.
+text:leggierissimo
+text:legatiss. smorz.
+text:ff senza – – tempo
+text:f appassionato
+text:f pesante
+text:expressivo
+text:espressivo
+text:espress. dolce
+text:dolcissimo
+text:dolciss. e dim.
+text:dolce leggiero
+text:dim. e accel.
+text:descresc.
+text:cresc. - - - -
+text:cresc.
+text:con anima
+text:clefs.F_change
+text:ben marcato il tema
+text:attacca subito il seguente
+text:appassionato
+text:agitato
+text:accidentals.flat
+text:accelerando
+text:a tempo.
+text:a tempo (meno mosso)
+text:Trio
+text:Tempo I
+text:Si deve suonare tutto questo pezzo delicatissimamente e senza sordini
+text:Presto con fuoco.
+text:Più mosso.
+text:Meno mosso. sotto voce
+text:Meno mosso. sotto voce
+text:Lento.
+text:Coda
+text:Animato.
+text:Andante ( = 69)
+text:Andante ( =132)
+text:Allegro
+text:Allegretto.
+text:Allegretto D. C.
+text:Agitato.
+text:Adagio.
+text:5~4
+text:3~2
+text:3~1
+text:2~3
+text:23 scripts.trill
+text:1~5
+text:1~4
+text:12121 scripts.turn
+text:- - - - - - - - - - - - - - - - -
+text:( più p )
+text: dim.
+text: a
+text: Andante con moto
+text: appassionato il più forte possibile
+text: animato
+text: a tempo
+text: Moderato.
+text:
+tempo:rit.
+tempo:poco a poco accelerando e cresc. al Tempo I
+tempo:a tempo
+tempo:Un poco meno mosso.
+tempo:Tempo I.
+tempo:Presto agitato
+tempo:Lento sostenuto *
+tempo:Andante
+tempo:Allegretto.
+tempo:Allegretto
+tempo:Alla marcia.
+tempo:Adagio sostenuto
+finger:5 4 2
+finger:5 4
+finger:5 - 2
+finger:3 - 5
+finger:3 - 4
+finger:15
+finger:12
+dyn:pp leggiero
+art:prallmordent
+art:lineprall
+art:downmordent

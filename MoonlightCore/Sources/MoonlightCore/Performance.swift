@@ -18,6 +18,11 @@ public struct RenderedNote: Hashable {
     public let scoreQ: Double
 }
 
+public struct BarTime: Hashable {
+    public let sec: Double
+    public let bar: Int
+}
+
 public struct PerformedPedal: Hashable {
     public let atSec: Double
     public let down: Bool
@@ -32,6 +37,18 @@ public struct Performance: Hashable {
     public let qpm: Double
     public let duration: Double
     public let pedalSource: String           // "edition" | "auto (bass changes)" | "none"
+    /// When each bar starts (for the transport's bar display and bar-accurate seeking).
+    public var barTimes: [BarTime] = []
+
+    /// Bar number sounding at time t.
+    public func bar(at t: Double) -> Int? {
+        var lo = 0, hi = barTimes.count - 1, ans: Int? = nil
+        while lo <= hi {
+            let mid = (lo + hi) / 2
+            if barTimes[mid].sec <= t + 0.0005 { ans = barTimes[mid].bar; lo = mid + 1 } else { hi = mid - 1 }
+        }
+        return ans
+    }
 
     /// Note IDs sounding / just struck at time t (for the score cursor), newest onset group.
     public func cursor(at t: Double) -> [String] {
@@ -69,7 +86,7 @@ public struct Performance: Hashable {
 }
 
 public enum PerformanceBuilder {
-    static let dynamicVelocity: [String: Int] = ["ppp": 28, "pp": 38, "p": 50, "mp": 62, "mf": 74, "f": 88, "ff": 102, "fff": 112]
+    static let dynamicVelocity: [String: Int] = ["ppp": 30, "pp": 40, "p": 52, "mp": 62, "mf": 74, "f": 88, "ff": 102, "fff": 112]
     static let accents: Set<String> = ["sf", "sfz", "fz", "rfz", "fp", "sfp"]
 
     /// 듣기 for one phrase (or any note list), hands filtered.
@@ -116,6 +133,8 @@ public enum PerformanceBuilder {
             for n in sel where n.hand == .R && !n.grace { if let b = best[n.onset], b.pitch >= n.pitch { continue }; best[n.onset] = n }
             return Set(best.values.map(\.id))
         }()
+        var bassOf: [Rational: Int] = [:]
+        for n in sel where n.hand == .L && !n.grace { bassOf[n.onset] = min(bassOf[n.onset] ?? 999, n.pitch) }
         let voices = Set(sel.filter { $0.hand == .R }.map(\.voice))
         let melodyVoice: String? = voices.count > 1 ? voices.sorted().first : nil
         // tie chains: duration of a struck note includes its continuations
@@ -141,9 +160,11 @@ public enum PerformanceBuilder {
                 if n.articulations.contains("staccato") { dur *= 0.45 } else { dur *= 0.94 }
                 if n.articulations.contains("fermata") { dur += 0.8 * spq * 2 }
                 var v = velocityOf[n.id] ?? 56
+                // balance (ADR-007): the left hand shares the dynamic level; its bass note is supported,
+                // so it is never lost under the melody (it used to be 4 below the level)
                 if n.hand == .R {
-                    if let m = melodyVoice, n.voice == m { v += 14 } else if topOfRH.contains(n.id) { v += 6 }
-                } else { v -= 4 }
+                    if let m = melodyVoice, n.voice == m { v += 10 } else if topOfRH.contains(n.id) { v += 6 }
+                } else if bassOf[n.onset] == n.pitch { v += 4 }
                 let on = n.grace ? max(0, base - 0.07) : base
                 let off = n.grace ? on + 0.06 : on + max(0.04, dur)
                 notes.append(RenderedNote(noteID: n.id, pitch: n.pitch, hand: n.hand, onSec: on, offSec: off,

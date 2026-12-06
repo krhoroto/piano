@@ -176,6 +176,54 @@ ART_BITS = {"staccato": 4, "accent": 8, "tenuto": 16, "fermata": 32, "staccatiss
             "marcato": 128, "trill": 256, "prall": 1024, "mordent": 2048, "turn": 4096, "portato": 8192}
 
 
+def extract_marks(rows, hands_):
+    """Markings from a dump (engraved or unfolded), times in quarters."""
+    dyn, hp, ped, slur, tempo, text, time, trill, arp, breath, finger = [], [], [], [], [], [], [], [], [], [], []
+    for r in rows:
+        k = r["kind"]
+        if k == "dyn":
+            if r["text"].strip() in DYN_WORDS:
+                dyn.append([float(q(r["t"])), r["text"].strip(), hands_.get(r["s"], 0)])
+        elif k in ("hp", "hptext"):
+            t2 = float(q(r["t2"])) if r.get("t2") not in (None, "null") else None
+            dirn = r["text"]
+            if k == "hptext":
+                w = r["text"].lower()
+                dirn = "cresc" if w.startswith("cresc") else "dim" if (w.startswith("dim") or w.startswith("decresc")) else w
+            hp.append([float(q(r["t"])), t2, dirn])
+        elif k == "pedal":
+            if r.get("type") == "sustain":
+                ped.append([float(q(r["t"])), 1 if r["dir"] == -1 else 0])
+        elif k == "slur":
+            t2 = float(q(r["t2"])) if r.get("t2") not in (None, "null") else None
+            slur.append([float(q(r["t"])), t2, r["x"], 1 if r["text"] == "PhrasingSlur" else 0])
+        elif k == "tempo":
+            tempo.append([float(q(r["t"])), r["text"], r["count"], float(F(r["unit"]) * 4) if r["unit"] else None])
+        elif k == "text":
+            kind, val = classify_text(r)
+            t = float(q(r["t"]))
+            if kind == "pedal": ped.append([t, val])
+            elif kind == "dyn": dyn.append([t, val, hands_.get(r["s"], 0)])
+            elif kind == "finger": finger.append([t, val])
+            elif val: text.append([t, val])
+        elif k == "time":
+            time.append([float(q(r["t"])), r["num"], r["den"]])
+        elif k == "trill":
+            trill.append([float(q(r["t"])), float(q(r["t2"])) if r.get("t2") not in (None, "null") else None])
+        elif k == "arp":
+            arp.append([float(q(r["t"])), hands_.get(r["s"], 0)])
+        elif k == "breath":
+            breath.append(float(q(r["t"])))
+    def dedup(xs):
+        seen, out = set(), []
+        for x in xs:
+            key = json.dumps(x)
+            if key not in seen: seen.add(key); out.append(x)
+        return sorted(out, key=lambda x: x[0] if isinstance(x, list) else x)
+    return {k: dedup(v) for k, v in dict(dyn=dyn, hairpin=hp, pedal=ped, slur=slur, tempo=tempo, text=text, time=time,
+                                          trill=trill, arpeggio=arp, breath=breath).items()}
+
+
 def build(piece, verbose=True):
     with tempfile.TemporaryDirectory() as td:
         work, main = prepare_dir(piece, td)
@@ -252,53 +300,9 @@ def build(piece, verbose=True):
         perf.append([kmap[n["k"]], float(t), float(g), float(q(n["d"])), n["p"], handsB[n["s"]], n["v"], n["b"], flags(n, tie_contB)])
     perf.sort(key=lambda x: (x[1], x[2], -x[4]))
 
-    def marks(rows, hands_):
-        dyn, hp, ped, slur, tempo, text, time, trill, arp, breath, finger = [], [], [], [], [], [], [], [], [], [], []
-        for r in rows:
-            k = r["kind"]
-            if k == "dyn":
-                if r["text"].strip() in DYN_WORDS:
-                    dyn.append([float(q(r["t"])), r["text"].strip(), hands_.get(r["s"], 0)])
-            elif k in ("hp", "hptext"):
-                t2 = float(q(r["t2"])) if r.get("t2") not in (None, "null") else None
-                dirn = r["text"]
-                if k == "hptext":
-                    w = r["text"].lower()
-                    dirn = "cresc" if w.startswith("cresc") else "dim" if (w.startswith("dim") or w.startswith("decresc")) else w
-                hp.append([float(q(r["t"])), t2, dirn])
-            elif k == "pedal":
-                if r.get("type") == "sustain":
-                    ped.append([float(q(r["t"])), 1 if r["dir"] == -1 else 0])
-            elif k == "slur":
-                t2 = float(q(r["t2"])) if r.get("t2") not in (None, "null") else None
-                slur.append([float(q(r["t"])), t2, r["x"], 1 if r["text"] == "PhrasingSlur" else 0])
-            elif k == "tempo":
-                tempo.append([float(q(r["t"])), r["text"], r["count"], float(F(r["unit"]) * 4) if r["unit"] else None])
-            elif k == "text":
-                kind, val = classify_text(r)
-                t = float(q(r["t"]))
-                if kind == "pedal": ped.append([t, val])
-                elif kind == "dyn": dyn.append([t, val, hands_.get(r["s"], 0)])
-                elif kind == "finger": finger.append([t, val])
-                elif val: text.append([t, val])
-            elif k == "time":
-                time.append([float(q(r["t"])), r["num"], r["den"]])
-            elif k == "trill":
-                trill.append([float(q(r["t"])), float(q(r["t2"])) if r.get("t2") not in (None, "null") else None])
-            elif k == "arp":
-                arp.append([float(q(r["t"])), hands_.get(r["s"], 0)])
-            elif k == "breath":
-                breath.append(float(q(r["t"])))
-        def dedup(xs):
-            seen, out = set(), []
-            for x in xs:
-                key = json.dumps(x)
-                if key not in seen: seen.add(key); out.append(x)
-            return sorted(out, key=lambda x: x[0] if isinstance(x, list) else x)
-        return {k: dedup(v) for k, v in dict(dyn=dyn, hairpin=hp, pedal=ped, slur=slur, tempo=tempo, text=text, time=time,
-                                              trill=trill, arpeggio=arp, breath=breath).items()}
 
-    mB = marks(B, handsB)
+
+    mB = extract_marks(B, handsB)
     # bars in performance time: first onset of each (unfolded) bar number occurrence
     bars, last = [], None
     for n in sorted(notesB, key=lambda n: F(n["t"])):
