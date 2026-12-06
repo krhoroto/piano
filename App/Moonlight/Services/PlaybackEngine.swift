@@ -34,14 +34,15 @@ final class PlaybackEngine: ObservableObject {
         stop()
         performance = p
         self.sink = sink
-        let msgs = p.midiMessages()
+        // the iPad sampler gets the pedal played into note lengths and a voice limit (Performance.samplerMessages)
+        let msgs = sink == .iPad ? p.samplerMessages() : p.midiMessages()
         queue.sync {
             messages = msgs
             offset = from
             next = msgs.firstIndex { $0.sec >= from } ?? msgs.count
         }
         // re-press the pedal if we start in the middle of a pedalled passage
-        if from > 0, let lastPedal = p.pedals.last(where: { $0.atSec < from }), lastPedal.down {
+        if from > 0, sink != .iPad, let lastPedal = p.pedals.last(where: { $0.atSec < from }), lastPedal.down {
             emit([0xB0, 64, 127])
         }
         self.onFinish = onFinish

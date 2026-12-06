@@ -7,12 +7,20 @@ import MoonlightCore
 /// demo playback (듣기) is user-initiated and plays through any route, including the speaker.
 final class AudioService {
     private let engine = AVAudioEngine()
-    private let sampler = AVAudioUnitSampler()
+    /// Several samplers share the notes: one AUSampler plays only about 32 voices (fewer with stereo
+    /// samples and release tails) and silently steals the rest, which dropped notes in chords and fast
+    /// pedalled passages. Each strike goes to the least busy sampler; its note-off follows it there.
+    private let samplers = (0..<4).map { _ in AVAudioUnitSampler() }
+    private var sampler: AVAudioUnitSampler { samplers[0] }      // metronome click
+    private let submix = AVAudioMixerNode()
     private let reverb = AVAudioUnitReverb()
+    private let lock = NSLock()
+    private var owner: [UInt8: Int] = [:]                        // sounding pitch -> sampler
+    private var recent: [[TimeInterval]] = Array(repeating: [], count: 4)   // strike times per sampler
     private var started = false
     private var demoTimers: [DispatchWorkItem] = []
     var allowSpeaker = false
-    var demoVolume: Float = 0.8 { didSet { sampler.volume = demoVolume } }
+    var demoVolume: Float = 0.8 { didSet { samplers.forEach { $0.volume = demoVolume } } }
 
     struct RouteInfo { let outputs: [String]; let isUSBAudio: Bool; let isBuiltInSpeaker: Bool; let isHeadphones: Bool }
 
@@ -31,19 +39,23 @@ final class AudioService {
         let s = AVAudioSession.sharedInstance()
         try s.setCategory(.playback, mode: .default, options: [.mixWithOthers])
         try s.setActive(true)
-        engine.attach(sampler)
+        samplers.forEach { engine.attach($0) }
+        engine.attach(submix)
         engine.attach(reverb)
         // a little room around the piano: a dry sampler is what makes playback sound "electronic"
         reverb.loadFactoryPreset(.mediumHall)
         reverb.wetDryMix = 16
-        engine.connect(sampler, to: reverb, format: nil)
+        for x in samplers { engine.connect(x, to: submix, format: nil) }
+        engine.connect(submix, to: reverb, format: nil)
         engine.connect(reverb, to: engine.mainMixerNode, format: nil)
         try engine.start()
         // Grand piano from GeneralUser GS (S. Christian Collins, free for use in software; only the piano
         // preset is bundled, tools/sound/extract_sf2_preset.py). Falls back to the system instrument.
         if let url = Bundle.main.url(forResource: "GeneralUser-Piano", withExtension: "sf2") {
-            try? sampler.loadSoundBankInstrument(at: url, program: 0, bankMSB: UInt8(kAUSampler_DefaultMelodicBankMSB),
-                                                 bankLSB: UInt8(kAUSampler_DefaultBankLSB))
+            for x in samplers {
+                try? x.loadSoundBankInstrument(at: url, program: 0, bankMSB: UInt8(kAUSampler_DefaultMelodicBankMSB),
+                                               bankLSB: UInt8(kAUSampler_DefaultBankLSB))
+            }
         }
         started = true
     }
@@ -59,8 +71,8 @@ final class AudioService {
             let item = DispatchWorkItem { [weak self] in
                 if let out = midiOut { out(e); return }
                 guard let self = self, let p = e.pitch else { return }
-                if e.type == .noteOn { self.sampler.startNote(p, withVelocity: e.velocity ?? 64, onChannel: 0) }
-                else if e.type == .noteOff { self.sampler.stopNote(p, onChannel: 0) }
+                if e.type == .noteOn { self.noteOn(p, e.velocity ?? 64) }
+                else if e.type == .noteOff { self.noteOff(p) }
             }
             demoTimers.append(item)
             DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: item)
@@ -76,11 +88,28 @@ final class AudioService {
         guard b.count >= 3 else { return }
         guard started else { return }   // AppModel starts the engine before playback
         switch b[0] & 0xF0 {
-        case 0x90: sampler.startNote(b[1], withVelocity: b[2], onChannel: 0)
-        case 0x80: sampler.stopNote(b[1], onChannel: 0)
-        case 0xB0: sampler.sendController(b[1], withValue: b[2], onChannel: 0)
+        case 0x90: if b[2] == 0 { noteOff(b[1]) } else { noteOn(b[1], b[2]) }
+        case 0x80: noteOff(b[1])
+        case 0xB0: samplers.forEach { $0.sendController(b[1], withValue: b[2], onChannel: 0) }
         default: break
         }
+    }
+
+    private func noteOn(_ p: UInt8, _ v: UInt8) {
+        lock.lock(); defer { lock.unlock() }
+        if let o = owner[p] { samplers[o].stopNote(p, onChannel: 0) }   // a key sounds once
+        let now = ProcessInfo.processInfo.systemUptime
+        for i in recent.indices { recent[i].removeAll { now - $0 > 2.0 } }
+        let i = recent.indices.min { recent[$0].count < recent[$1].count } ?? 0
+        recent[i].append(now)
+        owner[p] = i
+        samplers[i].startNote(p, withVelocity: v, onChannel: 0)
+    }
+
+    private func noteOff(_ p: UInt8) {
+        lock.lock(); defer { lock.unlock() }
+        guard let o = owner.removeValue(forKey: p) else { return }
+        samplers[o].stopNote(p, onChannel: 0)
     }
 
     func click(accent: Bool) {
@@ -94,7 +123,10 @@ final class AudioService {
     /// Stop demo and silence everything (All Notes Off).
     func stop() {
         demoTimers.forEach { $0.cancel() }; demoTimers = []
-        for p in UInt8(21)...UInt8(108) { sampler.stopNote(p, onChannel: 0) }
-        sampler.sendController(64, withValue: 0, onChannel: 0)
+        lock.lock(); owner = [:]; lock.unlock()
+        for x in samplers {
+            for p in UInt8(21)...UInt8(108) { x.stopNote(p, onChannel: 0) }
+            x.sendController(64, withValue: 0, onChannel: 0)
+        }
     }
 }

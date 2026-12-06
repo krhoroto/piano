@@ -73,8 +73,8 @@ public struct Performance: Hashable {
         return ans
     }
 
-    /// MIDI 1.0 bytes in time order (channel 1). Note-offs before note-ons at equal times.
-    public func midiMessages(channel: UInt8 = 0) -> [(sec: Double, bytes: [UInt8])] {
+    /// Key events for a note list: one key per pitch (see below). Priority 0 = key up, 2 = key down.
+    static func keyEvents(_ notes: [RenderedNote], channel: UInt8) -> [(Double, Int, [UInt8])] {
         var out: [(Double, Int, [UInt8])] = []
         // One key per pitch: a piano (and the iPad sampler) cannot hold the same key twice, and a
         // note-off for pitch P silences every sounding P. So when two notes of the same pitch overlap
@@ -109,8 +109,63 @@ public struct Performance: Hashable {
             }
             flush()
         }
+        return out
+    }
+
+    /// MIDI 1.0 bytes in time order (channel 1). Note-offs before note-ons at equal times.
+    /// For a real piano: the piano does its own pedal and has plenty of voices.
+    public func midiMessages(channel: UInt8 = 0) -> [(sec: Double, bytes: [UInt8])] {
+        var out = Self.keyEvents(notes, channel: channel)
         for p in pedals { out.append((p.atSec, p.down ? 1 : 0, [0xB0 | channel, 64, p.down ? 127 : 0])) }
         return out.sorted { ($0.0, $0.1) < ($1.0, $1.1) }.map { ($0.0, $0.2) }
+    }
+
+    /// Messages for the iPad sampler. The sampler stacks a new voice for every strike under the sustain
+    /// pedal and steals voices when it runs out, which drops notes in dense pedalled passages (reported
+    /// in La Campanella). So the pedal is played into the note lengths instead of sent as CC64: a note
+    /// released under the pedal rings until the pedal lifts, at most `ring` seconds (a real string has
+    /// decayed by then). Re-striking a ringing key releases it first, and at most `maxVoices` keys sound
+    /// at once: the longest-sounding one makes room for a new strike.
+    public func samplerMessages(channel: UInt8 = 0, maxVoices: Int = 40, ring: Double = 2.0) -> [(sec: Double, bytes: [UInt8])] {
+        // pedal-down spans
+        var spans: [(Double, Double)] = []
+        var downAt: Double?
+        for p in pedals.sorted(by: { $0.atSec < $1.atSec }) {
+            if p.down { if downAt == nil { downAt = p.atSec } }
+            else if let d = downAt { spans.append((d, p.atSec)); downAt = nil }
+        }
+        if let d = downAt { spans.append((d, .infinity)) }
+        func liftAfter(_ t: Double) -> Double? {
+            var lo = 0, hi = spans.count - 1
+            while lo <= hi {
+                let mid = (lo + hi) / 2
+                if spans[mid].1 <= t { lo = mid + 1 } else if spans[mid].0 > t { hi = mid - 1 } else { return spans[mid].1 }
+            }
+            return nil
+        }
+        let held = notes.map { n -> RenderedNote in
+            guard let up = liftAfter(n.offSec) else { return n }
+            return RenderedNote(noteID: n.noteID, pitch: n.pitch, hand: n.hand, onSec: n.onSec,
+                                offSec: max(n.offSec, min(up, n.offSec + ring)), velocity: n.velocity, scoreQ: n.scoreQ)
+        }
+        let events = Self.keyEvents(held, channel: channel).sorted { ($0.0, $0.1) < ($1.0, $1.1) }
+        var out: [(sec: Double, bytes: [UInt8])] = []
+        var sounding: [UInt8: Double] = [:]          // pitch -> strike time
+        for e in events {
+            let pitch = e.2[1]
+            if e.1 == 2 {
+                if sounding.count >= maxVoices, let oldest = sounding.filter({ $0.key != pitch }).min(by: { $0.value < $1.value }) {
+                    out.append((e.0, [0x80 | channel, oldest.key, 0]))
+                    sounding[oldest.key] = nil
+                }
+                sounding[pitch] = e.0
+                out.append((e.0, e.2))
+            } else if sounding[pitch] != nil {        // a key already released to make room stays released
+                sounding[pitch] = nil
+                out.append((e.0, e.2))
+            }
+        }
+        return out
     }
 }
 

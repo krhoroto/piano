@@ -143,3 +143,44 @@ final class NoteDropTests: XCTestCase {
         }
     }
 }
+
+/// Reported on the iPad (La Campanella, Moonlight III): chords and pedalled runs lost notes. The iPad
+/// sampler has a small voice budget and stacked a voice per strike under CC64; long encoded pedal holds
+/// (La Campanella: one press for 45 bars) made it far worse.
+final class SamplerVoiceTests: XCTestCase {
+    func music(_ id: String) throws -> PlayableMusic {
+        if id.hasPrefix("moonlight_") {
+            let a = try ScoreLibrary.loadBundled(id)
+            let url = try XCTUnwrap(Bundle.module.url(forResource: "\(id)_marks", withExtension: "json", subdirectory: "Fixtures"))
+            return PlayableMusic.movement(a, marks: try Data(contentsOf: url), qpm: PerformanceBuilder.concertQPM(a.movement))
+        }
+        let url = try XCTUnwrap(Bundle.module.url(forResource: id, withExtension: "json", subdirectory: "Fixtures"))
+        return try PlayableMusic.library(Data(contentsOf: url))
+    }
+
+    func testSamplerStreamKeepsEveryStrikeWithinTheVoiceBudget() throws {
+        for id in ["liszt_campanella", "moonlight_3", "moonlight_1", "chopin_noc_9_2"] {
+            let p = ExpressiveRenderer.render(try music(id), style: .score)
+            let sm = p.samplerMessages()
+            XCTAssertFalse(sm.contains { $0.bytes[0] & 0xF0 == 0xB0 }, "\(id): pedal is played into note lengths, not CC64")
+            var sounding = Set<UInt8>(), peak = 0, strikes = 0
+            for x in sm {
+                switch x.bytes[0] & 0xF0 {
+                case 0x90: XCTAssertFalse(sounding.contains(x.bytes[1])); sounding.insert(x.bytes[1]); strikes += 1; peak = max(peak, sounding.count)
+                case 0x80: XCTAssertTrue(sounding.contains(x.bytes[1])); sounding.remove(x.bytes[1])
+                default: break
+                }
+            }
+            XCTAssertLessThanOrEqual(peak, 40, id)
+            XCTAssertEqual(strikes, p.midiMessages().filter { $0.bytes[0] & 0xF0 == 0x90 }.count, "\(id): no strike is lost")
+            XCTAssertEqual(sm.map(\.sec), sm.map(\.sec).sorted())
+        }
+    }
+
+    func testLongEncodedPedalHoldIsChangedWithTheHarmony() throws {
+        let p = ExpressiveRenderer.render(try music("liszt_campanella"), style: .score)
+        var downAt: Double?, longest = 0.0
+        for e in p.pedals { if e.down { downAt = e.atSec } else if let d = downAt { longest = max(longest, e.atSec - d); downAt = nil } }
+        XCTAssertLessThan(longest, 12, "no pedal held for half a minute")
+    }
+}

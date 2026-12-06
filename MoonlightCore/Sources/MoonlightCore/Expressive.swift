@@ -448,29 +448,43 @@ public enum ExpressiveRenderer {
         // ---- pedal
         var pedals: [PerformedPedal] = []
         var source = "none"
+        // a pianist's legato pedal: change with each new bass note (and at least once per bar)
+        func harmonyChanges(after a: Double, before b: Double) -> [Double] {
+            var changes = Set<Int>()
+            var lastBass = -1
+            for n in all where n.hand == .L && !n.has(NoteFlag.grace) && !n.has(NoteFlag.tieContinuation) && n.q > a + 0.01 && n.q < b - 0.01 {
+                if bottomLH[n.q] == n.pitch && (n.pitch != lastBass || barQs.contains(where: { abs($0 - n.q) < 0.01 })) {
+                    changes.insert(Int((n.q * 96).rounded())); lastBass = n.pitch
+                }
+            }
+            return changes.sorted().map { Double($0) / 96 }
+        }
+        func addChanges(_ qs: [Double]) {
+            for q in qs {
+                let at = time(q)
+                pedals.append(PerformedPedal(atSec: max(0, at - 0.01 - style.pedalLift), down: false))
+                pedals.append(PerformedPedal(atSec: at + 0.07, down: true))
+            }
+        }
         if style.pedal > 0 {
             if !music.pedal.isEmpty {
                 source = "edition"
-                for p in music.pedal.sorted(by: { ($0.q, $0.down ? 1 : 0) < ($1.q, $1.down ? 1 : 0) }) {
+                let marks = music.pedal.sorted(by: { ($0.q, $0.down ? 1 : 0) < ($1.q, $1.down ? 1 : 0) })
+                for (i, p) in marks.enumerated() {
                     let at = time(p.q)
-                    if p.down { pedals.append(PerformedPedal(atSec: at + 0.06, down: true)) }
-                    else { pedals.append(PerformedPedal(atSec: max(0, at - 0.01 - style.pedalLift), down: false)) }
+                    if p.down {
+                        pedals.append(PerformedPedal(atSec: at + 0.06, down: true))
+                        // An encoding sometimes loses the release (La Campanella: one "Ped." held for 45 bars),
+                        // which blurs everything and, on the iPad, exhausts the sampler's voices so notes drop out.
+                        // A press held longer than two bars is changed with the harmony, as a pianist would.
+                        let upQ = marks[(i + 1)...].first(where: { !$0.down })?.q ?? endQ
+                        let barLen = barLength(at: p.q)
+                        if upQ - p.q > 2 * barLen + 0.01 { addChanges(harmonyChanges(after: p.q, before: upQ)) }
+                    } else { pedals.append(PerformedPedal(atSec: max(0, at - 0.01 - style.pedalLift), down: false)) }
                 }
             } else if music.pedalWithBass || music.period == .romantic {
                 source = "auto (bass changes)"
-                // change with each new bass note (and at least once per bar), like a pianist's legato pedal
-                var changes = Set<Int>()
-                var lastBass = -1
-                for n in all where n.hand == .L && !n.has(NoteFlag.grace) && !n.has(NoteFlag.tieContinuation) {
-                    if bottomLH[n.q] == n.pitch && (n.pitch != lastBass || barQs.contains(where: { abs($0 - n.q) < 0.01 })) {
-                        changes.insert(Int((n.q * 96).rounded())); lastBass = n.pitch
-                    }
-                }
-                for c in changes.sorted() {
-                    let at = time(Double(c) / 96)
-                    pedals.append(PerformedPedal(atSec: max(0, at - 0.01 - style.pedalLift), down: false))
-                    pedals.append(PerformedPedal(atSec: at + 0.07, down: true))
-                }
+                addChanges(harmonyChanges(after: -1, before: .infinity))
             }
         }
         // clean: drop a lift that lands after the press it should precede, keep alternation
