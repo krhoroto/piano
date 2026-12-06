@@ -167,7 +167,10 @@ struct ListeningView: View {
             if let k = marking {
                 MarkingCard(key: k) { withAnimation { marking = nil } }
             } else if !playback.isPlaying {
-                TapHint().padding(8).background(Theme.canvas.opacity(0.9), in: Capsule()).padding(.bottom, 6)
+                TapHint().padding(.horizontal, 14).padding(.vertical, 8)
+                    .background(Capsule().fill(Theme.surface).shadow(color: .black.opacity(0.12), radius: 6, y: 2))
+                    .overlay(Capsule().stroke(Theme.muted.opacity(0.25)))
+                    .padding(.bottom, 10)
             }
         }
         .frame(maxHeight: .infinity)
