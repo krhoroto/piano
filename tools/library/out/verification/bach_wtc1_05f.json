@@ -1,0 +1,41 @@
+{
+ "piece": "bach_wtc1_05f",
+ "summary": {
+  "notes": 780,
+  "unconfirmedNotes": 1,
+  "refCoverage": 1.0,
+  "exact": 25,
+  "differs": 2
+ },
+ "detail": [
+  {
+   "bar": 14,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [],
+     "onlyRef": [
+      72
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 20,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      66
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    66
+   ]
+  }
+ ],
+ "proposedCorrections": []
+}

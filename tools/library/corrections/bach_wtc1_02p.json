@@ -1,0 +1,45 @@
+{
+ "piece": "bach_wtc1_02p",
+ "corrections": [
+  {
+   "o": "bwv847a.ly:119:46",
+   "bar": 18,
+   "from": 46,
+   "to": 48,
+   "octave": -1,
+   "step": 0,
+   "alter": 0.0,
+   "why": "1 of 1 references (CCARH Humdrum) read this note as MIDI 48"
+  },
+  {
+   "o": "bwv847a.ly:134:40",
+   "bar": 30,
+   "from": 57,
+   "to": 56,
+   "octave": -1,
+   "step": 5,
+   "alter": -0.5,
+   "why": "1 of 1 references (CCARH Humdrum) read this note as MIDI 56"
+  },
+  {
+   "o": "bwv847a.ly:78:34",
+   "bar": 34,
+   "from": 68,
+   "to": 69,
+   "octave": 0,
+   "step": 5,
+   "alter": 0.0,
+   "why": "1 of 1 references (CCARH Humdrum) read this note as MIDI 69"
+  },
+  {
+   "o": "bwv847a.ly:78:49",
+   "bar": 34,
+   "from": 68,
+   "to": 69,
+   "octave": 0,
+   "step": 5,
+   "alter": 0.0,
+   "why": "1 of 1 references (CCARH Humdrum) read this note as MIDI 69"
+  }
+ ]
+}

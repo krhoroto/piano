@@ -1,0 +1,363 @@
+"""Build the listening library (감상) from LilyPond sources — build time only.
+
+For each piece in pieces.json:
+  1. copy the Mutopia source folder, convert-ly to 2.24, apply small legacy fix-ups
+  2. LilyPond pass 1 (engraving): SVG with tagged note heads (id nK) and markings (class mk, data-k),
+     plus a JSON-lines dump of every note/marking as engraved (tools/engrave/hooks.scm)
+  3. LilyPond pass 2 (performance order): repeats unfolded, dump only; each unfolded note is mapped
+     back to its engraved note head by source location, so the cursor and the sound always agree
+  4. write App/Moonlight/Resources/Library/<id>/score.svg + piece.json
+
+Usage: python build_library.py [piece-id ...]
+Sources: tools/library/sources/ (fetched by fetch_library_sources.sh).
+"""
+import json, os, re, shutil, subprocess, sys, tempfile
+from collections import defaultdict
+from fractions import Fraction as F
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+HOOKS = os.path.join(ROOT, "tools", "engrave")
+OUT = os.path.join(ROOT, "App", "Moonlight", "Resources", "Library")
+
+PAPER = r'''
+\paper {
+  paper-width = 170\mm
+  left-margin = 4\mm
+  right-margin = 4\mm
+  top-margin = 4\mm
+  bottom-margin = 6\mm
+  indent = 0
+  short-indent = 0
+  page-breaking = #ly:one-page-breaking
+  print-page-number = ##f
+  print-all-headers = ##f
+  system-system-spacing = #'((basic-distance . 16) (minimum-distance . 12) (padding . 3) (stretchability . 0))
+  ragged-bottom = ##t
+  ragged-last = ##f
+}
+\header { title = ##f subtitle = ##f subsubtitle = ##f composer = ##f arranger = ##f opus = ##f piece = ##f
+          dedication = ##f poet = ##f meter = ##f instrument = ##f copyright = ##f tagline = ##f footer = ##f }
+#(set-global-staff-size 20)
+'''
+
+DYN_WORDS = {"ppp", "pp", "p", "mp", "mf", "f", "ff", "fff", "sf", "sfz", "fz", "rfz", "fp", "sfp", "rf"}
+
+
+def drop_scheme_forms(text, start):
+    """Remove every embedded Scheme form beginning with `start` (balanced parentheses)."""
+    while True:
+        i = text.find(start)
+        if i < 0:
+            return text
+        depth, j = 0, i + 1
+        while j < len(text):
+            if text[j] == "(": depth += 1
+            elif text[j] == ")":
+                depth -= 1
+                if depth == 0: break
+            j += 1
+        text = text[:i] + text[j + 1:]
+
+
+def legacy_fixups(text):
+    text = re.sub(r"#\(set-octavation\s+(-?\d+)\)", r"\\ottava #\1", text)
+    # the source's own line/page breaks were made for A4; neutralise them without breaking definitions like `mb = \break`
+    text = re.sub(r"\\break\b", r"\\noBreak", text)
+    text = re.sub(r"\\pageBreak\b", r"\\noPageBreak", text)
+    text = re.sub(r"^\s*#\(set-paper-size[^\n]*$", "", text, flags=re.M)
+    text = re.sub(r"^\s*#\(set-global-staff-size[^\n]*$", "", text, flags=re.M)
+    for start in ("#(override-auto-beam-setting", "#(revert-auto-beam-setting", "#(if (equal? paper-width"):
+        text = drop_scheme_forms(text, start)
+    return text
+
+
+def prepare_dir(piece, td):
+    src = os.path.join(HERE, "sources", piece["source"])
+    sdir = os.path.dirname(src)
+    work = os.path.join(td, "src")
+    shutil.copytree(sdir, work, ignore_dangling_symlinks=True,
+                    ignore=lambda d, fs: [f for f in fs if not (f.endswith((".ly", ".ily", ".lyi")) or os.path.isdir(os.path.join(d, f)))])
+    for f in os.listdir(work):
+        if f.endswith((".ly", ".ily", ".lyi")):
+            p = os.path.join(work, f)
+            r = subprocess.run(["convert-ly", "-e", p], capture_output=True, text=True)
+            t = open(p, encoding="utf-8", errors="replace").read()
+            t = legacy_fixups(t)
+            for fx in piece.get("fixups", []):
+                if fx.get("file", os.path.basename(src)) == f:
+                    n = t.count(fx["from"])
+                    assert n == fx.get("count", 1), (piece["id"], fx, n)
+                    t = t.replace(fx["from"], fx["to"])
+            open(p, "w", encoding="utf-8").write(t)
+    main = os.path.join(work, os.path.basename(src))
+    return work, main
+
+
+def make_pass(main, original, dump, unfold, text_unfold=False):
+    """Write the pass into the main file itself (same name and line numbers in both passes,
+    so source locations match between the engraved and the unfolded dump)."""
+    t = original
+    if unfold and text_unfold:
+        # some sources make unfold-repeats abort ("Moment is not increasing"); unfolding the text instead
+        # works. Same length, so every source location (line:col) stays identical to the engraved pass.
+        t = re.sub(r"\\repeat volta (\d) \{", r"\\repeat unfold \1{", t)
+    pre = f'#(define moonlight-dump-path "{dump}") \\include "corrections.ly" '
+    pre += ('#(define moonlight-tag-svg #f) \\include "unfold.ly" ' if unfold else '')
+    pre += '\\include "hooks.ly"'
+    m = re.search(r'\\version\s+"[^"]*"', t)
+    t = (t[:m.end()] + " " + pre + t[m.end():]) if m else pre + " " + t
+    t += PAPER
+    open(main, "w", encoding="utf-8").write(t)
+    return main
+
+
+def load_corrections(pid):
+    p = os.path.join(HERE, "corrections", pid + ".json")
+    if not os.path.exists(p):
+        return []
+    out = []
+    for c in json.load(open(p))["corrections"]:
+        a = F(c["alter"])
+        out.append({**c, "alter": f"{a.numerator}/{a.denominator}" if a.denominator != 1 else str(a.numerator)})
+    return out
+
+
+def run_ly(path, outdir, backend):
+    r = subprocess.run(["lilypond", "-I", HOOKS, f"-dbackend={backend}", "-dno-point-and-click",
+                        "-o", outdir, path], capture_output=True, text=True, cwd=os.path.dirname(path))
+    errs = [l for l in r.stderr.splitlines() if re.search(r"(^|: )(fatal )?error:", l) and "output-stencils" not in l
+            and "init.ly:65" not in l and "failed files" not in l]
+    return r, errs
+
+
+def read_dump(path):
+    rows = []
+    for line in open(path, encoding="utf-8", errors="replace"):
+        line = line.strip()
+        if line:
+            rows.append(json.loads(line))
+    return rows
+
+
+def q(x):
+    """whole-note rational string → quarter notes (Fraction)."""
+    return F(x) * 4
+
+
+def classify_text(r):
+    """→ (kind, value) for a text-script: finger / dyn / pedal_down / pedal_up / tempo-ish text."""
+    raw, txt = r.get("raw", ""), r.get("text", "").strip()
+    if "pedal.Ped" in raw:
+        return "pedal", 1
+    if "pedal.*" in raw:
+        return "pedal", 0
+    if re.fullmatch(r"[0-5](\s*[-–]?\s*[0-5])*", txt) or "finger-markup" in raw:
+        return "finger", txt
+    dm = re.search(r"dynamic-markup[^\"]*\"([a-z]+)\"", raw)
+    words = txt.split()
+    if dm and dm.group(1) in DYN_WORDS:
+        return "dyn", dm.group(1)
+    if words and words[0] in DYN_WORDS and len(words) == 1:
+        return "dyn", words[0]
+    return "text", txt
+
+
+def hand_of_staff(notes):
+    """staff id → 0 (R, upper) / 1 (L, lower) by mean pitch."""
+    by = defaultdict(list)
+    for n in notes:
+        by[n["s"]].append(n["p"])
+    ranked = sorted(by, key=lambda s: -sum(by[s]) / len(by[s]))
+    return {s: (0 if i == 0 else 1) for i, s in enumerate(ranked)}
+
+
+ART_BITS = {"staccato": 4, "accent": 8, "tenuto": 16, "fermata": 32, "staccatissimo": 64,
+            "marcato": 128, "trill": 256, "prall": 1024, "mordent": 2048, "turn": 4096, "portato": 8192}
+
+
+def build(piece, verbose=True):
+    with tempfile.TemporaryDirectory() as td:
+        work, main = prepare_dir(piece, td)
+        for f in ("hooks.ly", "hooks.scm", "unfold.ly"):
+            shutil.copy(os.path.join(HOOKS, f), work)
+        corr = load_corrections(piece["id"])
+        with open(os.path.join(work, "corrections.ly"), "w") as fh:
+            fh.write("#(define moonlight-corrections (list\n")
+            for c in corr:
+                fh.write(f'  (cons "{c["o"]}" (list {c["octave"]} {c["step"]} {c["alter"]}))\n')
+            fh.write("))\n")
+        d1, d2 = os.path.join(td, "engrave.jsonl"), os.path.join(td, "unfold.jsonl")
+        original = open(main, encoding="utf-8").read()
+        p1 = make_pass(main, original, d1, False)
+        r1, e1 = run_ly(p1, os.path.join(td, "out1"), "svg")
+        if e1 or not os.path.exists(d1):
+            print(r1.stderr[-4000:]); raise SystemExit(f"engraving failed: {piece['id']}")
+        p2 = make_pass(main, original, d2, True, piece.get("textUnfold", False))
+        r2, e2 = run_ly(p2, os.path.join(td, "out2"), "null")
+        if e2 or not os.path.exists(d2):
+            print(r2.stderr[-4000:]); raise SystemExit(f"unfold pass failed: {piece['id']}")
+        svgs = sorted(f for f in os.listdir(td) if f.startswith("out1") and f.endswith(".svg"))
+        if not svgs:
+            print(sorted(os.listdir(td)), r1.stderr[-1500:])
+        if len(svgs) != 1:
+            raise SystemExit(f"{piece['id']}: expected one SVG page, got {svgs}")
+        svg = open(os.path.join(td, svgs[0]), encoding="utf-8").read()
+        warnings = [l for l in r1.stderr.splitlines() if "warning" in l]
+        A, B = read_dump(d1), read_dump(d2)
+
+    notesA = [r for r in A if r["kind"] == "note"]
+    notesB = [r for r in B if r["kind"] == "note"]
+    hands = hand_of_staff(notesA)
+    handsB = hand_of_staff(notesB)
+
+    # ties (engraved): continuation notes
+    tie_cont = {r["to"] for r in A if r["kind"] == "tie"}
+    tie_contB = {r["to"] for r in B if r["kind"] == "tie"}
+
+    # unfolded → engraved note mapping by (source location, pitch), occurrence order within each
+    byorigin = defaultdict(list)
+    for n in notesA:
+        byorigin[(n["o"], n["p"])].append(n["k"])
+    used = defaultdict(int)
+    kmap = {}
+    unmapped = 0
+    occ = {}
+    for n in notesB:
+        key = (n["o"], n["p"])
+        ks = byorigin.get(key)
+        if not ks:
+            unmapped += 1
+            continue
+        # the same source note can be engraved more than once (variables reused): cycle through
+        i = occ.get(key, 0)
+        kmap[n["k"]] = ks[i % len(ks)]
+        occ[key] = i + 1
+
+    # articulations per note from note events + scripts
+    def flags(n, tc):
+        f = 0
+        if F(n["g"]) != 0: f |= 1
+        if n["k"] in tc: f |= 2
+        for a in n["a"]:
+            f |= ART_BITS.get(a, 0)
+        return f
+
+    # performance notes (unfolded time, quarters)
+    perf = []
+    for n in notesB:
+        if n["k"] not in kmap:
+            continue
+        t = q(n["t"]); g = q(n["g"])
+        perf.append([kmap[n["k"]], float(t), float(g), float(q(n["d"])), n["p"], handsB[n["s"]], n["v"], n["b"], flags(n, tie_contB)])
+    perf.sort(key=lambda x: (x[1], x[2], -x[4]))
+
+    def marks(rows, hands_):
+        dyn, hp, ped, slur, tempo, text, time, trill, arp, breath, finger = [], [], [], [], [], [], [], [], [], [], []
+        for r in rows:
+            k = r["kind"]
+            if k == "dyn":
+                if r["text"].strip() in DYN_WORDS:
+                    dyn.append([float(q(r["t"])), r["text"].strip(), hands_.get(r["s"], 0)])
+            elif k in ("hp", "hptext"):
+                t2 = float(q(r["t2"])) if r.get("t2") not in (None, "null") else None
+                dirn = r["text"]
+                if k == "hptext":
+                    w = r["text"].lower()
+                    dirn = "cresc" if w.startswith("cresc") else "dim" if (w.startswith("dim") or w.startswith("decresc")) else w
+                hp.append([float(q(r["t"])), t2, dirn])
+            elif k == "pedal":
+                if r.get("type") == "sustain":
+                    ped.append([float(q(r["t"])), 1 if r["dir"] == -1 else 0])
+            elif k == "slur":
+                t2 = float(q(r["t2"])) if r.get("t2") not in (None, "null") else None
+                slur.append([float(q(r["t"])), t2, r["x"], 1 if r["text"] == "PhrasingSlur" else 0])
+            elif k == "tempo":
+                tempo.append([float(q(r["t"])), r["text"], r["count"], float(F(r["unit"]) * 4) if r["unit"] else None])
+            elif k == "text":
+                kind, val = classify_text(r)
+                t = float(q(r["t"]))
+                if kind == "pedal": ped.append([t, val])
+                elif kind == "dyn": dyn.append([t, val, hands_.get(r["s"], 0)])
+                elif kind == "finger": finger.append([t, val])
+                elif val: text.append([t, val])
+            elif k == "time":
+                time.append([float(q(r["t"])), r["num"], r["den"]])
+            elif k == "trill":
+                trill.append([float(q(r["t"])), float(q(r["t2"])) if r.get("t2") not in (None, "null") else None])
+            elif k == "arp":
+                arp.append([float(q(r["t"])), hands_.get(r["s"], 0)])
+            elif k == "breath":
+                breath.append(float(q(r["t"])))
+        def dedup(xs):
+            seen, out = set(), []
+            for x in xs:
+                key = json.dumps(x)
+                if key not in seen: seen.add(key); out.append(x)
+            return sorted(out, key=lambda x: x[0] if isinstance(x, list) else x)
+        return {k: dedup(v) for k, v in dict(dyn=dyn, hairpin=hp, pedal=ped, slur=slur, tempo=tempo, text=text, time=time,
+                                              trill=trill, arpeggio=arp, breath=breath).items()}
+
+    mB = marks(B, handsB)
+    # bars in performance time: first onset of each (unfolded) bar number occurrence
+    bars, last = [], None
+    for n in sorted(notesB, key=lambda n: F(n["t"])):
+        if n["b"] != last:
+            bars.append([float(q(n["t"])), n["b"]]); last = n["b"]
+
+    # engraved notes (for the cursor / hand lookup): k → bar, hand, pitch
+    engraved = [[n["k"], float(q(n["t"])), n["p"], hands[n["s"]], n["b"], flags(n, tie_cont)] for n in notesA]
+
+    # svg: minify numbers, retag fingering/pedal markups
+    svg = minify_svg(svg)
+    mapped = len(kmap) / max(1, len(notesB))
+    if len(notesB) < 0.98 * len(notesA):
+        raise SystemExit(f"{piece['id']}: performance pass has {len(notesB)} notes but {len(notesA)} were engraved "
+                         "(unfold aborted? try textUnfold)")
+    info = {
+        "id": piece["id"], "title": piece["title"], "titleEn": piece.get("titleEn", ""), "composer": piece["composer"],
+        "collection": piece["collection"], "order": piece.get("order", 0), "durationHintSec": None,
+        "source": piece.get("sourceInfo", {}), "verification": piece.get("verification", {"status": "pending"}),
+        "defaultQPM": piece.get("qpm"), "character": piece.get("character", ""),
+        "engraved": engraved, "perf": perf, "bars": bars, **mB,
+        "stats": {"engravedNotes": len(notesA), "performedNotes": len(notesB), "mappedRatio": round(mapped, 4),
+                  "unmapped": unmapped, "warnings": len(warnings)},
+    }
+    od = os.path.join(HERE, "out", "origins"); os.makedirs(od, exist_ok=True)
+    json.dump({"origins": {n["k"]: n["o"] for n in notesA}, "ties": [[r["from"], r["to"]] for r in A if r["kind"] == "tie"]},
+              open(os.path.join(od, piece["id"] + ".json"), "w"))
+    d = os.path.join(OUT, piece["id"]); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "score.svg"), "w", encoding="utf-8").write(svg)
+    json.dump(info, open(os.path.join(d, "piece.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+    if verbose:
+        print(f"{piece['id']}: engraved {len(notesA)} notes, performed {len(notesB)}, mapped {mapped:.4f}, "
+              f"svg {len(svg)//1024} KB, dyn {len(mB['dyn'])} hp {len(mB['hairpin'])} ped {len(mB['pedal'])} "
+              f"slur {len(mB['slur'])} tempo {len(mB['tempo'])} text {len(mB['text'])}, warnings {len(warnings)}")
+    return info, A
+
+
+def minify_svg(svg):
+    svg = re.sub(r"(?<![\d.])([1-9]\d*\.\d{2})\d+", r"\1", svg)   # keep small scale factors exact
+    svg = re.sub(r">\s+<", "><", svg)
+    # fingering digits and pedal glyph markups become their own tap kinds
+    svg = re.sub(r'data-k="text:([0-5](?:\s*[-–]?\s*[0-5])*)"', r'data-k="finger:\1"', svg)
+    svg = svg.replace('data-k="text:pedal.Ped ."', 'data-k="pedal:sustain"').replace('data-k="text:pedal.*"', 'data-k="pedal:release"')
+    svg = svg.replace('data-k="text:pedal.Ped"', 'data-k="pedal:sustain"')
+    return svg
+
+
+def main():
+    cfg = json.load(open(os.path.join(HERE, "pieces.json"), encoding="utf-8"))
+    want = set(sys.argv[1:])
+    manifest = []
+    for p in cfg["pieces"]:
+        if want and p["id"] not in want:
+            continue
+        info, _ = build(p)
+        manifest.append({k: info[k] for k in ("id", "title", "titleEn", "composer", "collection", "order", "verification")})
+    if not want:
+        json.dump({"pieces": manifest}, open(os.path.join(OUT, "manifest.json"), "w"), ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    main()

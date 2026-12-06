@@ -1,0 +1,43 @@
+{
+ "piece": "bach_wtc1_17p",
+ "summary": {
+  "notes": 664,
+  "unconfirmedNotes": 1,
+  "refCoverage": 1.0,
+  "exact": 43,
+  "variant": 1
+ },
+ "detail": [
+  {
+   "bar": 34,
+   "status": "variant",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      68
+     ],
+     "onlyRef": []
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      68
+     ],
+     "onlyRef": [
+      70,
+      70,
+      70,
+      70,
+      72,
+      72,
+      72,
+      72
+     ]
+    }
+   },
+   "unconfirmed": [
+    68
+   ]
+  }
+ ],
+ "proposedCorrections": []
+}

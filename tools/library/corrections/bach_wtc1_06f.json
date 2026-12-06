@@ -1,0 +1,15 @@
+{
+ "piece": "bach_wtc1_06f",
+ "corrections": [
+  {
+   "o": "bwv851_fugue06.ly:51:38",
+   "bar": 41,
+   "from": 63,
+   "to": 62,
+   "octave": 0,
+   "step": 1,
+   "alter": 0.0,
+   "why": "1 of 1 references (CCARH Humdrum) read this note as MIDI 62"
+  }
+ ]
+}

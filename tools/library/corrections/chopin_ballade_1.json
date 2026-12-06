@@ -1,0 +1,105 @@
+{
+ "piece": "chopin_ballade_1",
+ "corrections": [
+  {
+   "o": "chopin-op23-ballade-1.ly:65:66",
+   "bar": 4,
+   "from": 81,
+   "to": 80,
+   "octave": 1,
+   "step": 5,
+   "alter": -0.5,
+   "why": "2 of 2 references (NIFC 023-1-BH, NIFC 023-1a-Sm) read this note as MIDI 80"
+  },
+  {
+   "o": "chopin-op23-ballade-1.ly:739:65",
+   "bar": 4,
+   "from": 69,
+   "to": 68,
+   "octave": 0,
+   "step": 5,
+   "alter": -0.5,
+   "why": "2 of 2 references (NIFC 023-1-BH, NIFC 023-1a-Sm) read this note as MIDI 68"
+  },
+  {
+   "o": "chopin-op23-ballade-1.ly:102:52",
+   "bar": 34,
+   "from": 72,
+   "to": 73,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.5,
+   "why": "2 of 2 references (NIFC 023-1-BH, NIFC 023-1a-Sm) read this note as MIDI 73"
+  },
+  {
+   "o": "chopin-op23-ballade-1.ly:860:58",
+   "bar": 112,
+   "from": 55,
+   "to": 56,
+   "octave": -1,
+   "step": 4,
+   "alter": 0.5,
+   "why": "2 of 2 references (NIFC 023-1-BH, NIFC 023-1a-Sm) read this note as MIDI 56"
+  },
+  {
+   "o": "chopin-op23-ballade-1.ly:905:35",
+   "bar": 140,
+   "from": 44,
+   "to": 45,
+   "octave": -2,
+   "step": 5,
+   "alter": 0.0,
+   "why": "2 of 2 references (NIFC 023-1-BH, NIFC 023-1a-Sm) read this note as MIDI 45"
+  },
+  {
+   "o": "chopin-op23-ballade-1.ly:276:32",
+   "bar": 153,
+   "from": 63,
+   "to": 64,
+   "octave": 0,
+   "step": 2,
+   "alter": 0.0,
+   "why": "2 of 2 references (NIFC 023-1-BH, NIFC 023-1a-Sm) read this note as MIDI 64"
+  },
+  {
+   "o": "chopin-op23-ballade-1.ly:933:46",
+   "bar": 164,
+   "from": 48,
+   "to": 47,
+   "octave": -1,
+   "step": 0,
+   "alter": -0.5,
+   "why": "2 of 2 references (NIFC 023-1-BH, NIFC 023-1a-Sm) read this note as MIDI 47"
+  },
+  {
+   "o": "chopin-op23-ballade-1.ly:946:19",
+   "bar": 174,
+   "from": 56,
+   "to": 58,
+   "octave": -1,
+   "step": 6,
+   "alter": -0.5,
+   "why": "2 of 2 references (NIFC 023-1-BH, NIFC 023-1a-Sm) read this note as MIDI 58"
+  },
+  {
+   "o": "chopin-op23-ballade-1.ly:946:53",
+   "bar": 174,
+   "from": 56,
+   "to": 58,
+   "octave": -1,
+   "step": 6,
+   "alter": -0.5,
+   "why": "2 of 2 references (NIFC 023-1-BH, NIFC 023-1a-Sm) read this note as MIDI 58"
+  },
+  {
+   "o": "chopin-op23-ballade-1.ly:1054:38",
+   "bar": 259,
+   "from": 51,
+   "to": 52,
+   "octave": -1,
+   "step": 2,
+   "alter": 0.0,
+   "why": "1 of 2 references (NIFC 023-1a-Sm) read this note as MIDI 52"
+  }
+ ]
+}

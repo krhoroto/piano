@@ -1,0 +1,12 @@
+{
+ "piece": "bach_wtc1_01f",
+ "summary": {
+  "notes": 734,
+  "unconfirmedNotes": 0,
+  "refCoverage": 0.9946,
+  "exact": 26,
+  "pitches": 1
+ },
+ "detail": [],
+ "proposedCorrections": []
+}

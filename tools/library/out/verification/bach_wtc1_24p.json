@@ -1,0 +1,26 @@
+{
+ "piece": "bach_wtc1_24p",
+ "summary": {
+  "notes": 724,
+  "unconfirmedNotes": 0,
+  "refCoverage": 1.0,
+  "exact": 46,
+  "differs": 1
+ },
+ "detail": [
+  {
+   "bar": 47,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [],
+     "onlyRef": [
+      47
+     ]
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": []
+}

@@ -8,3 +8,6 @@ __pycache__/
 tools/ingest/sources/kern/
 tools/ingest/sources/dcml/
 tools/out/
+tools/library/sources/
+tools/library/refs/
+tools/library/out/origins/

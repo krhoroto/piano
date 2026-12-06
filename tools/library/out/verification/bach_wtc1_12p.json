@@ -1,0 +1,161 @@
+{
+ "piece": "bach_wtc1_12p",
+ "summary": {
+  "notes": 546,
+  "unconfirmedNotes": 0,
+  "refCoverage": 0.9927,
+  "exact": 17,
+  "variant": 4,
+  "differs": 1
+ },
+ "detail": [
+  {
+   "bar": 2,
+   "status": "variant",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      65
+     ],
+     "onlyRef": [
+      67
+     ]
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      65
+     ],
+     "onlyRef": [
+      67,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 4,
+   "status": "variant",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      60
+     ],
+     "onlyRef": []
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      60
+     ],
+     "onlyRef": [
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 8,
+   "status": "variant",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      58
+     ],
+     "onlyRef": [
+      61
+     ]
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      60,
+      61,
+      70,
+      72
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 14,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [],
+     "onlyRef": [
+      64
+     ]
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      64
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 21,
+   "status": "variant",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [],
+     "onlyRef": [
+      48,
+      58,
+      60
+     ]
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      58,
+      60
+     ]
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 53,
+   "bar": 2,
+   "from": 65,
+   "to": 67,
+   "octave": 0,
+   "step": 4,
+   "alter": 0.0,
+   "refs": [
+    "CCARH Humdrum"
+   ],
+   "agree": 1,
+   "of": 2
+  }
+ ]
+}

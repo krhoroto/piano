@@ -1,0 +1,25 @@
+{
+ "piece": "bach_wtc1_11f",
+ "corrections": [
+  {
+   "o": "BWV856_Fugue11.ly:57:17",
+   "bar": 1,
+   "from": 60,
+   "to": 62,
+   "octave": 0,
+   "step": 1,
+   "alter": 0.0,
+   "why": "2 of 2 references (CCARH Humdrum, ASAP MusicXML) read this note as MIDI 62"
+  },
+  {
+   "o": "BWV856_Fugue11.ly:58:6",
+   "bar": 1,
+   "from": 62,
+   "to": 60,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.0,
+   "why": "2 of 2 references (CCARH Humdrum, ASAP MusicXML) read this note as MIDI 60"
+  }
+ ]
+}

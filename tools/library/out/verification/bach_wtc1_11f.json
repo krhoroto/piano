@@ -1,0 +1,50 @@
+{
+ "piece": "bach_wtc1_11f",
+ "summary": {
+  "notes": 670,
+  "unconfirmedNotes": 1,
+  "refCoverage": 0.9985,
+  "differs": 1,
+  "exact": 71
+ },
+ "detail": [
+  {
+   "bar": 1,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      60
+     ],
+     "onlyRef": []
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      60
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    60
+   ]
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 3,
+   "bar": 1,
+   "from": 60,
+   "to": 58,
+   "octave": -1,
+   "step": 6,
+   "alter": -0.5,
+   "refs": [
+    "CCARH Humdrum",
+    "ASAP MusicXML"
+   ],
+   "agree": 2,
+   "of": 2
+  }
+ ]
+}

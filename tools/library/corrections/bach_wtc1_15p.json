@@ -1,0 +1,45 @@
+{
+ "piece": "bach_wtc1_15p",
+ "corrections": [
+  {
+   "o": "BWV860_Praeludium15.ly:36:114",
+   "bar": 4,
+   "from": 63,
+   "to": 61,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.5,
+   "why": "1 of 2 references (CCARH Humdrum) read this note as MIDI 61"
+  },
+  {
+   "o": "BWV860_Praeludium15.ly:38:67",
+   "bar": 6,
+   "from": 65,
+   "to": 64,
+   "octave": 0,
+   "step": 2,
+   "alter": 0.0,
+   "why": "1 of 2 references (CCARH Humdrum) read this note as MIDI 64"
+  },
+  {
+   "o": "BWV860_Praeludium15.ly:40:83",
+   "bar": 8,
+   "from": 72,
+   "to": 71,
+   "octave": 0,
+   "step": 6,
+   "alter": 0.0,
+   "why": "1 of 2 references (CCARH Humdrum) read this note as MIDI 71"
+  },
+  {
+   "o": "BWV860_Praeludium15.ly:50:70",
+   "bar": 18,
+   "from": 59,
+   "to": 60,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.0,
+   "why": "1 of 2 references (CCARH Humdrum) read this note as MIDI 60"
+  }
+ ]
+}

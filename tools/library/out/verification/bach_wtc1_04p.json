@@ -1,0 +1,416 @@
+{
+ "piece": "bach_wtc1_04p",
+ "summary": {
+  "notes": 667,
+  "unconfirmedNotes": 1,
+  "refCoverage": 0.9941,
+  "exact": 20,
+  "differs": 19
+ },
+ "detail": [
+  {
+   "bar": 3,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      63
+     ],
+     "onlyRef": [
+      75
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 5,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [],
+     "onlyRef": [
+      75
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 6,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [],
+     "onlyRef": [
+      73
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 7,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [],
+     "onlyRef": [
+      71
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 8,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      66
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 11,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [],
+     "onlyRef": [
+      68
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 13,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [],
+     "onlyRef": [
+      73
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 16,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [],
+     "onlyRef": [
+      75
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 17,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [],
+     "onlyRef": [
+      66
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 18,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [],
+     "onlyRef": [
+      76
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 20,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      66
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 21,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [],
+     "onlyRef": [
+      69
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 22,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [],
+     "onlyRef": [
+      68
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 23,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [],
+     "onlyRef": [
+      66
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 25,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [],
+     "onlyRef": [
+      75
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 26,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      73,
+      75,
+      75
+     ],
+     "onlyRef": [
+      72
+     ]
+    }
+   },
+   "unconfirmed": [
+    73
+   ]
+  },
+  {
+   "bar": 35,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      71
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 37,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      64
+     ],
+     "onlyRef": [
+      65,
+      70,
+      71
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 38,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      65,
+      73
+     ],
+     "onlyRef": [
+      64
+     ]
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 76,
+   "bar": 5,
+   "from": 73,
+   "to": 75,
+   "octave": 1,
+   "step": 1,
+   "alter": 0.5,
+   "refs": [
+    "CCARH Humdrum"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 94,
+   "bar": 6,
+   "from": 71,
+   "to": 73,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.5,
+   "refs": [
+    "CCARH Humdrum"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 112,
+   "bar": 7,
+   "from": 69,
+   "to": 71,
+   "octave": 0,
+   "step": 6,
+   "alter": 0.0,
+   "refs": [
+    "CCARH Humdrum"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 186,
+   "bar": 11,
+   "from": 67,
+   "to": 68,
+   "octave": 0,
+   "step": 4,
+   "alter": 0.5,
+   "refs": [
+    "CCARH Humdrum"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 238,
+   "bar": 13,
+   "from": 71,
+   "to": 73,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.5,
+   "refs": [
+    "CCARH Humdrum"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 399,
+   "bar": 21,
+   "from": 68,
+   "to": 69,
+   "octave": 0,
+   "step": 5,
+   "alter": 0.0,
+   "refs": [
+    "CCARH Humdrum"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 420,
+   "bar": 22,
+   "from": 66,
+   "to": 68,
+   "octave": 0,
+   "step": 4,
+   "alter": 0.5,
+   "refs": [
+    "CCARH Humdrum"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 443,
+   "bar": 23,
+   "from": 64,
+   "to": 66,
+   "octave": 0,
+   "step": 3,
+   "alter": 0.5,
+   "refs": [
+    "CCARH Humdrum"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 724,
+   "bar": 37,
+   "from": 64,
+   "to": 65,
+   "octave": 0,
+   "step": 2,
+   "alter": 0.5,
+   "refs": [
+    "CCARH Humdrum"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 730,
+   "bar": 38,
+   "from": 65,
+   "to": 64,
+   "octave": 0,
+   "step": 2,
+   "alter": 0.0,
+   "refs": [
+    "CCARH Humdrum"
+   ],
+   "agree": 1,
+   "of": 1
+  }
+ ]
+}

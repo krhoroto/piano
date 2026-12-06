@@ -1,0 +1,136 @@
+{
+ "piece": "bach_wtc1_12f",
+ "summary": {
+  "notes": 1318,
+  "unconfirmedNotes": 0,
+  "refCoverage": 0.9985,
+  "exact": 54,
+  "differs": 4
+ },
+ "detail": [
+  {
+   "bar": 15,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      62
+     ],
+     "onlyRef": [
+      61
+     ]
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      62
+     ],
+     "onlyRef": [
+      61
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 31,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      61
+     ],
+     "onlyRef": [
+      65
+     ]
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      61
+     ],
+     "onlyRef": [
+      65
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 37,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      56
+     ],
+     "onlyRef": [
+      53
+     ]
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      56
+     ],
+     "onlyRef": [
+      53
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 54,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      50
+     ],
+     "onlyRef": [
+      49
+     ]
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      50
+     ],
+     "onlyRef": [
+      49
+     ]
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 246,
+   "bar": 15,
+   "from": 62,
+   "to": 61,
+   "octave": 0,
+   "step": 1,
+   "alter": -0.5,
+   "refs": [
+    "CCARH Humdrum",
+    "ASAP MusicXML"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 1319,
+   "bar": 54,
+   "from": 50,
+   "to": 49,
+   "octave": -1,
+   "step": 1,
+   "alter": -0.5,
+   "refs": [
+    "CCARH Humdrum",
+    "ASAP MusicXML"
+   ],
+   "agree": 2,
+   "of": 2
+  }
+ ]
+}

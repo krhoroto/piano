@@ -1,0 +1,89 @@
+{
+ "piece": "bach_wtc1_10p",
+ "summary": {
+  "notes": 1149,
+  "unconfirmedNotes": 1,
+  "refCoverage": 0.9991,
+  "exact": 38,
+  "differs": 3
+ },
+ "detail": [
+  {
+   "bar": 10,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      57
+     ],
+     "onlyRef": [
+      55
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 29,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      55
+     ],
+     "onlyRef": [
+      56
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 41,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      57
+     ],
+     "onlyRef": [
+      52
+     ]
+    }
+   },
+   "unconfirmed": [
+    57
+   ]
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 266,
+   "bar": 10,
+   "from": 57,
+   "to": 55,
+   "octave": -1,
+   "step": 4,
+   "alter": 0.0,
+   "refs": [
+    "CCARH Humdrum"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 818,
+   "bar": 29,
+   "from": 55,
+   "to": 56,
+   "octave": -1,
+   "step": 4,
+   "alter": 0.5,
+   "refs": [
+    "CCARH Humdrum"
+   ],
+   "agree": 1,
+   "of": 1
+  }
+ ]
+}

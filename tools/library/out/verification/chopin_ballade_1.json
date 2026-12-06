@@ -1,0 +1,1813 @@
+{
+ "piece": "chopin_ballade_1",
+ "summary": {
+  "notes": 5141,
+  "unconfirmedNotes": 66,
+  "refCoverage": 0.9935,
+  "differs": 51,
+  "exact": 192,
+  "pitches": 17,
+  "variant": 4
+ },
+ "detail": [
+  {
+   "bar": 1,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      69,
+      71,
+      75
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      69,
+      71,
+      75
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    69,
+    71
+   ]
+  },
+  {
+   "bar": 27,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [],
+     "onlyRef": [
+      74
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [],
+     "onlyRef": [
+      74
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 35,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [],
+     "onlyRef": [
+      55
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [],
+     "onlyRef": [
+      55
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 40,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      69,
+      70
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      69,
+      70
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    69,
+    70
+   ]
+  },
+  {
+   "bar": 41,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      68,
+      70
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      68,
+      70
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    68
+   ]
+  },
+  {
+   "bar": 42,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      60,
+      67
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      60,
+      67
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    60,
+    67
+   ]
+  },
+  {
+   "bar": 43,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      54,
+      63
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      54,
+      63
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    54,
+    63
+   ]
+  },
+  {
+   "bar": 44,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      50
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      50
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    50
+   ]
+  },
+  {
+   "bar": 50,
+   "status": "variant",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      62,
+      66,
+      69,
+      70
+     ],
+     "onlyRef": [
+      86,
+      90,
+      93,
+      94
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      51,
+      54,
+      62,
+      66,
+      69,
+      70
+     ],
+     "onlyRef": [
+      53,
+      53,
+      86,
+      90,
+      93,
+      94
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 52,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      43,
+      62
+     ],
+     "onlyRef": [
+      58
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      43,
+      62
+     ],
+     "onlyRef": [
+      58
+     ]
+    }
+   },
+   "unconfirmed": [
+    43
+   ]
+  },
+  {
+   "bar": 67,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      65
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      65
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    65
+   ]
+  },
+  {
+   "bar": 71,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      70
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      70
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    70
+   ]
+  },
+  {
+   "bar": 77,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      63
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      63
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    63
+   ]
+  },
+  {
+   "bar": 79,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      70
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      70
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    70
+   ]
+  },
+  {
+   "bar": 81,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      46
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      46
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    46
+   ]
+  },
+  {
+   "bar": 82,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      68
+     ],
+     "onlyRef": [
+      69
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      68
+     ],
+     "onlyRef": [
+      69
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 86,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      58
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      58
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    58
+   ]
+  },
+  {
+   "bar": 89,
+   "status": "variant",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      61
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      56,
+      61,
+      68
+     ],
+     "onlyRef": [
+      57,
+      69
+     ]
+    }
+   },
+   "unconfirmed": [
+    61
+   ]
+  },
+  {
+   "bar": 90,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      58
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      58
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 103,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [],
+     "onlyRef": [
+      52,
+      57,
+      60
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [],
+     "onlyRef": [
+      52,
+      57,
+      60
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 104,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [],
+     "onlyRef": [
+      52,
+      57,
+      60
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [],
+     "onlyRef": [
+      52,
+      57,
+      60
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 110,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [],
+     "onlyRef": [
+      62
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [],
+     "onlyRef": [
+      62
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 111,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [],
+     "onlyRef": [
+      61
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [],
+     "onlyRef": [
+      61
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 113,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      34,
+      46,
+      53,
+      53,
+      74,
+      74,
+      74,
+      74,
+      77,
+      77,
+      77
+     ],
+     "onlyRef": [
+      35,
+      47,
+      54,
+      54,
+      69,
+      71,
+      75,
+      75,
+      75,
+      75,
+      75,
+      78,
+      78,
+      78
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      34,
+      46,
+      53,
+      53,
+      74,
+      74,
+      74,
+      74,
+      77,
+      77,
+      77
+     ],
+     "onlyRef": [
+      35,
+      47,
+      54,
+      54,
+      69,
+      71,
+      75,
+      75,
+      75,
+      75,
+      75,
+      78,
+      78,
+      78
+     ]
+    }
+   },
+   "unconfirmed": [
+    34,
+    46,
+    53,
+    53,
+    74,
+    74,
+    74,
+    74,
+    77,
+    77,
+    77
+   ]
+  },
+  {
+   "bar": 114,
+   "status": "variant",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      46,
+      46,
+      51,
+      51,
+      62,
+      63,
+      63
+     ],
+     "onlyRef": [
+      47,
+      47,
+      52,
+      52,
+      64,
+      64,
+      64
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      46,
+      46,
+      51,
+      51,
+      63,
+      63,
+      63
+     ],
+     "onlyRef": [
+      47,
+      47,
+      52,
+      52,
+      64,
+      64,
+      64
+     ]
+    }
+   },
+   "unconfirmed": [
+    46,
+    46,
+    51,
+    51,
+    63,
+    63
+   ]
+  },
+  {
+   "bar": 121,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      68
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      68
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    68
+   ]
+  },
+  {
+   "bar": 124,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      95
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      95
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    95
+   ]
+  },
+  {
+   "bar": 126,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      58
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      58
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    58
+   ]
+  },
+  {
+   "bar": 130,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      22
+     ],
+     "onlyRef": [
+      34
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      22
+     ],
+     "onlyRef": [
+      34
+     ]
+    }
+   },
+   "unconfirmed": [
+    22
+   ]
+  },
+  {
+   "bar": 134,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      94,
+      94
+     ],
+     "onlyRef": [
+      95,
+      96
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      94,
+      94
+     ],
+     "onlyRef": [
+      95,
+      96
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 137,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      80,
+      81
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      80,
+      81
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    80,
+    81
+   ]
+  },
+  {
+   "bar": 150,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      62
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      62
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    62
+   ]
+  },
+  {
+   "bar": 154,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      81
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      81
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    81
+   ]
+  },
+  {
+   "bar": 155,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      34,
+      46
+     ],
+     "onlyRef": [
+      37,
+      49
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      34,
+      46
+     ],
+     "onlyRef": [
+      37,
+      49
+     ]
+    }
+   },
+   "unconfirmed": [
+    34,
+    46
+   ]
+  },
+  {
+   "bar": 156,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      32,
+      44
+     ],
+     "onlyRef": [
+      36,
+      48
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      32,
+      44
+     ],
+     "onlyRef": [
+      36,
+      48
+     ]
+    }
+   },
+   "unconfirmed": [
+    32,
+    44
+   ]
+  },
+  {
+   "bar": 166,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      34
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      34
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    34
+   ]
+  },
+  {
+   "bar": 167,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      46,
+      46
+     ],
+     "onlyRef": [
+      48,
+      48
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      46,
+      46
+     ],
+     "onlyRef": [
+      48,
+      48
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 170,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      75
+     ],
+     "onlyRef": [
+      76
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      75
+     ],
+     "onlyRef": [
+      76
+     ]
+    }
+   },
+   "unconfirmed": [
+    75
+   ]
+  },
+  {
+   "bar": 179,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      67,
+      79
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      67,
+      79
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    79
+   ]
+  },
+  {
+   "bar": 200,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [],
+     "onlyRef": [
+      64
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [],
+     "onlyRef": [
+      64
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 207,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      57
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      57
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    57
+   ]
+  },
+  {
+   "bar": 210,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [],
+     "onlyRef": [
+      63
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [],
+     "onlyRef": [
+      63
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 216,
+   "status": "variant",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      80,
+      80
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      80
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    80
+   ]
+  },
+  {
+   "bar": 217,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      50
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      50
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    50
+   ]
+  },
+  {
+   "bar": 220,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      63
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      63
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    63
+   ]
+  },
+  {
+   "bar": 221,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      60,
+      74
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      60,
+      74
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    74
+   ]
+  },
+  {
+   "bar": 224,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      80
+     ],
+     "onlyRef": [
+      67
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      80
+     ],
+     "onlyRef": [
+      67
+     ]
+    }
+   },
+   "unconfirmed": [
+    80
+   ]
+  },
+  {
+   "bar": 225,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      50,
+      79
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      50,
+      79
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    50,
+    79
+   ]
+  },
+  {
+   "bar": 226,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      67
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      67
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    67
+   ]
+  },
+  {
+   "bar": 228,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      63,
+      65
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      63,
+      65
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    63,
+    65
+   ]
+  },
+  {
+   "bar": 229,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      58,
+      61,
+      62
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      58,
+      61,
+      62
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    58,
+    61,
+    62
+   ]
+  },
+  {
+   "bar": 230,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      60
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      60
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    60
+   ]
+  },
+  {
+   "bar": 248,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      67,
+      69
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      67,
+      69
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 249,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [],
+     "onlyRef": [
+      67,
+      69
+     ]
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [],
+     "onlyRef": [
+      67,
+      69
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 250,
+   "status": "differs",
+   "diff": {
+    "NIFC 023-1-BH": {
+     "onlyOurs": [
+      31
+     ],
+     "onlyRef": []
+    },
+    "NIFC 023-1a-Sm": {
+     "onlyOurs": [
+      31
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    31
+   ]
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 1425,
+   "bar": 82,
+   "from": 68,
+   "to": 69,
+   "octave": 0,
+   "step": 5,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 1997,
+   "bar": 111,
+   "from": 84,
+   "to": 85,
+   "octave": 2,
+   "step": 0,
+   "alter": 0.5,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 1998,
+   "bar": 111,
+   "from": 72,
+   "to": 73,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.5,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2008,
+   "bar": 111,
+   "from": 86,
+   "to": 85,
+   "octave": 2,
+   "step": 0,
+   "alter": 0.5,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2009,
+   "bar": 111,
+   "from": 74,
+   "to": 73,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.5,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2496,
+   "bar": 134,
+   "from": 94,
+   "to": 95,
+   "octave": 2,
+   "step": 6,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2500,
+   "bar": 134,
+   "from": 94,
+   "to": 96,
+   "octave": 2,
+   "step": 6,
+   "alter": 0.5,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2742,
+   "bar": 146,
+   "from": 69,
+   "to": 68,
+   "octave": 0,
+   "step": 5,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2743,
+   "bar": 146,
+   "from": 70,
+   "to": 69,
+   "octave": 0,
+   "step": 5,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2746,
+   "bar": 146,
+   "from": 72,
+   "to": 70,
+   "octave": 0,
+   "step": 6,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2749,
+   "bar": 146,
+   "from": 70,
+   "to": 72,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2750,
+   "bar": 146,
+   "from": 68,
+   "to": 70,
+   "octave": 0,
+   "step": 6,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2753,
+   "bar": 146,
+   "from": 70,
+   "to": 68,
+   "octave": 0,
+   "step": 5,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2754,
+   "bar": 146,
+   "from": 71,
+   "to": 70,
+   "octave": 0,
+   "step": 6,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2757,
+   "bar": 146,
+   "from": 72,
+   "to": 71,
+   "octave": 0,
+   "step": 6,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2758,
+   "bar": 146,
+   "from": 73,
+   "to": 72,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2761,
+   "bar": 146,
+   "from": 72,
+   "to": 73,
+   "octave": 1,
+   "step": 1,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2766,
+   "bar": 147,
+   "from": 71,
+   "to": 70,
+   "octave": 0,
+   "step": 6,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2767,
+   "bar": 147,
+   "from": 72,
+   "to": 71,
+   "octave": 0,
+   "step": 6,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2770,
+   "bar": 147,
+   "from": 74,
+   "to": 72,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2773,
+   "bar": 147,
+   "from": 72,
+   "to": 74,
+   "octave": 1,
+   "step": 1,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2774,
+   "bar": 147,
+   "from": 70,
+   "to": 72,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2777,
+   "bar": 147,
+   "from": 72,
+   "to": 70,
+   "octave": 0,
+   "step": 6,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2778,
+   "bar": 147,
+   "from": 73,
+   "to": 72,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2781,
+   "bar": 147,
+   "from": 74,
+   "to": 73,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.5,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2782,
+   "bar": 147,
+   "from": 75,
+   "to": 74,
+   "octave": 1,
+   "step": 1,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 2785,
+   "bar": 147,
+   "from": 74,
+   "to": 75,
+   "octave": 1,
+   "step": 2,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 3221,
+   "bar": 167,
+   "from": 46,
+   "to": 48,
+   "octave": -1,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 3228,
+   "bar": 167,
+   "from": 46,
+   "to": 48,
+   "octave": -1,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 4986,
+   "bar": 249,
+   "from": 48,
+   "to": 50,
+   "octave": -1,
+   "step": 1,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 023-1-BH",
+    "NIFC 023-1a-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  }
+ ]
+}

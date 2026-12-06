@@ -1,0 +1,25 @@
+{
+ "piece": "bach_wtc1_16f",
+ "corrections": [
+  {
+   "o": "BWV861_Fuga16.ly:37:31",
+   "bar": 15,
+   "from": 63,
+   "to": 64,
+   "octave": 0,
+   "step": 2,
+   "alter": 0.0,
+   "why": "1 of 1 references (CCARH Humdrum) read this note as MIDI 64"
+  },
+  {
+   "o": "BWV861_Fuga16.ly:53:25",
+   "bar": 28,
+   "from": 66,
+   "to": 65,
+   "octave": 0,
+   "step": 3,
+   "alter": 0.0,
+   "why": "1 of 1 references (CCARH Humdrum) read this note as MIDI 65"
+  }
+ ]
+}

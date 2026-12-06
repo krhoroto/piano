@@ -1,0 +1,120 @@
+{
+ "piece": "bach_wtc1_24f",
+ "summary": {
+  "notes": 1809,
+  "unconfirmedNotes": 3,
+  "refCoverage": 0.9983,
+  "exact": 70,
+  "differs": 6
+ },
+ "detail": [
+  {
+   "bar": 13,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      63,
+      71
+     ],
+     "onlyRef": [
+      66,
+      73
+     ]
+    }
+   },
+   "unconfirmed": [
+    63
+   ]
+  },
+  {
+   "bar": 23,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      66
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    66
+   ]
+  },
+  {
+   "bar": 36,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      79
+     ],
+     "onlyRef": [
+      85
+     ]
+    }
+   },
+   "unconfirmed": [
+    79
+   ]
+  },
+  {
+   "bar": 63,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      80
+     ],
+     "onlyRef": [
+      85
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 67,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [],
+     "onlyRef": [
+      73
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 75,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [],
+     "onlyRef": [
+      73
+     ]
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 198,
+   "bar": 13,
+   "from": 71,
+   "to": 73,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.5,
+   "refs": [
+    "CCARH Humdrum"
+   ],
+   "agree": 1,
+   "of": 1
+  }
+ ]
+}

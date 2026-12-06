@@ -1,0 +1,72 @@
+{
+ "piece": "bach_wtc1_06f",
+ "summary": {
+  "notes": 718,
+  "unconfirmedNotes": 0,
+  "refCoverage": 0.9986,
+  "exact": 42,
+  "differs": 2
+ },
+ "detail": [
+  {
+   "bar": 35,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      53
+     ],
+     "onlyRef": [
+      54
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 37,
+   "status": "differs",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      45
+     ],
+     "onlyRef": [
+      43
+     ]
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 570,
+   "bar": 35,
+   "from": 53,
+   "to": 54,
+   "octave": -1,
+   "step": 3,
+   "alter": 0.5,
+   "refs": [
+    "CCARH Humdrum"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 603,
+   "bar": 37,
+   "from": 45,
+   "to": 43,
+   "octave": -2,
+   "step": 4,
+   "alter": 0.0,
+   "refs": [
+    "CCARH Humdrum"
+   ],
+   "agree": 1,
+   "of": 1
+  }
+ ]
+}

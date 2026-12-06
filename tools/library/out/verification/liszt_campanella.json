@@ -1,0 +1,123 @@
+{
+ "piece": "liszt_campanella",
+ "method": "performances",
+ "summary": {
+  "notes": 4263,
+  "unconfirmedNotes": 34,
+  "performances": 29
+ },
+ "detail": [
+  {
+   "bar": 6,
+   "status": "differs",
+   "unconfirmed": [
+    75,
+    75,
+    75
+   ],
+   "performances": 29
+  },
+  {
+   "bar": 13,
+   "status": "differs",
+   "unconfirmed": [
+    80,
+    80
+   ],
+   "performances": 29
+  },
+  {
+   "bar": 14,
+   "status": "differs",
+   "unconfirmed": [
+    75,
+    75,
+    75
+   ],
+   "performances": 29
+  },
+  {
+   "bar": 18,
+   "status": "differs",
+   "unconfirmed": [
+    75,
+    75,
+    75
+   ],
+   "performances": 29
+  },
+  {
+   "bar": 30,
+   "status": "differs",
+   "unconfirmed": [
+    102
+   ],
+   "performances": 29
+  },
+  {
+   "bar": 78,
+   "status": "differs",
+   "unconfirmed": [
+    44
+   ],
+   "performances": 29
+  },
+  {
+   "bar": 92,
+   "status": "differs",
+   "unconfirmed": [
+    83,
+    83
+   ],
+   "performances": 29
+  },
+  {
+   "bar": 95,
+   "status": "differs",
+   "unconfirmed": [
+    27
+   ],
+   "performances": 29
+  },
+  {
+   "bar": 96,
+   "status": "differs",
+   "unconfirmed": [
+    32,
+    36,
+    84,
+    84
+   ],
+   "performances": 29
+  },
+  {
+   "bar": 97,
+   "status": "differs",
+   "unconfirmed": [
+    37
+   ],
+   "performances": 29
+  },
+  {
+   "bar": 100,
+   "status": "differs",
+   "unconfirmed": [
+    56,
+    63,
+    68,
+    71,
+    75,
+    80,
+    83,
+    83,
+    87,
+    87,
+    92,
+    92,
+    95
+   ],
+   "performances": 0
+  }
+ ],
+ "proposedCorrections": []
+}

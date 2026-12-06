@@ -1,0 +1,359 @@
+{
+ "chopin_noc_9_1": [
+  {
+   "name": "NIFC 009-1-KI-001",
+   "path": "nifc/krn/009-1-KI-001.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "NIFC 009-1b-Sm-001",
+   "path": "nifc/krn/009-1b-Sm-001.krn",
+   "format": "humdrum"
+  }
+ ],
+ "chopin_noc_9_2": [
+  {
+   "name": "NIFC 009-1-KI-002",
+   "path": "nifc/krn/009-1-KI-002.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "NIFC 009-1b-Sm-002",
+   "path": "nifc/krn/009-1b-Sm-002.krn",
+   "format": "humdrum"
+  }
+ ],
+ "chopin_noc_9_3": [
+  {
+   "name": "NIFC 009-1-KI-003",
+   "path": "nifc/krn/009-1-KI-003.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "NIFC 009-1b-Sm-003",
+   "path": "nifc/krn/009-1b-Sm-003.krn",
+   "format": "humdrum"
+  }
+ ],
+ "chopin_noc_27_2": [
+  {
+   "name": "NIFC 027-1-BH-002",
+   "path": "nifc/krn/027-1-BH-002.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "NIFC 027-1-Sm-002",
+   "path": "nifc/krn/027-1-Sm-002.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "NIFC 027-1e-W-002",
+   "path": "nifc/krn/027-1e-W-002.krn",
+   "format": "humdrum"
+  }
+ ],
+ "chopin_ballade_1": [
+  {
+   "name": "NIFC 023-1-BH",
+   "path": "nifc/krn/023-1-BH.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "NIFC 023-1a-Sm",
+   "path": "nifc/krn/023-1a-Sm.krn",
+   "format": "humdrum"
+  }
+ ],
+ "chopin_ballade_4": [
+  {
+   "name": "NIFC 052-1-BH",
+   "path": "nifc/krn/052-1-BH.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "NIFC 052-1-Sm",
+   "path": "nifc/krn/052-1-Sm.krn",
+   "format": "humdrum"
+  }
+ ],
+ "bach_wtc1_01p": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1p01.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "ASAP MusicXML",
+   "path": "asap/Bach/Prelude/bwv_846/xml_score.musicxml",
+   "format": "musicxml"
+  }
+ ],
+ "bach_wtc1_01f": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1f01.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "ASAP MusicXML",
+   "path": "asap/Bach/Fugue/bwv_846/xml_score.musicxml",
+   "format": "musicxml"
+  }
+ ],
+ "bach_wtc1_02p": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1p02.krn",
+   "format": "humdrum"
+  }
+ ],
+ "bach_wtc1_02f": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1f02.krn",
+   "format": "humdrum"
+  }
+ ],
+ "bach_wtc1_03p": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1p03.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "ASAP MusicXML",
+   "path": "asap/Bach/Prelude/bwv_848/xml_score.musicxml",
+   "format": "musicxml"
+  }
+ ],
+ "bach_wtc1_03f": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1f03.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "ASAP MusicXML",
+   "path": "asap/Bach/Fugue/bwv_848/xml_score.musicxml",
+   "format": "musicxml"
+  }
+ ],
+ "bach_wtc1_04p": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1p04.krn",
+   "format": "humdrum"
+  }
+ ],
+ "bach_wtc1_04f": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1f04.krn",
+   "format": "humdrum"
+  }
+ ],
+ "bach_wtc1_05p": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1p05.krn",
+   "format": "humdrum"
+  }
+ ],
+ "bach_wtc1_05f": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1f05.krn",
+   "format": "humdrum"
+  }
+ ],
+ "bach_wtc1_06p": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1p06.krn",
+   "format": "humdrum"
+  }
+ ],
+ "bach_wtc1_06f": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1f06.krn",
+   "format": "humdrum"
+  }
+ ],
+ "bach_wtc1_08p": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1p08.krn",
+   "format": "humdrum"
+  }
+ ],
+ "bach_wtc1_08f": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1f08.krn",
+   "format": "humdrum"
+  }
+ ],
+ "bach_wtc1_10p": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1p10.krn",
+   "format": "humdrum"
+  }
+ ],
+ "bach_wtc1_10f": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1f10.krn",
+   "format": "humdrum"
+  }
+ ],
+ "bach_wtc1_11p": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1p11.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "ASAP MusicXML",
+   "path": "asap/Bach/Prelude/bwv_856/xml_score.musicxml",
+   "format": "musicxml"
+  }
+ ],
+ "bach_wtc1_11f": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1f11.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "ASAP MusicXML",
+   "path": "asap/Bach/Fugue/bwv_856/xml_score.musicxml",
+   "format": "musicxml"
+  }
+ ],
+ "bach_wtc1_12p": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1p12.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "ASAP MusicXML",
+   "path": "asap/Bach/Prelude/bwv_857/xml_score.musicxml",
+   "format": "musicxml"
+  }
+ ],
+ "bach_wtc1_12f": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1f12.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "ASAP MusicXML",
+   "path": "asap/Bach/Fugue/bwv_857/xml_score.musicxml",
+   "format": "musicxml"
+  }
+ ],
+ "bach_wtc1_15p": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1p15.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "ASAP MusicXML",
+   "path": "asap/Bach/Prelude/bwv_860/xml_score.musicxml",
+   "format": "musicxml"
+  }
+ ],
+ "bach_wtc1_15f": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1f15.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "ASAP MusicXML",
+   "path": "asap/Bach/Fugue/bwv_860/xml_score.musicxml",
+   "format": "musicxml"
+  }
+ ],
+ "bach_wtc1_16p": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1p16.krn",
+   "format": "humdrum"
+  }
+ ],
+ "bach_wtc1_16f": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1f16.krn",
+   "format": "humdrum"
+  }
+ ],
+ "bach_wtc1_17p": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1p17.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "ASAP MusicXML",
+   "path": "asap/Bach/Prelude/bwv_862/xml_score.musicxml",
+   "format": "musicxml"
+  }
+ ],
+ "bach_wtc1_17f": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1f17.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "ASAP MusicXML",
+   "path": "asap/Bach/Fugue/bwv_862/xml_score.musicxml",
+   "format": "musicxml"
+  }
+ ],
+ "bach_wtc1_20p": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1p20.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "ASAP MusicXML",
+   "path": "asap/Bach/Prelude/bwv_865/xml_score.musicxml",
+   "format": "musicxml"
+  }
+ ],
+ "bach_wtc1_20f": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1f20.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "ASAP MusicXML",
+   "path": "asap/Bach/Fugue/bwv_865/xml_score.musicxml",
+   "format": "musicxml"
+  }
+ ],
+ "bach_wtc1_24p": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1p24.krn",
+   "format": "humdrum"
+  }
+ ],
+ "bach_wtc1_24f": [
+  {
+   "name": "CCARH Humdrum",
+   "path": "bach-wtc/kern/wtc1f24.krn",
+   "format": "humdrum"
+  }
+ ]
+}

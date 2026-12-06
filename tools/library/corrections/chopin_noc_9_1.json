@@ -1,0 +1,25 @@
+{
+ "piece": "chopin_noc_9_1",
+ "corrections": [
+  {
+   "o": "nocturne_in_b-flat_minor.ly:181:76",
+   "bar": 61,
+   "from": 75,
+   "to": 73,
+   "octave": 1,
+   "step": 1,
+   "alter": -0.5,
+   "why": "2 of 2 references (NIFC 009-1-KI-001, NIFC 009-1b-Sm-001) read this note as MIDI 73"
+  },
+  {
+   "o": "nocturne_in_b-flat_minor.ly:198:51",
+   "bar": 73,
+   "from": 76,
+   "to": 75,
+   "octave": 1,
+   "step": 2,
+   "alter": -0.5,
+   "why": "2 of 2 references (NIFC 009-1-KI-001, NIFC 009-1b-Sm-001) read this note as MIDI 75"
+  }
+ ]
+}

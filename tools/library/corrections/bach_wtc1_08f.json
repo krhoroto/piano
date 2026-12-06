@@ -1,0 +1,25 @@
+{
+ "piece": "bach_wtc1_08f",
+ "corrections": [
+  {
+   "o": "bwv853b.ly:58:16",
+   "bar": 15,
+   "from": 72,
+   "to": 71,
+   "octave": 0,
+   "step": 6,
+   "alter": 0.0,
+   "why": "1 of 1 references (CCARH Humdrum) read this note as MIDI 71"
+  },
+  {
+   "o": "bwv853b.ly:76:32",
+   "bar": 30,
+   "from": 72,
+   "to": 71,
+   "octave": 0,
+   "step": 6,
+   "alter": 0.0,
+   "why": "1 of 1 references (CCARH Humdrum) read this note as MIDI 71"
+  }
+ ]
+}

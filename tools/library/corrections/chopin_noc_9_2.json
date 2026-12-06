@@ -1,0 +1,65 @@
+{
+ "piece": "chopin_noc_9_2",
+ "corrections": [
+  {
+   "o": "chopin_nocturne_op9_n2.ly:117:20",
+   "bar": 6,
+   "from": 73,
+   "to": 74,
+   "octave": 1,
+   "step": 1,
+   "alter": 0.0,
+   "why": "2 of 2 references (NIFC 009-1-KI-002, NIFC 009-1b-Sm-002) read this note as MIDI 74"
+  },
+  {
+   "o": "chopin_nocturne_op9_n2.ly:117:89",
+   "bar": 6,
+   "from": 85,
+   "to": 86,
+   "octave": 2,
+   "step": 1,
+   "alter": 0.0,
+   "why": "2 of 2 references (NIFC 009-1-KI-002, NIFC 009-1b-Sm-002) read this note as MIDI 86"
+  },
+  {
+   "o": "chopin_nocturne_op9_n2.ly:227:119",
+   "bar": 11,
+   "from": 62,
+   "to": 61,
+   "octave": 0,
+   "step": 1,
+   "alter": -0.5,
+   "why": "1 of 2 references (NIFC 009-1-KI-002) read this note as MIDI 61"
+  },
+  {
+   "o": "chopin_nocturne_op9_n2.ly:243:112",
+   "bar": 19,
+   "from": 62,
+   "to": 61,
+   "octave": 0,
+   "step": 1,
+   "alter": -0.5,
+   "why": "2 of 2 references (NIFC 009-1-KI-002, NIFC 009-1b-Sm-002) read this note as MIDI 61"
+  },
+  {
+   "o": "chopin_nocturne_op9_n2.ly:180:24",
+   "bar": 30,
+   "from": 84,
+   "to": 83,
+   "octave": 2,
+   "step": 0,
+   "alter": -0.5,
+   "why": "2 of 2 references (NIFC 009-1-KI-002, NIFC 009-1b-Sm-002) read this note as MIDI 83"
+  },
+  {
+   "o": "chopin_nocturne_op9_n2.ly:180:27",
+   "bar": 30,
+   "from": 96,
+   "to": 95,
+   "octave": 3,
+   "step": 0,
+   "alter": -0.5,
+   "why": "2 of 2 references (NIFC 009-1-KI-002, NIFC 009-1b-Sm-002) read this note as MIDI 95"
+  }
+ ]
+}

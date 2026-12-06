@@ -1,0 +1,42 @@
+{
+ "piece": "bach_wtc1_15f",
+ "summary": {
+  "notes": 1697,
+  "unconfirmedNotes": 1,
+  "refCoverage": 0.9976,
+  "exact": 85,
+  "variant": 1
+ },
+ "detail": [
+  {
+   "bar": 81,
+   "status": "variant",
+   "diff": {
+    "CCARH Humdrum": {
+     "onlyOurs": [
+      46
+     ],
+     "onlyRef": [
+      47
+     ]
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      52,
+      52,
+      52
+     ],
+     "onlyRef": [
+      50,
+      50,
+      50
+     ]
+    }
+   },
+   "unconfirmed": [
+    46
+   ]
+  }
+ ],
+ "proposedCorrections": []
+}

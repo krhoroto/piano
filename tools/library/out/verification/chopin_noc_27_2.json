@@ -1,0 +1,826 @@
+{
+ "piece": "chopin_noc_27_2",
+ "summary": {
+  "notes": 1798,
+  "unconfirmedNotes": 36,
+  "refCoverage": 0.9943,
+  "exact": 58,
+  "differs": 9,
+  "pitches": 2,
+  "variant": 8
+ },
+ "detail": [
+  {
+   "bar": 8,
+   "status": "differs",
+   "diff": {
+    "NIFC 027-1-BH-002": {
+     "onlyOurs": [
+      75,
+      78,
+      81,
+      85,
+      87
+     ],
+     "onlyRef": []
+    },
+    "NIFC 027-1-Sm-002": {
+     "onlyOurs": [
+      75,
+      78,
+      81,
+      85,
+      87
+     ],
+     "onlyRef": []
+    },
+    "NIFC 027-1e-W-002": {
+     "onlyOurs": [
+      75,
+      78,
+      81,
+      85,
+      87
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    78,
+    81,
+    85,
+    87
+   ]
+  },
+  {
+   "bar": 10,
+   "status": "differs",
+   "diff": {
+    "NIFC 027-1-BH-002": {
+     "onlyOurs": [],
+     "onlyRef": [
+      77
+     ]
+    },
+    "NIFC 027-1-Sm-002": {
+     "onlyOurs": [],
+     "onlyRef": [
+      77
+     ]
+    },
+    "NIFC 027-1e-W-002": {
+     "onlyOurs": [],
+     "onlyRef": [
+      77
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 22,
+   "status": "differs",
+   "diff": {
+    "NIFC 027-1-BH-002": {
+     "onlyOurs": [
+      75
+     ],
+     "onlyRef": []
+    },
+    "NIFC 027-1-Sm-002": {
+     "onlyOurs": [
+      75
+     ],
+     "onlyRef": []
+    },
+    "NIFC 027-1e-W-002": {
+     "onlyOurs": [
+      75
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    75
+   ]
+  },
+  {
+   "bar": 25,
+   "status": "variant",
+   "diff": {
+    "NIFC 027-1-BH-002": {
+     "onlyOurs": [
+      44,
+      44,
+      49
+     ],
+     "onlyRef": [
+      51,
+      51
+     ]
+    },
+    "NIFC 027-1-Sm-002": {
+     "onlyOurs": [
+      44
+     ],
+     "onlyRef": []
+    },
+    "NIFC 027-1e-W-002": {
+     "onlyOurs": [
+      44,
+      44,
+      48,
+      49
+     ],
+     "onlyRef": [
+      51,
+      51,
+      51
+     ]
+    }
+   },
+   "unconfirmed": [
+    44
+   ]
+  },
+  {
+   "bar": 33,
+   "status": "variant",
+   "diff": {
+    "NIFC 027-1-BH-002": {
+     "onlyOurs": [
+      65,
+      65,
+      77
+     ],
+     "onlyRef": [
+      68,
+      68
+     ]
+    },
+    "NIFC 027-1-Sm-002": {
+     "onlyOurs": [
+      77
+     ],
+     "onlyRef": []
+    },
+    "NIFC 027-1e-W-002": {
+     "onlyOurs": [
+      77
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    77
+   ]
+  },
+  {
+   "bar": 34,
+   "status": "variant",
+   "diff": {
+    "NIFC 027-1-BH-002": {
+     "onlyOurs": [
+      76,
+      80
+     ],
+     "onlyRef": [
+      78
+     ]
+    },
+    "NIFC 027-1-Sm-002": {
+     "onlyOurs": [
+      76
+     ],
+     "onlyRef": []
+    },
+    "NIFC 027-1e-W-002": {
+     "onlyOurs": [
+      76
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 35,
+   "status": "differs",
+   "diff": {
+    "NIFC 027-1-BH-002": {
+     "onlyOurs": [
+      62,
+      78
+     ],
+     "onlyRef": [
+      61,
+      77
+     ]
+    },
+    "NIFC 027-1-Sm-002": {
+     "onlyOurs": [
+      62,
+      78
+     ],
+     "onlyRef": [
+      61,
+      77
+     ]
+    },
+    "NIFC 027-1e-W-002": {
+     "onlyOurs": [
+      62,
+      78
+     ],
+     "onlyRef": [
+      61,
+      77
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 44,
+   "status": "differs",
+   "diff": {
+    "NIFC 027-1-BH-002": {
+     "onlyOurs": [
+      50
+     ],
+     "onlyRef": []
+    },
+    "NIFC 027-1-Sm-002": {
+     "onlyOurs": [
+      50
+     ],
+     "onlyRef": []
+    },
+    "NIFC 027-1e-W-002": {
+     "onlyOurs": [
+      50
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    50
+   ]
+  },
+  {
+   "bar": 45,
+   "status": "differs",
+   "diff": {
+    "NIFC 027-1-BH-002": {
+     "onlyOurs": [
+      90,
+      90
+     ],
+     "onlyRef": []
+    },
+    "NIFC 027-1-Sm-002": {
+     "onlyOurs": [
+      90,
+      90
+     ],
+     "onlyRef": []
+    },
+    "NIFC 027-1e-W-002": {
+     "onlyOurs": [
+      90,
+      90
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    90
+   ]
+  },
+  {
+   "bar": 51,
+   "status": "differs",
+   "diff": {
+    "NIFC 027-1-BH-002": {
+     "onlyOurs": [
+      72,
+      72,
+      73,
+      73,
+      73,
+      73,
+      75,
+      75,
+      75,
+      77,
+      78,
+      80,
+      82,
+      83,
+      85,
+      87,
+      89,
+      90
+     ],
+     "onlyRef": []
+    },
+    "NIFC 027-1-Sm-002": {
+     "onlyOurs": [
+      72,
+      72,
+      73,
+      73,
+      73,
+      73,
+      75,
+      75,
+      75,
+      77,
+      78,
+      80,
+      82,
+      83,
+      85,
+      87,
+      89,
+      90
+     ],
+     "onlyRef": []
+    },
+    "NIFC 027-1e-W-002": {
+     "onlyOurs": [
+      72,
+      72,
+      73,
+      73,
+      73,
+      73,
+      75,
+      75,
+      75,
+      77,
+      78,
+      80,
+      82,
+      83,
+      85,
+      87,
+      89,
+      90
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    72,
+    72,
+    73,
+    73,
+    73,
+    73,
+    75,
+    75,
+    75
+   ]
+  },
+  {
+   "bar": 54,
+   "status": "differs",
+   "diff": {
+    "NIFC 027-1-BH-002": {
+     "onlyOurs": [
+      74
+     ],
+     "onlyRef": [
+      73,
+      82
+     ]
+    },
+    "NIFC 027-1-Sm-002": {
+     "onlyOurs": [
+      74
+     ],
+     "onlyRef": [
+      73,
+      82
+     ]
+    },
+    "NIFC 027-1e-W-002": {
+     "onlyOurs": [
+      74
+     ],
+     "onlyRef": [
+      73,
+      82
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 60,
+   "status": "variant",
+   "diff": {
+    "NIFC 027-1-BH-002": {
+     "onlyOurs": [
+      63,
+      68,
+      68,
+      73,
+      73,
+      75,
+      75,
+      80,
+      80,
+      85,
+      85,
+      87,
+      92,
+      92,
+      97,
+      97,
+      99,
+      99
+     ],
+     "onlyRef": []
+    },
+    "NIFC 027-1-Sm-002": {
+     "onlyOurs": [
+      63,
+      68,
+      68,
+      73,
+      73,
+      75,
+      75,
+      80,
+      80,
+      85,
+      85,
+      87,
+      87,
+      92,
+      92,
+      97,
+      97,
+      99
+     ],
+     "onlyRef": []
+    },
+    "NIFC 027-1e-W-002": {
+     "onlyOurs": [
+      63,
+      68,
+      68,
+      73,
+      73,
+      75,
+      75,
+      80,
+      80,
+      85,
+      85,
+      87,
+      87,
+      92,
+      92,
+      97,
+      97,
+      99
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    68,
+    73,
+    73,
+    75,
+    75,
+    80,
+    80,
+    85,
+    85,
+    87,
+    92,
+    92,
+    97,
+    97,
+    99,
+    99
+   ]
+  },
+  {
+   "bar": 63,
+   "status": "variant",
+   "diff": {
+    "NIFC 027-1-BH-002": {
+     "onlyOurs": [
+      49,
+      49
+     ],
+     "onlyRef": []
+    },
+    "NIFC 027-1-Sm-002": {
+     "onlyOurs": [
+      49
+     ],
+     "onlyRef": []
+    },
+    "NIFC 027-1e-W-002": {
+     "onlyOurs": [
+      49
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 64,
+   "status": "differs",
+   "diff": {
+    "NIFC 027-1-BH-002": {
+     "onlyOurs": [
+      51
+     ],
+     "onlyRef": [
+      52
+     ]
+    },
+    "NIFC 027-1-Sm-002": {
+     "onlyOurs": [
+      51
+     ],
+     "onlyRef": [
+      52
+     ]
+    },
+    "NIFC 027-1e-W-002": {
+     "onlyOurs": [
+      51
+     ],
+     "onlyRef": [
+      52
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 66,
+   "status": "variant",
+   "diff": {
+    "NIFC 027-1-BH-002": {
+     "onlyOurs": [
+      58,
+      79,
+      85
+     ],
+     "onlyRef": [
+      67,
+      73
+     ]
+    },
+    "NIFC 027-1-Sm-002": {
+     "onlyOurs": [
+      58
+     ],
+     "onlyRef": []
+    },
+    "NIFC 027-1e-W-002": {
+     "onlyOurs": [
+      58
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    58
+   ]
+  },
+  {
+   "bar": 67,
+   "status": "variant",
+   "diff": {
+    "NIFC 027-1-BH-002": {
+     "onlyOurs": [
+      56,
+      56,
+      77,
+      78,
+      83,
+      84
+     ],
+     "onlyRef": [
+      65,
+      66,
+      71,
+      72
+     ]
+    },
+    "NIFC 027-1-Sm-002": {
+     "onlyOurs": [
+      56,
+      56
+     ],
+     "onlyRef": [
+      49
+     ]
+    },
+    "NIFC 027-1e-W-002": {
+     "onlyOurs": [
+      56,
+      56
+     ],
+     "onlyRef": [
+      49
+     ]
+    }
+   },
+   "unconfirmed": [
+    56
+   ]
+  },
+  {
+   "bar": 68,
+   "status": "variant",
+   "diff": {
+    "NIFC 027-1-BH-002": {
+     "onlyOurs": [
+      75,
+      76,
+      81,
+      82
+     ],
+     "onlyRef": [
+      63,
+      64,
+      69,
+      70
+     ]
+    },
+    "NIFC 027-1-Sm-002": {
+     "onlyOurs": [],
+     "onlyRef": [
+      49,
+      49
+     ]
+    },
+    "NIFC 027-1e-W-002": {
+     "onlyOurs": [],
+     "onlyRef": [
+      49,
+      49
+     ]
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 806,
+   "bar": 35,
+   "from": 78,
+   "to": 77,
+   "octave": 1,
+   "step": 3,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 027-1-BH-002",
+    "NIFC 027-1-Sm-002",
+    "NIFC 027-1e-W-002"
+   ],
+   "agree": 3,
+   "of": 3
+  },
+  {
+   "k": 817,
+   "bar": 35,
+   "from": 62,
+   "to": 61,
+   "octave": 0,
+   "step": 1,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 027-1-BH-002",
+    "NIFC 027-1-Sm-002",
+    "NIFC 027-1e-W-002"
+   ],
+   "agree": 3,
+   "of": 3
+  },
+  {
+   "k": 1344,
+   "bar": 54,
+   "from": 74,
+   "to": 73,
+   "octave": 1,
+   "step": 1,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 027-1-BH-002",
+    "NIFC 027-1-Sm-002",
+    "NIFC 027-1e-W-002"
+   ],
+   "agree": 3,
+   "of": 3
+  },
+  {
+   "k": 1605,
+   "bar": 64,
+   "from": 51,
+   "to": 52,
+   "octave": -1,
+   "step": 2,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 027-1-BH-002",
+    "NIFC 027-1-Sm-002",
+    "NIFC 027-1e-W-002"
+   ],
+   "agree": 3,
+   "of": 3
+  },
+  {
+   "k": 1665,
+   "bar": 67,
+   "from": 59,
+   "to": 57,
+   "octave": -1,
+   "step": 5,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 027-1-Sm-002",
+    "NIFC 027-1e-W-002"
+   ],
+   "agree": 2,
+   "of": 3
+  },
+  {
+   "k": 1767,
+   "bar": 72,
+   "from": 68,
+   "to": 70,
+   "octave": 0,
+   "step": 6,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 027-1-BH-002",
+    "NIFC 027-1-Sm-002",
+    "NIFC 027-1e-W-002"
+   ],
+   "agree": 3,
+   "of": 3
+  },
+  {
+   "k": 1771,
+   "bar": 72,
+   "from": 79,
+   "to": 77,
+   "octave": 1,
+   "step": 3,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 027-1-BH-002",
+    "NIFC 027-1-Sm-002",
+    "NIFC 027-1e-W-002"
+   ],
+   "agree": 3,
+   "of": 3
+  },
+  {
+   "k": 1773,
+   "bar": 72,
+   "from": 80,
+   "to": 78,
+   "octave": 1,
+   "step": 4,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 027-1-BH-002",
+    "NIFC 027-1-Sm-002",
+    "NIFC 027-1e-W-002"
+   ],
+   "agree": 3,
+   "of": 3
+  },
+  {
+   "k": 1777,
+   "bar": 72,
+   "from": 82,
+   "to": 80,
+   "octave": 1,
+   "step": 5,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 027-1-BH-002",
+    "NIFC 027-1-Sm-002",
+    "NIFC 027-1e-W-002"
+   ],
+   "agree": 3,
+   "of": 3
+  }
+ ]
+}
