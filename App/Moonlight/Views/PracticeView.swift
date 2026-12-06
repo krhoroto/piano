@@ -106,7 +106,7 @@ struct PracticeView: View {
         let by = noteByID
         var ids = cursorNoteIDs
         if ids.isEmpty, step?.kind == .play, let c = coordinator, c.state == .ready { ids = c.exercise.groups.first?.noteIDs ?? [] }
-        return ids.map { ($0, by[$0]?.hand ?? nil) }
+        return ids.map { (id: $0, hand: by[$0]?.hand ?? nil) }
     }
 
     // MARK: Rhythm lane + hands — when, how long, which fingers

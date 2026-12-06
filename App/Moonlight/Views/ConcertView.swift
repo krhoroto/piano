@@ -25,7 +25,7 @@ struct ConcertView: View {
         VStack(spacing: 0) {
             header
             Divider().opacity(0.4)
-            ScoreWebView(movement: score.id, cursor: cursor.map { ($0, handOf[$0] ?? nil) }, follow: !scrubbing)
+            ScoreWebView(movement: score.id, cursor: cursor.map { (id: $0, hand: handOf[$0] ?? nil) }, follow: !scrubbing)
                 .padding(.horizontal, 8)
                 .frame(maxHeight: .infinity)
             transport
@@ -34,7 +34,7 @@ struct ConcertView: View {
         .onAppear { rebuild() }
         .onDisappear { model.stopPlayback() }
         .onReceive(timer) { _ in
-            guard let p = perf, let t = playback.elapsed() else { return }
+            guard !scrubbing, let p = perf, let t = playback.elapsed() else { return }
             position = t
             cursor = p.cursor(at: t)
         }
