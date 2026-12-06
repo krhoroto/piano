@@ -1,0 +1,381 @@
+import SwiftUI
+import MoonlightCore
+
+/// 감상: a small concert library. Pick a piece or movement on the left, the connected piano (or the iPad)
+/// plays it with human shaping in the chosen style, and the score turns by itself. Movements and pieces
+/// of a collection can follow one another automatically. Tap any marking on the score to see what it means.
+struct ListeningView: View {
+    @EnvironmentObject var model: AppModel
+    @ObservedObject var playback: PlaybackEngine
+    var startWith: String? = nil
+    var onClose: (() -> Void)? = nil
+
+    @AppStorage("listen.style") private var styleID = "score"
+    @AppStorage("listen.autoAdvance") private var autoAdvance = true
+    @AppStorage("listen.lastItem") private var lastItem = "moonlight_1"
+    @State private var current: ListenItem?
+    @State private var music: PlayableMusic?
+    @State private var perf: Performance?
+    @State private var handOf: [String: Hand] = [:]
+    @State private var hand: HandSelection = .both
+    @State private var speed = 1.0
+    @State private var position = 0.0
+    @State private var cursor: [String] = []
+    @State private var scrubbing = false
+    @State private var marking: String?
+    @State private var showInfo = false
+    @State private var showListSheet = false
+    @State private var sidebar = true
+    @State private var playToken = 0          // ignores finish callbacks of replaced performances
+    private let timer = Timer.publish(every: 0.05, on: .main, in: .common).autoconnect()
+
+    private var style: InterpretationStyle { InterpretationStyle.named(styleID) }
+    private var library: ListeningLibrary { model.library }
+
+    var body: some View {
+        GeometryReader { geo in
+            let wide = geo.size.width >= 900
+            HStack(spacing: 0) {
+                if wide && sidebar {
+                    LibraryList(library: library, current: current?.id, playing: playback.isPlaying) { select($0, play: true) }
+                        .frame(width: min(340, geo.size.width * 0.3))
+                    Divider()
+                }
+                VStack(spacing: 0) {
+                    header(wide: wide)
+                    Divider().opacity(0.4)
+                    scoreArea
+                    transport(wide: wide)
+                }
+            }
+        }
+        .background(Theme.canvas.ignoresSafeArea())
+        .onAppear {
+            if current == nil { select(library.item(startWith ?? lastItem) ?? library.items.first, play: false) }
+        }
+        .onDisappear { model.stopPlayback() }
+        .onReceive(timer) { _ in
+            guard !scrubbing, let p = perf, let t = playback.elapsed() else { return }
+            position = t
+            cursor = p.cursor(at: t)
+        }
+        .onChange(of: hand) { _, _ in rerender(keepPlace: true) }
+        .onChange(of: speed) { _, _ in rerender(keepPlace: true) }
+        .onChange(of: styleID) { _, _ in rerender(keepPlace: true) }
+        .sheet(isPresented: $showInfo) { if let c = current { PieceInfoSheet(item: c, style: style) } }
+        .sheet(isPresented: $showListSheet) {
+            NavigationStack {
+                LibraryList(library: library, current: current?.id, playing: playback.isPlaying) { select($0, play: true); showListSheet = false }
+                    .navigationTitle("곡 목록").navigationBarTitleDisplayMode(.inline)
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button("닫기") { showListSheet = false } } }
+            }
+        }
+    }
+
+    // MARK: header — piece, style, sound
+
+    private func header(wide: Bool) -> some View {
+        HStack(spacing: 10) {
+            if let onClose {
+                Button { model.stopPlayback(); onClose() } label: {
+                    Image(systemName: "xmark").font(.title3.weight(.semibold)).frame(width: 44, height: 44)
+                }
+                .accessibilityLabel("감상 닫기")
+            }
+            Button { if wide { withAnimation { sidebar.toggle() } } else { showListSheet = true } } label: {
+                Image(systemName: wide ? "sidebar.left" : "music.note.list").font(.title3).frame(width: 44, height: 44)
+            }
+            .accessibilityLabel(wide ? (sidebar ? "곡 목록 숨기기" : "곡 목록 보기") : "곡 목록")
+            .accessibilityIdentifier("library-toggle")
+            VStack(alignment: .leading, spacing: 2) {
+                Text(current?.fullTitle ?? "곡을 고르세요").font(.title3.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                Text(subtitle).font(.subheadline).foregroundStyle(Theme.muted).lineLimit(1).minimumScaleFactor(0.8)
+            }
+            Spacer(minLength: 8)
+            Button { showInfo = true } label: { Image(systemName: "info.circle").font(.title3).frame(width: 44, height: 44) }
+                .accessibilityLabel("곡 정보와 악보 출처").disabled(current == nil)
+            styleMenu
+            soundMenu
+        }
+        .padding(.horizontal).padding(.vertical, 6)
+    }
+
+    private var subtitle: String {
+        guard let c = current else { return "" }
+        var s = c.composer
+        if style.id != "score" { s += " · \(style.name) — 실제 녹음이 아닌 특징 근사" }
+        else { s += " · " + routeText }
+        return s
+    }
+
+    private var styleMenu: some View {
+        Menu {
+            let composer = current?.composer ?? ""
+            Section("이 곡에 어울리는 스타일") {
+                ForEach(InterpretationStyle.all.filter { $0.id == "score" || $0.suits.contains(composer) }) { s in styleButton(s) }
+            }
+            Section("다른 스타일") {
+                ForEach(InterpretationStyle.all.filter { $0.id != "score" && !$0.suits.contains(composer) }) { s in styleButton(s) }
+            }
+            Section { Text(InterpretationStyle.disclaimer) }
+        } label: {
+            Label(style.id == "score" ? "연주 스타일" : style.name.replacingOccurrences(of: " (근사)", with: ""), systemImage: "person.wave.2")
+                .font(.subheadline.weight(.semibold)).padding(.horizontal, 12).frame(minHeight: 44)
+                .background(Theme.forest.opacity(0.1), in: Capsule())
+        }
+        .accessibilityIdentifier("style-menu")
+    }
+
+    private func styleButton(_ s: InterpretationStyle) -> some View {
+        Button { styleID = s.id } label: {
+            if s.id == styleID { Label(s.name, systemImage: "checkmark") } else { Text(s.name) }
+            Text(s.traits)
+        }
+    }
+
+    private var soundMenu: some View {
+        Menu {
+            Picker("소리", selection: $model.data.settings.demoOutput) {
+                Text("자동 (피아노 연결 시 피아노)").tag(DemoOutput.auto)
+                Text("iPad 소리").tag(DemoOutput.appSynth)
+                Text("피아노 소리").tag(DemoOutput.pianoMIDIOut)
+            }
+        } label: {
+            Image(systemName: model.playsOnPiano ? "pianokeys" : "ipad").font(.title3).frame(width: 44, height: 44)
+        }
+        .accessibilityLabel(model.playsOnPiano ? "소리: 피아노" : "소리: iPad")
+        .onChange(of: model.data.settings.demoOutput) { _, _ in model.persist(); rerender(keepPlace: true) }
+    }
+
+    private var routeText: String {
+        if model.playsOnPiano { return "연결된 피아노가 연주해요" }
+        return model.pianoConnected ? "iPad로 들려줘요" : "피아노를 연결하면 피아노 소리로 들려요"
+    }
+
+    // MARK: score
+
+    private var scoreArea: some View {
+        ZStack(alignment: .bottom) {
+            if let c = current {
+                ScoreWebView(movement: c.id, cursor: cursor.map { (id: $0, hand: handOf[$0]) }, follow: !scrubbing,
+                             onTapMarking: { k in withAnimation(.easeOut(duration: 0.2)) { marking = k } }, tappedMarking: marking)
+                    .padding(.horizontal, 8)
+                    .accessibilityLabel("악보 \(c.fullTitle)")
+            } else {
+                Text("왼쪽 목록에서 곡을 고르세요").foregroundStyle(Theme.muted).frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+            if let k = marking {
+                MarkingCard(key: k) { withAnimation { marking = nil } }
+            } else if !playback.isPlaying {
+                TapHint().padding(8).background(Theme.canvas.opacity(0.9), in: Capsule()).padding(.bottom, 6)
+            }
+        }
+        .frame(maxHeight: .infinity)
+    }
+
+    // MARK: transport
+
+    private func transport(wide: Bool) -> some View {
+        VStack(spacing: 8) {
+            HStack(spacing: 12) {
+                Text(barText).font(.callout.monospacedDigit().weight(.semibold)).foregroundStyle(Theme.midnight).frame(minWidth: 64, alignment: .leading)
+                Text(timeText(position)).font(.callout.monospacedDigit()).foregroundStyle(Theme.muted)
+                Slider(value: $position, in: 0...max(1, perf?.duration ?? 1), onEditingChanged: { editing in
+                    scrubbing = editing
+                    if !editing {
+                        if playback.isPlaying { start(from: position) } else if let p = perf { cursor = p.cursor(at: position) }
+                    }
+                })
+                .tint(Theme.forest)
+                .accessibilityLabel("재생 위치")
+                .accessibilityValue(barText)
+                Text(timeText(perf?.duration ?? 0)).font(.callout.monospacedDigit()).foregroundStyle(Theme.muted)
+            }
+            HStack(spacing: 12) {
+                Button { step(-1) } label: { Image(systemName: "backward.end.fill").font(.title3).frame(width: 52, height: 52) }
+                    .buttonStyle(SecondaryButtonStyle())
+                    .accessibilityLabel(position > 3 ? "처음으로" : "이전 곡")
+                Button { playback.isPlaying ? pause() : start(from: position) } label: {
+                    Label(playback.isPlaying ? "일시정지" : "재생", systemImage: playback.isPlaying ? "pause.fill" : "play.fill")
+                        .font(.title3.weight(.semibold)).frame(minWidth: wide ? 170 : 130, minHeight: 52)
+                }
+                .buttonStyle(PrimaryButtonStyle())
+                .disabled(current == nil)
+                Button { step(1) } label: { Image(systemName: "forward.end.fill").font(.title3).frame(width: 52, height: 52) }
+                    .buttonStyle(SecondaryButtonStyle())
+                    .disabled(current.flatMap { library.next(after: $0.id) } == nil)
+                    .accessibilityLabel("다음 곡")
+                Spacer(minLength: 4)
+                Toggle(isOn: $autoAdvance) {
+                    Text(wide ? "다음 악장·곡 자동 재생" : "자동 다음").font(.subheadline.weight(.semibold))
+                }
+                .toggleStyle(.switch).tint(Theme.forest).fixedSize()
+                .accessibilityIdentifier("auto-advance")
+                Menu {
+                    Picker("연주할 손", selection: $hand) {
+                        Text("양손 모두").tag(HandSelection.both)
+                        Text("왼손만 (오른손은 내가)").tag(HandSelection.left)
+                        Text("오른손만 (왼손은 내가)").tag(HandSelection.right)
+                    }
+                    Picker("빠르기", selection: $speed) {
+                        ForEach([0.6, 0.7, 0.8, 0.9, 1.0, 1.1], id: \.self) { Text("\(Int($0 * 100))%").tag($0) }
+                    }
+                } label: {
+                    Label("\(handText) · \(Int(speed * 100))%", systemImage: "slider.horizontal.3").frame(minHeight: 52)
+                }
+                .buttonStyle(SecondaryButtonStyle())
+                .accessibilityLabel("연주할 손과 빠르기")
+            }
+        }
+        .padding(.horizontal).padding(.vertical, 10)
+        .background(.bar)
+    }
+
+    private var barText: String { perf?.bar(at: position).map { "\($0)마디" } ?? "–" }
+    private var handText: String { hand == .both ? "양손" : hand == .left ? "왼손만" : "오른손만" }
+    private func timeText(_ s: Double) -> String { String(format: "%d:%02d", Int(s) / 60, Int(s) % 60) }
+
+    // MARK: actions
+
+    private func select(_ item: ListenItem?, play: Bool) {
+        guard let item else { return }
+        model.stopPlayback()
+        playToken += 1
+        current = item; lastItem = item.id
+        marking = nil; position = 0; cursor = []
+        music = ListeningLibrary.music(for: item, scores: model.scores)
+        var m: [String: Hand] = [:]
+        for n in music?.notes ?? [] { if let h = n.hand { m[n.id] = h } }
+        handOf = m
+        rerender(keepPlace: false)
+        if play { start(from: 0) }
+    }
+
+    private func rerender(keepPlace: Bool) {
+        let wasPlaying = playback.isPlaying
+        let t = playback.elapsed() ?? position
+        let ratio = (perf?.duration ?? 0) > 0 ? t / perf!.duration : 0
+        if wasPlaying { model.stopPlayback() }
+        guard let m = music else { perf = nil; return }
+        perf = ExpressiveRenderer.render(m, style: style, hand: hand, speed: speed)
+        if keepPlace, let p = perf {
+            position = min(p.duration, ratio * p.duration)
+            if wasPlaying { start(from: position) }
+        }
+    }
+
+    private func start(from: Double) {
+        guard let p = perf else { return }
+        let from = from >= p.duration - 0.5 ? 0 : from
+        playToken += 1
+        let token = playToken
+        model.play(p, from: from) {
+            guard token == playToken else { return }
+            position = 0; cursor = []
+            if autoAdvance, let c = current, let n = library.next(after: c.id) { select(n, play: true) }
+        }
+    }
+
+    private func pause() {
+        position = playback.elapsed() ?? position
+        playToken += 1
+        model.stopPlayback()
+    }
+
+    private func step(_ dir: Int) {
+        guard let c = current else { return }
+        if dir < 0 {
+            if position > 3 || library.previous(before: c.id) == nil {
+                position = 0; cursor = []
+                if playback.isPlaying { start(from: 0) }
+            } else {
+                select(library.previous(before: c.id), play: playback.isPlaying)
+            }
+        } else if let n = library.next(after: c.id) {
+            select(n, play: playback.isPlaying)
+        }
+    }
+}
+
+/// The library browser: collections by composer, each piece with its length and verification.
+struct LibraryList: View {
+    let library: ListeningLibrary
+    let current: String?
+    let playing: Bool
+    var onSelect: (ListenItem) -> Void
+
+    var body: some View {
+        ScrollViewReader { proxy in
+            List {
+                ForEach(library.collections) { c in
+                    Section {
+                        ForEach(c.items) { item in
+                            Button { onSelect(item) } label: { row(item) }
+                                .listRowBackground(item.id == current ? Theme.forest.opacity(0.12) : Theme.surface)
+                                .id(item.id)
+                                .accessibilityIdentifier("listen-\(item.id)")
+                        }
+                    } header: {
+                        Text(c.id).font(.headline).foregroundStyle(Theme.midnight).textCase(nil)
+                    }
+                }
+            }
+            .listStyle(.insetGrouped)
+            .onAppear { if let c = current { proxy.scrollTo(c, anchor: .center) } }
+        }
+    }
+
+    private func row(_ item: ListenItem) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: item.id == current ? (playing ? "speaker.wave.2.fill" : "music.note") : "music.note")
+                .foregroundStyle(item.id == current ? Theme.forest : Theme.muted).frame(width: 22)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.title).font(.body.weight(item.id == current ? .semibold : .regular)).foregroundStyle(Theme.midnight)
+                    .multilineTextAlignment(.leading)
+                HStack(spacing: 6) {
+                    if let d = item.durationHint { Text(String(format: "약 %d분", max(1, Int((d / 60).rounded())))) }
+                    if let v = item.entry?.verification {
+                        if let c = v.notesConfirmed { Text("· 검증 \(String(format: "%.1f", c * 100))%") } else { Text("· 단일 출처") }
+                    } else { Text("· 3개 판본 대조") }
+                }
+                .font(.caption).foregroundStyle(Theme.muted)
+            }
+            Spacer(minLength: 0)
+        }
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
+    }
+}
+
+/// Piece information: character, edition and licence (credits required by CC BY-SA), verification, style.
+struct PieceInfoSheet: View {
+    let item: ListenItem
+    let style: InterpretationStyle
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if let e = item.entry, !e.character.isEmpty { Section("곡 소개") { Text(e.character) } }
+                Section("악보") {
+                    if let e = item.entry {
+                        LabeledContent("판본", value: e.source.edition.isEmpty ? "—" : e.source.edition)
+                        LabeledContent("입력", value: e.source.encoder.isEmpty ? "—" : e.source.encoder)
+                        LabeledContent("라이선스", value: e.source.license.isEmpty ? "—" : e.source.license)
+                        if !e.source.mutopiaId.isEmpty { LabeledContent("출처", value: "Mutopia Project \(e.source.mutopiaId)") }
+                        Text(e.verification.summaryKo).font(.callout)
+                    } else {
+                        Text("Mutopia Project 판본을 kern(Durand)·DCML 자료와 마디마다 대조해 검증했어요. 라이브러리 탭에서 자세한 출처를 볼 수 있어요.").font(.callout)
+                    }
+                    Text("조판: LilyPond. 악보의 기호를 누르면 뜻과 연주법이 나와요.").font(.caption).foregroundStyle(Theme.muted)
+                }
+                Section("연주 스타일 · \(style.name)") {
+                    Text(style.traits)
+                    Text(InterpretationStyle.disclaimer).font(.caption).foregroundStyle(Theme.muted)
+                }
+            }
+            .navigationTitle(item.fullTitle).navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("닫기") { dismiss() } } }
+        }
+    }
+}

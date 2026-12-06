@@ -8,6 +8,7 @@ import MoonlightCore
 final class AudioService {
     private let engine = AVAudioEngine()
     private let sampler = AVAudioUnitSampler()
+    private let reverb = AVAudioUnitReverb()
     private var started = false
     private var demoTimers: [DispatchWorkItem] = []
     var allowSpeaker = false
@@ -31,10 +32,19 @@ final class AudioService {
         try s.setCategory(.playback, mode: .default, options: [.mixWithOthers])
         try s.setActive(true)
         engine.attach(sampler)
-        engine.connect(sampler, to: engine.mainMixerNode, format: nil)
-        // Without a bundled sound font the sampler uses its built-in default instrument
-        // (system synthesis). A licensed SF2 can be added later (see README).
+        engine.attach(reverb)
+        // a little room around the piano: a dry sampler is what makes playback sound "electronic"
+        reverb.loadFactoryPreset(.mediumHall)
+        reverb.wetDryMix = 16
+        engine.connect(sampler, to: reverb, format: nil)
+        engine.connect(reverb, to: engine.mainMixerNode, format: nil)
         try engine.start()
+        // Grand piano from GeneralUser GS (S. Christian Collins, free for use in software; only the piano
+        // preset is bundled, tools/sound/extract_sf2_preset.py). Falls back to the system instrument.
+        if let url = Bundle.main.url(forResource: "GeneralUser-Piano", withExtension: "sf2") {
+            try? sampler.loadSoundBankInstrument(at: url, program: 0, bankMSB: UInt8(kAUSampler_DefaultMelodicBankMSB),
+                                                 bankLSB: UInt8(kAUSampler_DefaultBankLSB))
+        }
         started = true
     }
 

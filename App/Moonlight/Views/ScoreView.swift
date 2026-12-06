@@ -8,18 +8,38 @@ import MoonlightCore
 ///  - notes still missing in 따라치기 pulse
 ///  - the page follows the playhead: the current system is kept near the top, so the next line is
 ///    always visible and the music never runs off the bottom of the screen
+///  - tapping a printed marking (dynamics, tempo words, articulation, pedal, fingering …) reports its
+///    key ("kind:value", tools/engrave/hooks.scm) so the app can explain it (MarkingGlossary)
 struct ScoreWebView: UIViewRepresentable {
+    /// Notation/<id> (Moonlight movements, with idmap.json) or Library/<id> (SVG ids are the note IDs)
     let movement: String
     var focus: ClosedRange<Int>? = nil
     /// note IDs to highlight now, with the hand that plays them
     var cursor: [(id: String, hand: Hand?)] = []
     var waiting: [String] = []
     var follow = true
+    var onTapMarking: ((String) -> Void)? = nil
+    /// the tapped marking stays outlined until this changes to nil
+    var tappedMarking: String? = nil
+
+    /// WKUserContentController retains its handlers: a weak hop avoids a cycle.
+    final class WeakHandler: NSObject, WKScriptMessageHandler {
+        weak var target: Coordinator?
+        init(_ t: Coordinator) { target = t }
+        func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage) { target?.received(m) }
+    }
 
     final class Coordinator: NSObject, WKNavigationDelegate {
+        var onTap: ((String) -> Void)?
+        var lastTapped: String?
+        func received(_ m: WKScriptMessage) {
+            if let k = m.body as? String { DispatchQueue.main.async { self.onTap?(k) } }
+        }
         var loaded: String?
         var ready = false
         var idmap: [String: [String]] = [:]       // noteID -> svg element ids
+        var identity = false                      // library scores: the note ID is the element ID
+        func elements(_ id: String) -> [String] { identity ? [id] : idmap[id] ?? [] }
         var lastFocus: String?
         var lastCursor: String?
         var pending: [String] = []
@@ -40,6 +60,7 @@ struct ScoreWebView: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView {
         let cfg = WKWebViewConfiguration()
         cfg.websiteDataStore = .nonPersistent()
+        cfg.userContentController.add(WeakHandler(context.coordinator), name: "mk")
         let v = WKWebView(frame: .zero, configuration: cfg)
         v.isOpaque = false; v.backgroundColor = .clear; v.scrollView.backgroundColor = .clear
         v.scrollView.isScrollEnabled = true
@@ -51,12 +72,15 @@ struct ScoreWebView: UIViewRepresentable {
 
     func updateUIView(_ v: WKWebView, context: Context) {
         let c = context.coordinator
+        c.onTap = onTapMarking
         if c.loaded != movement {
-            c.loaded = movement; c.ready = false; c.lastFocus = nil; c.lastCursor = nil; c.pending = []; c.idmap = [:]
-            guard let dir = Bundle.main.url(forResource: movement, withExtension: nil, subdirectory: "Notation"),
-                  let svg = try? String(contentsOf: dir.appendingPathComponent("score.svg")) else {
+            c.loaded = movement; c.ready = false; c.lastFocus = nil; c.lastCursor = nil; c.pending = []; c.idmap = [:]; c.lastTapped = nil
+            let dir = Bundle.main.url(forResource: movement, withExtension: nil, subdirectory: "Notation")
+                ?? Bundle.main.url(forResource: movement, withExtension: nil, subdirectory: "Library")
+            guard let dir, let svg = try? String(contentsOf: dir.appendingPathComponent("score.svg"), encoding: .utf8) else {
                 v.loadHTMLString("<p style='font:17px -apple-system;padding:16px'>악보 이미지를 찾지 못했습니다.</p>", baseURL: nil); return
             }
+            c.identity = !FileManager.default.fileExists(atPath: dir.appendingPathComponent("idmap.json").path)
             if let d = try? Data(contentsOf: dir.appendingPathComponent("idmap.json")),
                let obj = try? JSONSerialization.jsonObject(with: d) as? [String: Any],
                let m = obj["elementToNoteIDs"] as? [String: [String]] {
@@ -64,6 +88,8 @@ struct ScoreWebView: UIViewRepresentable {
             }
             v.loadHTMLString(Self.html(svg), baseURL: nil)
         }
+        if tappedMarking == nil, c.lastTapped != nil { c.lastTapped = nil; c.run("clearTap()") }
+        if let t = tappedMarking { c.lastTapped = t }
         let fKey = focus.map { "\($0.lowerBound)-\($0.upperBound)" } ?? "-"
         if fKey != c.lastFocus {
             c.lastFocus = fKey
@@ -72,9 +98,9 @@ struct ScoreWebView: UIViewRepresentable {
         var items: [String] = []
         for (id, hand) in cursor {
             let color = hand == .R ? "#1D4ED8" : hand == .L ? "#C2410C" : "#365B55"
-            for e in c.idmap[id] ?? [] { items.append("[\"\(e)\",\"\(color)\"]") }
+            for e in c.elements(id) { items.append("[\"\(e)\",\"\(color)\"]") }
         }
-        let wait = waiting.flatMap { c.idmap[$0] ?? [] }.map { "\"\($0)\"" }
+        let wait = waiting.flatMap { c.elements($0) }.map { "\"\($0)\"" }
         let cKey = items.joined(separator: ",") + "|" + wait.joined(separator: ",") + "|\(follow)"
         if cKey != c.lastCursor {
             c.lastCursor = cKey
@@ -94,8 +120,10 @@ struct ScoreWebView: UIViewRepresentable {
         g.nh.cur{color:var(--c);transform-box:fill-box;transform-origin:center;transform:scale(1.5)}
         g.nh.wait{animation:pulse .9s ease-in-out infinite}
         @keyframes pulse{50%{opacity:.35}}
+        g.mk.tapped{color:#B45309}
+        #tap{position:absolute;z-index:0;border-radius:8px;background:rgba(180,83,9,.12);box-shadow:inset 0 0 0 2px rgba(180,83,9,.55);display:none;pointer-events:none}
         </style></head>
-        <body><div id='wrap'>\(svg)<div id='ph' class='ph' style='display:none'></div></div>
+        <body><div id='wrap'>\(svg)<div id='ph' class='ph' style='display:none'></div><div id='tap'></div></div>
         <script>
         const S={sys:[],bands:[]};
         function abs(e){const r=e.getBoundingClientRect();return {l:r.left+scrollX,t:r.top+scrollY,r:r.right+scrollX,b:r.bottom+scrollY}}
@@ -126,6 +154,19 @@ struct ScoreWebView: UIViewRepresentable {
             document.getElementById('wrap').appendChild(d);S.bands.push(d);if(!first||s.t<first.t)first=s}
           if(first)window.scrollTo({top:Math.max(0,first.t-48),behavior:'smooth'});
         }
+        // tap a marking: the nearest tagged marking within reach of the finger; small marks win over long slurs
+        function clearTap(){document.querySelectorAll('g.mk.tapped').forEach(e=>e.classList.remove('tapped'));document.getElementById('tap').style.display='none'}
+        document.addEventListener('click',ev=>{
+          const x=ev.pageX,y=ev.pageY;let best=null,bs=1e9;
+          for(const e of document.querySelectorAll('g.mk')){const k=e.dataset.k||'';if(!k||k=='text:'||k.startsWith('key:'))continue;
+            const b=abs(e);const dx=Math.max(b.l-x,0,x-b.r),dy=Math.max(b.t-y,0,y-b.b);const d=Math.hypot(dx,dy);
+            if(d>26)continue;const area=(b.r-b.l)*(b.b-b.t);const s=d+(area>2500?14:0)+(k.startsWith('slur:')?8:0);
+            if(s<bs){bs=s;best=e}}
+          if(!best){return}
+          clearTap();best.classList.add('tapped');const b=abs(best);const t=document.getElementById('tap');
+          t.style.display='block';t.style.left=(b.l-6)+'px';t.style.top=(b.t-6)+'px';t.style.width=(b.r-b.l+12)+'px';t.style.height=(b.b-b.t+12)+'px';
+          window.webkit.messageHandlers.mk.postMessage(best.dataset.k);
+        });
         function setCursor(items,wait,follow){S.cur=[items,wait,follow];
           document.querySelectorAll('g.nh.cur').forEach(e=>{e.classList.remove('cur');e.style.removeProperty('--c')});
           document.querySelectorAll('g.nh.wait').forEach(e=>e.classList.remove('wait'));

@@ -2,14 +2,6 @@ import SwiftUI
 import WebKit
 import MoonlightCore
 
-extension Phrase {
-    /// "1–4마디" — friendlier than the edition-style "m.1–4".
-    var barsKo: String {
-        let a = measures[0], b = measures.count > 1 ? measures[1] : measures[0]
-        let start = a == 0 ? "처음" : "\(a)"
-        return a == b ? "\(start)마디" : "\(start)–\(b)마디"
-    }
-}
 extension ScoreAsset {
     var movementKo: String { movement == "I" ? "1악장" : movement == "II" ? "2악장" : "3악장" }
 }
@@ -87,6 +79,9 @@ struct PracticeView: View {
     @State private var lane = LaneClock()
     @State private var laneGroup = -1
     @State private var demoPerf: Performance?
+    @State private var showTips = false
+    @State private var marking: String?
+    @State private var teacher: TeacherFeedback?
     private let timer = Timer.publish(every: 0.05, on: .main, in: .common).autoconnect()
 
     private var coordinator: PracticeSessionCoordinator? { model.session }
@@ -182,11 +177,15 @@ struct PracticeView: View {
         VStack(spacing: 0) {
             header
             Divider().opacity(0.4)
-            ScoreWebView(movement: score.id, focus: phraseRange, cursor: scoreCursor, waiting: missingIDs, follow: true)
-                .frame(maxHeight: .infinity)
-                .layoutPriority(1)
-                .padding(.horizontal, 8)
-                .accessibilityLabel("악보 \(score.movementKo) \(phrase.barsKo)")
+            ZStack(alignment: .bottom) {
+                ScoreWebView(movement: score.id, focus: phraseRange, cursor: scoreCursor, waiting: missingIDs, follow: true,
+                             onTapMarking: { k in withAnimation(.easeOut(duration: 0.2)) { marking = k } }, tappedMarking: marking)
+                    .padding(.horizontal, 8)
+                    .accessibilityLabel("악보 \(score.movementKo) \(phrase.barsKo)")
+                if let k = marking { MarkingCard(key: k) { withAnimation { marking = nil } } }
+            }
+            .frame(maxHeight: .infinity)
+            .layoutPriority(1)
             instruction
             rhythmRow
             keyboardArea
@@ -204,7 +203,7 @@ struct PracticeView: View {
         .onAppear(perform: setup)
         .onReceive(timer) { _ in tick() }
         .sheet(item: $resultBox) { box in
-            FeedbackSheet(result: box.result, recorded: model.lastAttemptRecorded, isLastStep: stepIndex >= steps.count - 1,
+            FeedbackSheet(result: box.result, teacher: teacher, recorded: model.lastAttemptRecorded, isLastStep: stepIndex >= steps.count - 1,
                           nextStepTitle: steps.indices.contains(stepIndex + 1) ? steps[stepIndex + 1].titleKo : nil,
                           retry: { resultBox = nil; restart() },
                           next: { resultBox = nil; advance() },
@@ -242,6 +241,18 @@ struct PracticeView: View {
                     .font(.subheadline).foregroundStyle(Theme.muted)
                 }
                 Spacer()
+                Button { showTips = true } label: {
+                    Label("선생님 팁", systemImage: "lightbulb").font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 12).frame(minHeight: 44)
+                        .background(Theme.gold.opacity(0.18), in: Capsule())
+                }
+                .foregroundStyle(Theme.goldInk)
+                .accessibilityIdentifier("teacher-tips")
+                .popover(isPresented: $showTips, arrowEdge: .top) {
+                    TeacherTipView(tip: TeacherCoach.tip(for: phrase, in: score, markings: phraseMarkings)) { showTips = false }
+                        .frame(idealWidth: 460, maxWidth: 520)
+                        .presentationCompactAdaptation(.sheet)
+                }
                 if task != nil {
                     Button { showIntro = true } label: { Image(systemName: "info.circle").font(.title3) }
                         .frame(width: 44, height: 44).accessibilityLabel("이 과제 설명 보기")
@@ -279,6 +290,28 @@ struct PracticeView: View {
     private var timeLabel: String {
         let e = Int(now.timeIntervalSince(elapsedStart))
         return budgetSeconds > 0 ? String(format: "%d:%02d / %d분", e / 60, e % 60, budgetSeconds / 60) : String(format: "%d:%02d", e / 60, e % 60)
+    }
+
+    /// The printed markings inside this phrase (from the engraving), explained — for the teacher's tips.
+    private var phraseMarkings: [String] {
+        guard let url = Bundle.main.url(forResource: "marks", withExtension: "json", subdirectory: "Notation/\(score.id)"),
+              let d = try? Data(contentsOf: url), let o = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else { return [] }
+        let a = phraseStartQ, b = phraseNotes.map { ($0.onset + $0.duration).double }.max() ?? a
+        var out: [(Double, String)] = []
+        func add(_ kind: String, _ rows: String) {
+            for r in (o[rows] as? [[Any]]) ?? [] {
+                guard let t = (r.first as? NSNumber)?.doubleValue, t >= a - 0.01, t < b, r.count > 1, let v = r[1] as? String,
+                      let e = MarkingGlossary.explain("\(kind):\(v)") else { continue }
+                let line = "\(e.title) — \(e.meaning.replacingOccurrences(of: "\n", with: ", "))"
+                if !out.contains(where: { $0.1 == line }) { out.append((t, line)) }
+            }
+        }
+        add("dyn", "dyn"); add("text", "text")
+        for r in (o["hairpin"] as? [[Any]]) ?? [] {
+            if let t = (r.first as? NSNumber)?.doubleValue, t >= a - 0.01, t < b, r.count > 2, let v = r[2] as? String,
+               let e = MarkingGlossary.explain("hairpin:\(v)") { out.append((t, "\(e.name) — \(e.meaning)")) }
+        }
+        return out.sorted { $0.0 < $1.0 }.map(\.1).prefix(6).map { $0 }
     }
 
     // MARK: Instruction — one sentence that tells you what to do now
@@ -596,9 +629,18 @@ struct PracticeView: View {
     }
 
     private func evaluate(_ comfort: Comfort?) {
+        let ex = coordinator?.exercise
         guard let r = model.evaluate(comfort: comfort) else { return }
         if comfort == .pain { model.stopPlayback() }
         if mode == .free && comfort == nil { advance(); return }       // free play is never judged
+        if let ex {
+            let by = noteByID
+            let history = model.data.phraseStates[phrase.id]?.history ?? []
+            let soft = score.movement == "I" || phraseNotes.flatMap(\.dynamics).contains { $0 == "p" || $0 == "pp" }
+            teacher = TeacherCoach.afterPlay(r, exercise: ex, hand: hand, qpm: qpm, targetQPM: phrase.targetTempo,
+                                             previous: Array(history.dropLast()), expectsSoft: soft,
+                                             measureOfGroup: { g in ex.groups.indices.contains(g) ? ex.groups[g].noteIDs.first.flatMap { by[$0]?.measure } : nil })
+        } else { teacher = nil }
         resultBox = ResultBox(result: r)
     }
 
@@ -618,6 +660,7 @@ struct ResultBox: Identifiable { let id = UUID(); let result: AttemptResult }
 /// and a single obvious way forward.
 struct FeedbackSheet: View {
     let result: AttemptResult
+    var teacher: TeacherFeedback? = nil
     var recorded: Bool
     var isLastStep: Bool
     var nextStepTitle: String?
@@ -635,6 +678,7 @@ struct FeedbackSheet: View {
     }
 
     var body: some View {
+        ScrollView {
         VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 16) {
                 Image(systemName: headline.1).font(.system(size: 44)).foregroundStyle(Theme.forest)
@@ -646,14 +690,22 @@ struct FeedbackSheet: View {
                 if let f = f1 { ScoreRing(value: f, label: "음 정확도") }
                 if let r = result.summary.rhythmInTolerance { ScoreRing(value: r, label: "리듬") }
             }
-            VStack(alignment: .leading, spacing: 10) {
-                Label(result.feedback.good, systemImage: "checkmark.seal").font(.body)
-                Label(result.feedback.issue, systemImage: "eye").font(.body)
-                Label(result.feedback.next, systemImage: "arrow.forward.circle").font(.body.weight(.semibold))
+            if let t = teacher {
+                TeacherFeedbackCard(feedback: t)
+            } else {
+                VStack(alignment: .leading, spacing: 10) {
+                    Label(result.feedback.good, systemImage: "checkmark.seal").font(.body)
+                    Label(result.feedback.issue, systemImage: "eye").font(.body)
+                    Label(result.feedback.next, systemImage: "arrow.forward.circle").font(.body.weight(.semibold))
+                }
             }
             DisclosureGroup("자세히", isExpanded: $showDetails) {
                 VStack(alignment: .leading, spacing: 4) { ForEach(result.feedback.details, id: \.self) { Text($0).font(.callout.monospacedDigit()) } }
             }
+        }
+        .padding(.horizontal, 28).padding(.top, 28).padding(.bottom, 8)
+        }
+        .safeAreaInset(edge: .bottom) {
             HStack(spacing: 12) {
                 Button(action: retry) { Label("다시", systemImage: "arrow.counterclockwise").frame(minHeight: 52) }.buttonStyle(SecondaryButtonStyle())
                 if case .tempoUp(let q) = result.prescription { Button("조금 빠르게") { applyTempo(q) }.buttonStyle(SecondaryButtonStyle()).frame(minHeight: 52) }
@@ -665,8 +717,71 @@ struct FeedbackSheet: View {
                 }
                 .buttonStyle(PrimaryButtonStyle())
             }
+            .padding(.horizontal, 28).padding(.vertical, 12)
+            .background(.bar)
         }
-        .padding(28)
+    }
+}
+
+/// The teacher's words after a play-through: one praise, what to fix, how to practise next, where to go.
+struct TeacherFeedbackCard: View {
+    let feedback: TeacherFeedback
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("선생님 피드백", systemImage: "person.crop.circle.badge.checkmark").font(.headline).foregroundStyle(Theme.forest)
+            Label(feedback.praise, systemImage: "checkmark.seal").font(.body)
+            VStack(alignment: .leading, spacing: 6) {
+                Text("고칠 점").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.muted)
+                ForEach(feedback.improve, id: \.self) { Label($0, systemImage: "wrench.adjustable").font(.body).fixedSize(horizontal: false, vertical: true) }
+            }
+            VStack(alignment: .leading, spacing: 6) {
+                Text("이렇게 연습해요").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.muted)
+                ForEach(Array(feedback.practiceNext.enumerated()), id: \.offset) { i, p in
+                    Label(p, systemImage: "\(i + 1).circle").font(.body).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Label(feedback.direction, systemImage: "arrow.forward.circle.fill").font(.body.weight(.semibold)).foregroundStyle(Theme.midnight)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.forest.opacity(0.06), in: RoundedRectangle(cornerRadius: 14))
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("teacher-feedback")
+    }
+}
+
+/// The teacher's tips for the current passage: feel, technique, focus, and the printed markings.
+struct TeacherTipView: View {
+    let tip: TeacherTip
+    var onClose: () -> Void
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                HStack {
+                    Label("선생님 팁", systemImage: "lightbulb.fill").font(.headline).foregroundStyle(Theme.goldInk)
+                    Spacer()
+                    Button(action: onClose) { Image(systemName: "xmark").font(.body.weight(.semibold)).frame(width: 44, height: 44) }
+                        .foregroundStyle(Theme.midnight).accessibilityLabel("팁 닫기")
+                }
+                Text(tip.section).font(Theme.title(22))
+                section("이런 느낌으로", "heart.text.square", [tip.feel])
+                section("테크닉 팁", "hand.raised", tip.technique)
+                section("집중할 점", "scope", tip.focus)
+                if !tip.markings.isEmpty { section("이 구간의 악보 지시", "music.note.list", tip.markings) }
+                Text("악보의 기호를 누르면 각 기호의 뜻도 볼 수 있어요.").font(.footnote).foregroundStyle(Theme.muted)
+            }
+            .padding(20)
+        }
+        .accessibilityIdentifier("teacher-tips-panel")
+    }
+    private func section(_ title: String, _ icon: String, _ lines: [String]) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Label(title, systemImage: icon).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.forest)
+            ForEach(lines, id: \.self) { l in
+                HStack(alignment: .firstTextBaseline, spacing: 8) { Text("•"); Text(l).fixedSize(horizontal: false, vertical: true) }.font(.body)
+            }
+        }
     }
 }
 

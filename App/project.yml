@@ -13,9 +13,11 @@ targets:
     platform: iOS
     sources:
       - path: Moonlight
-        excludes: ["Resources/Notation"]
+        excludes: ["Resources/Notation", "Resources/Library"]
       - path: Moonlight/Resources/Notation
         type: folder                     # keep folder structure (movement/phrase.svg)
+      - path: Moonlight/Resources/Library
+        type: folder                     # listening library: <id>/score.svg + piece.json, manifest.json
     dependencies:
       - package: MoonlightCore
     settings:

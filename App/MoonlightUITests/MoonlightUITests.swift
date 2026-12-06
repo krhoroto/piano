@@ -77,6 +77,18 @@ final class MoonlightUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "key-60").firstMatch.exists ||
                       app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'key-'")).count > 10,
                       "keyboard must be visible for a beginner")
+        // teacher's tips popup, then a tapped marking's explanation
+        let tips = app.buttons.matching(identifier: "teacher-tips").firstMatch
+        if tips.waitForExistence(timeout: 3) {
+            tips.tap(); sleep(1); shot("08b-teacher-tips")
+            if app.buttons["팁 닫기"].exists { app.buttons["팁 닫기"].tap() }
+        } else { XCTFail("teacher tips button missing") }
+        let web = app.webViews.firstMatch
+        if web.exists {
+            web.coordinate(withNormalizedOffset: CGVector(dx: 0.14, dy: 0.03)).tap()
+            sleep(1); shot("08c-marking-explained")
+            if app.buttons["설명 닫기"].exists { app.buttons["설명 닫기"].tap() }
+        }
         tap("옵션")
         sleep(1); shot("09-options")
         app.buttons["완료"].firstMatch.tap()
@@ -116,6 +128,27 @@ final class MoonlightUITests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
         sleep(1)
         app.buttons["연습 나가기"].tap()
+
+        // 감상 tab: library, a nocturne in a pianist style, auto-advance
+        tab("감상"); sleep(2); shot("17a-listen-tab")
+        let noc = app.buttons.matching(identifier: "listen-chopin_noc_9_2").firstMatch
+        if !(noc.exists && noc.isHittable) {
+            app.buttons.matching(identifier: "library-toggle").firstMatch.tap(); sleep(1); shot("17b-listen-list")
+        }
+        if noc.waitForExistence(timeout: 3) { noc.tap() } else { XCTFail("nocturne missing from the library") }
+        sleep(5); shot("17c-listen-playing")
+        let styleMenu = app.buttons.matching(identifier: "style-menu").firstMatch
+        if styleMenu.exists {
+            styleMenu.tap(); sleep(1); shot("17d-style-menu")
+            let kissin = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '키신'")).firstMatch
+            if kissin.exists { kissin.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.95)).tap() }
+            sleep(3); shot("17e-listen-kissin")
+        }
+        if app.buttons["일시정지"].exists { app.buttons["일시정지"].tap() }
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(2); shot("17f-listen-landscape")
+        XCUIDevice.shared.orientation = .portrait
+        sleep(1)
 
         // Other tabs
         tab("성장"); sleep(1); shot("17-growth")

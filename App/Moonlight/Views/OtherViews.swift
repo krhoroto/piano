@@ -24,8 +24,8 @@ struct PlayView: View {
                                     .frame(width: 44, height: 44).background(Theme.forest.opacity(0.1), in: Circle())
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(model.playsOnPiano ? "피아노로 \(s.movementKo) 감상하기" : "\(s.movementKo) 감상하기").font(.headline).foregroundStyle(Theme.midnight)
-                                    Text(model.playsOnPiano ? "연결된 피아노가 직접 연주하고 악보가 따라 넘어가요. 한 손만 맡기고 다른 손은 직접 칠 수도 있어요."
-                                                            : "악보가 따라 넘어가며 전곡을 들려줘요. 피아노를 연결하면 피아노 소리로 들을 수 있어요.")
+                                    Text(model.playsOnPiano ? "연결된 피아노가 사람처럼 연주하고 악보가 따라 넘어가요. 다른 곡은 '감상' 탭에 있어요."
+                                                            : "악보가 따라 넘어가며 전곡을 들려줘요. 다른 곡은 '감상' 탭에 있어요.")
                                         .font(.caption).foregroundStyle(Theme.muted)
                                 }
                                 Spacer()
@@ -55,7 +55,7 @@ struct PlayView: View {
             .toolbar { ToolbarItem(placement: .topBarTrailing) { ConnectionChip() } }
             .fullScreenCover(isPresented: Binding(get: { concert != nil }, set: { if !$0 { concert = nil } })) {
                 if let id = concert, let s = model.scores[id] {
-                    ConcertView(playback: model.playback, score: s) { concert = nil }
+                    ListeningView(playback: model.playback, startWith: s.id) { concert = nil }
                 }
             }
             .fullScreenCover(item: $selected) { p in
@@ -291,6 +291,21 @@ struct LibraryView: View {
                             }
                         }
                     }
+                }
+                Section {
+                    ForEach(model.library.items.filter { !$0.isMoonlight && (query.isEmpty || "\($0.composer) \($0.fullTitle)".localizedCaseInsensitiveContains(query)) }) { it in
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text("\(it.composer) · \(it.fullTitle)").font(.headline)
+                            if let e = it.entry {
+                                Text([e.source.edition, e.source.encoder, e.source.license].filter { !$0.isEmpty }.joined(separator: " · ")).font(.caption)
+                                Text(e.verification.summaryKo).font(.caption2).foregroundStyle(Theme.muted)
+                            }
+                        }
+                    }
+                } header: {
+                    Text("감상 곡 (감상 탭에서 듣기)").textCase(nil)
+                } footer: {
+                    Text("악보: Mutopia Project (퍼블릭 도메인 / CC BY-SA), 라 캄파넬라: ASAP 데이터셋 (CC BY-NC-SA 4.0). 검증 자료: NIFC 쇼팽 초판본 Humdrum, CCARH 바흐 평균율 Humdrum, ASAP 연주 데이터. iPad 피아노 소리: GeneralUser GS (S. Christian Collins).")
                 }
                 Section("보조곡·다음 목표 후보 (악보 검증 전 — 레슨에 노출하지 않음)") {
                     ForEach(repertoire.filter { $0.scope != "core" && (query.isEmpty || "\($0.composer) \($0.title) \($0.provisional_skill_ids.joined(separator: " "))".localizedCaseInsensitiveContains(query)) }, id: \.id) { r in

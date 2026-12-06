@@ -96,6 +96,7 @@ struct RootView: View {
             TabView(selection: $tab) {
                 HomeView().tabItem { Label("오늘", systemImage: "sun.horizon") }.tag(0)
                 PlayView().tabItem { Label("연주", systemImage: "pianokeys") }.tag(1)
+                ListeningView(playback: model.playback).tabItem { Label("감상", systemImage: "music.quarternote.3") }.tag(4)
                 GrowthView().tabItem { Label("성장", systemImage: "chart.line.uptrend.xyaxis") }.tag(2)
                 LibraryView().tabItem { Label("라이브러리", systemImage: "books.vertical") }.tag(3)
             }

@@ -195,6 +195,6 @@ public enum PerformanceBuilder {
 
     /// Typical performance tempo (quarters per minute) for 감상; the user can change it.
     public static func concertQPM(_ movement: String) -> Double {
-        switch movement { case "I": return 60; case "II": return 160; default: return 168 }
+        switch movement { case "I": return 56; case "II": return 168; default: return 168 }
     }
 }
