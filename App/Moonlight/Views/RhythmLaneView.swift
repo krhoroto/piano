@@ -132,7 +132,7 @@ struct HandFingerView: View {
             let c = hand == .R ? Theme.rightHand : Theme.leftHand
             let w = size.width, h = size.height
             let palm = CGRect(x: w * 0.18, y: h * 0.52, width: w * 0.64, height: h * 0.44)
-            ctx.fill(Path(roundedRect: palm, cornerRadius: w * 0.14), with: .color(Theme.muted.opacity(0.15)))
+            ctx.fill(Path(roundedRect: palm, cornerRadius: w * 0.14), with: .color(Theme.muted.opacity(0.2)))
             // finger index 1…5 left→right for the right hand (thumb on the left), mirrored for the left hand
             let lengths: [CGFloat] = [0.30, 0.44, 0.50, 0.46, 0.36]
             for f in 1...5 {
@@ -145,7 +145,7 @@ struct HandFingerView: View {
                 var rect = CGRect(x: cx - fw / 2, y: y, width: fw, height: len + h * 0.06)
                 if isThumb { rect.origin.x += hand == .R ? -w * 0.05 : w * 0.05 }
                 let on = fingers.contains(f)
-                ctx.fill(Path(roundedRect: rect, cornerRadius: fw / 2), with: .color(on ? c : Theme.muted.opacity(0.22)))
+                ctx.fill(Path(roundedRect: rect, cornerRadius: fw / 2), with: .color(on ? c : Theme.muted.opacity(0.32)))
                 if on {
                     ctx.draw(Text("\(f)").font(.caption.weight(.heavy)).foregroundStyle(.white), at: CGPoint(x: rect.midX, y: rect.minY + 9))
                 }

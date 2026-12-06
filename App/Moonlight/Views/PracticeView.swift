@@ -334,7 +334,10 @@ struct PracticeView: View {
 
     private var instructionSub: String? {
         guard let s = step else { return nil }
-        if s.kind == .listen { return "‘듣기’를 누르면 이 구간을 연주해 드려요. 몇 번이든 다시 들을 수 있어요." }
+        if s.kind == .listen {
+            return demoPlaying ? "악보의 진한 음표와 아래 박자 줄이 지금 나는 소리를 따라가요."
+                               : "‘듣기’를 누르면 이 구간을 연주해 드려요. 몇 번이든 다시 들을 수 있어요."
+        }
         guard let c = coordinator else { return nil }
         switch c.state {
         case .ready where mode == .wait || mode == .free: return "첫 건반을 누르면 시작해요. 시간 제한은 없어요."

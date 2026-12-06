@@ -90,7 +90,7 @@ struct ScoreWebView: UIViewRepresentable {
         #wrap{position:relative;padding:4px 0 60vh 0}
         svg{width:100%;height:auto;display:block;position:relative;z-index:1}
         .band{position:absolute;z-index:0;border-radius:12px;background:rgba(54,91,85,.07);border:1.5px solid rgba(54,91,85,.22)}
-        .ph{position:absolute;z-index:0;border-radius:9px;transition:left .12s ease-out, top .2s ease-out}
+        .ph{position:absolute;z-index:0;border-radius:9px}
         g.nh.cur{color:var(--c);transform-box:fill-box;transform-origin:center;transform:scale(1.5)}
         g.nh.wait{animation:pulse .9s ease-in-out infinite}
         @keyframes pulse{50%{opacity:.35}}
