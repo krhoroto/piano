@@ -3,11 +3,16 @@
 #  - ios-simulator: Simulator build + UI tests (unsigned)
 #  - ios-unsigned-ipa: device build without signing -> Moonlight-unsigned.ipa artifact.
 #    Sign & install on Windows with Sideloadly + a free Apple ID (re-sign every 7 days).
+#  Actions minutes: macOS runners bill 10x, so the two macOS jobs run only when started by hand
+#  (Actions → ci → Run workflow). Pushes run only the Linux core tests.
 name: ci
 on:
   push:
   pull_request:
   workflow_dispatch:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -19,6 +24,7 @@ jobs:
       - run: cd MoonlightCore && swift test
 
   ios-simulator:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
@@ -39,7 +45,7 @@ jobs:
             RT=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; r=[x for x in json.load(sys.stdin)["runtimes"] if x["platform"]=="iOS" and x["isAvailable"]]; print(r[-1]["identifier"])')
             xcrun simctl create "iPad (9th generation)" com.apple.CoreSimulator.SimDeviceType.iPad-9th-generation "$RT" || true
           fi
-          for want in "iPad (9th generation)" "iPad mini" "iPad Pro 13"; do
+          for want in "iPad (9th generation)"; do   # the user's iPad only (saves macOS minutes)
             IFS='|' read UDID NAME <<< "$(pick "$want")"
             echo "== $NAME ($UDID)"
             xcrun simctl boot "$UDID" || true
@@ -72,6 +78,7 @@ jobs:
           if [ -f App/ui-failures.txt ]; then echo "::warning::$(cat App/ui-failures.txt | tr '\n' ' ')"; else echo "Walkthrough passed"; fi
 
   ios-unsigned-ipa:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
