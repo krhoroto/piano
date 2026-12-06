@@ -60,21 +60,7 @@ struct PianoKeyboardView: View {
             RoundedRectangle(cornerRadius: black ? 3 : 4)
                 .fill(fill(st, black: black))
                 .overlay(RoundedRectangle(cornerRadius: black ? 3 : 4).stroke(Color.black.opacity(0.35), lineWidth: 1))
-            VStack(spacing: 0) {
-                if let f = targets[p]?.finger, [.targetR, .targetL, .targetAny].contains(st) {
-                    if !black, let t = label(st) { Text(t).font(.caption2.weight(.heavy)).foregroundStyle(.white.opacity(0.85)) }
-                    Text("\(f)").font(black ? .title3.weight(.heavy) : .title.weight(.heavy)).foregroundStyle(.white)
-                        .minimumScaleFactor(0.5)
-                } else if let t = label(st) {
-                    Text(t).font(black ? .callout.weight(.heavy) : .title3.weight(.heavy))
-                        .foregroundStyle(.white)
-                } else if st == .held {
-                    Circle().fill(black ? Color.white : Theme.midnight).frame(width: 8, height: 8)
-                }
-                if !black && p % 12 == 0 {
-                    Text("C\(p / 12 - 1)").font(.system(size: 10)).foregroundStyle(st == .none ? Theme.muted : Color.white)
-                }
-            }
+            keyLabel(p, st, black: black)
             .padding(.bottom, black ? 6 : 8)
         }
         .frame(width: width, height: height)
@@ -88,6 +74,26 @@ struct PianoKeyboardView: View {
         .accessibilityValue(st.rawValue)
         .accessibilityLabel(noteName(p) + (label(st).map { " \($0)" } ?? "") + (targets[p]?.finger.map { " \($0)번 손가락" } ?? ""))
         .accessibilityAddTraits(onPress != nil ? .isButton : [])
+    }
+
+
+    @ViewBuilder
+    private func keyLabel(_ p: Int, _ st: KeyState, black: Bool) -> some View {
+        VStack(spacing: 0) {
+            if let f = targets[p]?.finger, [.targetR, .targetL, .targetAny].contains(st) {
+                if !black, let t = label(st) { Text(t).font(.caption2.weight(.heavy)).foregroundStyle(.white.opacity(0.85)) }
+                Text("\(f)").font(black ? .title3.weight(.heavy) : .title.weight(.heavy)).foregroundStyle(.white)
+                    .minimumScaleFactor(0.5)
+            } else if let t = label(st) {
+                Text(t).font(black ? .callout.weight(.heavy) : .title3.weight(.heavy))
+                    .foregroundStyle(.white)
+            } else if st == .held {
+                Circle().fill(black ? Color.white : Theme.midnight).frame(width: 8, height: 8)
+            }
+            if !black && p % 12 == 0 {
+                Text("C\(p / 12 - 1)").font(.system(size: 10)).foregroundStyle(st == .none ? Theme.muted : Color.white)
+            }
+        }
     }
 
     enum KeyState: String { case none, targetR = "target", targetL = "target-left", targetAny = "target-any", correct, wrong, held }

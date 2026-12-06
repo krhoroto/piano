@@ -749,61 +749,6 @@ struct TaskIntroCard: View {
     }
 }
 
-struct ScoreWebView: UIViewRepresentable {
-    let movement: String
-    let phraseID: String
-    var highlight: [String]
-    var missing: [String]
-
-    final class Coordinator {
-        var loaded: String?
-        var idmap: [String: [String]] = [:]           // our noteID -> verovio element ids
-    }
-    func makeCoordinator() -> Coordinator { Coordinator() }
-
-    func makeUIView(context: Context) -> WKWebView {
-        let cfg = WKWebViewConfiguration()
-        cfg.websiteDataStore = .nonPersistent()
-        let v = WKWebView(frame: .zero, configuration: cfg)
-        v.isOpaque = false; v.backgroundColor = .clear
-        v.scrollView.isScrollEnabled = true
-        return v
-    }
-
-    func updateUIView(_ v: WKWebView, context: Context) {
-        let c = context.coordinator
-        if c.loaded != phraseID {
-            c.loaded = phraseID
-            guard let dir = Bundle.main.url(forResource: movement, withExtension: nil, subdirectory: "Notation"),
-                  let svg = try? String(contentsOf: dir.appendingPathComponent("\(phraseID).svg")) else {
-                v.loadHTMLString("<p style='font:17px -apple-system'>이 구간의 악보 이미지가 없습니다.</p>", baseURL: nil); return
-            }
-            if c.idmap.isEmpty, let d = try? Data(contentsOf: dir.appendingPathComponent("idmap.json")),
-               let obj = try? JSONSerialization.jsonObject(with: d) as? [String: Any], let m = obj["verovioToNoteIDs"] as? [String: [String]] {
-                for (vid, ids) in m { for id in ids { c.idmap[id, default: []].append(vid) } }
-            }
-            let html = """
-            <html><head><meta name='viewport' content='width=device-width, initial-scale=1'>
-            <style>body{margin:0;background:transparent} svg{width:100%;height:auto}
-            .cur use,.cur path{fill:#C1A36D!important}
-            .miss use{fill:#365B55!important}
-            @media (prefers-color-scheme: dark){ svg{filter:invert(0.92)} }</style></head>
-            <body>\(svg)<script>
-            function mark(cls, ids){document.querySelectorAll('.'+cls).forEach(e=>e.classList.remove(cls));
-              ids.forEach(i=>{const e=document.getElementById(i); if(e){e.classList.add(cls);}});}
-            </script></body></html>
-            """
-            v.loadHTMLString(html, baseURL: nil)
-        }
-        let cur = highlight.flatMap { c.idmap[$0] ?? [] }
-        let miss = missing.flatMap { c.idmap[$0] ?? [] }
-        let js = "if(window.mark){mark('cur',\(json(cur)));mark('miss',\(json(miss)));}"
-        v.evaluateJavaScript(js, completionHandler: nil)
-    }
-
-    private func json(_ a: [String]) -> String { "[" + a.map { "\"\($0)\"" }.joined(separator: ",") + "]" }
-}
-
 /// Optional on-screen keyboard guide (88 keys window around the phrase). Uses fill + outline + label,
 /// never color alone.
 struct FreePlayView: View {
