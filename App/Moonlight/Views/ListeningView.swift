@@ -207,7 +207,7 @@ struct ListeningView: View {
                     .accessibilityLabel("다음 곡")
                 Spacer(minLength: 4)
                 Toggle(isOn: $autoAdvance) {
-                    Text(wide ? "다음 악장·곡 자동 재생" : "자동 다음").font(.subheadline.weight(.semibold))
+                    Text(wide ? "다음 곡 자동 재생" : "자동 다음").font(.subheadline.weight(.semibold))
                 }
                 .toggleStyle(.switch).tint(Theme.forest).fixedSize()
                 .accessibilityIdentifier("auto-advance")
