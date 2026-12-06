@@ -69,6 +69,8 @@ jobs:
           cd App/screenshots || exit 0
           git init -q -b ci-screenshots
           git config user.name "ci"; git config user.email "ci@users.noreply.github.com"
+          # Xcode records a screen video of each UI test; it is >100 MB, above GitHub's file limit
+          find . -name '*.mp4' -delete
           git add . && git commit -qm "UI screenshots ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-screenshots
       - name: Report walkthrough result

@@ -40,7 +40,9 @@ final class MoonlightUITests: XCTestCase {
             if app.buttons["다시"].exists { return }
             let k = targets.firstMatch
             guard k.waitForExistence(timeout: 2) else { return }
-            k.tap()
+            // tap by coordinate: a black key's narrow AX frame overlaps the white keys, and the
+            // element-tap's "scroll to visible" fails on it (kAXErrorCannotComplete)
+            k.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)).tap()
             if i == 2, let n = midShot { shot(n) }
         }
     }
