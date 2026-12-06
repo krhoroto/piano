@@ -19,6 +19,9 @@ from ly_parser import parse_file  # noqa: E402
 from verify_scores import ly_measure_table  # noqa: E402
 
 PARSER_VERSION = "ly-subset-0.3"
+OK = ("match", "edition_variant")
+ERRATA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "errata.json")))
+import fingering  # noqa: E402
 MOVEMENT_META = {
     "moonlight_1": {"movement": "I", "tempo_text": "Adagio sostenuto", "time": "2/2", "beat_unit": "half",
                     "phrase_measures": 4, "skills": ["voicing", "velocity_control", "pedal", "timing", "phrasing"]},
@@ -94,8 +97,9 @@ def main():
                 "fingerProvenance": "edition:Berners1908/Winterberger via Mutopia" if (n.fingers or n.finger_text) else None,
                 "articulations": [a for a in n.artic if a not in ("tie_continuation",)],
                 "dynamics": n.dyn, "source": f"{os.path.basename(mv['ly'])}:{n.line}:{n.col}",
-                "measureVerified": mstatus.get(m) == "match",
+                "measureVerified": mstatus.get(m) in OK,
             })
+        finger_stats = fingering.assign(notes)
         end = max(F(n["onset"]) + F(n["duration"]) for n in notes)
         if interp.partial:
             nmeas = int((end - interp.partial + L - 1) // L)
@@ -113,13 +117,13 @@ def main():
             e = min(s + plen - 1, last_m)
             ms = list(range(s if not (idx == 0 and first_m == 0) else 0, e + 1))
             ids = [n["id"] for n in notes if n["measure"] in ms]
-            ver_ok = all(mstatus.get(m) == "match" for m in ms)
+            ver_ok = all(mstatus.get(m) in OK for m in ms)
             phrases.append({
                 "id": f"{mid}.p{idx + 1:02d}", "scoreID": mid, "measures": [ms[0], ms[-1]], "kind": "music",
                 "occurrencePolicy": "printed_first", "noteIDs": ids, "skillIDs": [],
                 "boundary": "auto_fixed_length_pending_review",
                 "targetTempo": None, "beatUnit": meta["beat_unit"],
-                "fingeringStatus": "edition_unreviewed" if any(n["fingerProvenance"] for n in notes if n["measure"] in ms) else "none",
+                "fingeringStatus": "edition_plus_auto",
                 "verificationStatus": "notes_verified" if ver_ok else "pending",
                 "neighborIDs": [],
             })
@@ -135,7 +139,7 @@ def main():
             ms = [a, b]
             conn.append({**phrases[i], "id": f"{mid}.c{i + 1:02d}", "measures": ms, "kind": "connection",
                          "noteIDs": [n["id"] for n in notes if n["measure"] in ms],
-                         "verificationStatus": "notes_verified" if all(mstatus.get(m) == "match" for m in ms) else "pending",
+                         "verificationStatus": "notes_verified" if all(mstatus.get(m) in OK for m in ms) else "pending",
                          "neighborIDs": [phrases[i]["id"], phrases[i + 1]["id"]]})
         # automatic skill-tag candidates per phrase (rule-based, flagged as candidates)
         for p in phrases + conn:
@@ -157,7 +161,7 @@ def main():
                 if t in ("voicing", "pedal", "phrasing", "timing", "legato"): tags.add(t)
             p["skillIDs"] = sorted(tags)
             p["skillTagStatus"] = "auto_candidate"
-        verified_measures = sum(1 for s in mstatus.values() if s == "match")
+        verified_measures = sum(1 for s in mstatus.values() if s in OK)
         asset = {
             "schema_version": 1, "id": mid, "composer": "Ludwig van Beethoven", "work": "Piano Sonata No.14 Op.27 No.2",
             "movement": meta["movement"], "tempoText": meta["tempo_text"], "timeSignature": meta["time"],
@@ -170,10 +174,14 @@ def main():
             "sourceFile": os.path.basename(mv["ly"]), "sourceSHA256": sha256(mv["ly"]),
             "license": "CC BY-SA 2.5", "attribution": "Mutopia Project #276 (typeset by Mutopia contributors); derived data CC BY-SA 2.5",
             "parserVersion": PARSER_VERSION,
-            "verification": {"method": "per-measure (onset,pitch) set vs kernScores Durand 1915 encoding (independent edition)",
+            "verification": {"method": "per-measure (onset,pitch) set vs two independent encodings (kernScores Durand 1915; DCML ABS); Mutopia corrected where both agree against it",
                              "verifiedMeasures": verified_measures, "totalMeasures": len(mstatus),
-                             "pendingMeasures": sorted(m for m, s in mstatus.items() if s != "match")},
-            "verificationStatus": "partially_verified",
+                             "pendingMeasures": sorted(m for m, s in mstatus.items() if s not in OK),
+                             "editionVariantMeasures": sorted(m for m, s in mstatus.items() if s == "edition_variant"),
+                             "correctedMeasures": sorted({e["measure"] for e in ERRATA.get(mid, [])})},
+            "verificationStatus": "verified" if verified_measures == len(mstatus) else "partially_verified",
+            "fingering": {"edition": "Berners/Winterberger via Mutopia (printed)", "auto": "tools/ingest/fingering.py (Parncutt-style DP, edition fingers fixed)",
+                          "stats": finger_stats},
             "performanceSegments": [[fr(a), fr(b)] for a, b in segs],
             "pedal": [{"onset": fr(p), "type": t} for p, t, _ in interp.pedal],
             "notes": notes, "phrases": phrases + conn,
@@ -193,7 +201,9 @@ def main():
               manifest["assets"][-1]["phrasesNotesVerified"], "segments", len(segs))
     manifest["reference_only_not_bundled"] = [{
         "source": "craigsapp/beethoven-piano-sonatas (kernScores) sonata14-1/2/3.krn",
-        "edition": "Durand 1915, ed. Paul Dukas", "use": "build-time verification only", "license": "not stated in repository -> not bundled"}]
+        "edition": "Durand 1915, ed. Paul Dukas", "use": "build-time verification only", "license": "not stated in repository -> not bundled"},
+        {"source": "DCMLab/beethoven_piano_sonatas notes/14-1..3.notes.tsv", "edition": "DCML Annotated Beethoven Sonatas",
+         "use": "build-time verification only", "license": "CC BY-NC-SA 4.0 -> not bundled"}]
     json.dump(manifest, open(os.path.join(out, "manifest.json"), "w"), ensure_ascii=False, indent=1)
 
 

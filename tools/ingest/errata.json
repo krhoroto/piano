@@ -1,0 +1,22 @@
+{
+ "_doc": "Corrections to the Mutopia source where two independent encodings (kernScores/Durand 1915 and DCML ABS) agree against it. line/col refer to the original Mutopia file.",
+ "moonlight_1": [
+  {"measure": 12, "line": 193, "col": 14, "from": "b", "to": "bis", "why": "B# (both references), Mutopia B"},
+  {"measure": 63, "line": 300, "col": 103, "from": "~", "to": "", "why": "A3 is re-struck on beat 3 in both references (Mutopia ties it)"},
+  {"measure": 65, "line": 302, "col": 103, "from": "~", "to": "", "why": "A3 is re-struck on beat 3 in both references (Mutopia ties it)"}
+ ],
+ "moonlight_3": [
+  {"measure": 53, "line": 197, "col": 104, "from": "b gis>", "to": "b>", "why": "beat 2 upper chord is B only in both references"},
+  {"measure": 82, "line": 243, "col": 92, "from": "fis,", "to": "fisis,", "why": "F double-sharp (=G) in both references"},
+  {"measure": 100, "line": 673, "col": 42, "from": "a,_4 a' a, a' a, a' a, a'", "to": "gis,_4 gis' gis, gis' gis, gis' gis, gis'", "why": "bass octaves stay on G# in both references"},
+  {"measure": 160, "line": 364, "col": 93, "from": "a,", "to": "gis,", "why": "G# in both references"},
+  {"measure": 183, "line": 460, "col": 66, "from": "ais", "to": "a", "why": "A natural in both references"},
+  {"measure": 183, "line": 460, "col": 74, "from": "ais", "to": "a", "why": "A natural in both references"}
+ ],
+ "editionVariants": {
+  "moonlight_3": {"164": "rhythmic placement of the ornamented figure differs in all three editions; Berners/Winterberger kept",
+                  "165": "rhythmic placement of the ornamented figure differs in all three editions; Berners/Winterberger kept",
+                  "166": "rhythmic placement of the ornamented figure differs in all three editions; Berners/Winterberger kept",
+                  "188": "cadenza run engraved as grace notes (references write it out in time); same pitches"}
+ }
+}

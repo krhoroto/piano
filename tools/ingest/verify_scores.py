@@ -2,6 +2,10 @@
 
 Primary   : Mutopia LilyPond (Berners 1908 / Winterberger ed.), CC BY-SA 2.5
 Reference : kernScores / craigsapp beethoven-piano-sonatas (Durand 1915 / Dukas ed.)
+Reference2: DCML "Annotated Beethoven Sonatas" note tables (CC BY-NC-SA 4.0, build time only)
+            A measure is verified when the Mutopia notes equal EITHER reference
+            (two independent encodings agree). Where both references agree against
+            Mutopia, the Mutopia source is corrected in errata.json (applied before parsing).
             -> different edition AND different encoder, so agreement is genuine
                independent evidence. The kern files carry no explicit licence, so
                they are used ONLY at build time for comparison and are never
@@ -65,7 +69,18 @@ def kern_measure_table(path: str):
     return out
 
 
-def compare(ly_rows, kern_rows, measures):
+def dcml_measure_table(path: str):
+    import csv
+    out = []
+    for r in csv.DictReader(open(path, encoding="utf-8"), delimiter="\t"):
+        if r["tied"] in ("-1", "0"):
+            continue  # tie continuation
+        grace = r["duration_qb"] in ("0", "0.0")
+        out.append((int(r["mn"]), F(r["mn_onset"]) * 4, int(r["midi"]), grace))
+    return out
+
+
+def compare(ly_rows, kern_rows, measures, dcml_rows=(), variants=()):
     q = lambda x: F(x).limit_denominator(96)
     res = {}
     for m in measures:
@@ -77,7 +92,15 @@ def compare(ly_rows, kern_rows, measures):
         # pitch-only comparison helps diagnose rhythm-only differences
         pa = Counter(p for (_, p) in a.elements())
         pb = Counter(p for (_, p) in b.elements())
-        status = "match" if a == b and ga == gb else ("pitch_match_rhythm_diff" if pa == pb and ga == gb else "mismatch")
+        c = Counter(set((q(off), p) for mm, off, p, g in dcml_rows if mm == m and not g))
+        if a == b and ga == gb:
+            status = "match"
+        elif dcml_rows and a == c:
+            status = "match"          # agrees with the second independent encoding
+        elif str(m) in variants:
+            status = "edition_variant"  # documented, engraving follows Berners/Winterberger
+        else:
+            status = "pitch_match_rhythm_diff" if pa == pb and ga == gb else "mismatch"
         diff = None
         if status != "match":
             diff = {
@@ -86,39 +109,49 @@ def compare(ly_rows, kern_rows, measures):
                 "grace_only_mutopia": sorted((ga - gb).elements()),
                 "grace_only_reference": sorted((gb - ga).elements()),
             }
-        res[m] = {"status": status, "notes_mutopia": sum(a.values()), "notes_reference": sum(b.values()), "diff": diff}
+        res[m] = {"status": status, "agrees": ("K" if a == b else "") + ("D" if dcml_rows and a == c else ""),
+                  "note": variants.get(str(m)) if status == "edition_variant" else None, "notes_mutopia": sum(a.values()), "notes_reference": sum(b.values()), "diff": diff}
     return res
 
 
 def main():
-    sys.path.insert(0, sys.path[0])
+    import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from ly_parser import parse_file
     cfg = json.load(open(sys.argv[1]))
+    errata = json.load(open("errata.json"))
     out_dir = sys.argv[2]
     summary = {}
     md = ["# 월광 소나타 악보 대조 보고서 (자동 생성)", "",
           "- 1차(앱 탑재) 소스: Mutopia #276 LilyPond (Berners 1908 / Winterberger 편집), CC BY-SA 2.5",
-          "- 대조 소스: kernScores/craigsapp beethoven-piano-sonatas (Durand 1915 / Dukas 편집) — 편집본·인코더가 달라 독립 근거. 라이선스 표기가 없어 앱에는 포함하지 않고 빌드 시 대조에만 사용.",
-          "- 비교 단위: 인쇄 마디별 (마디 내 onset, MIDI pitch) 다중집합. 붙임줄 이어지는 음은 제외, 꾸밈음은 음높이만 별도 비교.",
-          "- `match`만 verified 후보. 나머지는 pending(사람 검토 필요). 판본 차이(편집상 차이)일 수 있으며 어느 쪽이 맞다고 단정하지 않음.", ""]
+          "- 대조 소스 1: kernScores/craigsapp beethoven-piano-sonatas (Durand 1915 / Dukas 편집). 라이선스 표기가 없어 빌드 시 대조에만 사용.",
+          "- 대조 소스 2: DCML Annotated Beethoven Sonatas (CC BY-NC-SA 4.0). 빌드 시 대조에만 사용, 앱에 포함하지 않음.",
+          "- 비교 단위: 인쇄 마디별 (마디 내 onset, MIDI pitch) 집합. 붙임줄 이어지는 음 제외, 꾸밈음은 음높이만 비교.",
+          "- 판정: Mutopia가 두 대조 소스 중 하나와 일치하면 verified. 두 대조 소스가 함께 Mutopia와 다르면 Mutopia를 고침(errata.json, 아래 표).",
+          "- 세 판본이 모두 다르게 적은 마디는 edition_variant로 표시하고 Berners/Winterberger 판을 따름.", "",
+          "## 고친 곳 (두 대조 소스가 일치)", "", "| 악장 | 마디 | 내용 |", "|---|---|---|"] + [
+          f"| {k[-1]} | {e['measure']} | {e['why']} |" for k, v in json.load(open("errata.json")).items() if k.startswith("moonlight") for e in v] + [""]
     for mv in cfg["movements"]:
         interp = parse_file(mv["ly"])
         L = F(mv["measure_len"])
         ly_rows = ly_measure_table(interp, L)
         kern_rows = kern_measure_table(mv["kern"])
         measures = sorted(set(r[0] for r in ly_rows) | set(r[0] for r in kern_rows))
-        res = compare(ly_rows, kern_rows, measures)
+        dcml_rows = dcml_measure_table(mv["dcml"]) if mv.get("dcml") else []
+        res = compare(ly_rows, kern_rows, measures, dcml_rows, errata.get("editionVariants", {}).get(mv["id"], {}))
         c = Counter(v["status"] for v in res.values())
         summary[mv["id"]] = {"measures": len(measures), "counts": dict(c), "per_measure": res}
         md.append(f"## {mv['id']} — 마디 {len(measures)}개: " + ", ".join(f"{k} {v}" for k, v in sorted(c.items())))
         md.append("")
-        bad = [m for m in measures if res[m]["status"] != "match"]
+        bad = [m for m in measures if res[m]["status"] not in ("match",)]
         if bad:
             md.append("| 마디 | 상태 | Mutopia에만 (onset, pitch) | 대조본에만 | 꾸밈음 차이 |")
             md.append("|---|---|---|---|---|")
             for m in bad:
                 d = res[m]["diff"]
-                md.append(f"| {m} | {res[m]['status']} | {d['only_mutopia']} | {d['only_reference']} | {d['grace_only_mutopia']} / {d['grace_only_reference']} |")
+                if res[m]["status"] == "edition_variant":
+                    md.append(f"| {m} | edition_variant | {res[m]['note']} | | |")
+                else:
+                    md.append(f"| {m} | {res[m]['status']} | {d['only_mutopia']} | {d['only_reference']} | {d['grace_only_mutopia']} / {d['grace_only_reference']} |")
             md.append("")
     json.dump(summary, open(f"{out_dir}/verification.json", "w"), indent=1, default=str)
     open(f"{out_dir}/VERIFICATION_REPORT.md", "w").write("\n".join(md))

@@ -1,5 +1,28 @@
-{"movements":[
- {"id":"moonlight_1","ly":"sources/mutopia/moonlight1-a4.ly","kern":"sources/kern/sonata14-1.krn","measure_len":"4"},
- {"id":"moonlight_2","ly":"sources/mutopia/moonlight2-a4.ly","kern":"sources/kern/sonata14-2.krn","measure_len":"3"},
- {"id":"moonlight_3","ly":"sources/mutopia/moonlight3-a4.ly","kern":"sources/kern/sonata14-3.krn","measure_len":"4"}
-]}
+{
+ "movements": [
+  {
+   "id": "moonlight_1",
+   "ly": "sources/patched/moonlight1.ly",
+   "kern": "sources/kern/sonata14-1.krn",
+   "measure_len": "4",
+   "ly_original": "sources/mutopia/moonlight1-a4.ly",
+   "dcml": "sources/dcml/14-1.notes.tsv"
+  },
+  {
+   "id": "moonlight_2",
+   "ly": "sources/patched/moonlight2.ly",
+   "kern": "sources/kern/sonata14-2.krn",
+   "measure_len": "3",
+   "ly_original": "sources/mutopia/moonlight2-a4.ly",
+   "dcml": "sources/dcml/14-2.notes.tsv"
+  },
+  {
+   "id": "moonlight_3",
+   "ly": "sources/patched/moonlight3.ly",
+   "kern": "sources/kern/sonata14-3.krn",
+   "measure_len": "4",
+   "ly_original": "sources/mutopia/moonlight3-a4.ly",
+   "dcml": "sources/dcml/14-3.notes.tsv"
+  }
+ ]
+}

@@ -5,3 +5,6 @@ App/Payload/
 *.ipa
 __pycache__/
 .DS_Store
+tools/ingest/sources/kern/
+tools/ingest/sources/dcml/
+tools/out/

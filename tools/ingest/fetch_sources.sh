@@ -10,3 +10,8 @@ git clone --depth 1 --filter=blob:none --sparse https://github.com/craigsapp/bee
 git -C /tmp/bps sparse-checkout set kern
 cp /tmp/bps/kern/sonata14-?.krn sources/kern/
 sha256sum sources/mutopia/* sources/kern/*
+# Second independent reference: DCML Annotated Beethoven Sonatas note tables (CC BY-NC-SA 4.0, build-time only)
+mkdir -p sources/dcml
+git clone --depth 1 --filter=blob:none --sparse https://github.com/DCMLab/beethoven_piano_sonatas /tmp/dcml
+git -C /tmp/dcml sparse-checkout set --no-cone '/notes/14-*'
+cp /tmp/dcml/notes/14-?.notes.tsv sources/dcml/
