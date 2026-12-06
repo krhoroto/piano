@@ -489,7 +489,7 @@ public enum ExpressiveRenderer {
                            pedalSource: source, barTimes: bt)
     }
 
-    static func clampVel(_ v: Double) -> Int { Int(max(24, min(118, v.rounded()))) }
+    static func clampVel(_ v: Double) -> Int { Int(max(32, min(118, v.rounded()))) }
     static func smooth(_ x: Double) -> Double { let t = max(0, min(1, x)); return t * t * (3 - 2 * t) }
     static func meter(_ ms: [MeterChange], _ q: Double) -> MeterChange {
         var m = ms.first ?? MeterChange(q: 0, num: 4, den: 4)

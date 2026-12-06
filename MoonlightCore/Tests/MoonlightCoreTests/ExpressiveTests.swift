@@ -107,3 +107,39 @@ final class ExpressiveTests: XCTestCase {
         }
     }
 }
+
+/// Reported on the iPad: notes of a chord went missing in 감상. Cause: when two notes of the same
+/// pitch overlapped, the earlier one's note-off silenced the new one milliseconds after it started.
+final class NoteDropTests: XCTestCase {
+    func testNoNoteIsCutOffByAnEarlierSamePitchNote() throws {
+        for id in ["chopin_noc_9_2", "bach_wtc1_01p"] {
+            let url = try XCTUnwrap(Bundle.module.url(forResource: id, withExtension: "json", subdirectory: "Fixtures"))
+            let m = try PlayableMusic.library(Data(contentsOf: url))
+            for style in [InterpretationStyle.score, .kissin, .cho, .tsujii] {
+                let p = ExpressiveRenderer.render(m, style: style)
+                let msgs = p.midiMessages()
+                var down: [UInt8: Double] = [:]
+                var strikes = 0
+                for x in msgs {
+                    let pitch = x.bytes[1]
+                    switch x.bytes[0] & 0xF0 {
+                    case 0x90:
+                        XCTAssertNil(down[pitch], "\(id) \(style.id): pitch \(pitch) struck while still down at \(x.sec)")
+                        down[pitch] = x.sec; strikes += 1
+                    case 0x80:
+                        // every key-up belongs to a key that is down, and no strike is cut short
+                        let on = try XCTUnwrap(down[pitch], "\(id): note-off without note-on")
+                        let nextOn = msgs.contains { $0.bytes[0] & 0xF0 == 0x90 && $0.bytes[1] == pitch && $0.sec == x.sec }
+                        if !nextOn { XCTAssertGreaterThanOrEqual(x.sec - on, 0.05, "\(id) \(style.id): pitch \(pitch) cut at \(x.sec)") }
+                        down[pitch] = nil
+                    default: break
+                    }
+                }
+                XCTAssertTrue(down.isEmpty)
+                // merged unisons aside, every rendered note is still struck
+                XCTAssertGreaterThan(Double(strikes), Double(p.notes.count) * 0.97)
+                XCTAssertTrue(p.notes.allSatisfy { $0.velocity >= 32 }, "soft notes must stay audible on the iPad piano")
+            }
+        }
+    }
+}

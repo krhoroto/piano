@@ -76,9 +76,38 @@ public struct Performance: Hashable {
     /// MIDI 1.0 bytes in time order (channel 1). Note-offs before note-ons at equal times.
     public func midiMessages(channel: UInt8 = 0) -> [(sec: Double, bytes: [UInt8])] {
         var out: [(Double, Int, [UInt8])] = []
-        for n in notes {
-            out.append((n.onSec, 2, [0x90 | channel, UInt8(n.pitch), UInt8(max(1, min(127, n.velocity)))]))
-            out.append((n.offSec, 0, [0x80 | channel, UInt8(n.pitch), 0]))
+        // One key per pitch: a piano (and the iPad sampler) cannot hold the same key twice, and a
+        // note-off for pitch P silences every sounding P. So when two notes of the same pitch overlap
+        // (legato repeated notes, a unison between voices or hands), the earlier note's late note-off
+        // used to cut the new note off a few ms after it started — heard as "dropped" chord notes.
+        // Per pitch: a note that starts while the key is still down re-strikes it (off, then on, at the
+        // same instant) and the key is released at the later of the two ends; notes that start
+        // together (< 15 ms) are one strike at the louder velocity.
+        let byPitch = Dictionary(grouping: notes.indices, by: { notes[$0].pitch })
+        for (pitch, idx) in byPitch {
+            let sorted = idx.sorted { (notes[$0].onSec, notes[$0].offSec) < (notes[$1].onSec, notes[$1].offSec) }
+            var openOn = -1.0, openEnd = -1.0, openVel = 0, openOut = -1
+            func flush() { if openOut >= 0 { out.append((openEnd, 0, [0x80 | channel, UInt8(pitch), 0])) } }
+            for i in sorted {
+                let n = notes[i]
+                let vel = max(1, min(127, n.velocity))
+                if openOut >= 0 && n.onSec - openOn < 0.015 {
+                    // same strike: louder velocity wins, key held to the later end
+                    if vel > openVel { out[openOut].2[2] = UInt8(vel); openVel = vel }
+                    openEnd = max(openEnd, n.offSec)
+                    continue
+                }
+                if openOut >= 0 && openEnd > n.onSec {
+                    out.append((n.onSec, 0, [0x80 | channel, UInt8(pitch), 0]))      // release, then re-strike
+                    openEnd = max(openEnd, n.offSec)
+                } else {
+                    flush()
+                    openEnd = n.offSec
+                }
+                out.append((n.onSec, 2, [0x90 | channel, UInt8(pitch), UInt8(vel)]))
+                openOn = n.onSec; openVel = vel; openOut = out.count - 1
+            }
+            flush()
         }
         for p in pedals { out.append((p.atSec, p.down ? 1 : 0, [0xB0 | channel, 64, p.down ? 127 : 0])) }
         return out.sorted { ($0.0, $0.1) < ($1.0, $1.1) }.map { ($0.0, $0.2) }
