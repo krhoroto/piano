@@ -1,7 +1,7 @@
 # CI (needs a GitHub repo).
 #  - core-linux: MoonlightCore unit tests
 #  - ios-simulator: Simulator build + UI tests (unsigned)
-#  - ios-unsigned-ipa: device build without signing -> Moonlight-unsigned.ipa artifact.
+#  - ios-unsigned-ipa: device build without signing -> Moonlight-<KST time>.ipa artifact.
 #    Sign & install on Windows with Sideloadly + a free Apple ID (re-sign every 7 days).
 #  Actions minutes: macOS runners bill 10x, so the two macOS jobs run only when started by hand
 #  (Actions → ci → Run workflow). Pushes run only the Linux core tests.
@@ -93,14 +93,21 @@ jobs:
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             build
-      - name: Package unsigned IPA
+      - name: Package unsigned IPA (timestamps and file name in Korean time)
+        id: pkg
+        env:
+          TZ: Asia/Seoul
         run: |
           cd App
+          STAMP=$(date +%Y%m%d-%H%M)KST
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/Moonlight.app Payload/
-          zip -qry Moonlight-unsigned.ipa Payload
+          # zip stores local time, so with TZ=Asia/Seoul the times inside the IPA read as Korean time
+          find Payload -exec touch {} +
+          zip -qry "Moonlight-$STAMP.ipa" Payload
+          echo "stamp=$STAMP" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
-          name: Moonlight-unsigned-ipa
-          path: App/Moonlight-unsigned.ipa
+          name: Moonlight-${{ steps.pkg.outputs.stamp }}
+          path: App/Moonlight-*.ipa
           retention-days: 30

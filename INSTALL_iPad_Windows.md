@@ -7,8 +7,8 @@ Mac 없이 설치하는 방법입니다. GitHub가 만든 설치 파일(.ipa)을
 
 ## 1. 설치 파일 받기
 1. GitHub에 로그인한 상태에서 저장소 `krhoroto/piano`의 **Actions** 탭 → 가장 최근 `ci` 실행을 엽니다.
-2. 아래쪽 **Artifacts**에서 `Moonlight-unsigned-ipa`를 내려받습니다(zip).
-3. 압축을 풀면 `Moonlight-unsigned.ipa`가 나옵니다.
+2. 아래쪽 **Artifacts**에서 `Moonlight-날짜-시각KST`(예: `Moonlight-20261206-1834KST`)를 내려받습니다(zip).
+3. 압축을 풀면 같은 이름의 `.ipa` 파일이 나옵니다.
 
 ## 2. PC 준비 (처음 한 번)
 1. Sideloadly를 공식 사이트(https://sideloadly.io)에서 내려받아 설치합니다.
@@ -19,7 +19,7 @@ Mac 없이 설치하는 방법입니다. GitHub가 만든 설치 파일(.ipa)을
 
 ## 4. 설치
 1. Sideloadly를 열고 위쪽에서 iPad가 선택됐는지 확인합니다.
-2. `Moonlight-unsigned.ipa`를 Sideloadly 창으로 끌어다 놓습니다.
+2. 내려받은 `.ipa` 파일을 Sideloadly 창으로 끌어다 놓습니다.
 3. Apple ID 칸에 이메일을 넣고 **Start** → 비밀번호(및 2단계 인증 코드)를 입력합니다.
    - 비밀번호는 Apple 서버로만 전송된다고 Sideloadly는 설명합니다. 걱정되면 이 용도로 별도 Apple ID를 만들어 써도 됩니다.
    - "App ID is not available" 같은 오류가 나면 **Advanced options**에서 Bundle ID를 `com.내이름.moonlight`처럼 바꾼 뒤 다시 Start 합니다.
