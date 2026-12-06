@@ -91,6 +91,9 @@ final class AppModel: ObservableObject {
 
     /// Virtual MIDI for testing without a piano. origin=.test → never counts toward progress/streak.
     func simulate(pitch: Int, on: Bool) {
+        // a key still marked as held (a release that never arrived) is released first, so a new
+        // strike always counts
+        if on, heldKeys.held[pitch] != nil { simulate(pitch: pitch, on: false) }
         let ns = CoreMIDITransport.nowNanos
         let e = on ? MIDIEventRecord(monotonicNs: ns, type: .noteOn, pitch: UInt8(pitch), velocity: 70, origin: .test)
                    : MIDIEventRecord(monotonicNs: ns, type: .noteOff, pitch: UInt8(pitch), velocity: 0, origin: .test)

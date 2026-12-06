@@ -41,8 +41,11 @@ final class MoonlightUITests: XCTestCase {
             let k = targets.firstMatch
             guard k.waitForExistence(timeout: 2) else { return }
             // tap by coordinate: a black key's narrow AX frame overlaps the white keys, and the
-            // element-tap's "scroll to visible" fails on it (kAXErrorCannotComplete)
-            k.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)).tap()
+            // element-tap's "scroll to visible" fails on it (kAXErrorCannotComplete). A black key is
+            // tapped near its top: lower down, its frame lies over the neighbouring white keys.
+            let midi = Int(k.identifier.dropFirst(4)) ?? 60
+            let black = [1, 3, 6, 8, 10].contains(midi % 12)
+            k.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: black ? 0.3 : 0.75)).tap()
             if i == 2, let n = midShot { shot(n) }
         }
     }

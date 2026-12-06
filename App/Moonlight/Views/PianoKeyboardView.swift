@@ -65,10 +65,7 @@ struct PianoKeyboardView: View {
         }
         .frame(width: width, height: height)
         .contentShape(Rectangle())
-        .gesture(DragGesture(minimumDistance: 0)
-            .onChanged { _ in if !held.contains(p) { onPress?(p, true) } }
-            .onEnded { _ in onPress?(p, false) },
-                 including: onPress == nil ? .none : .all)
+        .modifier(KeyTouch(pitch: p, onPress: onPress))
         .accessibilityElement()
         .accessibilityIdentifier("key-\(p)")
         .accessibilityValue(st.rawValue)
@@ -169,5 +166,22 @@ struct KeyboardLegend: View {
                 .frame(width: 20, height: 20).background(c, in: RoundedRectangle(cornerRadius: 4))
             Text(text)
         }
+    }
+}
+
+
+/// One touch on one key: down when the finger lands, up when it lifts *or the touch is cancelled*.
+/// (onEnded is not called for a cancelled gesture, e.g. when the view updates mid-touch; the key then
+/// stayed "held" and the next tap on it was ignored, so the exercise could not be finished.)
+private struct KeyTouch: ViewModifier {
+    let pitch: Int
+    let onPress: ((Int, Bool) -> Void)?
+    @GestureState private var down = false
+
+    func body(content: Content) -> some View {
+        content
+            .gesture(DragGesture(minimumDistance: 0).updating($down) { _, d, _ in d = true },
+                     including: onPress == nil ? .none : .all)
+            .onChange(of: down) { _, d in onPress?(pitch, d) }
     }
 }
