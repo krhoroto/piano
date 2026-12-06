@@ -34,7 +34,7 @@ final class MoonlightUITests: XCTestCase {
     }
 
     /// Tap the highlighted keys until the attempt finishes (feedback sheet appears).
-    private func playHighlightedKeys(max: Int = 80, midShot: String? = nil) {
+    private func playHighlightedKeys(max: Int = 200, midShot: String? = nil) {
         let targets = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'key-' AND value BEGINSWITH 'target'"))
         for i in 0..<max {
             if app.buttons["다시"].exists { return }

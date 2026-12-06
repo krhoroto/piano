@@ -302,7 +302,11 @@ struct PracticeView: View {
             for r in (o[rows] as? [[Any]]) ?? [] {
                 guard let t = (r.first as? NSNumber)?.doubleValue, t >= a - 0.01, t < b, r.count > 1, let v = r[1] as? String,
                       let e = MarkingGlossary.explain("\(kind):\(v)") else { continue }
-                let line = "\(e.title) — \(e.meaning.replacingOccurrences(of: "\n", with: ", "))"
+                // a whole-phrase entry ("Si deve suonare…") repeats the phrase at the start of its meaning
+                var meaning = e.meaning.replacingOccurrences(of: "\n", with: ", ")
+                let head = e.title.lowercased() + " — "
+                if meaning.lowercased().hasPrefix(head) { meaning = String(meaning.dropFirst(head.count)) }
+                let line = "\(e.title) — \(meaning)"
                 if !out.contains(where: { $0.1 == line }) { out.append((t, line)) }
             }
         }
