@@ -99,12 +99,21 @@ struct ScoreWebView: UIViewRepresentable {
         <script>
         const S={sys:[],bands:[]};
         function abs(e){const r=e.getBoundingClientRect();return {l:r.left+scrollX,t:r.top+scrollY,r:r.right+scrollX,b:r.bottom+scrollY}}
-        function init(){
+        function measure(){
           const st=[...document.querySelectorAll('g.st')].map(abs).sort((a,b)=>a.t-b.t);
           S.sys=[];for(let i=0;i+1<st.length;i+=2){const a=st[i],b=st[i+1];S.sys.push({t:a.t,b:b.b,l:Math.min(a.l,b.l),r:Math.max(a.r,b.r)})}
         }
+        // Keep a whole system (plus ledger-line room) inside the view, so short landscape views
+        // shrink the page instead of showing half a system.
+        function init(){
+          const svg=document.querySelector('svg');svg.style.width='100%';svg.style.margin='0 auto';measure();
+          const h=Math.max(1,...S.sys.map(s=>s.b-s.t+90));const room=innerHeight*0.92;
+          if(h>room){svg.style.width=Math.max(40,100*room/h)+'%';measure()}
+        }
+        let rz=null;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{init();
+          if(S.focus)setFocus(...S.focus);if(S.cur)setCursor(...S.cur)},150)});
         function sysOf(y){let best=null,d=1e9;for(const s of S.sys){const dd=y<s.t?s.t-y:(y>s.b?y-s.b:0);if(dd<d){d=dd;best=s}}return best}
-        function setFocus(a,b){
+        function setFocus(a,b){S.focus=[a,b];
           S.bands.forEach(x=>x.remove());S.bands=[];
           const hs=[...document.querySelectorAll('g.nh')].filter(e=>{const m=+e.dataset.m;return m>=a&&m<=b});
           const per=new Map();
@@ -117,7 +126,7 @@ struct ScoreWebView: UIViewRepresentable {
             document.getElementById('wrap').appendChild(d);S.bands.push(d);if(!first||s.t<first.t)first=s}
           if(first)window.scrollTo({top:Math.max(0,first.t-48),behavior:'smooth'});
         }
-        function setCursor(items,wait,follow){
+        function setCursor(items,wait,follow){S.cur=[items,wait,follow];
           document.querySelectorAll('g.nh.cur').forEach(e=>{e.classList.remove('cur');e.style.removeProperty('--c')});
           document.querySelectorAll('g.nh.wait').forEach(e=>e.classList.remove('wait'));
           const ph=document.getElementById('ph');
