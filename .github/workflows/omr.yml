@@ -33,8 +33,10 @@ jobs:
           BIN=$(find /tmp/audx -path '*/bin/*' -type f -iname 'audiveris' | head -1)
           echo "binary: $BIN"
           mkdir -p out
+          # optional extra CLI flags (e.g. -constant org.audiveris.omr.sheet.ProcessingSwitches.implicitTuplets=true)
+          ARGS=$(cat tools/omr/input/args.txt 2>/dev/null || true)
           for f in tools/omr/input/*.pdf; do
-            "$BIN" -batch -export -output out "$f" || echo "failed: $f"
+            "$BIN" -batch $ARGS -export -output out "$f" || echo "failed: $f"
           done
           find out -type f | head -50
       - uses: actions/upload-artifact@v4
