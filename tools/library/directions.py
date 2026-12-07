@@ -65,7 +65,7 @@ R = {k: re.compile(v, re.I) for k, v in {
     "accent": r"^s?f+z?$|^ffz$",
 }.items()}
 
-META = re.compile(r"^(\(?[mM]\.[sd]\.\)?|\d~\d|clefs\..*|coda|trio|repeat 8va|simile|a|poco|molto|sempre|ma sempre|meno"
+META = re.compile(r"^(\(?[mM]\.[sdg]\.\)?|\d~\d|clefs\..*|coda|trio|repeat 8va|simile|a|poco|molto|sempre|ma sempre|meno"
                   r"|molto e con brio|attacca.*|\(a tempo\))$", re.I)
 
 

@@ -27,7 +27,7 @@ struct ListeningLibrary {
     let collections: [ListenCollection]
     var items: [ListenItem] { collections.flatMap(\.items) }
 
-    static let collectionOrder = ["내 파일", "베토벤 월광 소나타", "베토벤 비창 소나타", "베토벤 소품", "쇼팽 녹턴", "쇼팽 발라드", "쇼팽 소품", "슈만", "리스트", "브람스", "슈베르트", "라흐마니노프 전주곡", "드뷔시", "사티", "모차르트", "조플린 래그타임", "바흐 평균율 1권"]
+    static let collectionOrder = ["내 파일", "베토벤 월광 소나타", "베토벤 비창 소나타", "베토벤 소품", "쇼팽 녹턴", "쇼팽 발라드", "쇼팽 소품", "슈만", "리스트", "브람스", "슈베르트", "라흐마니노프", "드뷔시", "사티", "모차르트", "조플린 래그타임", "바흐 평균율 1권"]
 
     static func load(scores: [String: ScoreAsset]) -> ListeningLibrary {
         var items: [ListenItem] = []

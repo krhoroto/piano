@@ -98,7 +98,7 @@
    "title": "전주곡 사단조 Op.23-5",
    "titleEn": "Prelude Op.23 No.5",
    "composer": "라흐마니노프",
-   "collection": "라흐마니노프 전주곡",
+   "collection": "라흐마니노프",
    "order": 5
   },
   {
@@ -573,7 +573,7 @@
    "title": "전주곡 올림다단조 Op.3-2",
    "titleEn": "Prelude Op.3 No.2",
    "composer": "라흐마니노프",
-   "collection": "라흐마니노프 전주곡",
+   "collection": "라흐마니노프",
    "order": 0
   },
   {
@@ -584,6 +584,15 @@
    "composer": "베토벤",
    "collection": "베토벤 소품",
    "order": 1
+  },
+  {
+   "id": "rach_pc2_2",
+   "source": "own/rach_pc2_2/rach_pc2_2.ly",
+   "title": "피아노 협주곡 2번 2악장 (독주 파트)",
+   "titleEn": "Piano Concerto No.2 Op.18 II (solo part)",
+   "composer": "라흐마니노프",
+   "collection": "라흐마니노프",
+   "order": 10
   }
  ]
 }

@@ -90,6 +90,7 @@ def build_tempo(d, cur):
             continue
         effects = classify(text)
         key = tuple(x for x in effects if x[0] in ("tempo", "rel", "relOrTempo"))
+        word = re.sub(r"[^a-zà-ÿ ]", "", text.lower()).strip()
         # the editor's metronome mark realises a word printed at, just before or just after it
         near_count = next((e for e in counted if t - 8 <= e[0] <= t + 4), None)
         if near_count and key:
@@ -100,7 +101,7 @@ def build_tempo(d, cur):
             # the same heading again (a written-out repeat, a second staff): the tempo its mark set
             q = heading_q[key]
             if q != prev: marks.append([t, q]); prev = q; base = q
-            last_applied = key
+            last_applied = (key, word)
             continue
         num, den = meter_at(t)[1:]
         for e in effects:
@@ -111,11 +112,12 @@ def build_tempo(d, cur):
                 continue
             if kind == "tempo":
                 q = float(e[1] * (F(cur["wordBeatQ"]) if "wordBeatQ" in cur else beat_q(num, den)))
-                marks.append([t, q]); prev = q; base = q; last_applied = key
+                marks.append([t, q]); prev = q; base = q; last_applied = (key, word)
                 if first is None: first = q
             elif kind == "rel":
-                if key == last_applied:
+                if (key, word) == last_applied:
                     continue                              # "più lento" restated after a rit.: not slower again
+                                                          # (a different word, più animato → più mosso, steps on)
                 if prev is None:                          # no opening tempo word: the calibration sets the level
                     prev = base = first = guess; marks.append([0.0, guess])
                 q = prev * e[1]
@@ -128,7 +130,7 @@ def build_tempo(d, cur):
                             nxt = next((x for x in counted if t2 - 1e-6 <= x[0] <= t2 + 4), None)
                             if nxt: q = float(nxt[3])
                             break
-                marks.append([t, q]); prev = q; last_applied = key
+                marks.append([t, q]); prev = q; last_applied = (key, word)
             elif kind == "tempoI" and first:
                 marks.append([t, float(first)]); prev = first; base = first; last_applied = None
             elif kind == "atempo" and base and prev != base:
@@ -246,6 +248,8 @@ def main():
             src = {"edition": "ASAP dataset score (MuseScore user encoding)", "license": "CC BY-NC-SA 4.0",
                    "encoder": "ASAP (Foscarin et al. 2020)", "mutopiaId": ""}
         d["source"] = src
+        for k in ("title", "titleEn", "composer", "collection", "order"):   # catalogue edits need no re-engraving
+            if k in p: d[k] = p[k]
         vpath = os.path.join(HERE, "out", "verification", pid + ".json")
         cpath = os.path.join(HERE, "corrections", pid + ".json")
         ncorr = len(json.load(open(cpath))["corrections"]) if os.path.exists(cpath) else 0
