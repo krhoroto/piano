@@ -1,0 +1,43 @@
+# Optical music recognition (build-time tool, started by hand): public-domain / CC score PDFs from the
+# `omr-input` branch (tools/omr/input/*.pdf) → Audiveris → MusicXML artifact `omr-mxl`.
+# The sandbox can't reach Audiveris' releases, so OMR runs here; results are cross-checked between two
+# editions by tools/omr/compare.py before a piece is added to the library.
+name: omr
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: branch with tools/omr/input/*.pdf
+        default: omr-input
+permissions:
+  contents: read
+jobs:
+  audiveris:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - name: Install Audiveris
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download -R Audiveris/audiveris --pattern '*ubuntu24.04*x86_64.deb' --dir /tmp/aud \
+            || gh release download -R Audiveris/audiveris --pattern '*ubuntu*.deb' --dir /tmp/aud
+          ls /tmp/aud
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq /tmp/aud/*.deb
+          dpkg -L $(dpkg-deb -f /tmp/aud/*.deb Package) | grep -i 'bin/' | head
+      - name: Recognize
+        run: |
+          BIN=$(dpkg -L $(dpkg-deb -f /tmp/aud/*.deb Package) | grep -E '/bin/[Aa]udiveris$' | head -1)
+          echo "binary: $BIN"
+          mkdir -p out
+          for f in tools/omr/input/*.pdf; do
+            "$BIN" -batch -export -output out "$f" || echo "failed: $f"
+          done
+          find out -type f | head -50
+      - uses: actions/upload-artifact@v4
+        with:
+          name: omr-mxl
+          path: out
