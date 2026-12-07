@@ -12,6 +12,15 @@ final class MoonlightUITests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
     }
 
+    /// Taps a button that may vanish on its own (a stop/pause button when playback ends) by its last
+    /// frame, so a race with the app does not fail the walkthrough.
+    private func softTap(_ label: String) {
+        let b = app.buttons[label]
+        guard b.exists else { return }
+        let f = b.frame
+        guard f.minX.isFinite, f.minY.isFinite, f.width > 0 else { return }
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.midX, dy: f.midY)).tap()
+    }
     private func shot(_ name: String) {
         let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         a.name = name
@@ -80,7 +89,7 @@ final class MoonlightUITests: XCTestCase {
         XCTAssertTrue(app.buttons["듣기"].isHittable, "Listen must be visible")
         tap("듣기")
         sleep(3); shot("07b-listen-playing")
-        if app.buttons["멈춤"].exists { app.buttons["멈춤"].tap() }
+        softTap("멈춤")
         tap("다음 단계")
         sleep(1); shot("08-step-play")
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "key-60").firstMatch.exists ||
@@ -90,13 +99,13 @@ final class MoonlightUITests: XCTestCase {
         let tips = app.buttons.matching(identifier: "teacher-tips").firstMatch
         if tips.waitForExistence(timeout: 3) {
             tips.tap(); sleep(1); shot("08b-teacher-tips")
-            if app.buttons["팁 닫기"].exists { app.buttons["팁 닫기"].tap() }
+            softTap("팁 닫기")
         } else { XCTFail("teacher tips button missing") }
         let web = app.webViews.firstMatch
         if web.exists {
             web.coordinate(withNormalizedOffset: CGVector(dx: 0.14, dy: 0.03)).tap()
             sleep(1); shot("08c-marking-explained")
-            if app.buttons["설명 닫기"].exists { app.buttons["설명 닫기"].tap() }
+            softTap("설명 닫기")
         }
         tap("옵션")
         sleep(1); shot("09-options")
@@ -116,7 +125,7 @@ final class MoonlightUITests: XCTestCase {
         sleep(2); shot("11b-concert")
         tap("재생")
         sleep(6); shot("11c-concert-playing")
-        if app.buttons["일시정지"].exists { app.buttons["일시정지"].tap() }
+        softTap("일시정지")
         tap("감상 닫기")
         let row = app.buttons.matching(identifier: "phrase-row").firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 5), "an open phrase must be listed")
@@ -167,25 +176,25 @@ final class MoonlightUITests: XCTestCase {
             } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.77, dy: 0.285)).tap() }
             sleep(3); shot("17e-listen-kissin")
         }
-        if app.buttons["일시정지"].exists { app.buttons["일시정지"].tap() }
+        softTap("일시정지")
         XCUIDevice.shared.orientation = .landscapeLeft
         sleep(2); shot("17f-listen-landscape")
         XCUIDevice.shared.orientation = .portrait
         sleep(1)
 
         // Debussy Rêverie (our own transcription): find it, let it play, check the credits sheet
-        if app.buttons["일시정지"].exists { app.buttons["일시정지"].tap() }
+        softTap("일시정지")
         let rev = app.buttons.matching(identifier: "listen-debussy_reverie").firstMatch
         if !(rev.exists && rev.isHittable) {
             app.buttons.matching(identifier: "library-toggle").firstMatch.tap(); sleep(1)
-            if app.buttons["검색어 지우기"].exists { app.buttons["검색어 지우기"].tap() }
+            softTap("검색어 지우기")
             let search = app.textFields.matching(identifier: "library-search").firstMatch
             if search.waitForExistence(timeout: 3) { search.tap(); search.typeText("꿈"); sleep(1); shot("17g-reverie-search") }
         }
         if rev.waitForExistence(timeout: 3) { rev.tap(); sleep(6); shot("17h-reverie-playing") } else { XCTFail("Rêverie missing from the library") }
         let info = app.buttons["곡 정보와 악보 출처"]
-        if info.exists && info.isHittable { info.tap(); sleep(1); shot("17i-reverie-info"); if app.buttons["닫기"].exists { app.buttons["닫기"].tap() } }
-        if app.buttons["일시정지"].exists { app.buttons["일시정지"].tap() }
+        if info.exists && info.isHittable { info.tap(); sleep(1); shot("17i-reverie-info"); softTap("닫기") }
+        softTap("일시정지")
         sleep(1)
 
         // Other tabs
