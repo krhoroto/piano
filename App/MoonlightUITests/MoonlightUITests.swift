@@ -89,7 +89,7 @@ final class MoonlightUITests: XCTestCase {
         XCTAssertTrue(app.buttons["듣기"].isHittable, "Listen must be visible")
         tap("듣기")
         sleep(3); shot("07b-listen-playing")
-        softTap("멈춤")
+        // ("다음 단계" stops the demo itself; tapping 멈춤 raced the demo ending on the slow simulator)
         tap("다음 단계")
         sleep(1); shot("08-step-play")
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "key-60").firstMatch.exists ||
