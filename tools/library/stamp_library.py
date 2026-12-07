@@ -62,6 +62,20 @@ def build_tempo(d, cur):
     ev += [(x[0], 1, x[1], None) for x in d["tempo"] if x[1] and not x[2]]
     ev += [(x[0], 1, x[1], None) for x in d["text"]]
     ev.sort(key=lambda e: (e[0], e[1]))
+    # Hidden metronome marks (an editor's MIDI tempo with no printed text) only count where the score prints a
+    # tempo change: a jump of more than 8% with no word near it made Ballade 1 lurch faster and slower like a
+    # stalling computer. Small steps (an encoded accelerando/ritardando ramp) stay.
+    printed = [e[0] for e in ev if not e[3] and any(x[0] in ("tempo", "rel", "relOrTempo", "tempoI", "atempo")
+                                                     for x in classify(e[2]))]
+    kept = []; last_q = None; ramp_at = set()
+    for e in ev:
+        if e[3] and not e[2].strip() and last_q is not None:
+            near_word = any(e[0] - 12 <= t <= e[0] + 4 for t in printed)
+            if not near_word:
+                ramp_at.add(round(e[0], 3))        # glided into over the bars before it, never a jump
+        if e[3]: last_q = e[3]
+        kept.append(e)
+    ev = kept
     counted = [e for e in ev if e[3]]
     counted_at = {round(e[0], 3) for e in counted}
     num0, den0 = times[0][1:]
@@ -125,6 +139,17 @@ def build_tempo(d, cur):
             if clean and abs(clean[-1][0] - m[0]) < 1e-6: clean[-1] = m
             elif not clean or abs(clean[-1][1] - m[1]) > 1e-6: clean.append(m)
         marks = clean
+    if ramp_at and marks:
+        out = []
+        for m in marks:
+            if out and round(m[0], 3) in ramp_at and m[0] - out[-1][0] >= 1:
+                q0 = out[-1][1]
+                n = int(min(m[0] - out[-1][0], 2 * meter_at(m[0])[1] * 4 / meter_at(m[0])[2]))   # over ≤ 2 bars
+                t0 = m[0] - n
+                for j in range(0, n):
+                    out.append([t0 + j, q0 + (m[1] - q0) * j / n])
+            out.append(m)
+        marks = out
     if marks and marks[0][0] > 0 and any(e[3] for e in ev) and not any(e[3] for e in ev if e[0] <= 1e-6):
         marks.insert(0, [0.0, marks[0][1]])
     if True:
