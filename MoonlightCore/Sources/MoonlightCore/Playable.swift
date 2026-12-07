@@ -66,6 +66,10 @@ public struct PlayableMusic {
     public var slurs: [SpanMark] = []
     public var tempoMap: [TempoPoint] = []
     public var agogic: [TimedMark] = []        // rit | accel | atempo | fermata
+    /// Written directions as playback effects (tools/library/directions.py): legato, legatissimo, staccato,
+    /// leggiero, soft, dolce, forza, marcato, canto, espressivo, rubato, steady over [q, q2); tenuto/accent at q;
+    /// cresc/dim ramps. Empty for older data: the renderer then reads cresc./dim. from `texts`.
+    public var touch: [SpanMark] = []
     /// true when tempoMap is per-bar timing measured from real pianists' recordings (rubato, held
     /// cadenzas and fermatas included), so the renderer adds no rule-based tempo shaping on top
     public var tempoFromPerformances = false
@@ -155,6 +159,7 @@ public extension PlayableMusic {
             return TempoPoint(q: q, qpm: v)
         }
         m.agogic = rows("agogic").compactMap { r in d(r.first).map { TimedMark(q: $0, text: s(r.count > 1 ? r[1] : nil)) } }
+        m.touch = rows("touch").compactMap { r in d(r.first).map { SpanMark(q: $0, q2: $0 + (d(r.count > 2 ? r[2] : nil) ?? 0), text: s(r.count > 1 ? r[1] : nil)) } }
         m.bars = rows("bars").compactMap { r in d(r.first).map { BarStart(q: $0, bar: i(r.count > 1 ? r[1] : nil)) } }
         m.meters = rows("time").compactMap { r in d(r.first).map { MeterChange(q: $0, num: max(1, i(r.count > 1 ? r[1] : nil)), den: max(1, i(r.count > 2 ? r[2] : nil))) } }
         m.trills = rows("trill").compactMap { r in d(r.first).map { SpanMark(q: $0, q2: d(r.count > 1 ? r[1] : nil), text: "tr") } }

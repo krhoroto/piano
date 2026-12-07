@@ -92,6 +92,32 @@ final class ExpressiveTests: XCTestCase {
         XCTAssertGreaterThan(c.last! - c.first!, 6, "crescendo hairpin raises the level")
     }
 
+    /// Written directions change the sound: legatissimo overlaps notes, sotto voce is softer, staccato is short.
+    func testWrittenTouchDirectionsAreHeard() {
+        func scale(_ dir: String?) -> [RenderedNote] {
+            var notes: [PlayableNote] = []
+            for k in 0..<16 { notes.append(PlayableNote(id: "n\(k)", q: Double(k), dur: 1, pitch: 60 + (k % 5), hand: .R)) }
+            var m = PlayableMusic(id: "t", notes: notes)
+            m.tempoMap = [TempoPoint(q: 0, qpm: 80)]
+            m.bars = (0..<4).map { BarStart(q: Double($0 * 4), bar: $0 + 1) }
+            m.startDynamic = "mf"
+            if let d = dir { m.touch = [SpanMark(q: 0, q2: 16, text: d)] }
+            return ExpressiveRenderer.render(m, style: .score).notes.sorted { $0.onSec < $1.onSec }
+        }
+        func overlap(_ ns: [RenderedNote]) -> Double {
+            zip(ns, ns.dropFirst()).map { $0.offSec - $1.onSec }.reduce(0, +) / Double(ns.count - 1)
+        }
+        func vel(_ ns: [RenderedNote]) -> Double { Double(ns.map(\.velocity).reduce(0, +)) / Double(ns.count) }
+        func len(_ ns: [RenderedNote]) -> Double { ns.map { $0.offSec - $0.onSec }.reduce(0, +) / Double(ns.count) }
+        let plain = scale(nil)
+        XCTAssertLessThan(overlap(plain), 0, "unslurred notes are detached by default")
+        XCTAssertGreaterThan(overlap(scale("legato")), 0, "legato joins the notes")
+        XCTAssertGreaterThan(overlap(scale("legatissimo")), overlap(scale("legato")) + 0.04, "legatissimo overlaps more")
+        XCTAssertLessThan(vel(scale("soft")), vel(plain) - 2, "sotto voce is softer")
+        XCTAssertGreaterThan(vel(scale("forza")), vel(plain) + 2, "con forza is stronger")
+        XCTAssertLessThan(len(scale("staccato")), len(plain) * 0.7, "sempre staccato is short")
+    }
+
     func testMoonlightMovementsWithMarks() throws {
         for (i, qpm) in [(1, 56.0), (2, 168.0), (3, 168.0)] {
             let a = try ScoreLibrary.loadBundled("moonlight_\(i)")

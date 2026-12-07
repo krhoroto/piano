@@ -4,6 +4,8 @@ place, play bars out of order, double notes, stall, or run far from a typical pe
     python3 audit_library.py [Library dir]   → one line per finding, exit 1 if any ERROR."""
 import json, os, re, sys
 from collections import Counter, defaultdict
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from directions import classify
 
 LIB = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "../../App/Moonlight/Resources/Library")
 SRC = os.path.join(os.path.dirname(__file__), "sources")
@@ -119,6 +121,33 @@ for piece in pieces:
     # 8. tempo map
     for r in d.get("tempo", []):
         if r[2] and not (20 <= r[2] <= 330): report("WARN", pid, f"odd tempo {r}")
+    # 9. every written direction must be played (user rule 2026-12-07: tempo words, meno mosso, legatissimo …)
+    measured = str(d.get("tempoSource", "")).startswith("performances")
+    tm = sorted(d.get("tempoMap", []))
+    ag = d.get("agogic", []); tc = d.get("touch", [])
+    counted = [r[0] for r in d.get("tempo", []) if r[2]]
+    def near(rows, t, k=None, lo=0.01, hi=0.01):
+        return any(t - lo <= r[0] <= t + hi and (k is None or r[1] == k) for r in rows)
+    dirs = [(x[0], x[1]) for x in d.get("text", [])] + [(x[0], x[1]) for x in d.get("tempo", []) if x[1]]
+    for t, txt in dirs:
+        eff = classify(txt)
+        if not eff:
+            report("ERROR", pid, f"direction not understood by playback (add it to tools/library/directions.py): {txt!r} at q{t}"); continue
+        for e in eff:
+            if e[0] == "touch" and e[1] != "trecorde" and not near(tc, t, e[1]):
+                report("ERROR", pid, f"{txt!r} at q{t}: no '{e[1]}' touch row")
+            elif e[0] in ("cresc", "dim") and not near(tc, t, e[0]):
+                report("ERROR", pid, f"{txt!r} at q{t}: no {e[0]} ramp")
+            elif e[0] in ("rit", "accel", "atempo", "tempoI") and not measured:
+                kind = "atempo" if e[0] == "tempoI" else e[0]
+                # "a tempo" where the tempo never left needs nothing; a tempo point there counts too
+                if not near(ag, t, kind) and not near(tm, t, None, 0.01, 4) and kind != "atempo":
+                    report("ERROR", pid, f"{txt!r} at q{t}: no {kind} in playback")
+            elif e[0] in ("tempo", "rel", "relOrTempo") and not measured:
+                if not near(tm, t, None, 8, 4) and not any(t - 8 <= c <= t + 4 for c in counted):
+                    again = any(t2 < t and t - t2 <= 64 and classify(x2) == eff for t2, x2 in dirs)
+                    level = "WARN" if e[0] == "rel" and not again else "INFO"   # restated heading: same tempo again
+                    report(level, pid, f"{txt!r} at q{t}: tempo map does not change here")
     print(f"ok    {pid}: {len(perf)} notes, {len(seq)} bar visits, back-jumps {len(back)}, repeats={rep}, ~{sec:.0f}s" + (f" (typ {typ:.0f}s)" if typ else ""))
 print(f"\n{errors} errors")
 sys.exit(1 if errors else 0)

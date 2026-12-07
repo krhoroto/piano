@@ -177,6 +177,22 @@ public enum ExpressiveRenderer {
             return b > a ? min(1, max(0, (q - a) / (b - a))) : 0
         }
 
+        // ---- written directions over a passage (legatissimo, sotto voce, leggiero …): which apply at q
+        let touch = music.touch
+        func touchAt(_ q: Double) -> Set<String> {
+            var k = Set<String>()
+            for t in touch {
+                let end = t.q2 ?? t.q
+                if end > t.q + 1e-6 { if q >= t.q - 1e-6 && q < end - 1e-6 { k.insert(t.text) } }
+                else if abs(q - t.q) < 0.05 { k.insert(t.text) }
+            }
+            return k
+        }
+        func rubatoScale(_ q: Double) -> Double {
+            let k = touchAt(q)
+            return k.contains("rubato") ? 1.8 : k.contains("steady") ? 0.3 : 1
+        }
+
         // ---- tempo factor per position
         let measured = music.tempoFromPerformances
         let rubato = style.rubato * (baroque ? 0.4 : 1) * (measured ? 0.25 : 1)
@@ -199,7 +215,8 @@ public enum ExpressiveRenderer {
         let finalSpan = max(2.0, barLength(at: endQ - 0.01) * 1.5)
         func tempoFactor(_ q: Double) -> Double {
             let x = phrasePos(q)
-            var f = 1 + rubato * (0.6 * sin(.pi * x) - 0.25) - rubato * 1.2 * pow(max(0, (x - 0.8) / 0.2), 2)
+            let r = rubato * (touch.isEmpty ? 1 : rubatoScale(q))
+            var f = 1 + r * (0.6 * sin(.pi * x) - 0.25) - r * 1.2 * pow(max(0, (x - 0.8) / 0.2), 2)
             f *= agogicFactor(q)
             let toEnd = endQ - q
             if toEnd < finalSpan && !measured { f *= 1 - style.finalRit * smooth(1 - toEnd / finalSpan) }
@@ -254,7 +271,10 @@ public enum ExpressiveRenderer {
             let c = hp.text.lowercased().hasPrefix("cresc")
             ramps.append((hp.q, hp.q2 ?? hp.q + 4, c))
         }
-        for t in music.texts {
+        for t in touch where t.text == "cresc" || t.text == "dim" {
+            ramps.append((t.q, t.q2 ?? t.q + barLength(at: t.q) * 2, t.text == "cresc"))
+        }
+        for t in music.texts where touch.isEmpty {
             let s = t.text.lowercased()
             if s.hasPrefix("cresc") || s.contains("crescendo") || s.hasPrefix("molto cresc") || s.hasPrefix("poco cresc") || s.contains("rinforz") {
                 ramps.append((t.q, t.q + barLength(at: t.q) * 2, true))
@@ -387,8 +407,18 @@ public enum ExpressiveRenderer {
             }
             let isMelody = n.hand != .L && topRH[n.q] == n.pitch
             let isBass = n.hand == .L && bottomLH[n.q] == n.pitch
+            let dir = touch.isEmpty ? [] : touchAt(n.q)
             // velocity
             var v = level(n.q)
+            if dir.contains("soft") { v -= 4 }                    // sotto voce, mezza voce, con sordina
+            if dir.contains("dolce") { v -= 2 }
+            if dir.contains("leggiero") { v -= 3 }
+            if dir.contains("forza") { v += 4 }                   // con forza, pesante, appassionato
+            if dir.contains("marcato") { v += 3 }
+            if dir.contains("tenuto") { v += 2 }
+            if dir.contains("accent") { v += style.accent }
+            if isMelody && dir.contains("canto") { v += 5 }       // il canto marcato: the tune above the rest
+            if isMelody && dir.contains("espressivo") { v += 3 }
             let x = phrasePos(n.q)
             v += style.phraseDyn * (sin(.pi * x) - 0.35) * (baroque ? 0.4 : 1)
             // a single running line (Moonlight triplets, Bach figuration) is texture, not a tune:
@@ -414,14 +444,22 @@ public enum ExpressiveRenderer {
             if let prev = strikeOn[strikeKey] { on = prev } else { strikeOn[strikeKey] = on }
             // duration
             let writtenQ = n.dur + (tieExtra[i] ?? 0)
-            var ratio = inSlur(n.q) ? 1.0 : style.detached
-            if baroque && !inSlur(n.q) && style.id == "score" { ratio = min(ratio, 0.86) }
+            let legatoHere = inSlur(n.q) || dir.contains("legato") || dir.contains("legatissimo")
+            var ratio = legatoHere ? 1.0 : style.detached
+            if !legatoHere && dir.contains("staccato") { ratio = 0.5 }
+            if !legatoHere && dir.contains("leggiero") { ratio = min(ratio, 0.7) }
+            if dir.contains("dolce") { ratio = max(ratio, 0.95) }
+            if dir.contains("tenuto") { ratio = 1.0 }
+            if baroque && !legatoHere && style.id == "score" { ratio = min(ratio, 0.86) }
             if n.has(NoteFlag.staccato) { ratio = 0.45 }
             if n.has(NoteFlag.staccatissimo) { ratio = 0.3 }
             if n.has(NoteFlag.portato) { ratio = 0.75 }
             if n.has(NoteFlag.tenuto) { ratio = 1.0 }
             var off = time(n.q + writtenQ * ratio)
-            if ratio >= 1 && inSlur(n.q) { off += style.legato }
+            if ratio >= 1 && legatoHere {
+                // legatissimo: finger legato, each note held well into the next (overlapping), not just joined
+                off += dir.contains("legatissimo") ? max(style.legato, 0.03) + 0.06 : style.legato
+            }
             if n.has(NoteFlag.fermata) { off = time(n.q + writtenQ) + 60 / baseQPM(n.q) * 1.1 / speed }
             off = max(off, on + 0.05)
             guard keep(n) else { continue }

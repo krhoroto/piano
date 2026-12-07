@@ -7,19 +7,14 @@ tempoMap  [[t, qpm]]  quarter-notes per minute from t (performance quarters) on.
 agogic    [[t, kind]] kind in rit | accel | atempo | fermata — shaped by the playback engine.
 """
 import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from directions import classify, touch_rows
 from fractions import Fraction as F
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 LIB = os.path.join(ROOT, "App", "Moonlight", "Resources", "Library")
 
-WORDS = [("prestissimo", 200), ("presto", 172), ("vivace", 150), ("allegro", 128), ("allegretto", 108),
-         ("moderato", 96), ("andantino", 84), ("andante", 76), ("larghetto", 64), ("adagio", 58),
-         ("lento", 52), ("largo", 48), ("grave", 44), ("alla marcia", 100)]
-WORDS.sort(key=lambda w: -len(w[0]))
-RIT = re.compile(r"\b(rit|riten|ritard|rall|rallent|slentando|calando|smorz|morendo|allargando|retenu|cédez|cedez)", re.I)
-ACC = re.compile(r"\b(accel|stretto|stringendo|più mosso|piu mosso|animato|agitato)", re.I)
-ATEMPO = re.compile(r"\b(a tempo|tempo i|tempo primo|in tempo)", re.I)
 NOISE = re.compile(r"^(accidentals\.|scripts\.|[-–\s.]+$)")
 
 
@@ -48,19 +43,6 @@ def beat_q(num, den):
     return q * 3 if den == 8 and num in (6, 9, 12) else q
 
 
-def word_tempo(text):
-    s = text.lower()
-    for w, bpm in WORDS:
-        if w in s:
-            if "con moto" in s or "mosso" in s and "meno" not in s: bpm *= 1.1
-            if "sostenuto" in s or "non troppo" in s or "assai" in s and bpm < 80: bpm *= 0.93
-            if "molto" in s and bpm > 100: bpm *= 1.08
-            return bpm
-    if "meno mosso" in s: return "meno"
-    if "più mosso" in s or "piu mosso" in s or "animato" in s or "più animato" in s: return "piu"
-    return None
-
-
 def build_tempo(d, cur):
     times = d["time"] or [[0.0, 4, 4]]
     def meter_at(t):
@@ -73,29 +55,79 @@ def build_tempo(d, cur):
         end = max(n[1] + n[3] for n in d["perf"])
     marks = []
     guessed = False
-    counted = [x for x in d["tempo"] if x[2]]
-    if counted:
-        for t, text, count, unit in counted:
-            marks.append([t, count * unit])
-        if marks[0][0] > 0:
-            marks.insert(0, [0.0, marks[0][1]])
-    else:
-        events = [(x[0], x[1]) for x in d["tempo"] if x[1]] + [(x[0], x[1]) for x in d["text"]]
-        events.sort()
-        first = None; prev = None
-        for t, text in events:
-            w = word_tempo(text)
-            num, den = meter_at(t)[1:]
-            if isinstance(w, (int, float)):
-                # curated "wordBeatQ": the beat a tempo word refers to, where the meter misleads (Rêverie's
-                # "Andantino" in cut time is a quarter-note andantino, not a half-note one)
-                qpm = float(w * (F(cur["wordBeatQ"]) if "wordBeatQ" in cur else beat_q(num, den)))
-                marks.append([t, qpm]); prev = qpm
-                if first is None: first = qpm
-            elif w in ("meno", "piu") and prev:
-                prev = prev * (0.87 if w == "meno" else 1.15); marks.append([t, prev])
-            elif re.search(r"tempo i\b|tempo primo", text.lower()) and first:
-                marks.append([t, first]); prev = first
+    # One pass over every tempo instruction in score order: metronome marks, tempo words, relative words
+    # (meno/più mosso), returns (Tempo I, a tempo after a change). Metronome marks used to switch the words
+    # off entirely, so a "Un poco meno mosso" between two marks was never played (Rach op.23/5).
+    ev = [(x[0], 0, x[1] or "", x[2] * x[3]) for x in d["tempo"] if x[2]]
+    ev += [(x[0], 1, x[1], None) for x in d["tempo"] if x[1] and not x[2]]
+    ev += [(x[0], 1, x[1], None) for x in d["text"]]
+    ev.sort(key=lambda e: (e[0], e[1]))
+    counted = [e for e in ev if e[3]]
+    counted_at = {round(e[0], 3) for e in counted}
+    num0, den0 = times[0][1:]
+    guess = float(84 * beat_q(num0, den0))
+    first = None; prev = None; base = None
+    heading_q = {}      # a tempo word printed with a metronome mark → that mark (a repeat restates the word)
+    last_applied = None
+    for i, (t, _, text, qpm) in enumerate(ev):
+        if qpm:
+            marks.append([t, float(qpm)]); prev = qpm; base = qpm; last_applied = None
+            if first is None: first = qpm
+            continue
+        effects = classify(text)
+        key = tuple(x for x in effects if x[0] in ("tempo", "rel", "relOrTempo"))
+        # the editor's metronome mark realises a word printed at, just before or just after it
+        near_count = next((e for e in counted if t - 8 <= e[0] <= t + 4), None)
+        if near_count and key:
+            heading_q.setdefault(key, float(near_count[3]))
+        if round(t, 3) in counted_at:
+            continue                                      # a metronome mark at the same place wins
+        if key and key in heading_q and not near_count:
+            # the same heading again (a written-out repeat, a second staff): the tempo its mark set
+            q = heading_q[key]
+            if q != prev: marks.append([t, q]); prev = q; base = q
+            last_applied = key
+            continue
+        num, den = meter_at(t)[1:]
+        for e in effects:
+            kind = e[0]
+            if kind == "relOrTempo":
+                e = ("rel", e[1]) if prev else ("tempo", e[2]); kind = e[0]
+            if kind in ("tempo", "rel") and near_count:
+                continue
+            if kind == "tempo":
+                q = float(e[1] * (F(cur["wordBeatQ"]) if "wordBeatQ" in cur else beat_q(num, den)))
+                marks.append([t, q]); prev = q; base = q; last_applied = key
+                if first is None: first = q
+            elif kind == "rel":
+                if key == last_applied:
+                    continue                              # "più lento" restated after a rit.: not slower again
+                if prev is None:                          # no opening tempo word: the calibration sets the level
+                    prev = base = first = guess; marks.append([0.0, guess])
+                q = prev * e[1]
+                # a slower section followed by "poco a poco accelerando" whose first metronome count is printed:
+                # that count is the slower section's tempo (Rach op.23/5 "Un poco meno mosso")
+                if e[1] < 1:
+                    for t2, _, text2, _q in ev[i + 1:]:
+                        if t2 > t + 96 or _q: break
+                        if any(x[0] == "accel" for x in classify(text2)):
+                            nxt = next((x for x in counted if t2 - 1e-6 <= x[0] <= t2 + 4), None)
+                            if nxt: q = float(nxt[3])
+                            break
+                marks.append([t, q]); prev = q; last_applied = key
+            elif kind == "tempoI" and first:
+                marks.append([t, float(first)]); prev = first; base = first; last_applied = None
+            elif kind == "atempo" and base and prev != base:
+                marks.append([t, float(base)]); prev = base; last_applied = None
+    if marks:
+        clean = []
+        for m in sorted(marks):
+            if clean and abs(clean[-1][0] - m[0]) < 1e-6: clean[-1] = m
+            elif not clean or abs(clean[-1][1] - m[1]) > 1e-6: clean.append(m)
+        marks = clean
+    if marks and marks[0][0] > 0 and any(e[3] for e in ev) and not any(e[3] for e in ev if e[0] <= 1e-6):
+        marks.insert(0, [0.0, marks[0][1]])
+    if True:
         if not marks or marks[0][0] > 0:
             num, den = times[0][1:]
             guessed = not marks
@@ -160,10 +192,10 @@ def _abs(track):
 def agogic(d):
     ev = []
     for t, text in [(x[0], x[1]) for x in d["text"]] + [(x[0], x[1]) for x in d["tempo"] if x[1]]:
-        s = text.lower()
-        if ATEMPO.search(s): ev.append([t, "atempo"])
-        elif RIT.search(s): ev.append([t, "rit"])
-        elif ACC.search(s) and not word_tempo(text): ev.append([t, "accel"])
+        kinds = [e[0] for e in classify(text)]
+        if "accel" in kinds: ev.append([t, "accel"])
+        elif "rit" in kinds: ev.append([t, "rit"])
+        elif "atempo" in kinds or "tempoI" in kinds: ev.append([t, "atempo"])
     for n in d["perf"]:
         if n[8] & 32:
             ev.append([n[1], "fermata"])
@@ -214,6 +246,7 @@ def main():
             d["tempoMap"], d["durationHintSec"] = build_tempo(d, cur)
             d["tempoSource"] = "score"
             d["agogic"] = agogic(d)
+        d["touch"] = touch_rows(d)
         d["defaultQPM"] = d["tempoMap"][0][1]
         d["startDyn"] = cur.get("startDyn", "mf")
         d["character"] = cur.get("character", "")
