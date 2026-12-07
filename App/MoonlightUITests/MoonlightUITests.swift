@@ -37,7 +37,8 @@ final class MoonlightUITests: XCTestCase {
     private func playHighlightedKeys(max: Int = 200, midShot: String? = nil) {
         let targets = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'key-' AND value BEGINSWITH 'target'"))
         for i in 0..<max {
-            if app.buttons["다시"].exists { return }
+            // the feedback sheet animates in after the last key: don't tap through it
+            if app.buttons["다시"].waitForExistence(timeout: i == 0 ? 0 : 0.3) { return }
             let k = targets.firstMatch
             guard k.waitForExistence(timeout: 2) else { return }
             // tap by coordinate: a black key's narrow AX frame overlaps the white keys, and the
