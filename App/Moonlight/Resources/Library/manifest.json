@@ -1325,7 +1325,7 @@
    "title": "달빛 (베르가마스크 모음곡)",
    "titleEn": "Suite bergamasque: Clair de lune",
    "composer": "드뷔시",
-   "collection": "드뷔시·사티",
+   "collection": "드뷔시",
    "order": 1,
    "verification": {
     "status": "singleSource",
@@ -1347,7 +1347,7 @@
    "title": "아라베스크 1번",
    "titleEn": "Arabesque No.1",
    "composer": "드뷔시",
-   "collection": "드뷔시·사티",
+   "collection": "드뷔시",
    "order": 2,
    "verification": {
     "status": "singleSource",
@@ -1369,7 +1369,7 @@
    "title": "꿈 (Rêverie)",
    "titleEn": "Rêverie, L. 68",
    "composer": "드뷔시",
-   "collection": "드뷔시·사티",
+   "collection": "드뷔시",
    "order": 3,
    "verification": {
     "status": "checked",
@@ -1395,8 +1395,8 @@
    "title": "짐노페디 1번",
    "titleEn": "Gymnopédie No.1",
    "composer": "사티",
-   "collection": "드뷔시·사티",
-   "order": 3,
+   "collection": "사티",
+   "order": 1,
    "verification": {
     "status": "singleSource",
     "notesConfirmed": null,
@@ -1417,8 +1417,8 @@
    "title": "그노시엔 1번",
    "titleEn": "Gnossienne No.1",
    "composer": "사티",
-   "collection": "드뷔시·사티",
-   "order": 4,
+   "collection": "사티",
+   "order": 2,
    "verification": {
     "status": "singleSource",
     "notesConfirmed": null,
@@ -1439,7 +1439,7 @@
    "title": "트로이메라이 (어린이 정경 7번)",
    "titleEn": "Kinderszenen Op.15 No.7 \"Träumerei\"",
    "composer": "슈만",
-   "collection": "슈만·리스트·브람스",
+   "collection": "슈만",
    "order": 1,
    "verification": {
     "status": "singleSource",
@@ -1461,7 +1461,7 @@
    "title": "위안 3번 내림라장조",
    "titleEn": "Consolation S.172 No.3",
    "composer": "리스트",
-   "collection": "슈만·리스트·브람스",
+   "collection": "리스트",
    "order": 2,
    "verification": {
     "status": "singleSource",
@@ -1483,8 +1483,8 @@
    "title": "인터메조 가장조 Op.118-2",
    "titleEn": "Intermezzo Op.118 No.2",
    "composer": "브람스",
-   "collection": "슈만·리스트·브람스",
-   "order": 3,
+   "collection": "브람스",
+   "order": 1,
    "verification": {
     "status": "singleSource",
     "notesConfirmed": null,
@@ -1505,7 +1505,7 @@
    "title": "즉흥곡 내림사장조 Op.90-3",
    "titleEn": "Impromptu D.899 No.3",
    "composer": "슈베르트",
-   "collection": "슈베르트·라흐마니노프",
+   "collection": "슈베르트",
    "order": 1,
    "verification": {
     "status": "singleSource",
