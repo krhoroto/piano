@@ -88,6 +88,7 @@
 - 감상 라이브러리 대조: craigsapp/chopin-humdrum-nifc(쇼팽 초판), humdrum-tools/bach-wtc(CCARH), ASAP 데이터셋 — 빌드 시 대조에만 사용, 원본 파일은 포함하지 않음(대조 결과 보고서만 `tools/library/out/verification/`).
 - 감상 라이브러리 대조(추가): craigsapp/beethoven-piano-sonatas sonata08-1/2/3(비창), craigsapp/mozart-piano-sonatas sonata11-3·sonata15-1(K.331·K.545), 조플린 kern 인코딩 — 빌드 시 대조에만 사용.
 - 셈여림 보정: ASAP 데이터셋의 연주 MIDI 44개(쇼팽 발라드 1·4, 에튀드 10-12, 베토벤 비창 2·3악장, 월광 3악장; CC BY-NC-SA 4.0)에서 셈여림 기호별 건반 세기 중앙값만 계산해 숫자로 반영(`tools/dyncal/`). 연주 파일은 저장소·앱에 넣지 않음.
+- 연주 표현 모델(`tools/perfcal/`): (n)ASAP(CPJKU, https://github.com/CPJKU/asap-dataset, CC BY-NC-SA 4.0)의 음 단위로 정렬된 연주 약 1,000개(242곡)에서 피아니스트들이 공통으로 하는 프레이즈 템포·셈여림·성부 균형·화음 타이밍을 학습한 모델(`tools/perfcal/model/`)과, 그 모델이 각 곡에 대해 계산한 값(`piece.json`의 `shapeG`/`shapeN`, 월광 `marks.json`)은 이 데이터에서 파생되었으므로 **CC BY-NC-SA 4.0**으로만 제공됩니다(상업적 이용 불가). 연주 파일 자체는 저장소·앱에 넣지 않음. 발라드 1번·에튀드 10-12·즉흥곡 90-3의 구간별 빠르기는 ASAP의 실제 연주자 마디 시간 중앙값을 사용.
 
 ## 사용자가 가져온 MIDI (앱에 포함하지 않음)
 - 「내 파일」로 가져온 MIDI는 기기 안(앱 문서 폴더)에만 저장되고 어디로도 전송되지 않습니다. 저작권이 있는 곡은 본인이 정당하게 가진 파일만 개인 감상용으로 가져오세요.

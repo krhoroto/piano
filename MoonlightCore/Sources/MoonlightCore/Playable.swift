@@ -29,6 +29,10 @@ public struct PlayableNote: Hashable {
     public var bar: Int
     public var flags: Int
     public var scoreQ: Double      // printed position (quarters) — for score following
+    /// learned from real performances (tools/perfcal): velocity against the local loudness (voicing),
+    /// and onset offset in ms (chord spread, melody lead). 0 when the piece has no shaping data.
+    public var shapeVel: Double = 0
+    public var shapeOnMs: Double = 0
 
     public init(id: String, q: Double, graceQ: Double = 0, dur: Double, pitch: Int, hand: Hand?, voice: Int = 0,
                 bar: Int = 0, flags: Int = 0, scoreQ: Double? = nil) {
@@ -44,6 +48,7 @@ public struct SpanMark: Hashable { public var q: Double; public var q2: Double?;
     public init(q: Double, q2: Double?, text: String) { self.q = q; self.q2 = q2; self.text = text } }
 public struct PedalChange: Hashable { public var q: Double; public var down: Bool
     public init(q: Double, down: Bool) { self.q = q; self.down = down } }
+public struct ShapePoint: Hashable { public var q: Double; public var tempo: Double; public var level: Double }
 public struct TempoPoint: Hashable { public var q: Double; public var qpm: Double
     public init(q: Double, qpm: Double) { self.q = q; self.qpm = qpm } }
 public struct BarStart: Hashable { public var q: Double; public var bar: Int
@@ -73,6 +78,9 @@ public struct PlayableMusic {
     /// true when tempoMap is per-bar timing measured from real pianists' recordings (rubato, held
     /// cadenzas and fermatas included), so the renderer adds no rule-based tempo shaping on top
     public var tempoFromPerformances = false
+    /// Phrase shaping predicted from ~1,000 real performances (tools/perfcal): per onset group, log tempo
+    /// deviation to the next onset and loudness deviation from the section's level. Empty = rules only.
+    public var shape: [ShapePoint] = []
     public var bars: [BarStart] = []
     public var meters: [MeterChange] = []
     public var trills: [SpanMark] = []
@@ -143,10 +151,13 @@ public extension PlayableMusic {
         func s(_ x: Any?) -> String { x as? String ?? "" }
         let id = s(o["id"])
         var notes: [PlayableNote] = []
-        for r in rows("perf") where r.count >= 9 {
+        let shapeN = rows("shapeN")
+        for (k, r) in rows("perf").enumerated() where r.count >= 9 {
             // [k, t, g, dur, pitch, hand, voice, bar, flags]
-            notes.append(PlayableNote(id: "n\(i(r[0]))", q: d(r[1]) ?? 0, graceQ: d(r[2]) ?? 0, dur: d(r[3]) ?? 0,
-                                      pitch: i(r[4]), hand: i(r[5]) == 0 ? .R : .L, voice: i(r[6]), bar: i(r[7]), flags: i(r[8])))
+            var n = PlayableNote(id: "n\(i(r[0]))", q: d(r[1]) ?? 0, graceQ: d(r[2]) ?? 0, dur: d(r[3]) ?? 0,
+                                 pitch: i(r[4]), hand: i(r[5]) == 0 ? .R : .L, voice: i(r[6]), bar: i(r[7]), flags: i(r[8]))
+            if k < shapeN.count, shapeN[k].count >= 2 { n.shapeVel = d(shapeN[k][0]) ?? 0; n.shapeOnMs = d(shapeN[k][1]) ?? 0 }
+            notes.append(n)
         }
         var m = PlayableMusic(id: id, notes: notes)
         m.dynamics = rows("dyn").compactMap { r in d(r.first).map { TimedMark(q: $0, text: s(r.count > 1 ? r[1] : nil)) } }
@@ -164,6 +175,10 @@ public extension PlayableMusic {
         m.meters = rows("time").compactMap { r in d(r.first).map { MeterChange(q: $0, num: max(1, i(r.count > 1 ? r[1] : nil)), den: max(1, i(r.count > 2 ? r[2] : nil))) } }
         m.trills = rows("trill").compactMap { r in d(r.first).map { SpanMark(q: $0, q2: d(r.count > 1 ? r[1] : nil), text: "tr") } }
         m.arpeggios = rows("arpeggio").compactMap { r in d(r.first).map { TimedMark(q: $0, text: "\(i(r.count > 1 ? r[1] : nil))") } }
+        m.shape = rows("shapeG").compactMap { r in
+            guard r.count >= 3, let q = d(r[0]) else { return nil }
+            return ShapePoint(q: q, tempo: d(r[1]) ?? 0, level: d(r[2]) ?? 0)
+        }
         m.startDynamic = (o["startDyn"] as? String) ?? "mf"
         m.tempoFromPerformances = s(o["tempoSource"]).hasPrefix("performances")
         let composer = s(o["composer"])
@@ -187,9 +202,12 @@ public extension PlayableMusic {
         var bars: [BarStart] = []
         var map: [(a: Double, b: Double, t0: Double)] = []
         var t0 = 0.0
+        let shapeN = o["shapeN"] as? [String: Any] ?? [:]     // note id → one [vdev, adev] per time it is played
+        var occurrence: [String: Int] = [:]
         for (a, b) in segs {
             map.append((a, b, t0))
             for n in all where n.onset.double >= a - 1e-9 && n.onset.double < b - 1e-9 {
+                let k = occurrence[n.id, default: 0]; occurrence[n.id] = k + 1
                 var f = 0
                 if n.grace { f |= NoteFlag.grace }
                 if n.tieContinuation { f |= NoteFlag.tieContinuation }
@@ -205,9 +223,13 @@ public extension PlayableMusic {
                     default: break
                     }
                 }
-                notes.append(PlayableNote(id: n.id, q: t0 + n.onset.double - a, graceQ: n.grace ? -0.25 : 0, dur: n.duration.double,
-                                          pitch: n.pitch, hand: n.hand, voice: n.staff == "up" ? (n.voice.contains("main") || n.voice.hasSuffix("VA") ? 0 : 1) : 2,
-                                          bar: n.measure, flags: f, scoreQ: n.onset.double))
+                var pn = PlayableNote(id: n.id, q: t0 + n.onset.double - a, graceQ: n.grace ? -0.25 : 0, dur: n.duration.double,
+                                      pitch: n.pitch, hand: n.hand, voice: n.staff == "up" ? (n.voice.contains("main") || n.voice.hasSuffix("VA") ? 0 : 1) : 2,
+                                      bar: n.measure, flags: f, scoreQ: n.onset.double)
+                if let lst = shapeN[n.id] as? [[Any]], k < lst.count, lst[k].count >= 2 {
+                    pn.shapeVel = d(lst[k][0]) ?? 0; pn.shapeOnMs = d(lst[k][1]) ?? 0
+                }
+                notes.append(pn)
             }
             // bar starts inside the segment: bar 0 is the pickup, bar k starts at pickup + (k-1)·L
             let L = asset.measureLength.double, pick = asset.pickup?.double ?? 0
@@ -256,6 +278,10 @@ public extension PlayableMusic {
         m.meters = [MeterChange(q: 0, num: Int(asset.timeSignature.split(separator: "/").first ?? "4") ?? 4,
                                 den: Int(asset.timeSignature.split(separator: "/").last ?? "4") ?? 4)]
         m.startDynamic = (o["startDyn"] as? String) ?? "p"
+        m.shape = rows("shapeG").compactMap { r in
+            guard r.count >= 3, let q = d(r[0]) else { return nil }
+            return ShapePoint(q: q, tempo: d(r[1]) ?? 0, level: d(r[2]) ?? 0)
+        }
         m.period = .classical
         m.pedalWithBass = asset.movement == "I"
         if m.dynamics.isEmpty {     // older assets without marks.json: dynamics attached to notes

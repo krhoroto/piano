@@ -80,7 +80,8 @@
    "titleEn": "Ballade No.1 Op.23",
    "composer": "쇼팽",
    "collection": "쇼팽 발라드",
-   "order": 1
+   "order": 1,
+   "performances": "refs/asap/Chopin/Ballades/1"
   },
   {
    "id": "chopin_ballade_4",
@@ -427,7 +428,8 @@
    "titleEn": "Étude Op.10 No.12 \"Revolutionary\"",
    "composer": "쇼팽",
    "collection": "쇼팽 소품",
-   "order": 4
+   "order": 4,
+   "performances": "refs/asap/Chopin/Etudes_op_10/12"
   },
   {
    "id": "chopin_waltz_64_1",
@@ -562,7 +564,8 @@
    "titleEn": "Impromptu D.899 No.3",
    "composer": "슈베르트",
    "collection": "슈베르트",
-   "order": 1
+   "order": 1,
+   "performances": "refs/asap/Schubert/Impromptu_op.90_D.899/3"
   },
   {
    "id": "rach_prelude_3_2",

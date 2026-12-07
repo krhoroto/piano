@@ -21,7 +21,7 @@ mkdir -p refs/beethoven && for i in 1 2 3; do [ -f refs/beethoven/sonata08-$i.kr
 [ -d refs/bach-wtc ] || git clone -q --depth 1 https://github.com/humdrum-tools/bach-wtc refs/bach-wtc
 if [ ! -d refs/asap ]; then
   git clone -q --depth 1 --filter=blob:none --sparse https://github.com/fosfrancesco/asap-dataset refs/asap
-  git -C refs/asap sparse-checkout set --no-cone '/Liszt/Gran_Etudes_de_Paganini/2_La_campanella/*' '/Chopin/Ballades/*' '/Bach/Prelude/*/xml_score.musicxml' '/Bach/Fugue/*/xml_score.musicxml' '/metadata.csv'
+  git -C refs/asap sparse-checkout set --no-cone '/Liszt/Gran_Etudes_de_Paganini/2_La_campanella/*' '/Chopin/Ballades/*' '/Chopin/Etudes_op_10/12/*' '/Schubert/Impromptu_op.90_D.899/3/*' '/Bach/Prelude/*/xml_score.musicxml' '/Bach/Fugue/*/xml_score.musicxml' '/metadata.csv'
 fi
 # La Campanella: engrave from the ASAP MusicXML (no Mutopia edition); beams are recomputed by LilyPond
 mkdir -p sources/asap/campanella

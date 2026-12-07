@@ -16,4 +16,5 @@ fixed=$(ls corrections | sed 's/\.json$//')
 printf '%s\n' $fixed | xargs -P "$JOBS" -n 1 $PY build_library.py          # with the accepted corrections
 printf '%s\n' $fixed | xargs -P "$JOBS" -n 1 $PY verify_library.py
 $PY stamp_library.py          # credits, verification, tempo map, manifest
+$PY ../perfcal/apply.py ../../App/Moonlight/Resources/Library   # phrasing, voicing, timing learned from real performances
 $PY audit_library.py      # whole-library playback audit: start, repeats, order, length (fails on errors)

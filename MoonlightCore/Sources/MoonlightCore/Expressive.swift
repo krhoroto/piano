@@ -35,6 +35,8 @@ public struct InterpretationStyle: Hashable, Identifiable {
     public var timeJitter = 0.006
     public var arpeggioStep = 0.035    // s between notes of a rolled chord
     public var trillRate = 13.0        // notes per second
+    /// × the shaping learned from real performances (tempo arcs, phrase loudness): 1 = the pianists' consensus
+    public var shaping = 1.0
 
     public init(id: String, name: String, traits: String, suits: [String]) {
         self.id = id; self.name = name; self.traits = traits; self.suits = suits
@@ -51,14 +53,14 @@ public struct InterpretationStyle: Hashable, Identifiable {
     public static let kissin: InterpretationStyle = {
         var s = InterpretationStyle(id: "kissin", name: "키신 스타일 (근사)", traits: "넓은 셈여림 폭, 깊고 단단한 저음, 오케스트라처럼 큰 소리와 또렷한 선율, 극적인 리타르단도.", suits: ["쇼팽", "리스트", "라흐마니노프", "베토벤"])
         s.dynRange = 1.25; s.bass = 8; s.melody = 12; s.rubato = 0.06; s.ritDepth = 0.3; s.finalRit = 0.32
-        s.accent = 18; s.metric = 4; s.phraseDyn = 7
+        s.accent = 18; s.metric = 4; s.phraseDyn = 7; s.shaping = 1.15
         return s
     }()
 
     public static let cho: InterpretationStyle = {
         var s = InterpretationStyle(id: "cho", name: "조성진 스타일 (근사)", traits: "투명한 음색과 절제된 페달, 우아하고 유연한 루바토, 섬세한 여린 소리, 노래하는 선율.", suits: ["쇼팽", "드뷔시", "모차르트", "베토벤"])
         s.tempo = 1.02; s.rubato = 0.075; s.dynRange = 1.05; s.dynOffset = -3; s.melody = 12; s.inner = 8
-        s.pedalLift = 0.05; s.legato = 0.025; s.phraseDyn = 6; s.melodyLead = 0.022
+        s.pedalLift = 0.05; s.legato = 0.025; s.phraseDyn = 6; s.melodyLead = 0.022; s.shaping = 1.25
         return s
     }()
 
@@ -72,6 +74,7 @@ public struct InterpretationStyle: Hashable, Identifiable {
     public static let rubinstein: InterpretationStyle = {
         var s = InterpretationStyle(id: "rubinstein", name: "루빈스타인 스타일 (근사)", traits: "감상에 빠지지 않는 고귀한 쇼팽: 안정된 빠르기, 절제된 루바토, 따뜻하고 꽉 찬 음색.", suits: ["쇼팽"])
         s.tempo = 1.03; s.rubato = 0.035; s.ritDepth = 0.15; s.finalRit = 0.18; s.dynRange = 0.9; s.dynOffset = 3; s.melody = 11; s.bass = 6
+        s.shaping = 0.85
         return s
     }()
 
@@ -79,14 +82,14 @@ public struct InterpretationStyle: Hashable, Identifiable {
         var s = InterpretationStyle(id: "gould", name: "굴드 스타일 (근사)", traits: "페달 없이 또렷하게 끊는 터치, 흔들림 없는 박, 모든 성부를 대등하게 들려주는 바흐.", suits: ["바흐"])
         s.tempo = 1.1; s.rubato = 0.008; s.ritDepth = 0.08; s.finalRit = 0.08; s.dynRange = 0.55; s.phraseDyn = 1.5
         s.melody = 3; s.bass = 3; s.inner = 1; s.legato = 0; s.detached = 0.55; s.pedal = 0; s.metric = 2
-        s.melodyLead = 0; s.timeJitter = 0.003
+        s.melodyLead = 0; s.timeJitter = 0.003; s.shaping = 0.3
         return s
     }()
 
     public static let horowitz: InterpretationStyle = {
         var s = InterpretationStyle(id: "horowitz", name: "호로비츠 스타일 (근사)", traits: "벼락같은 저음과 날카로운 악센트, 갑작스러운 여린 소리, 대담한 루바토와 빠른 손놀림.", suits: ["리스트", "라흐마니노프", "쇼팽"])
         s.tempo = 1.05; s.rubato = 0.085; s.dynRange = 1.35; s.bass = 10; s.accent = 22; s.melody = 12
-        s.ritDepth = 0.28; s.arpeggioStep = 0.024; s.trillRate = 15
+        s.ritDepth = 0.28; s.arpeggioStep = 0.024; s.trillRate = 15; s.shaping = 1.35
         return s
     }()
 
@@ -136,7 +139,12 @@ public enum ExpressiveRenderer {
     /// 10th–90th percentile 4–19). Rendering adds ≈4 on average (melody, accents, phrasing), so the
     /// table sits that much under the measured medians. tools/dyncal reproduces the numbers.
     static let levels: [String: Double] = ["ppp": 37, "pp": 45, "p": 56, "mp": 62, "mf": 66, "f": 71, "ff": 75, "fff": 81]
-    static let center = 66.0          // mf: dynRange scales distances from here
+    static let center = 66.0
+    /// model outputs are shrunk toward the average (cross-validated sd ≈ ½ of the pianists' consensus);
+    /// these gains bring the rendered spread back inside the measured range (tools/perfcal/perfstats.py)
+    static let shapeTempoGain = 2.0
+    static let shapeOnsetGain = 2.0
+    static let shapeTempoLimit = 0.27          // mf: dynRange scales distances from here
     /// a hairpin with no printed goal moves about one level step
     static let rampStep = 7.0
     static let accentMarks: Set<String> = ["sf", "sfz", "fz", "rfz", "sffz", "fp", "sfp"]
@@ -213,7 +221,22 @@ public enum ExpressiveRenderer {
             }
         }
         let finalSpan = max(2.0, barLength(at: endQ - 0.01) * 1.5)
+        // ---- shaping learned from real performances (tools/perfcal): replaces the rule-based phrase arcs,
+        // phrase swells, voicing and melody lead when the piece has it. Printed directions still come first.
+        let shaped = !music.shape.isEmpty
+        let shapeQ = music.shape.map(\.q)
+        func shapeAt(_ q: Double) -> ShapePoint? { lastIndex(shapeQ, q + 1e-6).map { music.shape[$0] } }
+        let tempoGain = shapeTempoGain * style.shaping * (measured ? 0.8 : 1)
         func tempoFactor(_ q: Double) -> Double {
+            if shaped {
+                let r = touch.isEmpty ? 1 : rubatoScale(q)
+                // the model also knows how pianists end a piece. Small deviations get the full gain; large ones
+                // (phrase-final lengthening) are soft-limited to about ±30 %, so a phrase end lingers but never lurches
+                let x = tempoGain * r * (shapeAt(q)?.tempo ?? 0)
+                var f = exp(shapeTempoLimit * tanh(x / shapeTempoLimit))
+                f *= agogicFactor(q)
+                return max(0.3, min(2.5, f))
+            }
             let x = phrasePos(q)
             let r = rubato * (touch.isEmpty ? 1 : rubatoScale(q))
             var f = 1 + r * (0.6 * sin(.pi * x) - 0.25) - r * 1.2 * pow(max(0, (x - 0.8) / 0.2), 2)
@@ -419,21 +442,34 @@ public enum ExpressiveRenderer {
             if dir.contains("accent") { v += style.accent }
             if isMelody && dir.contains("canto") { v += 5 }       // il canto marcato: the tune above the rest
             if isMelody && dir.contains("espressivo") { v += 3 }
-            let x = phrasePos(n.q)
-            v += style.phraseDyn * (sin(.pi * x) - 0.35) * (baroque ? 0.4 : 1)
-            // a single running line (Moonlight triplets, Bach figuration) is texture, not a tune:
-            // short notes get only a little of the melody lift, long ones all of it
             let tune = max(0.25, min(1, (n.dur + (tieExtra[i] ?? 0) - 0.3) / 0.45))
-            if isMelody { v += melodyBoost * tune } else if isBass { v += bassBoost } else { v -= style.inner * (n.hand == .L ? 0.35 : 1) }
-            if let bi = lastIndex(barQs, n.q), abs(barQs[bi] - n.q) < 0.01 { v += style.metric }
-            if n.has(NoteFlag.accent) { v += style.accent }
-            if n.has(NoteFlag.marcato) { v += style.accent * 1.3 }
-            if let a = accentsAt[n.q] { v += a }
+            if shaped {
+                // phrase loudness and voicing as pianists play this kind of passage (the model already
+                // weighs written accents a little, so the rule accent below is lighter)
+                v += (0.5 + 0.5 * style.phraseDyn / 4) * (shapeAt(n.q)?.level ?? 0)
+                // the left hand is never left behind (the user's standing ask): accompaniment at most a little
+                // under the level, the bass at or above it, whatever the average pianist does
+                var sv = n.shapeVel
+                if n.hand == .L { sv = max(sv, isBass ? 2 : -3) } else { sv = min(sv, 9) }
+                v += style.melody / 10 * sv
+            } else {
+                let x = phrasePos(n.q)
+                v += style.phraseDyn * (sin(.pi * x) - 0.35) * (baroque ? 0.4 : 1)
+                // a single running line (Moonlight triplets, Bach figuration) is texture, not a tune:
+                // short notes get only a little of the melody lift, long ones all of it
+                if isMelody { v += melodyBoost * tune } else if isBass { v += bassBoost } else { v -= style.inner * (n.hand == .L ? 0.35 : 1) }
+                if let bi = lastIndex(barQs, n.q), abs(barQs[bi] - n.q) < 0.01 { v += style.metric }
+            }
+            let acc = shaped ? 0.6 : 1.0
+            if n.has(NoteFlag.accent) { v += style.accent * acc }
+            if n.has(NoteFlag.marcato) { v += style.accent * 1.3 * acc }
+            if let a = accentsAt[n.q] { v += a * acc }
             if n.has(NoteFlag.staccato) || n.has(NoteFlag.staccatissimo) { v -= 2 }
             v += rng.gauss() * style.velJitter
             // timing
             on += rng.gauss() * style.timeJitter
-            if isMelody && !baroque && tune > 0.6 { on -= style.melodyLead }
+            if shaped { on += shapeOnsetGain * n.shapeOnMs / 1000 }
+            else if isMelody && !baroque && tune > 0.6 { on -= style.melodyLead }
             if let ids = groups["\(qk)|\(n.hand == .L ? 1 : 0)"], ids.count > 1, arpAt["\(qk)|\(n.hand == .L ? 1 : 0)"] == true {
                 let sorted = ids.map { all[$0].pitch }.sorted()
                 if let r = sorted.firstIndex(of: n.pitch) { on += Double(r) * style.arpeggioStep }

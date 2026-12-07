@@ -32,6 +32,29 @@ final class ExpressiveTests: XCTestCase {
         XCTAssertLessThan(fast.duration, p.duration * 0.85)
     }
 
+    func testLearnedShapingBreathesWithoutLurching() throws {
+        // shaping learned from real performances (tools/perfcal) is loaded and used: the beat breathes like a
+        // pianist's (a few % beat to beat), but never lurches (the reported "computer slowing down and speeding up")
+        for id in ["chopin_noc_9_2", "bach_wtc1_01p"] {
+            let m = try PlayableMusic.library(fixture(id))
+            XCTAssertFalse(m.shape.isEmpty, id)
+            XCTAssertTrue(m.notes.contains { $0.shapeVel != 0 }, id)
+            let p = ExpressiveRenderer.render(m, style: .score)
+            var onset: [Double: Double] = [:]
+            for n in p.notes { onset[n.scoreQ] = min(onset[n.scoreQ] ?? .infinity, n.onSec) }
+            let beats = stride(from: 1.0, to: m.endQ - 4, by: 1.0).compactMap { q -> Double? in
+                guard let a = onset[q], let b = onset[q + 1] else { return nil }; return b - a }
+            let logs = zip(beats, beats.dropFirst()).map { log($1 / $0) }
+            let sd = sqrt(logs.map { $0 * $0 }.reduce(0, +) / Double(max(1, logs.count)))
+            XCTAssertGreaterThan(sd, 0.02, "\(id): the beat should breathe (sd \(sd))")
+            // real pianists ((n)ASAP: Berceuse, Barcarolle, Ballades 1/4, Impromptu 90/3, Sonata 3): adjacent beats
+            // differ by up to ×1.35–1.7 at the 90th percentile and ×1.5–2.6 at the 98th (phrase ends, fermatas)
+            let sorted = logs.map(abs).sorted()
+            XCTAssertLessThan(sorted[Int(Double(sorted.count) * 0.90)], log(1.6), "\(id): adjacent beats must not lurch")
+            XCTAssertLessThan(sorted[Int(Double(sorted.count) * 0.98)], log(2.3), "\(id): adjacent beats must not lurch")
+        }
+    }
+
     func testLeftHandIsNotWeak() throws {
         // the reported bug: in two-hand playback the left hand sounded much softer than the right
         for id in ["chopin_noc_9_2", "bach_wtc1_01p"] {
