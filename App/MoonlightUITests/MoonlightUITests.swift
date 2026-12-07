@@ -37,8 +37,10 @@ final class MoonlightUITests: XCTestCase {
     private func playHighlightedKeys(max: Int = 200, midShot: String? = nil) {
         let targets = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'key-' AND value BEGINSWITH 'target'"))
         for i in 0..<max {
-            // the feedback sheet animates in after the last key: don't tap through it
-            if app.buttons["다시"].waitForExistence(timeout: i == 0 ? 0 : 0.3) { return }
+            // the feedback sheet can take a moment on a slow simulator: once anything covers the practice
+            // screen (the bottom bar stops being hittable), stop tapping keys, or a tap lands on the sheet's 다음
+            if app.buttons["다시"].exists { return }
+            if i > 0 && !app.buttons["옵션"].isHittable { _ = app.buttons["다시"].waitForExistence(timeout: 5); return }
             let k = targets.firstMatch
             guard k.waitForExistence(timeout: 2) else { return }
             // tap by coordinate: a black key's narrow AX frame overlaps the white keys, and the
@@ -47,6 +49,7 @@ final class MoonlightUITests: XCTestCase {
             let midi = Int(k.identifier.dropFirst(4)) ?? 60
             let black = [1, 3, 6, 8, 10].contains(midi % 12)
             k.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: black ? 0.3 : 0.75)).tap()
+            if app.buttons["다시"].waitForExistence(timeout: 1.5) { return }
             if i == 2, let n = midShot { shot(n) }
         }
     }

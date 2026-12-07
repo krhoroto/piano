@@ -677,7 +677,6 @@ struct FeedbackSheet: View {
     var next: () -> Void
     var applyTempo: (Double) -> Void
     @State private var showDetails = false
-    @State private var armed = false
 
     private var f1: Double? { result.summary.f1 }
     private var headline: (String, String) {
@@ -729,9 +728,6 @@ struct FeedbackSheet: View {
             }
             .padding(.horizontal, 28).padding(.vertical, 12)
             .background(.bar)
-            // the sheet rises over the keyboard: a key tap that was already on its way must not land on 다음
-            .allowsHitTesting(armed)
-            .onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { armed = true } }
         }
     }
 }
