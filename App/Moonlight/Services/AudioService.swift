@@ -38,6 +38,9 @@ final class AudioService {
         guard !started else { return }
         let s = AVAudioSession.sharedInstance()
         try s.setCategory(.playback, mode: .default, options: [.mixWithOthers])
+        // Sampler notes start at the next audio buffer: the default ~23 ms buffer made fast even notes
+        // (Moonlight III sixteenths, 94 ms apart) audibly uneven between the hands. 5 ms keeps them on the grid.
+        try? s.setPreferredIOBufferDuration(0.005)
         try s.setActive(true)
         samplers.forEach { engine.attach($0) }
         engine.attach(submix)

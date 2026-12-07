@@ -474,6 +474,8 @@ struct PracticeView: View {
             .buttonStyle(SecondaryButtonStyle())
             .accessibilityHint("이 구간을 선택한 손과 속도로 들려 줍니다")
 
+            HandSwitch(hand: handBinding)
+
             Spacer(minLength: 8)
             primaryButton
             Spacer(minLength: 8)
@@ -517,17 +519,20 @@ struct PracticeView: View {
         Label(t, systemImage: icon).font(.title3.weight(.semibold)).frame(minWidth: 180, minHeight: 52)
     }
 
+    /// One tap switches hands (the bottom bar); the attempt restarts with the new hand.
+    private var handBinding: Binding<HandSelection> {
+        Binding(get: { hand }, set: { h in
+            guard h != hand else { return }
+            hand = h
+            restart()
+        })
+    }
+
     private var tempoLabel: String { "\(score.beatUnit.labelKo)=\(Int(score.beatUnit.fromQPM(qpm).rounded()))" }
 
     private var optionsPanel: some View {
         NavigationStack {
             Form {
-                Section {
-                    Picker("손", selection: $hand) {
-                        Text("오른손").tag(HandSelection.right); Text("왼손").tag(HandSelection.left); Text("양손").tag(HandSelection.both)
-                    }
-                    .pickerStyle(.segmented)
-                } header: { Text("손") }
                 Section {
                     Picker("방식", selection: $mode) {
                         ForEach(PracticeMode.allCases, id: \.self) { Text($0.labelKo).tag($0) }
@@ -552,7 +557,6 @@ struct PracticeView: View {
         }
         .frame(minWidth: 380, minHeight: 520)
         .onChange(of: mode) { _, _ in restart() }
-        .onChange(of: hand) { _, _ in restart() }
         .onChange(of: qpm) { _, q in model.session?.qpm = q }
         .onChange(of: peekKeyboard) { _, _ in syncAssistance() }
     }
@@ -983,5 +987,36 @@ struct SessionSummaryView: View {
         .frame(minWidth: 110).padding(.vertical, 14)
         .cardSurface(14)
         .accessibilityElement(children: .combine)
+    }
+}
+
+
+/// 왼손 · 양손 · 오른손 in one row: always visible, one tap, 44 pt targets, hand colours as in the keyboard legend.
+struct HandSwitch: View {
+    @Binding var hand: HandSelection
+    private let items: [(HandSelection, String, Color)] = [(.left, "왼손", Theme.leftHand), (.both, "양손", Theme.forest), (.right, "오른손", Theme.rightHand)]
+
+    var body: some View {
+        HStack(spacing: 2) {
+            ForEach(items, id: \.1) { item in
+                let on = hand == item.0
+                Button { hand = item.0 } label: {
+                    Text(item.1)
+                        .font(.headline)
+                        .foregroundStyle(on ? Color.white : item.2)
+                        .frame(minWidth: 58, minHeight: 44)
+                        .background(RoundedRectangle(cornerRadius: 11, style: .continuous).fill(on ? item.2 : Color.clear))
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(on ? .isSelected : [])
+                .accessibilityIdentifier("hand-\(item.0 == .left ? "left" : item.0 == .right ? "right" : "both")")
+            }
+        }
+        .padding(3)
+        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.surface))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Theme.hairline, lineWidth: 1))
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("연습할 손")
     }
 }

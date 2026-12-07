@@ -74,6 +74,32 @@
 
 (define (moonlight-dump-engraver context)
    (make-engraver
+     ;; each score (the piece, but also a small \score inside a \markup, e.g. a chord quoted in a footnote)
+     ;; starts a new section of the dump, so build_library keeps only the piece itself
+     ((initialize engraver) (ml-write "{\"kind\":\"score\"}"))
+     ;; repeat structure as engraved (volta repeats, alternatives, hand-written :| bar lines): build_library
+     ;; uses it to unfold repeats that live only in a separate skip voice, where LilyPond's unfold can't
+     ((stop-translation-timestep engraver)
+       (let ((rc (ly:context-property context 'repeatCommands '()))
+             (wb (ly:context-property context 'whichBar #f)))
+         (if (pair? rc)
+           (ml-write "{\"kind\":\"rep\"," (ml-time context) ",\"cmd\":\"" (ml-esc (format #f "~s" rc)) "\"}"))
+         (if (and (string? wb) (string-index wb #\:))
+           (ml-write "{\"kind\":\"repbar\"," (ml-time context) ",\"bar\":\"" (ml-esc wb) "\"}"))))
+     (listeners
+       ((volta-repeat-start-event engraver ev)
+         (ml-write "{\"kind\":\"rep\"," (ml-time context) ",\"cmd\":\"start\"}"))
+       ((volta-repeat-end-event engraver ev)
+         (ml-write "{\"kind\":\"rep\"," (ml-time context) ",\"cmd\":\"end\",\"n\":"
+                   (number->string (ly:event-property ev 'return-count 1)) "}"))
+       ((volta-span-event engraver ev)
+         (ml-write "{\"kind\":\"rep\"," (ml-time context) ",\"cmd\":\"volta\",\"dir\":"
+                   (number->string (ly:event-property ev 'span-direction 0))
+                   ",\"nums\":\"" (ml-esc (format #f "~s" (ly:event-property ev 'volta-numbers '()))) "\"}"))
+       ((fine-event engraver ev) (ml-write "{\"kind\":\"rep\"," (ml-time context) ",\"cmd\":\"fine\"}"))
+       ((dal-segno-event engraver ev) (ml-write "{\"kind\":\"rep\"," (ml-time context) ",\"cmd\":\"dalsegno\"}"))
+       ((segno-mark-event engraver ev) (ml-write "{\"kind\":\"rep\"," (ml-time context) ",\"cmd\":\"segno\"}"))
+       ((coda-mark-event engraver ev) (ml-write "{\"kind\":\"rep\"," (ml-time context) ",\"cmd\":\"coda\"}")))
      (acknowledgers
        ((note-head-interface engraver grob source-engraver)
          (let* ((ev (event-cause grob))

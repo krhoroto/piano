@@ -210,12 +210,114 @@ def run_ly(path, outdir, backend):
 
 
 def read_dump(path):
-    rows = []
+    """The dump of the piece's score. A \\score inside a \\markup (a chord quoted in a text) is engraved
+    as a score of its own; its notes start at time 0 and were played at the start of the piece (Ballade 1).
+    Each score's section begins with a {"kind":"score"} line: keep the one with the most notes."""
+    sections = [[]]
     for line in open(path, encoding="utf-8", errors="replace"):
         line = line.strip()
-        if line:
-            rows.append(json.loads(line))
-    return rows
+        if not line:
+            continue
+        r = json.loads(line)
+        if r.get("kind") == "score":
+            if sections[-1]: sections.append([])
+            continue
+        sections[-1].append(r)
+    return max(sections, key=lambda rows: sum(1 for r in rows if r.get("kind") == "note"))
+
+
+def repeat_segments(rows):
+    """Performance order from the repeat structure as engraved (folded pass): [(a, b)] score-time spans
+    (whole notes). Volta repeats with alternatives, repeat bar lines; None when there are no repeats."""
+    ev, seen = [], set()
+    for r in rows:
+        if r.get("kind") not in ("rep", "repbar"):
+            continue
+        key = (r["kind"], r["t"], r.get("cmd"), r.get("dir"), r.get("nums"), r.get("bar"))
+        if key in seen:
+            continue
+        seen.add(key)
+        ev.append(r)
+    if not ev:
+        return None
+    # repeat events (\repeat volta) and Score.repeatCommands (set by the same repeats, or by hand in
+    # older sources): both are read, duplicates collapse
+    starts, ends, voltas, open_v = [], [], [], {}
+    for r in ev:
+        t = F(r["t"])
+        c = r.get("cmd", "")
+        if c in ("start", "end", "volta"):
+            if c == "start": starts.append(t)
+            # return-count 0 (\repeat volta 1): old sources (2.6) wrote that for a printed repeat sign
+            elif c == "end": ends.append((t, max(1, int(r.get("n", 1)))))
+            elif c == "volta":
+                nums = tuple(int(x) for x in re.findall(r"\d+", r.get("nums", "")))
+                if r.get("dir") == -1: open_v[nums] = t
+                elif r.get("dir") == 1 and nums in open_v: voltas.append((open_v.pop(nums), t, nums))
+        else:
+            if r["kind"] == "repbar":
+                b = r.get("bar", "")
+                if b.endswith(":") : starts.append(t)
+                if b.startswith(":"): ends.append((t, 1))
+            else:
+                if "start-repeat" in c: starts.append(t)
+                if "end-repeat" in c: ends.append((t, 1))
+                for m in re.finditer(r'\(volta\s+("[^"]*"|#f)', c):
+                    for k in list(open_v): voltas.append((open_v.pop(k), t, k))
+                    nums = tuple(int(x) for x in re.findall(r"\d+", m.group(1)))
+                    if nums: open_v[nums] = t
+    if not ends:
+        return None
+    ends = sorted({t: n for t, n in sorted(ends)}.items())
+    starts = sorted(set(starts))
+    voltas = sorted(set(voltas))
+    segs, cur, last_end = [], F(0), F(0)
+    for e, n in ends:
+        if e <= cur:
+            continue
+        s0 = max([x for x in starts if last_end <= x < e], default=last_end)
+        mine = [v for v in voltas if s0 <= v[0] <= e]
+        if s0 > cur: segs.append((cur, s0))
+        if mine:
+            a1 = min(v[0] for v in mine)
+            after = max(v[1] for v in mine)
+            # alternatives that follow the end sign (2nd ending) belong to this repeat too
+            mine += [v for v in voltas if e <= v[0] <= after + F(1, 1000000) and v not in mine]
+            after = max(v[1] for v in mine)
+            for k in range(1, n + 2):
+                segs.append((s0, a1))
+                alt = [v for v in mine if k in v[2]] or [max(mine, key=lambda v: v[0])]
+                segs.append((alt[0][0], alt[0][1]))
+            cur = max(after, e)
+        else:
+            for _ in range(n + 1):
+                segs.append((s0, e))
+            cur = e
+        last_end = cur
+    segs.append((cur, None))
+    return [(a, b) for a, b in segs if b is None or b > a]
+
+
+def unfold_rows(rows, segs):
+    """Rows of the folded dump laid out in performance order (score-time segments)."""
+    out, t0 = [], F(0)
+    end_all = max((F(r["t"]) + F(r.get("d", "0")) for r in rows if "t" in r), default=F(0))
+    for a, b in segs:
+        b = end_all + 1 if b is None else b
+        for r in rows:
+            if "t" not in r or r.get("kind") in ("rep", "repbar"):
+                if "t" not in r and t0 == 0: out.append(r)          # ties etc. (by note id)
+                continue
+            t = F(r["t"])
+            if not (a <= t < b):
+                continue
+            c = dict(r)
+            c["t"] = str(t0 + t - a)
+            if c.get("t2") not in (None, "null"):
+                c["t2"] = str(t0 + min(F(c["t2"]), b) - a)
+            out.append(c)
+        t0 += b - a
+    return out
 
 
 def q(x):
@@ -355,6 +457,18 @@ def build(piece, verbose=True):
             if sum(1 for r in cand if r["kind"] == "note") >= nA * 0.98:
                 B0, repeats = cand, ("textUnfold" if tu else "unfold")
                 break
+        # The repeat structure as engraved. LilyPond's unfold misses repeats written only in a separate
+        # skip voice (both endings then play in a row, or the repeat is silently dropped); lay the
+        # folded music out in that order ourselves when the two disagree.
+        segs = repeat_segments(A0)
+        if segs and len(segs) > 1 and not piece.get("noStructuralUnfold"):
+            S0 = unfold_rows(A0, segs)
+            nS = sum(1 for r in S0 if r["kind"] == "note")
+            nB = sum(1 for r in B0 if r["kind"] == "note") if B0 is not None else nA
+            if B0 is None or abs(nB - nS) > 0.02 * nS:
+                spans = ", ".join(f"{float(a)*4:g}-{'end' if b is None else f'{float(b)*4:g}'}" for a, b in segs)
+                print(f"{piece['id']}: repeats laid out from the engraved structure ({repeats}: {nB} notes -> {nS}); quarters {spans}")
+                B0, repeats = S0, "structure"
         if B0 is None:
             print(f"{piece['id']}: repeats could not be unfolded; played once as printed")
             B0 = A0
@@ -365,6 +479,7 @@ def build(piece, verbose=True):
             raise SystemExit(f"{piece['id']}: expected one SVG page, got {svgs}")
         svg = open(os.path.join(td, svgs[0]), encoding="utf-8").read()
         svg = fit_width(svg)
+        if os.environ.get("LYKEEP"): shutil.copytree(td, "/tmp/keep", dirs_exist_ok=True)
         warnings = [l for l in r1.stderr.splitlines() if "warning" in l]
         if os.environ.get("LYWARN"): print("\n".join(warnings))
         A, B = A0, B0
@@ -387,6 +502,8 @@ def build(piece, verbose=True):
     unmapped = 0
     occ = {}
     for n in notesB:
+        if repeats == "structure":           # copies of the engraved notes themselves
+            kmap[n["k"]] = n["k"]; continue
         key = (n["o"], n["p"])
         ks = byorigin.get(key)
         if not ks:
@@ -429,7 +546,7 @@ def build(piece, verbose=True):
 
     # svg: minify numbers, retag fingering/pedal markups
     svg = minify_svg(svg)
-    mapped = len(kmap) / max(1, len(notesB))
+    mapped = sum(1 for n in notesB if n["k"] in kmap) / max(1, len(notesB))
     if len(notesB) < 0.98 * len(notesA):
         raise SystemExit(f"{piece['id']}: performance pass has {len(notesB)} notes but {len(notesA)} were engraved "
                          "(unfold aborted? try textUnfold)")

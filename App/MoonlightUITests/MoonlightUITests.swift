@@ -126,6 +126,12 @@ final class MoonlightUITests: XCTestCase {
         sleep(1); shot("14-feedback")
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH '다음'")).firstMatch.tap()
         sleep(1); shot("15-left-hand-ready")
+        // one tap switches hands (bottom bar)
+        let both = app.buttons.matching(identifier: "hand-both").firstMatch
+        XCTAssertTrue(both.waitForExistence(timeout: 3), "the hand switch must be on the bottom bar")
+        both.tap(); sleep(1)
+        XCTAssertTrue(both.isSelected, "one tap must select both hands")
+        shot("15b-hand-switch-both")
 
         XCUIDevice.shared.orientation = .landscapeLeft
         sleep(2); shot("16-practice-landscape")

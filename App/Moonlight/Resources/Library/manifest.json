@@ -211,7 +211,7 @@
    "order": 1,
    "verification": {
     "status": "checked",
-    "notesConfirmed": 0.9872,
+    "notesConfirmed": 0.9875,
     "refCoverage": 0.9935,
     "against": [
      "NIFC 023-1-BH",
@@ -1211,7 +1211,7 @@
     ],
     "corrections": 0
    },
-   "durationHintSec": 230.0,
+   "durationHintSec": 230.1,
    "character": "쓸쓸하고 그리운 분위기의 느린 왈츠.",
    "source": {
     "edition": "Peters, Herrmann Scholtz, 1900a",
@@ -1236,7 +1236,7 @@
     ],
     "corrections": 2
    },
-   "durationHintSec": 209.9,
+   "durationHintSec": 210.0,
    "character": "터키 군악대를 흉내 낸 경쾌한 론도. 왼손의 '쿵짝' 화음이 북소리예요.",
    "source": {
     "edition": "IMSLP",

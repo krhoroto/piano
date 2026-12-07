@@ -1,41 +1,15 @@
 {
  "piece": "chopin_ballade_1",
  "summary": {
-  "notes": 5141,
-  "unconfirmedNotes": 66,
+  "notes": 5138,
+  "unconfirmedNotes": 64,
   "refCoverage": 0.9935,
-  "differs": 51,
-  "exact": 192,
+  "exact": 193,
   "pitches": 17,
+  "differs": 50,
   "variant": 4
  },
  "detail": [
-  {
-   "bar": 1,
-   "status": "differs",
-   "diff": {
-    "NIFC 023-1-BH": {
-     "onlyOurs": [
-      69,
-      71,
-      75
-     ],
-     "onlyRef": []
-    },
-    "NIFC 023-1a-Sm": {
-     "onlyOurs": [
-      69,
-      71,
-      75
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": [
-    69,
-    71
-   ]
-  },
   {
    "bar": 27,
    "status": "differs",

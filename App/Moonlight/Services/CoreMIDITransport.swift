@@ -110,11 +110,12 @@ final class CoreMIDITransport {
     }
 
     /// Raw MIDI 1.0 bytes to every destination (the connected piano). Called from the playback queue.
-    func sendRaw(_ bytes: [UInt8]) {
+    /// hostTime (mach) > 0 asks the driver to deliver it then; 0 = now.
+    func sendRaw(_ bytes: [UInt8], at hostTime: UInt64 = 0) {
         guard outPort != 0 else { return }
         var packetList = MIDIPacketList()
         let pkt = MIDIPacketListInit(&packetList)
-        MIDIPacketListAdd(&packetList, MemoryLayout<MIDIPacketList>.size, pkt, 0, bytes.count, bytes)
+        MIDIPacketListAdd(&packetList, MemoryLayout<MIDIPacketList>.size, pkt, MIDITimeStamp(hostTime), bytes.count, bytes)
         for i in 0..<MIDIGetNumberOfDestinations() { MIDISend(outPort, MIDIGetDestination(i), &packetList) }
     }
 
@@ -123,6 +124,7 @@ final class CoreMIDITransport {
 
     /// All Notes Off + sustain off on every channel (after demo end / interruption).
     func panic(destinationName: String?) {
+        for i in 0..<MIDIGetNumberOfDestinations() { MIDIFlushOutput(MIDIGetDestination(i)) }   // drop timestamped notes not yet played
         for ch in UInt8(0)..<16 {
             send(MIDIEventRecord(monotonicNs: 0, channel: ch, type: .controlChange, controller: 123, value: 0), to: destinationName)
             send(MIDIEventRecord(monotonicNs: 0, channel: ch, type: .controlChange, controller: 64, value: 0), to: destinationName)

@@ -55,7 +55,7 @@ final class AppModel: ObservableObject {
         midi.onEvents = { [weak self] evs in self?.handle(evs) }
         midi.onError = { [weak self] msg in self?.connection.failed(msg) }
         midi.start()
-        playback.sendMIDI = { [midi] b in midi.sendRaw(b) }
+        playback.sendMIDI = { [midi] b, t in midi.sendRaw(b, at: t) }
         playback.synth = { [audio] b in audio.handle(b) }
         playback.silenceMIDI = { [midi] in midi.panic(destinationName: nil) }
         playback.silenceSynth = { [audio] in audio.stop() }

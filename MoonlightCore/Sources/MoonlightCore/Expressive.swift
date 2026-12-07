@@ -369,6 +369,7 @@ public enum ExpressiveRenderer {
         // chord groups for rolling
         let groups = Dictionary(grouping: all.indices.filter { !all[$0].has(NoteFlag.grace) && !all[$0].has(NoteFlag.tieContinuation) },
                                 by: { "\(Int((all[$0].q * 96).rounded()))|\(all[$0].hand == .L ? 1 : 0)" })
+        var strikeOn: [Int: Double] = [:]
         for (i, n) in all.enumerated() where !n.has(NoteFlag.tieContinuation) {
             let qk = Int((n.q * 96).rounded())
             let beatSec = secPerQ(n.q)
@@ -407,6 +408,10 @@ public enum ExpressiveRenderer {
                 let sorted = ids.map { all[$0].pitch }.sorted()
                 if let r = sorted.firstIndex(of: n.pitch) { on += Double(r) * style.arpeggioStep }
             }
+            // the same key written in two voices (a unison, a shared melody note) is one strike: without this
+            // the melody lead / timing jitter split it into a flam a few ms apart (heard as a doubled attack)
+            let strikeKey = qk * 128 + n.pitch
+            if let prev = strikeOn[strikeKey] { on = prev } else { strikeOn[strikeKey] = on }
             // duration
             let writtenQ = n.dur + (tieExtra[i] ?? 0)
             var ratio = inSlur(n.q) ? 1.0 : style.detached
