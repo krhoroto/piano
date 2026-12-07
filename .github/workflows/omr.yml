@@ -25,12 +25,12 @@ jobs:
           gh release download -R Audiveris/audiveris --pattern '*ubuntu24.04*x86_64.deb' --dir /tmp/aud \
             || gh release download -R Audiveris/audiveris --pattern '*ubuntu*.deb' --dir /tmp/aud
           ls /tmp/aud
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq /tmp/aud/*.deb
-          dpkg -L $(dpkg-deb -f /tmp/aud/*.deb Package) | grep -i 'bin/' | head
+          # unpack only: the package's post-install wants a desktop menu, which a runner has none of
+          mkdir -p /tmp/audx && dpkg-deb -x /tmp/aud/*.deb /tmp/audx
+          find /tmp/audx -path '*bin/*' -type f | head
       - name: Recognize
         run: |
-          BIN=$(dpkg -L $(dpkg-deb -f /tmp/aud/*.deb Package) | grep -E '/bin/[Aa]udiveris$' | head -1)
+          BIN=$(find /tmp/audx -path '*/bin/*' -type f -iname 'audiveris' | head -1)
           echo "binary: $BIN"
           mkdir -p out
           for f in tools/omr/input/*.pdf; do
