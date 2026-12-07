@@ -471,5 +471,17 @@
    "path": "joplin/mapleleaf.krn",
    "format": "humdrum"
   }
+ ],
+ "debussy_reverie": [
+  {
+   "name": "OMR Fromont 1905",
+   "path": "omr/reverie_fromont.mxl",
+   "format": "musicxml"
+  },
+  {
+   "name": "OMR Zheng 2024",
+   "path": "omr/reverie_zxh.mxl",
+   "format": "musicxml"
+  }
  ]
 }

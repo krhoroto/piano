@@ -27,6 +27,7 @@ def main():
         path = os.path.join(HERE, "corrections", pid + ".json")
         cur = json.load(open(path)) if os.path.exists(path) else {"piece": pid, "corrections": []}
         have = {c["o"] for c in cur["corrections"]}
+        have |= {r["o"] for r in cur.get("rejected", [])}   # proposals checked against the edition and turned down
         added = 0
         for c in v["proposedCorrections"]:
             # (a unanimous-references rule was tried and rejected: it "corrects" runs whose rhythm is

@@ -1,0 +1,723 @@
+{
+ "piece": "debussy_reverie",
+ "summary": {
+  "notes": 1247,
+  "unconfirmedNotes": 38,
+  "refCoverage": 0.9141,
+  "exact": 77,
+  "differs": 5,
+  "variant": 15,
+  "pitches": 4
+ },
+ "detail": [
+  {
+   "bar": 2,
+   "status": "differs",
+   "diff": {
+    "OMR Fromont 1905": {
+     "onlyOurs": [],
+     "onlyRef": [
+      58
+     ]
+    },
+    "OMR Zheng 2024": {
+     "onlyOurs": [],
+     "onlyRef": [
+      58
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 27,
+   "status": "variant",
+   "diff": {
+    "OMR Fromont 1905": {
+     "onlyOurs": [
+      73
+     ],
+     "onlyRef": [
+      72,
+      72
+     ]
+    },
+    "OMR Zheng 2024": {
+     "onlyOurs": [
+      73,
+      85,
+      85
+     ],
+     "onlyRef": [
+      72,
+      72,
+      84,
+      84,
+      84
+     ]
+    }
+   },
+   "unconfirmed": [
+    73
+   ]
+  },
+  {
+   "bar": 29,
+   "status": "variant",
+   "diff": {
+    "OMR Fromont 1905": {
+     "onlyOurs": [
+      73,
+      85,
+      85
+     ],
+     "onlyRef": [
+      72,
+      72,
+      84,
+      87
+     ]
+    },
+    "OMR Zheng 2024": {
+     "onlyOurs": [
+      73,
+      85,
+      85
+     ],
+     "onlyRef": [
+      72,
+      72,
+      84,
+      84,
+      84
+     ]
+    }
+   },
+   "unconfirmed": [
+    73,
+    85,
+    85
+   ]
+  },
+  {
+   "bar": 33,
+   "status": "differs",
+   "diff": {
+    "OMR Fromont 1905": {
+     "onlyOurs": [
+      59
+     ],
+     "onlyRef": []
+    },
+    "OMR Zheng 2024": {
+     "onlyOurs": [
+      59
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 38,
+   "status": "variant",
+   "diff": {
+    "OMR Fromont 1905": {
+     "onlyOurs": [
+      78,
+      78
+     ],
+     "onlyRef": [
+      69,
+      74,
+      77,
+      77
+     ]
+    },
+    "OMR Zheng 2024": {
+     "onlyOurs": [],
+     "onlyRef": [
+      69,
+      74
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 42,
+   "status": "differs",
+   "diff": {
+    "OMR Fromont 1905": {
+     "onlyOurs": [],
+     "onlyRef": [
+      68,
+      72
+     ]
+    },
+    "OMR Zheng 2024": {
+     "onlyOurs": [],
+     "onlyRef": [
+      68,
+      72
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 47,
+   "status": "variant",
+   "diff": {
+    "OMR Fromont 1905": {
+     "onlyOurs": [
+      55,
+      58
+     ],
+     "onlyRef": [
+      53,
+      57
+     ]
+    },
+    "OMR Zheng 2024": {
+     "onlyOurs": [
+      43,
+      50,
+      55,
+      58,
+      58,
+      60,
+      62
+     ],
+     "onlyRef": [
+      70,
+      74,
+      77,
+      79,
+      81,
+      82,
+      84
+     ]
+    }
+   },
+   "unconfirmed": [
+    58
+   ]
+  },
+  {
+   "bar": 48,
+   "status": "variant",
+   "diff": {
+    "OMR Fromont 1905": {
+     "onlyOurs": [],
+     "onlyRef": [
+      41,
+      43,
+      48,
+      50
+     ]
+    },
+    "OMR Zheng 2024": {
+     "onlyOurs": [
+      36,
+      48,
+      58,
+      64
+     ],
+     "onlyRef": [
+      57,
+      69,
+      79,
+      84
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 49,
+   "status": "variant",
+   "diff": {
+    "OMR Fromont 1905": {
+     "onlyOurs": [],
+     "onlyRef": [
+      53
+     ]
+    },
+    "OMR Zheng 2024": {
+     "onlyOurs": [
+      29,
+      41,
+      48,
+      57
+     ],
+     "onlyRef": [
+      50,
+      62,
+      69,
+      77
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 63,
+   "status": "variant",
+   "diff": {
+    "OMR Fromont 1905": {
+     "onlyOurs": [
+      59,
+      68,
+      69,
+      71,
+      71
+     ],
+     "onlyRef": [
+      47,
+      49,
+      51,
+      51
+     ]
+    },
+    "OMR Zheng 2024": {
+     "onlyOurs": [
+      59,
+      68,
+      69,
+      71,
+      71
+     ],
+     "onlyRef": [
+      39,
+      47,
+      49,
+      51,
+      51
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 64,
+   "status": "variant",
+   "diff": {
+    "OMR Fromont 1905": {
+     "onlyOurs": [
+      83
+     ],
+     "onlyRef": []
+    },
+    "OMR Zheng 2024": {
+     "onlyOurs": [
+      59,
+      68,
+      68,
+      69,
+      71,
+      71
+     ],
+     "onlyRef": [
+      39,
+      47,
+      47,
+      49,
+      51,
+      51
+     ]
+    }
+   },
+   "unconfirmed": [
+    83
+   ]
+  },
+  {
+   "bar": 65,
+   "status": "variant",
+   "diff": {
+    "OMR Fromont 1905": {
+     "onlyOurs": [
+      71,
+      83
+     ],
+     "onlyRef": []
+    },
+    "OMR Zheng 2024": {
+     "onlyOurs": [
+      66,
+      67,
+      71
+     ],
+     "onlyRef": [
+      45,
+      47,
+      51
+     ]
+    }
+   },
+   "unconfirmed": [
+    83
+   ]
+  },
+  {
+   "bar": 66,
+   "status": "variant",
+   "diff": {
+    "OMR Fromont 1905": {
+     "onlyOurs": [
+      83
+     ],
+     "onlyRef": []
+    },
+    "OMR Zheng 2024": {
+     "onlyOurs": [
+      63,
+      64,
+      71
+     ],
+     "onlyRef": [
+      42,
+      44,
+      51
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 69,
+   "status": "differs",
+   "diff": {
+    "OMR Fromont 1905": {
+     "onlyOurs": [
+      60,
+      64,
+      69,
+      72,
+      79,
+      79,
+      79,
+      88,
+      91,
+      91,
+      91
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    60,
+    69,
+    72,
+    79,
+    79,
+    79,
+    91,
+    91,
+    91
+   ]
+  },
+  {
+   "bar": 70,
+   "status": "differs",
+   "diff": {
+    "OMR Fromont 1905": {
+     "onlyOurs": [
+      57,
+      60,
+      64,
+      72,
+      79,
+      79,
+      79,
+      88,
+      91,
+      91,
+      91
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    60,
+    64,
+    72,
+    79,
+    79,
+    79,
+    88,
+    91,
+    91,
+    91
+   ]
+  },
+  {
+   "bar": 71,
+   "status": "variant",
+   "diff": {
+    "OMR Fromont 1905": {
+     "onlyOurs": [
+      52,
+      55,
+      55,
+      60,
+      60,
+      69
+     ],
+     "onlyRef": []
+    },
+    "OMR Zheng 2024": {
+     "onlyOurs": [
+      43,
+      53,
+      53,
+      53,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      60,
+      60,
+      62
+     ],
+     "onlyRef": [
+      44,
+      54,
+      54,
+      54,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      61,
+      61,
+      63
+     ]
+    }
+   },
+   "unconfirmed": [
+    55,
+    55
+   ]
+  },
+  {
+   "bar": 73,
+   "status": "variant",
+   "diff": {
+    "OMR Fromont 1905": {
+     "onlyOurs": [
+      55,
+      64,
+      65,
+      65,
+      65,
+      67,
+      67,
+      67,
+      67,
+      71,
+      72
+     ],
+     "onlyRef": [
+      35,
+      45,
+      45,
+      45,
+      47,
+      47,
+      47
+     ]
+    },
+    "OMR Zheng 2024": {
+     "onlyOurs": [
+      55,
+      65,
+      65,
+      65,
+      67,
+      67,
+      67,
+      70
+     ],
+     "onlyRef": [
+      35,
+      44,
+      44,
+      44,
+      47,
+      47,
+      47,
+      71
+     ]
+    }
+   },
+   "unconfirmed": [
+    65,
+    65,
+    65,
+    67,
+    67,
+    67,
+    70
+   ]
+  },
+  {
+   "bar": 74,
+   "status": "variant",
+   "diff": {
+    "OMR Fromont 1905": {
+     "onlyOurs": [
+      76,
+      79,
+      82,
+      91
+     ],
+     "onlyRef": [
+      89
+     ]
+    },
+    "OMR Zheng 2024": {
+     "onlyOurs": [
+      76,
+      79,
+      82
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    79,
+    82
+   ]
+  },
+  {
+   "bar": 83,
+   "status": "variant",
+   "diff": {
+    "OMR Fromont 1905": {
+     "onlyOurs": [
+      41
+     ],
+     "onlyRef": [
+      69
+     ]
+    },
+    "OMR Zheng 2024": {
+     "onlyOurs": [],
+     "onlyRef": [
+      69
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 95,
+   "status": "variant",
+   "diff": {
+    "OMR Fromont 1905": {
+     "onlyOurs": [
+      50,
+      61,
+      65,
+      69
+     ],
+     "onlyRef": [
+      48
+     ]
+    },
+    "OMR Zheng 2024": {
+     "onlyOurs": [
+      65,
+      69
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    65
+   ]
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 12,
+   "bar": 2,
+   "from": 60,
+   "to": 58,
+   "octave": -1,
+   "step": 6,
+   "alter": -0.5,
+   "refs": [
+    "OMR Fromont 1905",
+    "OMR Zheng 2024"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 13,
+   "bar": 2,
+   "from": 62,
+   "to": 60,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "OMR Fromont 1905",
+    "OMR Zheng 2024"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 17,
+   "bar": 2,
+   "from": 60,
+   "to": 62,
+   "octave": 0,
+   "step": 1,
+   "alter": 0.0,
+   "refs": [
+    "OMR Fromont 1905",
+    "OMR Zheng 2024"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 18,
+   "bar": 2,
+   "from": 58,
+   "to": 60,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "OMR Fromont 1905",
+    "OMR Zheng 2024"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 622,
+   "bar": 47,
+   "from": 58,
+   "to": 57,
+   "octave": -1,
+   "step": 5,
+   "alter": 0.0,
+   "refs": [
+    "OMR Fromont 1905"
+   ],
+   "agree": 1,
+   "of": 2
+  }
+ ]
+}

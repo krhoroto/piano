@@ -309,5 +309,11 @@
   "durationSec": 180,
   "startDyn": "pp",
   "character": "누구나 아는 주제와 대조되는 두 에피소드로 된 작은 론도."
+ },
+ "debussy_reverie": {
+  "durationSec": 285,
+  "wordBeatQ": 1,
+  "startDyn": "pp",
+  "character": "꿈꾸듯 부드럽게. 잔잔한 왼손 분산화음 위로 노래하는 선율 — '느리지 않게(sans lenteur)', 흐름을 멈추지 말 것."
  }
 }

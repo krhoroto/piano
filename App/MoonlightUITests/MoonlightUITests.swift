@@ -169,6 +169,21 @@ final class MoonlightUITests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
         sleep(1)
 
+        // Debussy Rêverie (our own transcription): find it, let it play, check the credits sheet
+        if app.buttons["일시정지"].exists { app.buttons["일시정지"].tap() }
+        let rev = app.buttons.matching(identifier: "listen-debussy_reverie").firstMatch
+        if !(rev.exists && rev.isHittable) {
+            app.buttons.matching(identifier: "library-toggle").firstMatch.tap(); sleep(1)
+            if app.buttons["검색어 지우기"].exists { app.buttons["검색어 지우기"].tap() }
+            let search = app.textFields.matching(identifier: "library-search").firstMatch
+            if search.waitForExistence(timeout: 3) { search.tap(); search.typeText("꿈"); sleep(1); shot("17g-reverie-search") }
+        }
+        if rev.waitForExistence(timeout: 3) { rev.tap(); sleep(6); shot("17h-reverie-playing") } else { XCTFail("Rêverie missing from the library") }
+        let info = app.buttons["곡 정보와 악보 출처"]
+        if info.exists && info.isHittable { info.tap(); sleep(1); shot("17i-reverie-info"); if app.buttons["닫기"].exists { app.buttons["닫기"].tap() } }
+        if app.buttons["일시정지"].exists { app.buttons["일시정지"].tap() }
+        sleep(1)
+
         // Other tabs
         tab("성장"); sleep(1); shot("17-growth")
         tab("라이브러리"); sleep(1); shot("18-library")

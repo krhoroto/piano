@@ -17,7 +17,7 @@ WORDS = [("prestissimo", 200), ("presto", 172), ("vivace", 150), ("allegro", 128
          ("moderato", 96), ("andantino", 84), ("andante", 76), ("larghetto", 64), ("adagio", 58),
          ("lento", 52), ("largo", 48), ("grave", 44), ("alla marcia", 100)]
 WORDS.sort(key=lambda w: -len(w[0]))
-RIT = re.compile(r"\b(rit|riten|ritard|rall|rallent|slentando|calando|smorz|morendo|allargando)", re.I)
+RIT = re.compile(r"\b(rit|riten|ritard|rall|rallent|slentando|calando|smorz|morendo|allargando|retenu|cédez|cedez)", re.I)
 ACC = re.compile(r"\b(accel|stretto|stringendo|più mosso|piu mosso|animato|agitato)", re.I)
 ATEMPO = re.compile(r"\b(a tempo|tempo i|tempo primo|in tempo)", re.I)
 NOISE = re.compile(r"^(accidentals\.|scripts\.|[-–\s.]+$)")
@@ -87,7 +87,9 @@ def build_tempo(d, cur):
             w = word_tempo(text)
             num, den = meter_at(t)[1:]
             if isinstance(w, (int, float)):
-                qpm = float(w * beat_q(num, den))
+                # curated "wordBeatQ": the beat a tempo word refers to, where the meter misleads (Rêverie's
+                # "Andantino" in cut time is a quarter-note andantino, not a half-note one)
+                qpm = float(w * (F(cur["wordBeatQ"]) if "wordBeatQ" in cur else beat_q(num, den)))
                 marks.append([t, qpm]); prev = qpm
                 if first is None: first = qpm
             elif w in ("meno", "piu") and prev:

@@ -502,13 +502,22 @@
    "order": 2
   },
   {
+   "id": "debussy_reverie",
+   "source": "own/debussy_reverie/debussy_reverie.ly",
+   "title": "꿈 (Rêverie)",
+   "titleEn": "Rêverie, L. 68",
+   "composer": "드뷔시",
+   "collection": "드뷔시·사티",
+   "order": 3
+  },
+  {
    "id": "satie_gymnopedie_1",
    "source": "mutopia/SatieE/gymnopedie_1/gymnopedie_1.ly",
    "title": "짐노페디 1번",
    "titleEn": "Gymnopédie No.1",
    "composer": "사티",
    "collection": "드뷔시·사티",
-   "order": 3
+   "order": 4
   },
   {
    "id": "satie_gnossienne_1",
@@ -517,7 +526,7 @@
    "titleEn": "Gnossienne No.1",
    "composer": "사티",
    "collection": "드뷔시·사티",
-   "order": 4
+   "order": 5
   },
   {
    "id": "schumann_traumerei",

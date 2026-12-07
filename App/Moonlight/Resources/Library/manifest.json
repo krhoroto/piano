@@ -1365,6 +1365,32 @@
    }
   },
   {
+   "id": "debussy_reverie",
+   "title": "꿈 (Rêverie)",
+   "titleEn": "Rêverie, L. 68",
+   "composer": "드뷔시",
+   "collection": "드뷔시·사티",
+   "order": 3,
+   "verification": {
+    "status": "checked",
+    "notesConfirmed": 0.9695,
+    "refCoverage": 0.9141,
+    "against": [
+     "OMR Fromont 1905",
+     "OMR Zheng 2024"
+    ],
+    "corrections": 0
+   },
+   "durationHintSec": 285.1,
+   "character": "꿈꾸듯 부드럽게. 잔잔한 왼손 분산화음 위로 노래하는 선율 — '느리지 않게(sans lenteur)', 흐름을 멈추지 말 것.",
+   "source": {
+    "edition": "E. Fromont, Paris 1905 (IMSLP #917267) and X. Zheng 2024 typeset (IMSLP #931482)",
+    "license": "CC BY-SA 4.0",
+    "encoder": "Moonlight (hand transcription, cross-checked with Audiveris OMR of both editions)",
+    "mutopiaId": ""
+   }
+  },
+  {
    "id": "satie_gymnopedie_1",
    "title": "짐노페디 1번",
    "titleEn": "Gymnopédie No.1",

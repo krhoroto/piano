@@ -1,0 +1,11 @@
+{
+ "piece": "debussy_reverie",
+ "corrections": [],
+ "rejected": [
+  {
+   "o": "debussy_reverie.ly:94:5",
+   "bar": 47,
+   "note": "LH B-flat 3 of the chord <g bes>: both editions' page images show B-flat (the Fromont OMR read A3)"
+  }
+ ]
+}
