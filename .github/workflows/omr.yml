@@ -10,7 +10,7 @@ on:
         description: branch with tools/omr/input/*.pdf
         default: omr-input
 permissions:
-  contents: read
+  contents: write
 jobs:
   audiveris:
     runs-on: ubuntu-24.04
@@ -41,3 +41,11 @@ jobs:
         with:
           name: omr-mxl
           path: out
+      # also on branch omr-output (the sandbox can read git but not artifact storage)
+      - name: Publish to omr-output
+        run: |
+          cd out
+          git init -q -b omr-output
+          git config user.name "omr-bot"; git config user.email "omr-bot@users.noreply.github.com"
+          git add -A && git commit -qm "OMR output for ${{ inputs.ref }} @ ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" omr-output
