@@ -1,0 +1,2 @@
+- reverie_fromont.pdf — Debussy, Rêverie, E. Fromont (Paris, 1905), plate E. 1403 F. Public domain. IMSLP #917267.
+- reverie_zxh.pdf — Debussy, Rêverie, typeset by Xinhao Zheng (2024). CC BY-SA 4.0. IMSLP #931482.
