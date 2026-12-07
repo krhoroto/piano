@@ -1,0 +1,1 @@
+-constant org.audiveris.omr.sheet.ProcessingSwitches.implicitTuplets=true
