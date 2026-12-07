@@ -353,11 +353,14 @@ struct PracticeView: View {
     private var instructionText: String {
         guard let s = step else { return "" }
         if s.kind == .listen { return demoPlaying ? "듣는 중…" : (listenedOnce ? "잘 들으셨나요? 다음 단계로 가요." : s.instructionKo) }
-        guard let c = coordinator else { return s.instructionKo }
+        // the hand switch can differ from the step's hand: say what the chosen hand does
+        let own = s.hand == hand ? s.instructionKo
+            : (hand == .left ? LessonStep.left(mode) : hand == .right ? LessonStep.right(mode) : LessonStep.both(mode)).instructionKo
+        guard let c = coordinator else { return own }
         switch c.state {
         case .ready:
             if mode == .tempo || mode == .assessment { return "준비되면 ‘시작’을 누르세요." }
-            return s.instructionKo
+            return own
         case .countIn: return "\(countInBeat)…"
         case .playing:
             if mode == .wait { return "표시된 건반을 누르세요. 천천히 해도 괜찮아요." }
@@ -365,7 +368,7 @@ struct PracticeView: View {
         case .disconnected: return "피아노 연결이 끊겼어요."
         case .paused: return "일시정지"
         case .interrupted: return "중단되었어요. 다시 시작할 수 있어요."
-        default: return s.instructionKo
+        default: return own
         }
     }
 
