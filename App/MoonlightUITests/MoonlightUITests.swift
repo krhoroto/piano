@@ -160,7 +160,11 @@ final class MoonlightUITests: XCTestCase {
             styleMenu.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); sleep(1); shot("17d-style-menu")
             let kissin = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '키신'")).firstMatch
             // menu rows can report no hit point; tap Kissin's row by its place in the portrait menu
-            if kissin.exists && kissin.isHittable { kissin.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.77, dy: 0.285)).tap() }
+            // (a menu row can report exists/hittable yet have an infinite frame, so tap by coordinate then)
+            let kf = kissin.exists ? kissin.frame : .null
+            if kf.minX.isFinite && kf.minY.isFinite && kf.width > 0 {
+                app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: kf.midX, dy: kf.midY)).tap()
+            } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.77, dy: 0.285)).tap() }
             sleep(3); shot("17e-listen-kissin")
         }
         if app.buttons["일시정지"].exists { app.buttons["일시정지"].tap() }
