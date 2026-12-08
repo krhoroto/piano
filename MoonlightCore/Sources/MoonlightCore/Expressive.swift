@@ -1,6 +1,6 @@
 import Foundation
 
-/// How a performance is shaped. "악보대로" follows the edition with a modest, generic musicianship;
+/// How a performance is shaped. "악보대로" follows the edition with a steady pulse (tempo moves only at printed directions);
 /// the named presets are *approximations* built from traits that critics and the pianists themselves
 /// have publicly described (tempo choices, dynamic range, rubato, pedalling, voicing). They are rules,
 /// not copies of recordings, and the app says so wherever they appear.
@@ -45,8 +45,10 @@ public struct InterpretationStyle: Hashable, Identifiable {
     public static let disclaimer = "피아니스트 스타일은 평론과 인터뷰로 널리 알려진 연주 특징(빠르기, 셈여림 폭, 루바토, 페달, 성부 균형)을 규칙으로 흉내 낸 근사치예요. 실제 녹음을 복제하거나 본인이 연주한 것이 아니에요."
 
     public static let score: InterpretationStyle = {
-        var s = InterpretationStyle(id: "score", name: "악보대로", traits: "판본의 빠르기·셈여림·페달을 따르고, 프레이즈 끝을 자연스럽게 늦추는 정도의 기본 표현만 더해요.", suits: [])
-        s.rubato = 0.035; s.phraseDyn = 4
+        var s = InterpretationStyle(id: "score", name: "악보대로", traits: "판본의 빠르기·셈여림·페달을 그대로 따라요. 빠르기는 악보에 적힌 지시(rit., a tempo, 빠르기말, 늘임표)에서만 바뀌고, 그 밖에서는 고르고 정확한 박으로 연주해요.", suits: [])
+        // a steady, accurate pulse: the tempo moves only where the edition prints it (rit., a tempo, tempo words,
+        // fermatas). The user: "사람같이 하자는 건 일부러 흔드는 게 아니라 … 정확하고 매끄럽게".
+        s.rubato = 0; s.finalRit = 0; s.phraseDyn = 4; s.timeJitter = 0.002; s.melodyLead = 0.01
         return s
     }()
 
@@ -140,11 +142,6 @@ public enum ExpressiveRenderer {
     /// table sits that much under the measured medians. tools/dyncal reproduces the numbers.
     static let levels: [String: Double] = ["ppp": 37, "pp": 45, "p": 56, "mp": 62, "mf": 66, "f": 71, "ff": 75, "fff": 81]
     static let center = 66.0
-    /// model outputs are shrunk toward the average (cross-validated sd ≈ ½ of the pianists' consensus);
-    /// these gains bring the rendered spread back inside the measured range (tools/perfcal/perfstats.py)
-    static let shapeTempoGain = 2.0
-    static let shapeOnsetGain = 2.0
-    static let shapeTempoLimit = 0.27          // mf: dynRange scales distances from here
     /// a hairpin with no printed goal moves about one level step
     static let rampStep = 7.0
     static let accentMarks: Set<String> = ["sf", "sfz", "fz", "rfz", "sffz", "fp", "sfp"]
@@ -212,8 +209,11 @@ public enum ExpressiveRenderer {
             let x = min(1, (q - e.q) / span)
             switch e.text {
             case "rit":
-                if x >= 1 && q - e.q > span * 2.5 { return 1 }          // never stuck slow without an "a tempo"
-                return 1 - style.ritDepth * smooth(x)
+                // never stuck slow without an "a tempo": after the rit. has run its course the pulse eases back
+                // over a bar or so instead of jumping (a jump back sounded like a stall then a rush)
+                let slow = 1 - style.ritDepth * smooth(x)
+                let back = (q - e.q - span * 1.5) / span
+                return back <= 0 ? slow : slow + (1 - slow) * smooth(min(1, back))
             case "accel":
                 if q - e.q > span * 2.5 { return 1 }
                 return 1 + 0.12 * smooth(x)
@@ -226,17 +226,10 @@ public enum ExpressiveRenderer {
         let shaped = !music.shape.isEmpty
         let shapeQ = music.shape.map(\.q)
         func shapeAt(_ q: Double) -> ShapePoint? { lastIndex(shapeQ, q + 1e-6).map { music.shape[$0] } }
-        let tempoGain = shapeTempoGain * style.shaping * (measured ? 0.8 : 1)
         func tempoFactor(_ q: Double) -> Double {
-            if shaped {
-                let r = touch.isEmpty ? 1 : rubatoScale(q)
-                // the model also knows how pianists end a piece. Small deviations get the full gain; large ones
-                // (phrase-final lengthening) are soft-limited to about ±30 %, so a phrase end lingers but never lurches
-                let x = tempoGain * r * (shapeAt(q)?.tempo ?? 0)
-                var f = exp(shapeTempoLimit * tanh(x / shapeTempoLimit))
-                f *= agogicFactor(q)
-                return max(0.3, min(2.5, f))
-            }
+            // The learned per-phrase tempo curve (tools/perfcal) is no longer applied: with its gain it moved the
+            // pulse by up to ±27 % from beat to beat, which the user heard as artificial wobble. Timing now follows
+            // the printed directions; only the named pianist styles add their (smooth, phrase-long) rubato.
             let x = phrasePos(q)
             let r = rubato * (touch.isEmpty ? 1 : rubatoScale(q))
             var f = 1 + r * (0.6 * sin(.pi * x) - 0.25) - r * 1.2 * pow(max(0, (x - 0.8) / 0.2), 2)
@@ -468,8 +461,8 @@ public enum ExpressiveRenderer {
             v += rng.gauss() * style.velJitter
             // timing
             on += rng.gauss() * style.timeJitter
-            if shaped { on += shapeOnsetGain * n.shapeOnMs / 1000 }
-            else if isMelody && !baroque && tune > 0.6 { on -= style.melodyLead }
+            // (the learned per-note onset offsets are not applied either: they made even runs uneven)
+            if isMelody && !baroque && tune > 0.6 { on -= style.melodyLead }
             if let ids = groups["\(qk)|\(n.hand == .L ? 1 : 0)"], ids.count > 1, arpAt["\(qk)|\(n.hand == .L ? 1 : 0)"] == true {
                 let sorted = ids.map { all[$0].pitch }.sorted()
                 if let r = sorted.firstIndex(of: n.pitch) { on += Double(r) * style.arpeggioStep }

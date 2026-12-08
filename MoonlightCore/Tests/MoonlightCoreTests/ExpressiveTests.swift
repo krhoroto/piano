@@ -32,26 +32,26 @@ final class ExpressiveTests: XCTestCase {
         XCTAssertLessThan(fast.duration, p.duration * 0.85)
     }
 
-    func testLearnedShapingBreathesWithoutLurching() throws {
-        // shaping learned from real performances (tools/perfcal) is loaded and used: the beat breathes like a
-        // pianist's (a few % beat to beat), but never lurches (the reported "computer slowing down and speeding up")
+    func testScoreStyleKeepsASteadyBeat() throws {
+        // the user (2026-12-08): "너무 인위적으로 박자를 흔든다 … 정확하고 매끄럽게". The default style moves the
+        // tempo only where the edition prints it: outside rit./a tempo/fermatas adjacent beats stay within ~1 %.
+        // Learned loudness and voicing are still used.
         for id in ["chopin_noc_9_2", "bach_wtc1_01p"] {
             let m = try PlayableMusic.library(fixture(id))
-            XCTAssertFalse(m.shape.isEmpty, id)
             XCTAssertTrue(m.notes.contains { $0.shapeVel != 0 }, id)
             let p = ExpressiveRenderer.render(m, style: .score)
+            // the beat as heard: the latest onset at each position (grace notes and rolled chords come before it)
+            let grace = Set(m.notes.filter { $0.has(NoteFlag.grace) }.map(\.id))
             var onset: [Double: Double] = [:]
-            for n in p.notes { onset[n.scoreQ] = min(onset[n.scoreQ] ?? .infinity, n.onSec) }
+            for n in p.notes where !grace.contains(n.noteID) { onset[n.scoreQ] = max(onset[n.scoreQ] ?? -1, n.onSec) }
+            let marked = m.agogic.map(\.q)
             let beats = stride(from: 1.0, to: m.endQ - 4, by: 1.0).compactMap { q -> Double? in
+                if marked.contains(where: { q >= $0 - 1 && q <= $0 + 10 }) { return nil }
+                if m.tempoMap.contains(where: { abs($0.q - q) < 1.5 }) { return nil }
                 guard let a = onset[q], let b = onset[q + 1] else { return nil }; return b - a }
-            let logs = zip(beats, beats.dropFirst()).map { log($1 / $0) }
-            let sd = sqrt(logs.map { $0 * $0 }.reduce(0, +) / Double(max(1, logs.count)))
-            XCTAssertGreaterThan(sd, 0.02, "\(id): the beat should breathe (sd \(sd))")
-            // real pianists ((n)ASAP: Berceuse, Barcarolle, Ballades 1/4, Impromptu 90/3, Sonata 3): adjacent beats
-            // differ by up to ×1.35–1.7 at the 90th percentile and ×1.5–2.6 at the 98th (phrase ends, fermatas)
-            let sorted = logs.map(abs).sorted()
-            XCTAssertLessThan(sorted[Int(Double(sorted.count) * 0.90)], log(1.6), "\(id): adjacent beats must not lurch")
-            XCTAssertLessThan(sorted[Int(Double(sorted.count) * 0.98)], log(2.3), "\(id): adjacent beats must not lurch")
+            let logs = zip(beats, beats.dropFirst()).map { abs(log($1 / $0)) }.sorted()
+            XCTAssertGreaterThan(logs.count, 20, id)
+            XCTAssertLessThan(logs[Int(Double(logs.count) * 0.95)], log(1.03), "\(id): the beat must not wobble")
         }
     }
 
