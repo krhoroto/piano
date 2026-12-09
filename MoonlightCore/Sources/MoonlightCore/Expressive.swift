@@ -578,7 +578,10 @@ public enum ExpressiveRenderer {
             }
             for n in all where n.hand == .L && !n.has(NoteFlag.grace) && !n.has(NoteFlag.tieContinuation) && n.q > a + 0.01 && n.q < b - 0.01 {
                 let onBar = barQs.contains(where: { abs($0 - n.q) < 0.01 })
-                if bottomLH[n.q] == n.pitch && (onBar || (n.pitch <= lowestAround(n.q) && n.pitch != lastBass)) {
+                // a beat that starts on the low point of its figure also changes (Etude 10/12's running bass:
+                // pianists change about every 0.8 s, once per bar held the harmonies together)
+                let onBeat = abs(n.q - n.q.rounded()) < 0.01 && lhOnsets.allSatisfy { x in x < n.q - 1e-6 || x >= n.q + 1 - 1e-6 || (bottomLH[x] ?? 999) >= n.pitch }
+                if bottomLH[n.q] == n.pitch && (onBar || ((n.pitch <= lowestAround(n.q) || onBeat) && n.pitch != lastBass)) {
                     changes.insert(Int((n.q * 96).rounded())); lastBass = n.pitch
                 }
             }
@@ -607,9 +610,42 @@ public enum ExpressiveRenderer {
                         if upQ - p.q > 2 * barLen + 0.01 { addChanges(harmonyChanges(after: p.q, before: upQ)) }
                     } else { pedals.append(PerformedPedal(atSec: max(0, at - 0.01 - style.pedalLift), down: false)) }
                 }
+                // romantic editions as encoded often leave stretches unmarked where pianists keep pedalling
+                // (ASAP: Ballades 1/4 pedal down 84–87% of the time, the encoded marks 39–51%): a gap of more
+                // than two bars with no mark gets the harmony pedal, lifted again before the next printed press
+                if music.period == .romantic {
+                    var gaps: [(Double, Double)] = []
+                    var upAt: Double? = 0
+                    for p in marks {
+                        if p.down { if let u = upAt { gaps.append((u, p.q)) }; upAt = nil } else if upAt == nil { upAt = p.q }
+                    }
+                    if let u = upAt { gaps.append((u, endQ)) }
+                    for (a, b) in gaps where b - a > 2 * barLength(at: a) + 0.01 {
+                        // …but not a detached passage the edition leaves dry on purpose (La Campanella's
+                        // staccato bells: pianists 66% pedal there, filled it would be 89%)
+                        let inGap = all.filter { $0.q >= a && $0.q < b && !$0.has(NoteFlag.grace) }
+                        let detached = inGap.filter { $0.has(NoteFlag.staccato) || $0.has(NoteFlag.staccatissimo) }.count
+                        if inGap.isEmpty || Double(detached) > 0.2 * Double(inGap.count) { continue }
+                        addChanges(harmonyChanges(after: a - 0.01, before: b))
+                        if b < endQ { pedals.append(PerformedPedal(atSec: max(0, time(b) - 0.02), down: false)) }
+                    }
+                }
             } else if music.pedalWithBass || music.period == .romantic {
                 source = "auto (bass changes)"
                 addChanges(harmonyChanges(after: -1, before: .infinity))
+            } else if music.lightPedal {
+                // a classical pianist's light pedal: down just after each bass change, up halfway to the next
+                source = "auto (light)"
+                let qs = harmonyChanges(after: -1, before: .infinity)
+                for (k, q) in qs.enumerated() {
+                    let a = time(q) + 0.07
+                    let next = k + 1 < qs.count ? time(qs[k + 1]) : a + 1
+                    pedals.append(PerformedPedal(atSec: a, down: true))
+                    // slow music half the span (Pathétique II: pianists 54% down), fast music a short dab
+                    // (Rondo alla turca, Pathétique III: 15–20%)
+                    let share = baseQPM(q) * style.tempo < 100 ? 0.5 : 0.25
+                    pedals.append(PerformedPedal(atSec: max(a + 0.05, a + share * (next - a)), down: false))
+                }
             }
         }
         // clean: drop a lift that lands after the press it should precede, keep alternation

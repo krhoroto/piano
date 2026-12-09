@@ -89,6 +89,9 @@ public struct PlayableMusic {
     public var period: MusicPeriod = .romantic
     /// The edition prints no pedalling but the music needs it (Moonlight I: "senza sordini").
     public var pedalWithBass = false
+    /// classical-era library pieces without printed pedalling: short presses after each bass change (pianists
+    /// pedal Pathétique II ~54% of the time, not never; Mozart was taken for romantic and pedalled 90%)
+    public var lightPedal = false
 
     public init(id: String, notes: [PlayableNote]) { self.id = id; self.notes = notes }
 
@@ -182,7 +185,9 @@ public extension PlayableMusic {
         m.startDynamic = (o["startDyn"] as? String) ?? "mf"
         m.tempoFromPerformances = s(o["tempoSource"]).hasPrefix("performances")
         let composer = s(o["composer"])
-        m.period = composer.contains("바흐") ? .baroque : composer.contains("베토벤") ? .classical : .romantic
+        m.period = composer.contains("바흐") ? .baroque
+            : (composer.contains("베토벤") || composer.contains("모차르트") || composer.contains("하이든")) ? .classical : .romantic
+        m.lightPedal = m.period == .classical
         if m.tempoMap.isEmpty { m.tempoMap = [TempoPoint(q: 0, qpm: d(o["defaultQPM"]) ?? 80)] }
         return m
     }
