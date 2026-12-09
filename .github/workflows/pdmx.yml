@@ -1,0 +1,53 @@
+# Build-time reference fetch (user-approved 2026-12-09): PDMX (public-domain MuseScore MusicXML, zenodo)
+# → subset of scores matching library pieces without a second source → branch pdmx-output.
+# The sandbox can't reach zenodo; tools/library verify uses the subset as extra references.
+name: pdmx
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-b37tor]
+    paths: [.github/workflows/pdmx.yml, tools/pdmx/**]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download PDMX metadata + MusicXML
+        run: |
+          mkdir -p /tmp/p && cd /tmp/p
+          curl -sSL https://zenodo.org/api/records/15571083 -o rec.json
+          python3 -c "import json;[print(f['key'],f['size'],f['links']['self']) for f in json.load(open('rec.json'))['files']]" | tee files.txt
+          CSV=$(awk 'tolower($1) ~ /\.csv$/ {print $3; exit}' files.txt)
+          MXL=$(awk 'tolower($1) ~ /mxl.*tar/ {print $3; exit}' files.txt)
+          echo "csv=$CSV mxl=$MXL"
+          curl -sSL "$CSV" -o PDMX.csv
+          curl -sSL "$MXL" -o mxl.tar.gz
+          ls -la
+      - name: Select
+        run: |
+          python3 tools/pdmx/select.py /tmp/p/PDMX.csv out
+          tar -tzf /tmp/p/mxl.tar.gz | head -5
+          python3 - <<'P'
+          import csv, re, subprocess, os
+          csv.field_size_limit(10**9)
+          rows = list(csv.DictReader(open("out/subset.csv", encoding="utf-8")))
+          col = next(c for c in rows[0] if "mxl" in c.lower())
+          names = [r[col] for r in rows if r[col]]
+          stems = {os.path.normpath(n).lstrip("./") for n in names}
+          open("/tmp/p/want.txt","w").write("\n".join(sorted(stems)))
+          print("column", col, "files", len(stems))
+          P
+          mkdir -p out/mxl
+          tar -xzf /tmp/p/mxl.tar.gz -C out/mxl --wildcards --no-anchored -T /tmp/p/want.txt || true
+          find out/mxl -type f | wc -l
+          du -sh out
+      - name: Publish to pdmx-output
+        run: |
+          cp /tmp/p/files.txt out/
+          cd out
+          git init -q -b pdmx-output
+          git config user.name "pdmx-bot"; git config user.email "pdmx-bot@users.noreply.github.com"
+          git add -A && git commit -qm "PDMX subset @ ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pdmx-output
