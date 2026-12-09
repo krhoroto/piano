@@ -260,10 +260,26 @@ public enum ExpressiveRenderer {
         let steps = Int((endQ + 4) / h) + 2
         var T = [Double](repeating: 0, count: steps + 1)
         var hi = 0
+        // free runs: a cadenza or ornamental run printed in small notes as one odd tuplet (Ballade 4 bar 134:
+        // 33 notes in a beat; Nocturne 9/2's 11- and 22-note turns) is not played at that arithmetic speed:
+        // pianists take ~10–12 notes a second (Ballade 4: 23 s for that bar against 5 s at the written speed)
+        var runCount = [[Int]](repeating: [0, 0], count: steps + 1)
+        if !measured {
+            var seen = Set<String>()
+            for n in all where !n.has(NoteFlag.grace) && n.dur > 0 && n.dur < 0.2 {
+                let x = n.dur * 48
+                guard abs(x - x.rounded()) > 0.02 else { continue }        // 1/8, 1/12, 1/16 … of a beat are ordinary
+                let key = "\(n.hand == .L ? 1 : 0)|\(Int((n.q * 960).rounded()))"
+                guard seen.insert(key).inserted else { continue }
+                let i = min(steps, max(0, Int(n.q / h)))
+                runCount[i][n.hand == .L ? 1 : 0] += 1
+            }
+        }
         for i in 0..<steps {
             let q = Double(i) * h
             let qpm = baseQPM(q) * style.tempo * speed * tempoFactor(q + h / 2)
             var dt = h * 60 / max(10, qpm)
+            if let c = runCount[i].max(), c > 0 { dt = max(dt, Double(c) / (MelodyCal.runRate * speed)) }
             while hi < holds.count, holds[hi].q >= q, holds[hi].q < q + h { dt += holds[hi].sec; hi += 1 }
             T[i + 1] = T[i] + dt
         }
@@ -337,9 +353,10 @@ public enum ExpressiveRenderer {
         }
 
         // ---- voices: melody (top of the right hand), bass (bottom of the left hand)
-        var topRH: [Double: Int] = [:], bottomLH: [Double: Int] = [:]
+        var topRH: [Double: Int] = [:], bottomLH: [Double: Int] = [:], rhCount: [Double: Int] = [:]
         for n in all where !n.has(NoteFlag.grace) && !n.has(NoteFlag.tieContinuation) {
-            if n.hand != .L { topRH[n.q] = max(topRH[n.q] ?? -1, n.pitch) } else { bottomLH[n.q] = min(bottomLH[n.q] ?? 999, n.pitch) }
+            if n.hand != .L { topRH[n.q] = max(topRH[n.q] ?? -1, n.pitch); rhCount[n.q, default: 0] += 1 }
+            else { bottomLH[n.q] = min(bottomLH[n.q] ?? 999, n.pitch) }
         }
         // a held melody note keeps its role while the accompaniment moves below it (Moonlight I triplets):
         // the top struck note is melody only if nothing higher in the right hand is still sounding
@@ -443,12 +460,19 @@ public enum ExpressiveRenderer {
             if shaped {
                 // phrase loudness and voicing as pianists play this kind of passage (the model already
                 // weighs written accents a little, so the rule accent below is lighter)
-                v += (0.5 + 0.5 * style.phraseDyn / 4) * (shapeAt(n.q)?.level ?? 0)
+                // (baroque scores print almost no dynamics: the pianists' phrase shading is all there is, and
+                // the model's prediction is shrunk toward the mean, so Bach came out ~1/3 of the pianists' range)
+                v += (0.5 + 0.5 * style.phraseDyn / 4) * (shapeAt(n.q)?.level ?? 0) * (baroque ? MelodyCal.baroquePhrase : 1)
                 // the left hand is never left behind (the user's standing ask): accompaniment at most a little
                 // under the level, the bass at or above it, whatever the average pianist does
                 var sv = n.shapeVel
-                if n.hand == .L { sv = max(sv, isBass ? 2 : -3) } else { sv = min(sv, 9) }
+                if n.hand == .L { sv = max(sv, isBass ? 2 : -3) } else { sv = min(sv, MelodyCal.rhCap) }
                 v += style.melody / 10 * sv
+                // the tune over the accompaniment: real pianists put the top line +8…19 above the other notes
+                // of the chord (ASAP), the model's voicing alone gave +4…6
+                // only over other right-hand notes struck with it: a single right-hand line keeps the hand
+                // balance the user asked for (the left hand is never left behind)
+                if isMelody && (rhCount[n.q] ?? 0) > 1 { v += style.melody / 10 * MelodyCal.lift * tune }
             } else {
                 let x = phrasePos(n.q)
                 v += style.phraseDyn * (sin(.pi * x) - 0.35) * (baroque ? 0.4 : 1)
@@ -610,4 +634,14 @@ public enum ExpressiveRenderer {
         }
         return ans
     }
+}
+
+/// Calibration against real performances (2026-12-09: the app's renders aligned note by note with 168
+/// (n)ASAP performances of 18 pieces). Melody lift: top line vs the rest of the chord went from +4…6 to
+/// +6…13 (pianists +8…19). Baroque phrase shading: loudness range 3…7 → 10…18 velocity (pianists 13…20).
+enum MelodyCal {
+    static let lift = 6.0
+    static let rhCap = 12.0
+    static let baroquePhrase = 3.5
+    static let runRate = 11.0           // notes per second in a free (cadenza / ornamental) run
 }

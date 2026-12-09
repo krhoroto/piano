@@ -209,6 +209,30 @@ def performance_tempo(perf_dir, end, target):
     return tm, round(dur(tm), 1), len(perfs)
 
 
+def section_tempo(d, perf_dir):
+    """Tempo per section from real performances, changing only where the edition prints a tempo word
+    (tempo heading, relative word, a tempo, Tempo I): inside a section the beat stays steady (the user's
+    rule: no tempo movement the score does not ask for), and printed rit./accel./fermatas stay with the
+    renderer. Each section's tempo is the median of the pianists' median bar tempos there, so their
+    ritardandos and held bars do not drag it down (Ballade 4: one Mutopia tempo for the whole piece made
+    the introduction ~45% faster than all 12 ASAP pianists)."""
+    import statistics
+    end = max(n[1] + n[3] for n in d["perf"])
+    bars, _, _ = performance_tempo(perf_dir, end, None)
+    cuts = sorted({0.0} | {round(t, 4) for t, w in [(x[0], x[1]) for x in d["text"]] + [(x[0], x[1]) for x in d["tempo"] if x[1]]
+                           if {e[0] for e in classify(w)} & {"tempo", "rel", "relOrTempo", "tempoI", "atempo"}})
+    cuts = [c for c in cuts if c < end] + [end]
+    tm = []
+    for a, b in zip(cuts, cuts[1:]):
+        qs = [bars[i][1] for i in range(len(bars)) if a - 1e-6 <= bars[i][0] < b - 1e-6]
+        if not qs:
+            continue
+        qpm = round(statistics.median(qs), 1)
+        if not tm or abs(tm[-1][1] - qpm) > 0.05:
+            tm.append([a, qpm])
+    return tm
+
+
 def _abs(track):
     t = 0
     for msg in track:
@@ -266,7 +290,14 @@ def main():
         else:
             d["verification"] = {"status": "singleSource", "notesConfirmed": None, "against": [], "corrections": 0}
         d["text"] = [x for x in d["text"] if not NOISE.match(x[1].strip())]
-        if p.get("performances"):
+        if p.get("sectionTempo"):
+            d["tempoMap"] = section_tempo(d, p["sectionTempo"])
+            end = max(n[1] + n[3] for n in d["perf"])
+            d["durationHintSec"] = round(sum(max(0.0, (d["tempoMap"][i + 1][0] if i + 1 < len(d["tempoMap"]) else end) - t) * 60.0 / q
+                                             for i, (t, q) in enumerate(d["tempoMap"])), 1)
+            d["tempoSource"] = "score+sections"
+            d["agogic"] = agogic(d)
+        elif p.get("performances"):
             end = max(n[1] + n[3] for n in d["perf"])
             d["tempoMap"], d["durationHintSec"], npf = performance_tempo(p["performances"], end, cur.get("durationSec"))
             d["tempoSource"] = f"performances:{npf}"

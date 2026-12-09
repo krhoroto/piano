@@ -90,7 +90,8 @@
    "titleEn": "Ballade No.4 Op.52",
    "composer": "쇼팽",
    "collection": "쇼팽 발라드",
-   "order": 4
+   "order": 4,
+   "sectionTempo": "refs/asap/Chopin/Ballades/4"
   },
   {
    "id": "rach_prelude_23_5",
