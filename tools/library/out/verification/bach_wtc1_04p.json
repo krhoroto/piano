@@ -3,26 +3,11 @@
  "summary": {
   "notes": 667,
   "unconfirmedNotes": 1,
-  "refCoverage": 0.9941,
-  "exact": 20,
-  "differs": 19
+  "refCoverage": 0.9956,
+  "exact": 21,
+  "differs": 18
  },
  "detail": [
-  {
-   "bar": 3,
-   "status": "differs",
-   "diff": {
-    "CCARH Humdrum": {
-     "onlyOurs": [
-      63
-     ],
-     "onlyRef": [
-      75
-     ]
-    }
-   },
-   "unconfirmed": []
-  },
   {
    "bar": 5,
    "status": "differs",

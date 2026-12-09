@@ -2,161 +2,24 @@
  "piece": "beethoven_appassionata_3",
  "summary": {
   "notes": 4816,
-  "unconfirmedNotes": 38,
+  "unconfirmedNotes": 8,
   "refCoverage": 0.9981,
-  "exact": 331,
-  "differs": 36
+  "exact": 357,
+  "differs": 3,
+  "variant": 7
  },
  "detail": [
-  {
-   "bar": 39,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      48
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": []
-  },
-  {
-   "bar": 43,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      53
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": []
-  },
-  {
-   "bar": 72,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      55
-     ],
-     "onlyRef": [
-      53
-     ]
-    }
-   },
-   "unconfirmed": []
-  },
-  {
-   "bar": 79,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      86
-     ],
-     "onlyRef": [
-      85
-     ]
-    }
-   },
-   "unconfirmed": []
-  },
-  {
-   "bar": 93,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      53
-     ],
-     "onlyRef": [
-      52
-     ]
-    }
-   },
-   "unconfirmed": [
-    53
-   ]
-  },
-  {
-   "bar": 105,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      57
-     ],
-     "onlyRef": [
-      56
-     ]
-    }
-   },
-   "unconfirmed": []
-  },
-  {
-   "bar": 107,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      57
-     ],
-     "onlyRef": [
-      56
-     ]
-    }
-   },
-   "unconfirmed": []
-  },
-  {
-   "bar": 150,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      58
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": [
-    58
-   ]
-  },
-  {
-   "bar": 231,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      48
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": []
-  },
-  {
-   "bar": 235,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      53
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": []
-  },
   {
    "bar": 238,
    "status": "differs",
    "diff": {
     "kernScores Beethoven sonata23-3": {
+     "onlyOurs": [],
+     "onlyRef": [
+      77
+     ]
+    },
+    "DCML beethoven_piano_sonatas 23-3": {
      "onlyOurs": [],
      "onlyRef": [
       77
@@ -167,13 +30,29 @@
   },
   {
    "bar": 264,
-   "status": "differs",
+   "status": "variant",
    "diff": {
     "kernScores Beethoven sonata23-3": {
      "onlyOurs": [
       84
      ],
      "onlyRef": [
+      85
+     ]
+    },
+    "DCML beethoven_piano_sonatas 23-3": {
+     "onlyOurs": [
+      84,
+      90,
+      92,
+      92,
+      94
+     ],
+     "onlyRef": [
+      78,
+      80,
+      80,
+      82,
       85
      ]
     }
@@ -191,18 +70,13 @@
      "onlyRef": [
       90
      ]
-    }
-   },
-   "unconfirmed": []
-  },
-  {
-   "bar": 288,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [],
+    },
+    "DCML beethoven_piano_sonatas 23-3": {
+     "onlyOurs": [
+      91
+     ],
      "onlyRef": [
-      72
+      90
      ]
     }
    },
@@ -217,13 +91,19 @@
      "onlyRef": [
       48
      ]
+    },
+    "DCML beethoven_piano_sonatas 23-3": {
+     "onlyOurs": [],
+     "onlyRef": [
+      48
+     ]
     }
    },
    "unconfirmed": []
   },
   {
    "bar": 322,
-   "status": "differs",
+   "status": "variant",
    "diff": {
     "kernScores Beethoven sonata23-3": {
      "onlyOurs": [
@@ -231,6 +111,21 @@
       29,
       29,
       41
+     ],
+     "onlyRef": [
+      31,
+      31,
+      31,
+      43
+     ]
+    },
+    "DCML beethoven_piano_sonatas 23-3": {
+     "onlyOurs": [
+      29,
+      29,
+      29,
+      41,
+      60
      ],
      "onlyRef": [
       31,
@@ -246,264 +141,8 @@
    ]
   },
   {
-   "bar": 330,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      63
-     ],
-     "onlyRef": [
-      56
-     ]
-    }
-   },
-   "unconfirmed": []
-  },
-  {
-   "bar": 336,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      41,
-      44
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": [
-    44
-   ]
-  },
-  {
-   "bar": 337,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      41,
-      44
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": [
-    41,
-    44
-   ]
-  },
-  {
-   "bar": 338,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      41,
-      44
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": [
-    41,
-    44
-   ]
-  },
-  {
-   "bar": 339,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      46,
-      49
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": [
-    46,
-    49
-   ]
-  },
-  {
-   "bar": 340,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      46,
-      49
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": [
-    46,
-    49
-   ]
-  },
-  {
-   "bar": 341,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      48,
-      55
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": [
-    48,
-    55
-   ]
-  },
-  {
-   "bar": 342,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      48,
-      55
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": [
-    48,
-    55
-   ]
-  },
-  {
-   "bar": 343,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      53,
-      56
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": [
-    53,
-    56
-   ]
-  },
-  {
-   "bar": 344,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      53,
-      56
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": [
-    53,
-    56
-   ]
-  },
-  {
-   "bar": 345,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      53,
-      56
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": [
-    53,
-    56
-   ]
-  },
-  {
-   "bar": 346,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      53,
-      56
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": [
-    53,
-    56
-   ]
-  },
-  {
-   "bar": 347,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      58,
-      61
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": [
-    58,
-    61
-   ]
-  },
-  {
-   "bar": 348,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      58,
-      61
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": [
-    58,
-    61
-   ]
-  },
-  {
-   "bar": 349,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata23-3": {
-     "onlyOurs": [
-      60,
-      64,
-      72
-     ],
-     "onlyRef": [
-      70
-     ]
-    }
-   },
-   "unconfirmed": [
-    60,
-    64,
-    72
-   ]
-  },
-  {
    "bar": 350,
-   "status": "differs",
+   "status": "variant",
    "diff": {
     "kernScores Beethoven sonata23-3": {
      "onlyOurs": [
@@ -511,6 +150,20 @@
       52
      ],
      "onlyRef": []
+    },
+    "DCML beethoven_piano_sonatas 23-3": {
+     "onlyOurs": [
+      82,
+      84,
+      86,
+      88
+     ],
+     "onlyRef": [
+      70,
+      72,
+      74,
+      76
+     ]
     }
    },
    "unconfirmed": [
@@ -520,13 +173,27 @@
   },
   {
    "bar": 351,
-   "status": "differs",
+   "status": "variant",
    "diff": {
     "kernScores Beethoven sonata23-3": {
      "onlyOurs": [
       72
      ],
      "onlyRef": []
+    },
+    "DCML beethoven_piano_sonatas 23-3": {
+     "onlyOurs": [
+      84,
+      89,
+      89,
+      92
+     ],
+     "onlyRef": [
+      68,
+      72,
+      77,
+      77
+     ]
     }
    },
    "unconfirmed": [
@@ -535,13 +202,27 @@
   },
   {
    "bar": 353,
-   "status": "differs",
+   "status": "variant",
    "diff": {
     "kernScores Beethoven sonata23-3": {
      "onlyOurs": [
       72
      ],
      "onlyRef": []
+    },
+    "DCML beethoven_piano_sonatas 23-3": {
+     "onlyOurs": [
+      84,
+      89,
+      89,
+      92
+     ],
+     "onlyRef": [
+      68,
+      72,
+      77,
+      77
+     ]
     }
    },
    "unconfirmed": [
@@ -550,13 +231,27 @@
   },
   {
    "bar": 355,
-   "status": "differs",
+   "status": "variant",
    "diff": {
     "kernScores Beethoven sonata23-3": {
      "onlyOurs": [
       72
      ],
      "onlyRef": []
+    },
+    "DCML beethoven_piano_sonatas 23-3": {
+     "onlyOurs": [
+      84,
+      89,
+      89,
+      92
+     ],
+     "onlyRef": [
+      68,
+      72,
+      77,
+      77
+     ]
     }
    },
    "unconfirmed": [
@@ -565,13 +260,27 @@
   },
   {
    "bar": 357,
-   "status": "differs",
+   "status": "variant",
    "diff": {
     "kernScores Beethoven sonata23-3": {
      "onlyOurs": [
       72
      ],
      "onlyRef": []
+    },
+    "DCML beethoven_piano_sonatas 23-3": {
+     "onlyOurs": [
+      84,
+      89,
+      89,
+      92
+     ],
+     "onlyRef": [
+      68,
+      72,
+      77,
+      77
+     ]
     }
    },
    "unconfirmed": [
@@ -580,76 +289,6 @@
   }
  ],
  "proposedCorrections": [
-  {
-   "k": 909,
-   "bar": 72,
-   "from": 55,
-   "to": 53,
-   "octave": -1,
-   "step": 3,
-   "alter": 0.0,
-   "refs": [
-    "kernScores Beethoven sonata23-3"
-   ],
-   "agree": 1,
-   "of": 1
-  },
-  {
-   "k": 1014,
-   "bar": 79,
-   "from": 86,
-   "to": 85,
-   "octave": 2,
-   "step": 1,
-   "alter": -0.5,
-   "refs": [
-    "kernScores Beethoven sonata23-3"
-   ],
-   "agree": 1,
-   "of": 1
-  },
-  {
-   "k": 1168,
-   "bar": 93,
-   "from": 53,
-   "to": 52,
-   "octave": -1,
-   "step": 3,
-   "alter": -0.5,
-   "refs": [
-    "kernScores Beethoven sonata23-3"
-   ],
-   "agree": 1,
-   "of": 1
-  },
-  {
-   "k": 1378,
-   "bar": 105,
-   "from": 57,
-   "to": 56,
-   "octave": -1,
-   "step": 5,
-   "alter": -0.5,
-   "refs": [
-    "kernScores Beethoven sonata23-3"
-   ],
-   "agree": 1,
-   "of": 1
-  },
-  {
-   "k": 1418,
-   "bar": 107,
-   "from": 57,
-   "to": 56,
-   "octave": -1,
-   "step": 5,
-   "alter": -0.5,
-   "refs": [
-    "kernScores Beethoven sonata23-3"
-   ],
-   "agree": 1,
-   "of": 1
-  },
   {
    "k": 3317,
    "bar": 264,
@@ -662,7 +301,7 @@
     "kernScores Beethoven sonata23-3"
    ],
    "agree": 1,
-   "of": 1
+   "of": 2
   },
   {
    "k": 3438,
@@ -673,10 +312,11 @@
    "step": 4,
    "alter": -0.5,
    "refs": [
-    "kernScores Beethoven sonata23-3"
+    "kernScores Beethoven sonata23-3",
+    "DCML beethoven_piano_sonatas 23-3"
    ],
-   "agree": 1,
-   "of": 1
+   "agree": 2,
+   "of": 2
   }
  ]
 }

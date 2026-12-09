@@ -40,6 +40,17 @@
    "step": 0,
    "alter": 0.0,
    "why": "1 of 2 references (CCARH Humdrum) read this note as MIDI 60"
+  },
+  {
+   "o": "BWV860_Praeludium15.ly:36:119",
+   "bar": 4,
+   "from": 64,
+   "to": 62,
+   "octave": 0,
+   "step": 1,
+   "alter": 0.0,
+   "why": "CCARH Humdrum and recorded pianists (6 of 6) agree on this pitch"
   }
- ]
+ ],
+ "rejected": []
 }

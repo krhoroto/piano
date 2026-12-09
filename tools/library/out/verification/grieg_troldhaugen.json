@@ -1,0 +1,413 @@
+{
+ "piece": "grieg_troldhaugen",
+ "summary": {
+  "notes": 3652,
+  "unconfirmedNotes": 9,
+  "refCoverage": 0.9984,
+  "exact": 161,
+  "differs": 18
+ },
+ "detail": [
+  {
+   "bar": 17,
+   "status": "differs",
+   "diff": {
+    "DCML grieg_lyric_pieces op65n06": {
+     "onlyOurs": [],
+     "onlyRef": [
+      83
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 24,
+   "status": "differs",
+   "diff": {
+    "DCML grieg_lyric_pieces op65n06": {
+     "onlyOurs": [],
+     "onlyRef": [
+      76
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 29,
+   "status": "differs",
+   "diff": {
+    "DCML grieg_lyric_pieces op65n06": {
+     "onlyOurs": [],
+     "onlyRef": [
+      79
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 30,
+   "status": "differs",
+   "diff": {
+    "DCML grieg_lyric_pieces op65n06": {
+     "onlyOurs": [
+      56
+     ],
+     "onlyRef": [
+      58
+     ]
+    }
+   },
+   "unconfirmed": [
+    56
+   ]
+  },
+  {
+   "bar": 31,
+   "status": "differs",
+   "diff": {
+    "DCML grieg_lyric_pieces op65n06": {
+     "onlyOurs": [
+      78
+     ],
+     "onlyRef": [
+      77
+     ]
+    }
+   },
+   "unconfirmed": [
+    78
+   ]
+  },
+  {
+   "bar": 41,
+   "status": "differs",
+   "diff": {
+    "DCML grieg_lyric_pieces op65n06": {
+     "onlyOurs": [
+      48
+     ],
+     "onlyRef": [
+      46
+     ]
+    }
+   },
+   "unconfirmed": [
+    48
+   ]
+  },
+  {
+   "bar": 50,
+   "status": "differs",
+   "diff": {
+    "DCML grieg_lyric_pieces op65n06": {
+     "onlyOurs": [
+      57
+     ],
+     "onlyRef": [
+      50
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 71,
+   "status": "differs",
+   "diff": {
+    "DCML grieg_lyric_pieces op65n06": {
+     "onlyOurs": [],
+     "onlyRef": [
+      33
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 92,
+   "status": "differs",
+   "diff": {
+    "DCML grieg_lyric_pieces op65n06": {
+     "onlyOurs": [
+      38
+     ],
+     "onlyRef": [
+      50
+     ]
+    }
+   },
+   "unconfirmed": [
+    38
+   ]
+  },
+  {
+   "bar": 103,
+   "status": "differs",
+   "diff": {
+    "DCML grieg_lyric_pieces op65n06": {
+     "onlyOurs": [],
+     "onlyRef": [
+      33
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 123,
+   "status": "differs",
+   "diff": {
+    "DCML grieg_lyric_pieces op65n06": {
+     "onlyOurs": [],
+     "onlyRef": [
+      83
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 130,
+   "status": "differs",
+   "diff": {
+    "DCML grieg_lyric_pieces op65n06": {
+     "onlyOurs": [],
+     "onlyRef": [
+      76
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 135,
+   "status": "differs",
+   "diff": {
+    "DCML grieg_lyric_pieces op65n06": {
+     "onlyOurs": [],
+     "onlyRef": [
+      79
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 136,
+   "status": "differs",
+   "diff": {
+    "DCML grieg_lyric_pieces op65n06": {
+     "onlyOurs": [
+      56
+     ],
+     "onlyRef": [
+      58
+     ]
+    }
+   },
+   "unconfirmed": [
+    56
+   ]
+  },
+  {
+   "bar": 137,
+   "status": "differs",
+   "diff": {
+    "DCML grieg_lyric_pieces op65n06": {
+     "onlyOurs": [
+      78
+     ],
+     "onlyRef": [
+      77
+     ]
+    }
+   },
+   "unconfirmed": [
+    78
+   ]
+  },
+  {
+   "bar": 147,
+   "status": "differs",
+   "diff": {
+    "DCML grieg_lyric_pieces op65n06": {
+     "onlyOurs": [
+      48
+     ],
+     "onlyRef": [
+      46
+     ]
+    }
+   },
+   "unconfirmed": [
+    48
+   ]
+  },
+  {
+   "bar": 156,
+   "status": "differs",
+   "diff": {
+    "DCML grieg_lyric_pieces op65n06": {
+     "onlyOurs": [
+      57
+     ],
+     "onlyRef": [
+      50
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 168,
+   "status": "differs",
+   "diff": {
+    "DCML grieg_lyric_pieces op65n06": {
+     "onlyOurs": [
+      69,
+      71
+     ],
+     "onlyRef": [
+      67,
+      67
+     ]
+    }
+   },
+   "unconfirmed": [
+    69,
+    71
+   ]
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 648,
+   "bar": 30,
+   "from": 56,
+   "to": 58,
+   "octave": -1,
+   "step": 6,
+   "alter": -0.5,
+   "refs": [
+    "DCML grieg_lyric_pieces op65n06"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 675,
+   "bar": 31,
+   "from": 78,
+   "to": 77,
+   "octave": 1,
+   "step": 3,
+   "alter": 0.0,
+   "refs": [
+    "DCML grieg_lyric_pieces op65n06"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 1006,
+   "bar": 41,
+   "from": 48,
+   "to": 46,
+   "octave": -2,
+   "step": 6,
+   "alter": -0.5,
+   "refs": [
+    "DCML grieg_lyric_pieces op65n06"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 2511,
+   "bar": 136,
+   "from": 56,
+   "to": 58,
+   "octave": -1,
+   "step": 6,
+   "alter": -0.5,
+   "refs": [
+    "DCML grieg_lyric_pieces op65n06"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 2538,
+   "bar": 137,
+   "from": 78,
+   "to": 77,
+   "octave": 1,
+   "step": 3,
+   "alter": 0.0,
+   "refs": [
+    "DCML grieg_lyric_pieces op65n06"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 2869,
+   "bar": 147,
+   "from": 48,
+   "to": 46,
+   "octave": -2,
+   "step": 6,
+   "alter": -0.5,
+   "refs": [
+    "DCML grieg_lyric_pieces op65n06"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 3531,
+   "bar": 168,
+   "from": 69,
+   "to": 67,
+   "octave": 0,
+   "step": 4,
+   "alter": 0.0,
+   "refs": [
+    "DCML grieg_lyric_pieces op65n06"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 3533,
+   "bar": 168,
+   "from": 71,
+   "to": 69,
+   "octave": 0,
+   "step": 5,
+   "alter": 0.0,
+   "refs": [
+    "DCML grieg_lyric_pieces op65n06"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 3534,
+   "bar": 168,
+   "from": 69,
+   "to": 67,
+   "octave": 0,
+   "step": 4,
+   "alter": 0.0,
+   "refs": [
+    "DCML grieg_lyric_pieces op65n06"
+   ],
+   "agree": 1,
+   "of": 1
+  }
+ ]
+}

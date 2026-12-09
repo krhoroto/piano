@@ -2,10 +2,10 @@
  "piece": "mozart_k545_3",
  "summary": {
   "notes": 874,
-  "unconfirmedNotes": 10,
-  "refCoverage": 0.9828,
-  "differs": 9,
-  "exact": 64
+  "unconfirmedNotes": 7,
+  "refCoverage": 0.992,
+  "differs": 4,
+  "exact": 69
  },
  "detail": [
   {
@@ -13,6 +13,15 @@
    "status": "differs",
    "diff": {
     "kernScores Mozart sonata15-3": {
+     "onlyOurs": [
+      76,
+      76,
+      79,
+      79
+     ],
+     "onlyRef": []
+    },
+    "DCML mozart_piano_sonatas K545-3": {
      "onlyOurs": [
       76,
       76,
@@ -30,43 +39,18 @@
    ]
   },
   {
-   "bar": 8,
-   "status": "differs",
-   "diff": {
-    "kernScores Mozart sonata15-3": {
-     "onlyOurs": [
-      48,
-      60,
-      64,
-      72
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": [
-    48,
-    60,
-    64
-   ]
-  },
-  {
-   "bar": 20,
-   "status": "differs",
-   "diff": {
-    "kernScores Mozart sonata15-3": {
-     "onlyOurs": [
-      77
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": []
-  },
-  {
    "bar": 40,
    "status": "differs",
    "diff": {
     "kernScores Mozart sonata15-3": {
+     "onlyOurs": [
+      48
+     ],
+     "onlyRef": [
+      52
+     ]
+    },
+    "DCML mozart_piano_sonatas K545-3": {
      "onlyOurs": [
       48
      ],
@@ -80,40 +64,24 @@
    ]
   },
   {
-   "bar": 47,
-   "status": "differs",
-   "diff": {
-    "kernScores Mozart sonata15-3": {
-     "onlyOurs": [
-      71
-     ],
-     "onlyRef": [
-      70
-     ]
-    }
-   },
-   "unconfirmed": []
-  },
-  {
-   "bar": 62,
-   "status": "differs",
-   "diff": {
-    "kernScores Mozart sonata15-3": {
-     "onlyOurs": [
-      55
-     ],
-     "onlyRef": [
-      57
-     ]
-    }
-   },
-   "unconfirmed": []
-  },
-  {
    "bar": 64,
    "status": "differs",
    "diff": {
     "kernScores Mozart sonata15-3": {
+     "onlyOurs": [
+      52,
+      55,
+      55,
+      55
+     ],
+     "onlyRef": [
+      60,
+      64,
+      67,
+      67
+     ]
+    },
+    "DCML mozart_piano_sonatas K545-3": {
      "onlyOurs": [
       52,
       55,
@@ -134,7 +102,7 @@
    ]
   },
   {
-   "bar": 66,
+   "bar": 69,
    "status": "differs",
    "diff": {
     "kernScores Mozart sonata15-3": {
@@ -142,17 +110,10 @@
       55
      ],
      "onlyRef": [
-      57
+      43
      ]
-    }
-   },
-   "unconfirmed": []
-  },
-  {
-   "bar": 69,
-   "status": "differs",
-   "diff": {
-    "kernScores Mozart sonata15-3": {
+    },
+    "DCML mozart_piano_sonatas K545-3": {
      "onlyOurs": [
       55
      ],
@@ -174,52 +135,11 @@
    "step": 1,
    "alter": 0.0,
    "refs": [
-    "kernScores Mozart sonata15-3"
+    "kernScores Mozart sonata15-3",
+    "DCML mozart_piano_sonatas K545-3"
    ],
-   "agree": 1,
-   "of": 1
-  },
-  {
-   "k": 525,
-   "bar": 47,
-   "from": 71,
-   "to": 70,
-   "octave": 0,
-   "step": 6,
-   "alter": -0.5,
-   "refs": [
-    "kernScores Mozart sonata15-3"
-   ],
-   "agree": 1,
-   "of": 1
-  },
-  {
-   "k": 710,
-   "bar": 62,
-   "from": 55,
-   "to": 57,
-   "octave": -1,
-   "step": 5,
-   "alter": 0.0,
-   "refs": [
-    "kernScores Mozart sonata15-3"
-   ],
-   "agree": 1,
-   "of": 1
-  },
-  {
-   "k": 772,
-   "bar": 66,
-   "from": 55,
-   "to": 57,
-   "octave": -1,
-   "step": 5,
-   "alter": 0.0,
-   "refs": [
-    "kernScores Mozart sonata15-3"
-   ],
-   "agree": 1,
-   "of": 1
+   "agree": 2,
+   "of": 2
   }
  ]
 }

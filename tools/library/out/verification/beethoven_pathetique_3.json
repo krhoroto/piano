@@ -19,6 +19,14 @@
       74
      ],
      "onlyRef": []
+    },
+    "DCML beethoven_piano_sonatas 08-3": {
+     "onlyOurs": [
+      67,
+      72,
+      74
+     ],
+     "onlyRef": []
     }
    },
    "unconfirmed": [
@@ -30,6 +38,12 @@
    "status": "differs",
    "diff": {
     "kernScores Beethoven sonata08-3": {
+     "onlyOurs": [
+      63
+     ],
+     "onlyRef": []
+    },
+    "DCML beethoven_piano_sonatas 08-3": {
      "onlyOurs": [
       63
      ],
@@ -49,6 +63,12 @@
      "onlyRef": [
       67
      ]
+    },
+    "DCML beethoven_piano_sonatas 08-3": {
+     "onlyOurs": [],
+     "onlyRef": [
+      67
+     ]
     }
    },
    "unconfirmed": []
@@ -58,6 +78,12 @@
    "status": "differs",
    "diff": {
     "kernScores Beethoven sonata08-3": {
+     "onlyOurs": [],
+     "onlyRef": [
+      66
+     ]
+    },
+    "DCML beethoven_piano_sonatas 08-3": {
      "onlyOurs": [],
      "onlyRef": [
       66
@@ -77,10 +103,11 @@
    "step": 3,
    "alter": 0.0,
    "refs": [
-    "kernScores Beethoven sonata08-3"
+    "kernScores Beethoven sonata08-3",
+    "DCML beethoven_piano_sonatas 08-3"
    ],
-   "agree": 1,
-   "of": 1
+   "agree": 2,
+   "of": 2
   },
   {
    "k": 7,
@@ -91,10 +118,11 @@
    "step": 3,
    "alter": 0.0,
    "refs": [
-    "kernScores Beethoven sonata08-3"
+    "kernScores Beethoven sonata08-3",
+    "DCML beethoven_piano_sonatas 08-3"
    ],
-   "agree": 1,
-   "of": 1
+   "agree": 2,
+   "of": 2
   },
   {
    "k": 10,
@@ -105,10 +133,11 @@
    "step": 2,
    "alter": -0.5,
    "refs": [
-    "kernScores Beethoven sonata08-3"
+    "kernScores Beethoven sonata08-3",
+    "DCML beethoven_piano_sonatas 08-3"
    ],
-   "agree": 1,
-   "of": 1
+   "agree": 2,
+   "of": 2
   }
  ]
 }

@@ -84,7 +84,7 @@
    "collection": "쇼팽 발라드",
    "order": 1,
    "performances": "refs/asap/Chopin/Ballades/1",
-   "fixups": [{"from": "\\keepWithTag #'printed\n    \\new PianoStaff", "to": "\\keepWithTag #'played\n    \\new PianoStaff", "why": "the printed tag spells notes as the first edition did (e.g. an f with a sharp written as text, bars 112-114): show and play the edition's played pitches"}]
+   "fixups": [{"from": "\\keepWithTag #'printed\n    \\new PianoStaff", "to": "\\keepWithTag #'played\n    \\new PianoStaff", "why": "the printed tag spells notes as the first edition did (e.g. an f with a sharp written as text, bars 112-114): show and play the edition's played pitches"}, {"from": "<g c>8( bes d <g c> bes d,<fis, bes> a d,<bes fis>a d,)", "to": "<g c>8( bes d <g c> bes d,<fis bes>  a d,<bes fis>a d,)", "why": "bar 50: a stray comma dropped the second half of the bar an octave (both first editions and 23 of 28 recorded pianists play it in bar 49's register)"}, {"from": "\\shpSlurAZ <c'g>8( bes d <g c> bes d, <fis bes> a d,<bes fis> a d,)", "to": "\\shpSlurAZ <c g>8( bes d <g c> bes d, <fis bes> a d,<bes fis> a d,)", "why": "bar 51 keeps its register after the bar 50 fix (relative octave)"}, {"from": "bes,,4 \\ottava #0 \n     d''\\rest", "to": "bes,4  \\ottava #0 \n     d'\\rest ", "why": "bar 130: the 8va bassa bass was typed an octave too low as well (Bb0); both first editions and 23 of 28 pianists play Bb1 (the next pitched rest is lowered so the relative octave chain stays where it was)"}]
   },
   {
    "id": "chopin_ballade_4",
@@ -385,18 +385,7 @@
    "collection": "리스트",
    "order": 1,
    "performances": "refs/asap/Liszt/Gran_Etudes_de_Paganini/2_La_campanella",
-   "fixups": [
-    {
-     "from": "s1*1/384 \\once \\omit TupletBracket",
-     "to": "s1*5/2112 \\once \\omit TupletBracket",
-     "why": "musicxml2ly rounding: bar 99 (cadenza) was 1/4224 too long"
-    },
-    {
-     "from": "s1*95/384 \\bar",
-     "to": "s1*96/384 \\bar",
-     "why": "bar 100 was 1/384 short; from there on every right-hand note straddled a bar line, so no line break was possible to the end"
-    }
-   ]
+   "fixups": [{"from": "s1*1/384 \\once \\omit TupletBracket", "to": "s1*5/2112 \\once \\omit TupletBracket", "why": "musicxml2ly rounding: bar 99 (cadenza) was 1/4224 too long"}, {"from": "s1*95/384 \\bar", "to": "s1*96/384 \\bar", "why": "bar 100 was 1/384 short; from there on every right-hand note straddled a bar line, so no line break was possible to the end"}]
   },
   {
    "id": "chopin_fantaisie_impromptu",
@@ -716,18 +705,7 @@
    "composer": "쇼팽",
    "collection": "쇼팽 소품",
    "order": 7,
-   "fixups": [
-    {
-     "file": "paper-defs.ily",
-     "from": "markup-system-spacing #'padding = #5",
-     "to": ""
-    },
-    {
-     "file": "paper-defs.ily",
-     "from": "markup-markup-spacing #'padding = #1.2",
-     "to": ""
-    }
-   ]
+   "fixups": [{"file": "paper-defs.ily", "from": "markup-system-spacing #'padding = #5", "to": ""}, {"file": "paper-defs.ily", "from": "markup-markup-spacing #'padding = #1.2", "to": ""}]
   },
   {
    "id": "chopin_prelude_28_20",
@@ -746,16 +724,7 @@
    "composer": "쇼팽",
    "collection": "쇼팽 소품",
    "order": 9,
-   "fixups": [
-    {
-     "from": "\\context Voice = \"rechtsHAUPT\"\n",
-     "to": "\\context Voice = \"rechtsHAUPT\" {}\n"
-    },
-    {
-     "from": "\\context Voice = \"linksHAUPT\"\n",
-     "to": "\\context Voice = \"linksHAUPT\" {}\n"
-    }
-   ]
+   "fixups": [{"from": "\\context Voice = \"rechtsHAUPT\"\n", "to": "\\context Voice = \"rechtsHAUPT\" {}\n"}, {"from": "\\context Voice = \"linksHAUPT\"\n", "to": "\\context Voice = \"linksHAUPT\" {}\n"}]
   },
   {
    "id": "chopin_etude_25_1",

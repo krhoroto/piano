@@ -1,0 +1,345 @@
+{
+ "piece": "debussy_arabesque_1",
+ "summary": {
+  "notes": 1500,
+  "unconfirmedNotes": 14,
+  "refCoverage": 0.996,
+  "differs": 18,
+  "exact": 88,
+  "pitches": 1
+ },
+ "detail": [
+  {
+   "bar": 1,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere": {
+     "onlyOurs": [
+      59,
+      61
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    59,
+    61
+   ]
+  },
+  {
+   "bar": 2,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere": {
+     "onlyOurs": [
+      56,
+      57
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    56
+   ]
+  },
+  {
+   "bar": 3,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere": {
+     "onlyOurs": [
+      69,
+      69
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    69,
+    69
+   ]
+  },
+  {
+   "bar": 4,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere": {
+     "onlyOurs": [
+      69,
+      73
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    69
+   ]
+  },
+  {
+   "bar": 7,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere": {
+     "onlyOurs": [
+      47
+     ],
+     "onlyRef": [
+      49
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 9,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere": {
+     "onlyOurs": [
+      47
+     ],
+     "onlyRef": [
+      49
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 26,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere": {
+     "onlyOurs": [
+      45
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    45
+   ]
+  },
+  {
+   "bar": 54,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere": {
+     "onlyOurs": [
+      38,
+      50
+     ],
+     "onlyRef": [
+      35,
+      47
+     ]
+    }
+   },
+   "unconfirmed": [
+    38,
+    50
+   ]
+  },
+  {
+   "bar": 73,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere": {
+     "onlyOurs": [
+      69,
+      69
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    69,
+    69
+   ]
+  },
+  {
+   "bar": 74,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere": {
+     "onlyOurs": [
+      69,
+      73
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    69
+   ]
+  },
+  {
+   "bar": 77,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere": {
+     "onlyOurs": [
+      47,
+      47
+     ],
+     "onlyRef": [
+      49,
+      49
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 79,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere": {
+     "onlyOurs": [
+      47,
+      47
+     ],
+     "onlyRef": [
+      49,
+      49
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 89,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere": {
+     "onlyOurs": [
+      59,
+      61
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 90,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere": {
+     "onlyOurs": [
+      56,
+      57
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 95,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere": {
+     "onlyOurs": [],
+     "onlyRef": [
+      69
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 97,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere": {
+     "onlyOurs": [
+      71
+     ],
+     "onlyRef": [
+      73
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 99,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere": {
+     "onlyOurs": [
+      59
+     ],
+     "onlyRef": [
+      47
+     ]
+    }
+   },
+   "unconfirmed": [
+    59
+   ]
+  },
+  {
+   "bar": 101,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere": {
+     "onlyOurs": [
+      59
+     ],
+     "onlyRef": [
+      47
+     ]
+    }
+   },
+   "unconfirmed": [
+    59
+   ]
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 121,
+   "bar": 7,
+   "from": 47,
+   "to": 49,
+   "octave": -1,
+   "step": 0,
+   "alter": 0.5,
+   "refs": [
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 152,
+   "bar": 9,
+   "from": 47,
+   "to": 49,
+   "octave": -1,
+   "step": 0,
+   "alter": 0.5,
+   "refs": [
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 1431,
+   "bar": 97,
+   "from": 71,
+   "to": 73,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.5,
+   "refs": [
+    "DCML debussy_deux_arabesques l066-01_arabesques_premiere"
+   ],
+   "agree": 1,
+   "of": 1
+  }
+ ]
+}

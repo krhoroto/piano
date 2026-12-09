@@ -3,9 +3,9 @@
  "summary": {
   "notes": 1321,
   "unconfirmedNotes": 2,
-  "refCoverage": 0.997,
-  "exact": 107,
-  "differs": 8
+  "refCoverage": 0.9977,
+  "exact": 108,
+  "differs": 7
  },
  "detail": [
   {
@@ -42,21 +42,6 @@
      "onlyOurs": [],
      "onlyRef": [
       76
-     ]
-    }
-   },
-   "unconfirmed": []
-  },
-  {
-   "bar": 59,
-   "status": "differs",
-   "diff": {
-    "CCARH Humdrum": {
-     "onlyOurs": [
-      47
-     ],
-     "onlyRef": [
-      48
      ]
     }
    },
@@ -123,20 +108,5 @@
    "unconfirmed": []
   }
  ],
- "proposedCorrections": [
-  {
-   "k": 638,
-   "bar": 59,
-   "from": 47,
-   "to": 48,
-   "octave": -2,
-   "step": 6,
-   "alter": 0.5,
-   "refs": [
-    "CCARH Humdrum"
-   ],
-   "agree": 1,
-   "of": 1
-  }
- ]
+ "proposedCorrections": []
 }

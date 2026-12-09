@@ -10,6 +10,27 @@
    "step": 2,
    "alter": 0.0,
    "why": "1 of 1 references (kernScores Mozart sonata15-3) read this note as MIDI 64"
+  },
+  {
+   "o": "K545-3.ly:99:17",
+   "bar": 47,
+   "from": 71,
+   "to": 70,
+   "octave": 0,
+   "step": 6,
+   "alter": -0.5,
+   "why": "kernScores Mozart sonata15-3, DCML mozart_piano_sonatas K545-3 agree (kernScores + DCML); fits the harmony (Alberti bass / Bb chord)"
+  },
+  {
+   "o": "K545-3.ly:211:20",
+   "bar": 62,
+   "from": 55,
+   "to": 57,
+   "octave": -1,
+   "step": 5,
+   "alter": 0.0,
+   "why": "kernScores Mozart sonata15-3, DCML mozart_piano_sonatas K545-3 agree (kernScores + DCML); fits the harmony (Alberti bass / Bb chord)"
   }
- ]
+ ],
+ "rejected": []
 }

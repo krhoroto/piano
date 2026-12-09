@@ -1,0 +1,80 @@
+{
+ "piece": "schumann_traumerei",
+ "summary": {
+  "notes": 351,
+  "unconfirmedNotes": 1,
+  "refCoverage": 0.9944,
+  "differs": 5,
+  "exact": 19
+ },
+ "detail": [
+  {
+   "bar": 1,
+   "status": "differs",
+   "diff": {
+    "DCML schumann_kinderszenen n07": {
+     "onlyOurs": [
+      60
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    60
+   ]
+  },
+  {
+   "bar": 2,
+   "status": "differs",
+   "diff": {
+    "DCML schumann_kinderszenen n07": {
+     "onlyOurs": [],
+     "onlyRef": [
+      53
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 6,
+   "status": "differs",
+   "diff": {
+    "DCML schumann_kinderszenen n07": {
+     "onlyOurs": [],
+     "onlyRef": [
+      57
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 18,
+   "status": "differs",
+   "diff": {
+    "DCML schumann_kinderszenen n07": {
+     "onlyOurs": [],
+     "onlyRef": [
+      53
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 23,
+   "status": "differs",
+   "diff": {
+    "DCML schumann_kinderszenen n07": {
+     "onlyOurs": [],
+     "onlyRef": [
+      60
+     ]
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": []
+}

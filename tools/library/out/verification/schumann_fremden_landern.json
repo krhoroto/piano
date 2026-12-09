@@ -1,0 +1,31 @@
+{
+ "piece": "schumann_fremden_landern",
+ "summary": {
+  "notes": 240,
+  "unconfirmedNotes": 1,
+  "refCoverage": 0.9917,
+  "exact": 21,
+  "differs": 1
+ },
+ "detail": [
+  {
+   "bar": 14,
+   "status": "differs",
+   "diff": {
+    "DCML schumann_kinderszenen n01": {
+     "onlyOurs": [
+      47
+     ],
+     "onlyRef": [
+      50,
+      57
+     ]
+    }
+   },
+   "unconfirmed": [
+    47
+   ]
+  }
+ ],
+ "proposedCorrections": []
+}

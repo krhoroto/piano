@@ -2,12 +2,12 @@
  "piece": "chopin_noc_27_2",
  "summary": {
   "notes": 1798,
-  "unconfirmedNotes": 36,
-  "refCoverage": 0.9943,
-  "exact": 58,
+  "unconfirmedNotes": 44,
+  "refCoverage": 0.9897,
+  "exact": 56,
   "differs": 9,
   "pitches": 2,
-  "variant": 8
+  "variant": 10
  },
  "detail": [
   {
@@ -384,6 +384,83 @@
    ]
   },
   {
+   "bar": 52,
+   "status": "variant",
+   "diff": {
+    "NIFC 027-1-BH-002": {
+     "onlyOurs": [
+      77,
+      80,
+      84,
+      89,
+      89,
+      92,
+      92,
+      101
+     ],
+     "onlyRef": [
+      76,
+      79,
+      83,
+      88,
+      88,
+      91,
+      91,
+      100
+     ]
+    },
+    "NIFC 027-1-Sm-002": {
+     "onlyOurs": [
+      77,
+      80,
+      89,
+      89,
+      92,
+      92,
+      101
+     ],
+     "onlyRef": [
+      76,
+      79,
+      88,
+      88,
+      91,
+      91,
+      100
+     ]
+    },
+    "NIFC 027-1e-W-002": {
+     "onlyOurs": [
+      77,
+      80,
+      89,
+      89,
+      92,
+      92,
+      101
+     ],
+     "onlyRef": [
+      76,
+      79,
+      88,
+      88,
+      91,
+      91,
+      100
+     ]
+    }
+   },
+   "unconfirmed": [
+    77,
+    80,
+    89,
+    89,
+    92,
+    92,
+    101
+   ]
+  },
+  {
    "bar": 54,
    "status": "differs",
    "diff": {
@@ -416,6 +493,41 @@
     }
    },
    "unconfirmed": []
+  },
+  {
+   "bar": 55,
+   "status": "variant",
+   "diff": {
+    "NIFC 027-1-BH-002": {
+     "onlyOurs": [
+      72,
+      83
+     ],
+     "onlyRef": [
+      71,
+      84
+     ]
+    },
+    "NIFC 027-1-Sm-002": {
+     "onlyOurs": [
+      72
+     ],
+     "onlyRef": [
+      71
+     ]
+    },
+    "NIFC 027-1e-W-002": {
+     "onlyOurs": [
+      72
+     ],
+     "onlyRef": [
+      71
+     ]
+    }
+   },
+   "unconfirmed": [
+    72
+   ]
   },
   {
    "bar": 60,
@@ -712,12 +824,140 @@
    "of": 3
   },
   {
+   "k": 1268,
+   "bar": 52,
+   "from": 89,
+   "to": 88,
+   "octave": 2,
+   "step": 3,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 027-1-BH-002",
+    "NIFC 027-1-Sm-002",
+    "NIFC 027-1e-W-002"
+   ],
+   "agree": 3,
+   "of": 3
+  },
+  {
+   "k": 1270,
+   "bar": 52,
+   "from": 92,
+   "to": 91,
+   "octave": 2,
+   "step": 5,
+   "alter": -1.0,
+   "refs": [
+    "NIFC 027-1-BH-002",
+    "NIFC 027-1-Sm-002",
+    "NIFC 027-1e-W-002"
+   ],
+   "agree": 3,
+   "of": 3
+  },
+  {
+   "k": 1275,
+   "bar": 52,
+   "from": 101,
+   "to": 100,
+   "octave": 3,
+   "step": 3,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 027-1-BH-002",
+    "NIFC 027-1-Sm-002",
+    "NIFC 027-1e-W-002"
+   ],
+   "agree": 3,
+   "of": 3
+  },
+  {
+   "k": 1280,
+   "bar": 52,
+   "from": 92,
+   "to": 91,
+   "octave": 2,
+   "step": 5,
+   "alter": -1.0,
+   "refs": [
+    "NIFC 027-1-BH-002",
+    "NIFC 027-1-Sm-002",
+    "NIFC 027-1e-W-002"
+   ],
+   "agree": 3,
+   "of": 3
+  },
+  {
+   "k": 1282,
+   "bar": 52,
+   "from": 89,
+   "to": 88,
+   "octave": 2,
+   "step": 3,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 027-1-BH-002",
+    "NIFC 027-1-Sm-002",
+    "NIFC 027-1e-W-002"
+   ],
+   "agree": 3,
+   "of": 3
+  },
+  {
+   "k": 1285,
+   "bar": 52,
+   "from": 80,
+   "to": 79,
+   "octave": 1,
+   "step": 5,
+   "alter": -1.0,
+   "refs": [
+    "NIFC 027-1-BH-002",
+    "NIFC 027-1-Sm-002",
+    "NIFC 027-1e-W-002"
+   ],
+   "agree": 3,
+   "of": 3
+  },
+  {
+   "k": 1287,
+   "bar": 52,
+   "from": 77,
+   "to": 76,
+   "octave": 1,
+   "step": 3,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 027-1-BH-002",
+    "NIFC 027-1-Sm-002",
+    "NIFC 027-1e-W-002"
+   ],
+   "agree": 3,
+   "of": 3
+  },
+  {
    "k": 1344,
    "bar": 54,
    "from": 74,
    "to": 73,
    "octave": 1,
    "step": 1,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 027-1-BH-002",
+    "NIFC 027-1-Sm-002",
+    "NIFC 027-1e-W-002"
+   ],
+   "agree": 3,
+   "of": 3
+  },
+  {
+   "k": 1372,
+   "bar": 55,
+   "from": 72,
+   "to": 71,
+   "octave": 1,
+   "step": 0,
    "alter": -0.5,
    "refs": [
     "NIFC 027-1-BH-002",

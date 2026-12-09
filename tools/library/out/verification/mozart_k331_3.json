@@ -2,15 +2,16 @@
  "piece": "mozart_k331_3",
  "summary": {
   "notes": 1424,
-  "unconfirmedNotes": 14,
+  "unconfirmedNotes": 13,
   "refCoverage": 0.9817,
-  "differs": 9,
-  "exact": 119
+  "variant": 2,
+  "exact": 119,
+  "differs": 7
  },
  "detail": [
   {
    "bar": 1,
-   "status": "differs",
+   "status": "variant",
    "diff": {
     "kernScores Mozart sonata11-3": {
      "onlyOurs": [
@@ -18,6 +19,16 @@
       69,
       69,
       71
+     ],
+     "onlyRef": []
+    },
+    "DCML mozart_piano_sonatas K331-3": {
+     "onlyOurs": [
+      68,
+      69,
+      69,
+      71,
+      74
      ],
      "onlyRef": []
     }
@@ -39,6 +50,13 @@
       76
      ],
      "onlyRef": []
+    },
+    "DCML mozart_piano_sonatas K331-3": {
+     "onlyOurs": [
+      52,
+      76
+     ],
+     "onlyRef": []
     }
    },
    "unconfirmed": []
@@ -48,6 +66,14 @@
    "status": "differs",
    "diff": {
     "kernScores Mozart sonata11-3": {
+     "onlyOurs": [
+      45,
+      57,
+      69
+     ],
+     "onlyRef": []
+    },
+    "DCML mozart_piano_sonatas K331-3": {
      "onlyOurs": [
       45,
       57,
@@ -72,6 +98,14 @@
       81
      ],
      "onlyRef": []
+    },
+    "DCML mozart_piano_sonatas K331-3": {
+     "onlyOurs": [
+      45,
+      69,
+      81
+     ],
+     "onlyRef": []
     }
    },
    "unconfirmed": [
@@ -84,6 +118,14 @@
    "status": "differs",
    "diff": {
     "kernScores Mozart sonata11-3": {
+     "onlyOurs": [
+      61,
+      64,
+      73
+     ],
+     "onlyRef": []
+    },
+    "DCML mozart_piano_sonatas K331-3": {
      "onlyOurs": [
       61,
       64,
@@ -107,13 +149,21 @@
       78
      ],
      "onlyRef": []
+    },
+    "DCML mozart_piano_sonatas K331-3": {
+     "onlyOurs": [
+      54,
+      57,
+      78
+     ],
+     "onlyRef": []
     }
    },
    "unconfirmed": []
   },
   {
    "bar": 64,
-   "status": "differs",
+   "status": "variant",
    "diff": {
     "kernScores Mozart sonata11-3": {
      "onlyOurs": [
@@ -122,12 +172,20 @@
       81
      ],
      "onlyRef": []
+    },
+    "DCML mozart_piano_sonatas K331-3": {
+     "onlyOurs": [
+      68,
+      69,
+      69,
+      71
+     ],
+     "onlyRef": []
     }
    },
    "unconfirmed": [
-    45,
     69,
-    81
+    69
    ]
   },
   {
@@ -135,6 +193,13 @@
    "status": "differs",
    "diff": {
     "kernScores Mozart sonata11-3": {
+     "onlyOurs": [
+      52,
+      76
+     ],
+     "onlyRef": []
+    },
+    "DCML mozart_piano_sonatas K331-3": {
      "onlyOurs": [
       52,
       76
@@ -149,6 +214,14 @@
    "status": "differs",
    "diff": {
     "kernScores Mozart sonata11-3": {
+     "onlyOurs": [
+      45,
+      57,
+      69
+     ],
+     "onlyRef": []
+    },
+    "DCML mozart_piano_sonatas K331-3": {
      "onlyOurs": [
       45,
       57,
@@ -176,7 +249,7 @@
     "kernScores Mozart sonata11-3"
    ],
    "agree": 1,
-   "of": 1
+   "of": 2
   },
   {
    "k": 5,
@@ -190,7 +263,7 @@
     "kernScores Mozart sonata11-3"
    ],
    "agree": 1,
-   "of": 1
+   "of": 2
   }
  ]
 }

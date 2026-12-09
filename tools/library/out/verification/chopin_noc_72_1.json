@@ -1,0 +1,292 @@
+{
+ "piece": "chopin_noc_72_1",
+ "summary": {
+  "notes": 1089,
+  "unconfirmedNotes": 12,
+  "refCoverage": 0.9972,
+  "exact": 37,
+  "differs": 15,
+  "pitches": 5
+ },
+ "detail": [
+  {
+   "bar": 9,
+   "status": "differs",
+   "diff": {
+    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
+     "onlyOurs": [
+      54,
+      55,
+      57,
+      71
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    54,
+    57,
+    71
+   ]
+  },
+  {
+   "bar": 13,
+   "status": "differs",
+   "diff": {
+    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
+     "onlyOurs": [
+      67,
+      67
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 19,
+   "status": "differs",
+   "diff": {
+    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
+     "onlyOurs": [
+      52
+     ],
+     "onlyRef": [
+      47
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 22,
+   "status": "differs",
+   "diff": {
+    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
+     "onlyOurs": [
+      49
+     ],
+     "onlyRef": [
+      48
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 24,
+   "status": "differs",
+   "diff": {
+    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
+     "onlyOurs": [
+      72
+     ],
+     "onlyRef": [
+      73
+     ]
+    }
+   },
+   "unconfirmed": [
+    72
+   ]
+  },
+  {
+   "bar": 34,
+   "status": "differs",
+   "diff": {
+    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
+     "onlyOurs": [
+      59
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 35,
+   "status": "differs",
+   "diff": {
+    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
+     "onlyOurs": [
+      73
+     ],
+     "onlyRef": [
+      72
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 37,
+   "status": "differs",
+   "diff": {
+    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
+     "onlyOurs": [
+      83
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 38,
+   "status": "differs",
+   "diff": {
+    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
+     "onlyOurs": [
+      54,
+      55,
+      57
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    54,
+    57
+   ]
+  },
+  {
+   "bar": 40,
+   "status": "differs",
+   "diff": {
+    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
+     "onlyOurs": [
+      43
+     ],
+     "onlyRef": [
+      40
+     ]
+    }
+   },
+   "unconfirmed": [
+    43
+   ]
+  },
+  {
+   "bar": 41,
+   "status": "differs",
+   "diff": {
+    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
+     "onlyOurs": [
+      39
+     ],
+     "onlyRef": [
+      35
+     ]
+    }
+   },
+   "unconfirmed": [
+    39
+   ]
+  },
+  {
+   "bar": 42,
+   "status": "differs",
+   "diff": {
+    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
+     "onlyOurs": [
+      67,
+      67
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 51,
+   "status": "differs",
+   "diff": {
+    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
+     "onlyOurs": [
+      74
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    74
+   ]
+  },
+  {
+   "bar": 55,
+   "status": "differs",
+   "diff": {
+    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
+     "onlyOurs": [
+      63,
+      66,
+      69
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    63,
+    66,
+    69
+   ]
+  },
+  {
+   "bar": 57,
+   "status": "differs",
+   "diff": {
+    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
+     "onlyOurs": [
+      52
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 405,
+   "bar": 22,
+   "from": 49,
+   "to": 48,
+   "octave": -1,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 448,
+   "bar": 24,
+   "from": 47,
+   "to": 49,
+   "octave": -1,
+   "step": 0,
+   "alter": 0.5,
+   "refs": [
+    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 677,
+   "bar": 35,
+   "from": 73,
+   "to": 72,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001"
+   ],
+   "agree": 1,
+   "of": 1
+  }
+ ]
+}

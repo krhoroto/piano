@@ -4,46 +4,46 @@
   "notes": 4287,
   "unconfirmedNotes": 1,
   "refCoverage": 1.0,
-  "exact": 305,
-  "pitches": 2,
-  "differs": 4
+  "exact": 307,
+  "pitches": 1,
+  "variant": 2,
+  "differs": 1
  },
  "detail": [
   {
-   "bar": 138,
-   "status": "differs",
+   "bar": 258,
+   "status": "variant",
    "diff": {
     "kernScores Beethoven sonata08-1": {
+     "onlyOurs": [
+      73
+     ],
+     "onlyRef": []
+    },
+    "DCML beethoven_piano_sonatas 08-1": {
      "onlyOurs": [],
      "onlyRef": [
-      59
+      46
      ]
     }
    },
    "unconfirmed": []
   },
   {
-   "bar": 258,
-   "status": "differs",
-   "diff": {
-    "kernScores Beethoven sonata08-1": {
-     "onlyOurs": [
-      73
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": []
-  },
-  {
    "bar": 270,
-   "status": "differs",
+   "status": "variant",
    "diff": {
     "kernScores Beethoven sonata08-1": {
      "onlyOurs": [
       73
      ],
      "onlyRef": []
+    },
+    "DCML beethoven_piano_sonatas 08-1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      46
+     ]
     }
    },
    "unconfirmed": []
@@ -53,6 +53,14 @@
    "status": "differs",
    "diff": {
     "kernScores Beethoven sonata08-1": {
+     "onlyOurs": [
+      64
+     ],
+     "onlyRef": [
+      63
+     ]
+    },
+    "DCML beethoven_piano_sonatas 08-1": {
      "onlyOurs": [
       64
      ],
@@ -76,10 +84,11 @@
    "step": 5,
    "alter": -0.5,
    "refs": [
-    "kernScores Beethoven sonata08-1"
+    "kernScores Beethoven sonata08-1",
+    "DCML beethoven_piano_sonatas 08-1"
    ],
-   "agree": 1,
-   "of": 1
+   "agree": 2,
+   "of": 2
   },
   {
    "k": 140,
@@ -90,10 +99,11 @@
    "step": 3,
    "alter": 0.0,
    "refs": [
-    "kernScores Beethoven sonata08-1"
+    "kernScores Beethoven sonata08-1",
+    "DCML beethoven_piano_sonatas 08-1"
    ],
-   "agree": 1,
-   "of": 1
+   "agree": 2,
+   "of": 2
   },
   {
    "k": 4236,
@@ -104,10 +114,11 @@
    "step": 2,
    "alter": -0.5,
    "refs": [
-    "kernScores Beethoven sonata08-1"
+    "kernScores Beethoven sonata08-1",
+    "DCML beethoven_piano_sonatas 08-1"
    ],
-   "agree": 1,
-   "of": 1
+   "agree": 2,
+   "of": 2
   }
  ]
 }

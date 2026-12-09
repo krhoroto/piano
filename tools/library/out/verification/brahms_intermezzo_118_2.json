@@ -1,0 +1,469 @@
+{
+ "piece": "brahms_intermezzo_118_2",
+ "summary": {
+  "notes": 1637,
+  "unconfirmedNotes": 21,
+  "refCoverage": 0.9902,
+  "differs": 27,
+  "exact": 89
+ },
+ "detail": [
+  {
+   "bar": 1,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      45,
+      52,
+      68,
+      69,
+      71,
+      73
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    45,
+    52,
+    68,
+    69,
+    71,
+    73
+   ]
+  },
+  {
+   "bar": 2,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      66
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 10,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      66
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 13,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      66
+     ],
+     "onlyRef": [
+      69
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 15,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      47,
+      57
+     ],
+     "onlyRef": [
+      63
+     ]
+    }
+   },
+   "unconfirmed": [
+    47,
+    57
+   ]
+  },
+  {
+   "bar": 18,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      40
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 19,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      64
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    64
+   ]
+  },
+  {
+   "bar": 20,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      68,
+      71
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 29,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      74
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    74
+   ]
+  },
+  {
+   "bar": 36,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      57
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 37,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      59
+     ],
+     "onlyRef": [
+      47
+     ]
+    }
+   },
+   "unconfirmed": [
+    59
+   ]
+  },
+  {
+   "bar": 40,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      69
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    69
+   ]
+  },
+  {
+   "bar": 41,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      66,
+      69
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 47,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      40
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 59,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      66
+     ],
+     "onlyRef": [
+      75
+     ]
+    }
+   },
+   "unconfirmed": [
+    66
+   ]
+  },
+  {
+   "bar": 60,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      65,
+      69
+     ],
+     "onlyRef": [
+      61
+     ]
+    }
+   },
+   "unconfirmed": [
+    65
+   ]
+  },
+  {
+   "bar": 63,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      68
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 76,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      45,
+      63,
+      66
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    63
+   ]
+  },
+  {
+   "bar": 82,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      75
+     ],
+     "onlyRef": [
+      74
+     ]
+    }
+   },
+   "unconfirmed": [
+    75
+   ]
+  },
+  {
+   "bar": 86,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      40
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 87,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      64
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    64
+   ]
+  },
+  {
+   "bar": 88,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      68,
+      71
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 97,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      74
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    74
+   ]
+  },
+  {
+   "bar": 100,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      57,
+      64
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    57,
+    64
+   ]
+  },
+  {
+   "bar": 104,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      57
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 105,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      59
+     ],
+     "onlyRef": [
+      47
+     ]
+    }
+   },
+   "unconfirmed": [
+    59
+   ]
+  },
+  {
+   "bar": 115,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      40
+     ]
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 521,
+   "bar": 36,
+   "from": 57,
+   "to": 59,
+   "octave": -1,
+   "step": 6,
+   "alter": 0.0,
+   "refs": [
+    "ASAP MusicXML"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 1241,
+   "bar": 82,
+   "from": 75,
+   "to": 74,
+   "octave": 1,
+   "step": 1,
+   "alter": 0.0,
+   "refs": [
+    "ASAP MusicXML"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 1550,
+   "bar": 104,
+   "from": 57,
+   "to": 59,
+   "octave": -1,
+   "step": 6,
+   "alter": 0.0,
+   "refs": [
+    "ASAP MusicXML"
+   ],
+   "agree": 1,
+   "of": 1
+  }
+ ]
+}

@@ -3,9 +3,9 @@
  "summary": {
   "notes": 2208,
   "unconfirmedNotes": 1,
-  "refCoverage": 0.9959,
-  "differs": 2,
-  "exact": 47
+  "refCoverage": 0.9964,
+  "differs": 1,
+  "exact": 48
  },
  "detail": [
   {
@@ -34,55 +34,7 @@
    "unconfirmed": [
     75
    ]
-  },
-  {
-   "bar": 8,
-   "status": "differs",
-   "diff": {
-    "NIFC 025-1b-LE-001": {
-     "onlyOurs": [
-      51
-     ],
-     "onlyRef": [
-      49
-     ]
-    },
-    "NIFC 025_1-6-1d-BH-001": {
-     "onlyOurs": [
-      51
-     ],
-     "onlyRef": [
-      49
-     ]
-    },
-    "ASAP MusicXML": {
-     "onlyOurs": [
-      51
-     ],
-     "onlyRef": [
-      49
-     ]
-    }
-   },
-   "unconfirmed": []
   }
  ],
- "proposedCorrections": [
-  {
-   "k": 383,
-   "bar": 8,
-   "from": 51,
-   "to": 49,
-   "octave": -1,
-   "step": 1,
-   "alter": -0.5,
-   "refs": [
-    "NIFC 025-1b-LE-001",
-    "NIFC 025_1-6-1d-BH-001",
-    "ASAP MusicXML"
-   ],
-   "agree": 3,
-   "of": 3
-  }
- ]
+ "proposedCorrections": []
 }

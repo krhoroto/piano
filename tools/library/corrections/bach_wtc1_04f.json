@@ -1,0 +1,16 @@
+{
+ "piece": "bach_wtc1_04f",
+ "corrections": [
+  {
+   "o": "bwv849b.ly:373:40",
+   "bar": 59,
+   "from": 47,
+   "to": 48,
+   "octave": -2,
+   "step": 6,
+   "alter": 0.5,
+   "why": "CCARH Humdrum reads B sharp (leading tone of C sharp minor); 3 of 3 recorded pianists (MAESTRO) play it"
+  }
+ ],
+ "rejected": []
+}

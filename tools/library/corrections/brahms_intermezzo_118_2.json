@@ -1,0 +1,37 @@
+{
+ "piece": "brahms_intermezzo_118_2",
+ "corrections": [
+  {
+   "o": "intermezzo.ly:471:21",
+   "bar": 39,
+   "from": 52,
+   "to": 50,
+   "octave": -1,
+   "step": 1,
+   "alter": 0.0,
+   "why": "1 of 1 references (ASAP MusicXML) read this note as MIDI 50; confirmed by 2 of 2 pianists (ASAP, MAESTRO): D3 bass on the downbeat"
+  },
+  {
+   "o": "intermezzo.ly:574:21",
+   "bar": 107,
+   "from": 52,
+   "to": 50,
+   "octave": -1,
+   "step": 1,
+   "alter": 0.0,
+   "why": "1 of 1 references (ASAP MusicXML) read this note as MIDI 50; confirmed by 2 of 2 pianists (ASAP, MAESTRO): D3 bass on the downbeat"
+  }
+ ],
+ "rejected": [
+  {
+   "o": "intermezzo.ly:345:46",
+   "bar": 82,
+   "from": 75,
+   "to": 74,
+   "octave": 1,
+   "step": 1,
+   "alter": 0.0,
+   "why": "ASAP MusicXML reads D5; both pianists checked (ASAP Shilyaev, MAESTRO 2013) play D#5 as in Mutopia"
+  }
+ ]
+}

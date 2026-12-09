@@ -1,0 +1,348 @@
+{
+ "piece": "schubert_impromptu_90_3",
+ "summary": {
+  "notes": 2661,
+  "unconfirmedNotes": 19,
+  "refCoverage": 0.9454,
+  "exact": 74,
+  "differs": 12
+ },
+ "detail": [
+  {
+   "bar": 19,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      35,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      39,
+      39,
+      39,
+      39,
+      39,
+      39,
+      39
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 30,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      35
+     ],
+     "onlyRef": [
+      38
+     ]
+    }
+   },
+   "unconfirmed": [
+    35
+   ]
+  },
+  {
+   "bar": 43,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      34
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    34
+   ]
+  },
+  {
+   "bar": 46,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      71,
+      71
+     ],
+     "onlyRef": [
+      68,
+      68
+     ]
+    }
+   },
+   "unconfirmed": [
+    71,
+    71
+   ]
+  },
+  {
+   "bar": 47,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      34
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    34
+   ]
+  },
+  {
+   "bar": 52,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      34
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    34
+   ]
+  },
+  {
+   "bar": 53,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      29,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 65,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      35,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      39,
+      39,
+      39,
+      39,
+      39,
+      39,
+      39
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 69,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      49,
+      54,
+      54,
+      54,
+      54,
+      58,
+      58,
+      58,
+      58,
+      58,
+      61,
+      61,
+      66
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    49,
+    54,
+    54,
+    54,
+    58,
+    58,
+    58,
+    58
+   ]
+  },
+  {
+   "bar": 75,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      35,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 79,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      34,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 80,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      38,
+      48,
+      48,
+      48,
+      48,
+      54,
+      54,
+      54,
+      54,
+      54,
+      57,
+      57,
+      60
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    48,
+    48,
+    48,
+    48,
+    60
+   ]
+  }
+ ],
+ "proposedCorrections": []
+}

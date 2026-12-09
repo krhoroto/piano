@@ -1,0 +1,439 @@
+{
+ "piece": "debussy_arabesque_2",
+ "summary": {
+  "notes": 1805,
+  "unconfirmedNotes": 15,
+  "refCoverage": 0.99,
+  "exact": 91,
+  "differs": 18,
+  "pitches": 1
+ },
+ "detail": [
+  {
+   "bar": 8,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme": {
+     "onlyOurs": [],
+     "onlyRef": [
+      74,
+      78
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 23,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme": {
+     "onlyOurs": [
+      61
+     ],
+     "onlyRef": [
+      60
+     ]
+    }
+   },
+   "unconfirmed": [
+    61
+   ]
+  },
+  {
+   "bar": 24,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme": {
+     "onlyOurs": [
+      61
+     ],
+     "onlyRef": [
+      60
+     ]
+    }
+   },
+   "unconfirmed": [
+    61
+   ]
+  },
+  {
+   "bar": 31,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme": {
+     "onlyOurs": [
+      76
+     ],
+     "onlyRef": [
+      74
+     ]
+    }
+   },
+   "unconfirmed": [
+    76
+   ]
+  },
+  {
+   "bar": 39,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme": {
+     "onlyOurs": [
+      53
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    53
+   ]
+  },
+  {
+   "bar": 65,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme": {
+     "onlyOurs": [],
+     "onlyRef": [
+      83
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 75,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme": {
+     "onlyOurs": [
+      53
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 76,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme": {
+     "onlyOurs": [
+      81,
+      83
+     ],
+     "onlyRef": [
+      79,
+      79
+     ]
+    }
+   },
+   "unconfirmed": [
+    81,
+    83
+   ]
+  },
+  {
+   "bar": 77,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme": {
+     "onlyOurs": [
+      63,
+      75,
+      81,
+      83
+     ],
+     "onlyRef": [
+      62,
+      74,
+      79,
+      79
+     ]
+    }
+   },
+   "unconfirmed": [
+    81,
+    83
+   ]
+  },
+  {
+   "bar": 81,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme": {
+     "onlyOurs": [
+      53
+     ],
+     "onlyRef": [
+      54
+     ]
+    }
+   },
+   "unconfirmed": [
+    53
+   ]
+  },
+  {
+   "bar": 83,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme": {
+     "onlyOurs": [
+      72
+     ],
+     "onlyRef": [
+      71
+     ]
+    }
+   },
+   "unconfirmed": [
+    72
+   ]
+  },
+  {
+   "bar": 88,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme": {
+     "onlyOurs": [
+      77
+     ],
+     "onlyRef": [
+      81
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 94,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme": {
+     "onlyOurs": [],
+     "onlyRef": [
+      62
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 97,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme": {
+     "onlyOurs": [
+      62
+     ],
+     "onlyRef": [
+      69
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 99,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme": {
+     "onlyOurs": [
+      52,
+      52,
+      54
+     ],
+     "onlyRef": [
+      47,
+      48,
+      48
+     ]
+    }
+   },
+   "unconfirmed": [
+    52,
+    52,
+    54
+   ]
+  },
+  {
+   "bar": 101,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme": {
+     "onlyOurs": [
+      62
+     ],
+     "onlyRef": [
+      60
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 103,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme": {
+     "onlyOurs": [
+      69,
+      76
+     ],
+     "onlyRef": [
+      60,
+      74
+     ]
+    }
+   },
+   "unconfirmed": [
+    69,
+    76
+   ]
+  },
+  {
+   "bar": 105,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme": {
+     "onlyOurs": [],
+     "onlyRef": [
+      71
+     ]
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 473,
+   "bar": 23,
+   "from": 61,
+   "to": 60,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 497,
+   "bar": 24,
+   "from": 61,
+   "to": 60,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 595,
+   "bar": 31,
+   "from": 76,
+   "to": 74,
+   "octave": 1,
+   "step": 1,
+   "alter": 0.0,
+   "refs": [
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 1426,
+   "bar": 81,
+   "from": 53,
+   "to": 54,
+   "octave": -1,
+   "step": 3,
+   "alter": 0.5,
+   "refs": [
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 1461,
+   "bar": 83,
+   "from": 72,
+   "to": 71,
+   "octave": 0,
+   "step": 6,
+   "alter": 0.0,
+   "refs": [
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 1633,
+   "bar": 97,
+   "from": 64,
+   "to": 66,
+   "octave": 0,
+   "step": 3,
+   "alter": 0.5,
+   "refs": [
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 1636,
+   "bar": 97,
+   "from": 66,
+   "to": 67,
+   "octave": 0,
+   "step": 4,
+   "alter": 0.0,
+   "refs": [
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 1639,
+   "bar": 97,
+   "from": 67,
+   "to": 69,
+   "octave": 0,
+   "step": 5,
+   "alter": 0.0,
+   "refs": [
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 1709,
+   "bar": 101,
+   "from": 62,
+   "to": 60,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme"
+   ],
+   "agree": 1,
+   "of": 1
+  }
+ ]
+}

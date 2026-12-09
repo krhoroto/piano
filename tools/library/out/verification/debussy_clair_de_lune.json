@@ -1,0 +1,306 @@
+{
+ "piece": "debussy_clair_de_lune",
+ "summary": {
+  "notes": 1566,
+  "unconfirmedNotes": 32,
+  "refCoverage": 0.9827,
+  "differs": 14,
+  "exact": 58
+ },
+ "detail": [
+  {
+   "bar": 1,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_suite_bergamasque l075-03_suite_clair": {
+     "onlyOurs": [
+      65,
+      68
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    65,
+    68
+   ]
+  },
+  {
+   "bar": 9,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_suite_bergamasque l075-03_suite_clair": {
+     "onlyOurs": [
+      53,
+      56
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    53
+   ]
+  },
+  {
+   "bar": 14,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_suite_bergamasque l075-03_suite_clair": {
+     "onlyOurs": [
+      77
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 25,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_suite_bergamasque l075-03_suite_clair": {
+     "onlyOurs": [
+      85,
+      85,
+      92,
+      92
+     ],
+     "onlyRef": [
+      68,
+      68,
+      73,
+      73
+     ]
+    }
+   },
+   "unconfirmed": [
+    85,
+    92,
+    92
+   ]
+  },
+  {
+   "bar": 26,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_suite_bergamasque l075-03_suite_clair": {
+     "onlyOurs": [
+      85,
+      92
+     ],
+     "onlyRef": [
+      68,
+      73
+     ]
+    }
+   },
+   "unconfirmed": [
+    85,
+    92
+   ]
+  },
+  {
+   "bar": 50,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_suite_bergamasque l075-03_suite_clair": {
+     "onlyOurs": [],
+     "onlyRef": [
+      66
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 51,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_suite_bergamasque l075-03_suite_clair": {
+     "onlyOurs": [
+      89,
+      89,
+      92,
+      92
+     ],
+     "onlyRef": [
+      77,
+      77,
+      80
+     ]
+    }
+   },
+   "unconfirmed": [
+    89,
+    89,
+    92,
+    92
+   ]
+  },
+  {
+   "bar": 52,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_suite_bergamasque l075-03_suite_clair": {
+     "onlyOurs": [
+      84,
+      84,
+      85,
+      87,
+      87,
+      89
+     ],
+     "onlyRef": [
+      72,
+      72,
+      73,
+      75,
+      75,
+      77
+     ]
+    }
+   },
+   "unconfirmed": [
+    84,
+    85,
+    87,
+    87,
+    89
+   ]
+  },
+  {
+   "bar": 53,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_suite_bergamasque l075-03_suite_clair": {
+     "onlyOurs": [
+      82,
+      82,
+      82,
+      82,
+      84,
+      85,
+      85,
+      85,
+      85,
+      87,
+      89
+     ],
+     "onlyRef": [
+      70,
+      70,
+      70,
+      72,
+      73,
+      73,
+      73,
+      73,
+      75,
+      77
+     ]
+    }
+   },
+   "unconfirmed": [
+    82,
+    82,
+    82,
+    82,
+    84,
+    85,
+    85,
+    85,
+    85,
+    87,
+    89
+   ]
+  },
+  {
+   "bar": 54,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_suite_bergamasque l075-03_suite_clair": {
+     "onlyOurs": [
+      80,
+      80,
+      82,
+      84,
+      84,
+      85
+     ],
+     "onlyRef": [
+      68,
+      68,
+      70,
+      72,
+      72,
+      73
+     ]
+    }
+   },
+   "unconfirmed": [
+    84,
+    85
+   ]
+  },
+  {
+   "bar": 55,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_suite_bergamasque l075-03_suite_clair": {
+     "onlyOurs": [
+      60
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 57,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_suite_bergamasque l075-03_suite_clair": {
+     "onlyOurs": [
+      54
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    54
+   ]
+  },
+  {
+   "bar": 59,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_suite_bergamasque l075-03_suite_clair": {
+     "onlyOurs": [
+      53,
+      56
+     ],
+     "onlyRef": [
+      37
+     ]
+    }
+   },
+   "unconfirmed": [
+    56
+   ]
+  },
+  {
+   "bar": 70,
+   "status": "differs",
+   "diff": {
+    "DCML debussy_suite_bergamasque l075-03_suite_clair": {
+     "onlyOurs": [],
+     "onlyRef": [
+      44
+     ]
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": []
+}

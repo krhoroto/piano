@@ -2,66 +2,13 @@
  "piece": "beethoven_tempest_1",
  "summary": {
   "notes": 2871,
-  "unconfirmedNotes": 8,
-  "refCoverage": 0.9975,
-  "exact": 214,
-  "variant": 5,
+  "unconfirmedNotes": 5,
+  "refCoverage": 0.9976,
+  "exact": 216,
+  "variant": 3,
   "differs": 5
  },
  "detail": [
-  {
-   "bar": 20,
-   "status": "variant",
-   "diff": {
-    "kernScores Beethoven sonata17-1": {
-     "onlyOurs": [
-      45,
-      50,
-      53
-     ],
-     "onlyRef": []
-    },
-    "ASAP MusicXML": {
-     "onlyOurs": [
-      45,
-      52,
-      52,
-      55,
-      55
-     ],
-     "onlyRef": [
-      50,
-      53
-     ]
-    }
-   },
-   "unconfirmed": [
-    45,
-    50
-   ]
-  },
-  {
-   "bar": 74,
-   "status": "variant",
-   "diff": {
-    "kernScores Beethoven sonata17-1": {
-     "onlyOurs": [
-      71
-     ],
-     "onlyRef": []
-    },
-    "ASAP MusicXML": {
-     "onlyOurs": [
-      68,
-      71
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": [
-    71
-   ]
-  },
   {
    "bar": 97,
    "status": "variant",
@@ -81,6 +28,12 @@
      "onlyRef": []
     },
     "ASAP MusicXML": {
+     "onlyOurs": [
+      74
+     ],
+     "onlyRef": []
+    },
+    "DCML beethoven_piano_sonatas 17-1": {
      "onlyOurs": [
       74
      ],
@@ -116,6 +69,12 @@
       78
      ],
      "onlyRef": []
+    },
+    "DCML beethoven_piano_sonatas 17-1": {
+     "onlyOurs": [
+      78
+     ],
+     "onlyRef": []
     }
    },
    "unconfirmed": []
@@ -143,6 +102,12 @@
       82
      ],
      "onlyRef": []
+    },
+    "DCML beethoven_piano_sonatas 17-1": {
+     "onlyOurs": [
+      82
+     ],
+     "onlyRef": []
     }
    },
    "unconfirmed": [
@@ -162,6 +127,14 @@
      ]
     },
     "ASAP MusicXML": {
+     "onlyOurs": [
+      57
+     ],
+     "onlyRef": [
+      70
+     ]
+    },
+    "DCML beethoven_piano_sonatas 17-1": {
      "onlyOurs": [
       57
      ],
@@ -193,6 +166,14 @@
      "onlyRef": [
       70
      ]
+    },
+    "DCML beethoven_piano_sonatas 17-1": {
+     "onlyOurs": [
+      57
+     ],
+     "onlyRef": [
+      70
+     ]
     }
    },
    "unconfirmed": []
@@ -210,6 +191,14 @@
      ]
     },
     "ASAP MusicXML": {
+     "onlyOurs": [
+      29
+     ],
+     "onlyRef": [
+      45
+     ]
+    },
+    "DCML beethoven_piano_sonatas 17-1": {
      "onlyOurs": [
       29
      ],
@@ -239,6 +228,14 @@
      "onlyRef": [
       45
      ]
+    },
+    "DCML beethoven_piano_sonatas 17-1": {
+     "onlyOurs": [
+      29
+     ],
+     "onlyRef": [
+      45
+     ]
     }
    },
    "unconfirmed": [
@@ -258,6 +255,14 @@
      ]
     },
     "ASAP MusicXML": {
+     "onlyOurs": [
+      53
+     ],
+     "onlyRef": [
+      50
+     ]
+    },
+    "DCML beethoven_piano_sonatas 17-1": {
      "onlyOurs": [
       53
      ],

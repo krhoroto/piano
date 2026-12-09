@@ -1,0 +1,16 @@
+{
+ "piece": "bach_wtc1_03f",
+ "corrections": [
+  {
+   "o": "bwv848b.ly:172:30",
+   "bar": 54,
+   "from": 54,
+   "to": 55,
+   "octave": -1,
+   "step": 3,
+   "alter": 1.0,
+   "why": "CCARH Humdrum, ASAP MusicXML and recorded pianists (8 of 9) agree on this pitch"
+  }
+ ],
+ "rejected": []
+}

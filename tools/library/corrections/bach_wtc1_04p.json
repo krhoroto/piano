@@ -1,0 +1,15 @@
+{
+ "piece": "bach_wtc1_04p",
+ "corrections": [
+  {
+   "o": "bwv849a.ly:87:28",
+   "bar": 3,
+   "from": 63,
+   "to": 75,
+   "octave": 1,
+   "step": 1,
+   "alter": 0.5,
+   "why": "CCARH Humdrum and 3 of 3 recorded pianists (MAESTRO) play D sharp an octave higher"
+  }
+ ]
+}

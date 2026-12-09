@@ -4,8 +4,8 @@
   "notes": 1318,
   "unconfirmedNotes": 0,
   "refCoverage": 0.9985,
-  "exact": 54,
-  "differs": 4
+  "exact": 55,
+  "differs": 3
  },
  "detail": [
   {
@@ -76,29 +76,6 @@
     }
    },
    "unconfirmed": []
-  },
-  {
-   "bar": 54,
-   "status": "differs",
-   "diff": {
-    "CCARH Humdrum": {
-     "onlyOurs": [
-      50
-     ],
-     "onlyRef": [
-      49
-     ]
-    },
-    "ASAP MusicXML": {
-     "onlyOurs": [
-      50
-     ],
-     "onlyRef": [
-      49
-     ]
-    }
-   },
-   "unconfirmed": []
   }
  ],
  "proposedCorrections": [
@@ -108,21 +85,6 @@
    "from": 62,
    "to": 61,
    "octave": 0,
-   "step": 1,
-   "alter": -0.5,
-   "refs": [
-    "CCARH Humdrum",
-    "ASAP MusicXML"
-   ],
-   "agree": 2,
-   "of": 2
-  },
-  {
-   "k": 1319,
-   "bar": 54,
-   "from": 50,
-   "to": 49,
-   "octave": -1,
    "step": 1,
    "alter": -0.5,
    "refs": [

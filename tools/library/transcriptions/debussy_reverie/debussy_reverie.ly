@@ -91,7 +91,7 @@ lhAb = {
 lhBb = {
   s1*12 | r4 a4-.( d-. a,-. | d,2-. d,,2-.) | s1*4 |
   <a c'>1~ | <a c'>1 | <gis b>2 <g bes>2~ | <g bes>1 |
-  <g bes>2 <g, d>2~\arpeggio | <g, d>2 r2 | s1*2 |
+  <f a>2 <g, d>2~\arpeggio | <g, d>2 r2 | s1*2 |
 }
 
 %% bars 51-68

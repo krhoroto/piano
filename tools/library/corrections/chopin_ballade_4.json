@@ -12,36 +12,6 @@
    "why": "2 of 2 references (NIFC 052-1-BH, NIFC 052-1-Sm) read this note as MIDI 67"
   },
   {
-   "o": "ballade-4.ly:1120:50",
-   "bar": 70,
-   "from": 51,
-   "to": 52,
-   "octave": -1,
-   "step": 2,
-   "alter": 0.0,
-   "why": "2 of 2 references (NIFC 052-1-BH, NIFC 052-1-Sm) read this note as MIDI 52"
-  },
-  {
-   "o": "ballade-4.ly:1125:72",
-   "bar": 73,
-   "from": 60,
-   "to": 59,
-   "octave": 0,
-   "step": 0,
-   "alter": -0.5,
-   "why": "2 of 2 references (NIFC 052-1-BH, NIFC 052-1-Sm) read this note as MIDI 59"
-  },
-  {
-   "o": "ballade-4.ly:229:32",
-   "bar": 76,
-   "from": 101,
-   "to": 102,
-   "octave": 3,
-   "step": 3,
-   "alter": 0.5,
-   "why": "1 of 2 references (NIFC 052-1-BH) read this note as MIDI 102"
-  },
-  {
    "o": "ballade-4.ly:1211:9",
    "bar": 124,
    "from": 43,
@@ -82,26 +52,6 @@
    "why": "2 of 2 references (NIFC 052-1-BH, NIFC 052-1-Sm) read this note as MIDI 80"
   },
   {
-   "o": "ballade-4.ly:465:69",
-   "bar": 164,
-   "from": 70,
-   "to": 71,
-   "octave": 0,
-   "step": 6,
-   "alter": 0.0,
-   "why": "2 of 2 references (NIFC 052-1-BH, NIFC 052-1-Sm) read this note as MIDI 71"
-  },
-  {
-   "o": "ballade-4.ly:624:11",
-   "bar": 216,
-   "from": 79,
-   "to": 80,
-   "octave": 1,
-   "step": 4,
-   "alter": 0.5,
-   "why": "2 of 2 references (NIFC 052-1-BH, NIFC 052-1-Sm) read this note as MIDI 80"
-  },
-  {
    "o": "ballade-4.ly:649:15",
    "bar": 221,
    "from": 51,
@@ -130,6 +80,76 @@
    "step": 1,
    "alter": -0.5,
    "why": "2 of 2 references (NIFC 052-1-BH, NIFC 052-1-Sm) and 11 of 12 ASAP pianists read this note as MIDI 49"
+  },
+  {
+   "o": "ballade-4.ly:1342:50",
+   "bar": 181,
+   "from": 63,
+   "to": 61,
+   "octave": 0,
+   "step": 1,
+   "alter": -0.5,
+   "why": "NIFC 052-1-BH, NIFC 052-1-Sm and recorded pianists (17-19 of 20) agree on this pitch"
+  },
+  {
+   "o": "ballade-4.ly:607:59",
+   "bar": 214,
+   "from": 79,
+   "to": 78,
+   "octave": 1,
+   "step": 4,
+   "alter": -0.5,
+   "why": "NIFC 052-1-Sm and recorded pianists (17-19 of 20) agree on this pitch"
+  },
+  {
+   "o": "ballade-4.ly:607:62",
+   "bar": 214,
+   "from": 79,
+   "to": 78,
+   "octave": 1,
+   "step": 4,
+   "alter": -0.5,
+   "why": "NIFC 052-1-Sm and recorded pianists (17-19 of 20) agree on this pitch"
+  },
+  {
+   "o": "ballade-4.ly:220:43",
+   "bar": 72,
+   "from": 62,
+   "to": 61,
+   "octave": 0,
+   "step": 1,
+   "alter": -0.5,
+   "why": "both NIFC first editions (rhythm notated differently, so not auto-proposed) and 15 of 20 recorded pianists (ASAP + MAESTRO) play this pitch"
+  },
+  {
+   "o": "ballade-4.ly:220:61",
+   "bar": 72,
+   "from": 62,
+   "to": 61,
+   "octave": 0,
+   "step": 1,
+   "alter": -0.5,
+   "why": "both NIFC first editions (rhythm notated differently, so not auto-proposed) and 20 of 20 recorded pianists (ASAP + MAESTRO) play this pitch"
+  },
+  {
+   "o": "ballade-4.ly:467:29",
+   "bar": 165,
+   "from": 81,
+   "to": 80,
+   "octave": 1,
+   "step": 5,
+   "alter": -0.5,
+   "why": "both NIFC first editions (rhythm notated differently, so not auto-proposed) and 20 of 20 recorded pianists (ASAP + MAESTRO) play this pitch"
+  },
+  {
+   "o": "ballade-4.ly:208:75",
+   "bar": 69,
+   "from": 69,
+   "to": 70,
+   "octave": 0,
+   "step": 6,
+   "alter": -0.5,
+   "why": "both NIFC first editions (rhythm notated differently, so not auto-proposed) and 12 of 20 recorded pianists (ASAP + MAESTRO) play this pitch"
   }
  ],
  "rejected": [
@@ -152,6 +172,56 @@
    "step": 4,
    "alter": -0.5,
    "why": "rejected 2026-12-09: 8 of 12 ASAP pianists play the Mutopia pitch (G); first-edition reading kept out"
+  },
+  {
+   "o": "ballade-4.ly:1120:50",
+   "bar": 70,
+   "from": 51,
+   "to": 52,
+   "octave": -1,
+   "step": 2,
+   "alter": 0.0,
+   "why": "rejected 2026-12-09: the reference aligned to the wrong note of a run or gave a first-edition reading; recorded pianists (16-20 of 20, ASAP + MAESTRO) play the Mutopia pitch, none play this one"
+  },
+  {
+   "o": "ballade-4.ly:1125:72",
+   "bar": 73,
+   "from": 60,
+   "to": 59,
+   "octave": 0,
+   "step": 0,
+   "alter": -0.5,
+   "why": "rejected 2026-12-09: the reference aligned to the wrong note of a run or gave a first-edition reading; recorded pianists (16-20 of 20, ASAP + MAESTRO) play the Mutopia pitch, none play this one"
+  },
+  {
+   "o": "ballade-4.ly:229:32",
+   "bar": 76,
+   "from": 101,
+   "to": 102,
+   "octave": 3,
+   "step": 3,
+   "alter": 0.5,
+   "why": "rejected 2026-12-09: the reference aligned to the wrong note of a run or gave a first-edition reading; recorded pianists (16-20 of 20, ASAP + MAESTRO) play the Mutopia pitch, none play this one"
+  },
+  {
+   "o": "ballade-4.ly:465:69",
+   "bar": 164,
+   "from": 70,
+   "to": 71,
+   "octave": 0,
+   "step": 6,
+   "alter": 0.0,
+   "why": "rejected 2026-12-09: the reference aligned to the wrong note of a run or gave a first-edition reading; recorded pianists (16-20 of 20, ASAP + MAESTRO) play the Mutopia pitch, none play this one"
+  },
+  {
+   "o": "ballade-4.ly:624:11",
+   "bar": 216,
+   "from": 79,
+   "to": 80,
+   "octave": 1,
+   "step": 4,
+   "alter": 0.5,
+   "why": "rejected 2026-12-09: the reference aligned to the wrong note of a run or gave a first-edition reading; recorded pianists (16-20 of 20, ASAP + MAESTRO) play the Mutopia pitch, none play this one"
   }
  ]
 }

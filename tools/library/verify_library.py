@@ -132,9 +132,29 @@ def kern_bars(path):
     return [(b, per[b]) for b in sorted(per)]
 
 
+def dcml_bars(path):
+    """DCML 'notes' TSV (ms3 extraction of the corpus's MuseScore files): one row per note, mc = measure count."""
+    import csv
+    per = defaultdict(list)
+    for r in csv.DictReader(open(path, encoding="utf-8"), delimiter="\t"):
+        if r.get("tied") in ("0", "-1"):          # tie continuation
+            continue
+        if F(r["duration_qb"]) == 0 or r.get("gracenote"):
+            continue
+        name = r["name"]; step = "CDEFGAB".index(name[0]); acc = name[1:].rstrip("-0123456789")
+        alter = acc.count("#") - acc.count("b")
+        # quarterbeats is empty in pieces with voltas; only the onset within the bar matters here
+        off = F(r["quarterbeats"]) if r.get("quarterbeats") else int(r["mc"]) * 1000 + F(r["mc_onset"]) * 4
+        per[int(r["mc"])].append((F(off).limit_denominator(192),
+                                  Spelled(int(r["midi"]), step, alter, int(r["octave"]))))
+    return [(i, per[i]) for i in sorted(per)]
+
+
 def m21_bars(path, fmt):
     if fmt == "humdrum":
         return kern_bars(path)
+    if fmt == "dcml":
+        return dcml_bars(path)
     import music21 as m21
     s = m21.converter.parse(path, format=fmt)
     # measure index sequence from the first part; collect notes of all parts by measure *index*

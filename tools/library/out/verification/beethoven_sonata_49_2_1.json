@@ -17,6 +17,12 @@
      "onlyRef": [
       54
      ]
+    },
+    "DCML beethoven_piano_sonatas 20-1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      54
+     ]
     }
    },
    "unconfirmed": []
@@ -26,6 +32,12 @@
    "status": "differs",
    "diff": {
     "kernScores Beethoven sonata20-1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      59
+     ]
+    },
+    "DCML beethoven_piano_sonatas 20-1": {
      "onlyOurs": [],
      "onlyRef": [
       59

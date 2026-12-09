@@ -12,7 +12,8 @@
     "notesConfirmed": 0.9992,
     "refCoverage": 0.9987,
     "against": [
-     "kernScores Beethoven sonata08-3"
+     "kernScores Beethoven sonata08-3",
+     "DCML beethoven_piano_sonatas 08-3"
     ],
     "corrections": 2
    },
@@ -37,7 +38,8 @@
     "notesConfirmed": 1.0,
     "refCoverage": 0.9994,
     "against": [
-     "kernScores Beethoven sonata08-2"
+     "kernScores Beethoven sonata08-2",
+     "DCML beethoven_piano_sonatas 08-2"
     ],
     "corrections": 0
    },
@@ -62,7 +64,8 @@
     "notesConfirmed": 0.9998,
     "refCoverage": 1.0,
     "against": [
-     "kernScores Beethoven sonata08-1"
+     "kernScores Beethoven sonata08-1",
+     "DCML beethoven_piano_sonatas 08-1"
     ],
     "corrections": 0
    },
@@ -136,13 +139,13 @@
    "order": 3,
    "verification": {
     "status": "checked",
-    "notesConfirmed": 0.9535,
-    "refCoverage": 0.9436,
+    "notesConfirmed": 0.9515,
+    "refCoverage": 0.9415,
     "against": [
      "NIFC 009-1-KI-003",
      "NIFC 009-1b-Sm-003"
     ],
-    "corrections": 21
+    "corrections": 16
    },
    "durationHintSec": 399.9,
    "character": "장난스러운(scherzando) 첫 부분과 폭풍 같은 Agitato 중간부가 대비되는 곡이에요.",
@@ -162,14 +165,14 @@
    "order": 8,
    "verification": {
     "status": "checked",
-    "notesConfirmed": 0.98,
-    "refCoverage": 0.9943,
+    "notesConfirmed": 0.9755,
+    "refCoverage": 0.9897,
     "against": [
      "NIFC 027-1-BH-002",
      "NIFC 027-1-Sm-002",
      "NIFC 027-1e-W-002"
     ],
-    "corrections": 8
+    "corrections": 0
    },
    "durationHintSec": 308.0,
    "character": "내림라장조의 이중창. 두 성부가 사랑의 대화처럼 3도·6도로 노래해요.",
@@ -188,9 +191,12 @@
    "collection": "쇼팽 녹턴",
    "order": 19,
    "verification": {
-    "status": "singleSource",
-    "notesConfirmed": null,
-    "against": [],
+    "status": "checked",
+    "notesConfirmed": 0.989,
+    "refCoverage": 0.9972,
+    "against": [
+     "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001"
+    ],
     "corrections": 0
    },
    "durationHintSec": 239.8,
@@ -211,13 +217,13 @@
    "order": 1,
    "verification": {
     "status": "checked",
-    "notesConfirmed": 0.9895,
+    "notesConfirmed": 0.9897,
     "refCoverage": 0.9963,
     "against": [
      "NIFC 023-1-BH",
      "NIFC 023-1a-Sm"
     ],
-    "corrections": 6
+    "corrections": 8
    },
    "durationHintSec": 560.0,
    "character": "서사시처럼 전개되는 대작. 조용한 Lento 서주에서 시작해 Presto con fuoco 코다로 끝나요.",
@@ -237,13 +243,13 @@
    "order": 4,
    "verification": {
     "status": "checked",
-    "notesConfirmed": 0.9887,
-    "refCoverage": 0.9862,
+    "notesConfirmed": 0.9882,
+    "refCoverage": 0.9865,
     "against": [
      "NIFC 052-1-BH",
      "NIFC 052-1-Sm"
     ],
-    "corrections": 13
+    "corrections": 15
    },
    "durationHintSec": 599.8,
    "character": "쇼팽 최고의 걸작 중 하나. 주제가 변주되며 쌓이다가 격렬한 코다로 폭발해요.",
@@ -414,12 +420,12 @@
    "verification": {
     "status": "checked",
     "notesConfirmed": 1.0,
-    "refCoverage": 0.9979,
+    "refCoverage": 0.9986,
     "against": [
      "CCARH Humdrum",
      "ASAP MusicXML"
     ],
-    "corrections": 0
+    "corrections": 1
    },
    "durationHintSec": 150.0,
    "character": "3성 푸가. 경쾌하고 춤추는 주제예요.",
@@ -440,11 +446,11 @@
    "verification": {
     "status": "checked",
     "notesConfirmed": 0.9985,
-    "refCoverage": 0.9941,
+    "refCoverage": 0.9956,
     "against": [
      "CCARH Humdrum"
     ],
-    "corrections": 0
+    "corrections": 1
    },
    "durationHintSec": 150.0,
    "character": "올림다단조의 비가(悲歌). 아리아처럼 길게 노래해요.",
@@ -465,11 +471,11 @@
    "verification": {
     "status": "checked",
     "notesConfirmed": 0.9985,
-    "refCoverage": 0.997,
+    "refCoverage": 0.9977,
     "against": [
      "CCARH Humdrum"
     ],
-    "corrections": 0
+    "corrections": 1
    },
    "durationHintSec": 240.0,
    "character": "5성 푸가. 세 개의 주제가 대성당처럼 쌓이는 장엄한 곡이에요.",
@@ -773,7 +779,7 @@
      "CCARH Humdrum",
      "ASAP MusicXML"
     ],
-    "corrections": 1
+    "corrections": 2
    },
    "durationHintSec": 240.0,
    "character": "반음계 주제를 가진 4성 푸가. 무겁고 진지한 곡이에요.",
@@ -794,12 +800,12 @@
    "verification": {
     "status": "checked",
     "notesConfirmed": 0.9984,
-    "refCoverage": 0.9967,
+    "refCoverage": 0.9984,
     "against": [
      "CCARH Humdrum",
      "ASAP MusicXML"
     ],
-    "corrections": 4
+    "corrections": 5
    },
    "durationHintSec": 60.0,
    "character": "사장조의 밝은 16분음표 펼침과 트릴이 즐거운 전주곡이에요.",
@@ -1229,10 +1235,11 @@
    "order": 1,
    "verification": {
     "status": "checked",
-    "notesConfirmed": 0.9902,
+    "notesConfirmed": 0.9909,
     "refCoverage": 0.9817,
     "against": [
-     "kernScores Mozart sonata11-3"
+     "kernScores Mozart sonata11-3",
+     "DCML mozart_piano_sonatas K331-3"
     ],
     "corrections": 0
    },
@@ -1255,9 +1262,10 @@
    "verification": {
     "status": "checked",
     "notesConfirmed": 0.9945,
-    "refCoverage": 0.9867,
+    "refCoverage": 0.9906,
     "against": [
-     "kernScores Mozart sonata15-1"
+     "kernScores Mozart sonata15-1",
+     "DCML mozart_piano_sonatas K545-1"
     ],
     "corrections": 0
    },
@@ -1328,9 +1336,12 @@
    "collection": "드뷔시",
    "order": 1,
    "verification": {
-    "status": "singleSource",
-    "notesConfirmed": null,
-    "against": [],
+    "status": "checked",
+    "notesConfirmed": 0.9796,
+    "refCoverage": 0.9827,
+    "against": [
+     "DCML debussy_suite_bergamasque l075-03_suite_clair"
+    ],
     "corrections": 0
    },
    "durationHintSec": 279.4,
@@ -1350,9 +1361,12 @@
    "collection": "드뷔시",
    "order": 2,
    "verification": {
-    "status": "singleSource",
-    "notesConfirmed": null,
-    "against": [],
+    "status": "checked",
+    "notesConfirmed": 0.9907,
+    "refCoverage": 0.996,
+    "against": [
+     "DCML debussy_deux_arabesques l066-01_arabesques_premiere"
+    ],
     "corrections": 0
    },
    "durationHintSec": 250.0,
@@ -1373,11 +1387,12 @@
    "order": 3,
    "verification": {
     "status": "checked",
-    "notesConfirmed": 0.9695,
-    "refCoverage": 0.9141,
+    "notesConfirmed": 0.9984,
+    "refCoverage": 0.9952,
     "against": [
      "OMR Fromont 1905",
-     "OMR Zheng 2024"
+     "OMR Zheng 2024",
+     "DCML debussy_other_piano_pieces l068_reverie"
     ],
     "corrections": 0
    },
@@ -1442,9 +1457,12 @@
    "collection": "슈만",
    "order": 1,
    "verification": {
-    "status": "singleSource",
-    "notesConfirmed": null,
-    "against": [],
+    "status": "checked",
+    "notesConfirmed": 0.9972,
+    "refCoverage": 0.9944,
+    "against": [
+     "DCML schumann_kinderszenen n07"
+    ],
     "corrections": 0
    },
    "durationHintSec": 170.0,
@@ -1486,10 +1504,13 @@
    "collection": "브람스",
    "order": 1,
    "verification": {
-    "status": "singleSource",
-    "notesConfirmed": null,
-    "against": [],
-    "corrections": 0
+    "status": "checked",
+    "notesConfirmed": 0.9872,
+    "refCoverage": 0.9902,
+    "against": [
+     "ASAP MusicXML"
+    ],
+    "corrections": 2
    },
    "durationHintSec": 350.1,
    "character": "노년의 브람스가 쓴 다정하고 그리운 노래.",
@@ -1508,10 +1529,13 @@
    "collection": "슈베르트",
    "order": 1,
    "verification": {
-    "status": "singleSource",
-    "notesConfirmed": null,
-    "against": [],
-    "corrections": 0
+    "status": "checked",
+    "notesConfirmed": 0.9929,
+    "refCoverage": 0.9454,
+    "against": [
+     "ASAP MusicXML"
+    ],
+    "corrections": 2
    },
    "durationHintSec": 330.0,
    "character": "끊임없이 흐르는 셋잇단 반주 위로 길게 노래하는 선율.",
@@ -1720,11 +1744,12 @@
    "verification": {
     "status": "checked",
     "notesConfirmed": 0.9962,
-    "refCoverage": 0.9932,
+    "refCoverage": 0.9977,
     "against": [
-     "kernScores Mozart sonata15-2"
+     "kernScores Mozart sonata15-2",
+     "DCML mozart_piano_sonatas K545-2"
     ],
-    "corrections": 1
+    "corrections": 6
    },
    "durationHintSec": 330.3,
    "character": "왼손의 잔잔한 알베르티 반주 위로 노래하는 고요한 안단테.",
@@ -1744,12 +1769,13 @@
    "order": 4,
    "verification": {
     "status": "checked",
-    "notesConfirmed": 0.9886,
-    "refCoverage": 0.9828,
+    "notesConfirmed": 0.992,
+    "refCoverage": 0.992,
     "against": [
-     "kernScores Mozart sonata15-3"
+     "kernScores Mozart sonata15-3",
+     "DCML mozart_piano_sonatas K545-3"
     ],
-    "corrections": 1
+    "corrections": 3
    },
    "durationHintSec": 90.0,
    "character": "짧고 경쾌한 론도. 같은 주제가 여러 조로 돌아오며 장난스럽게 끝나요.",
@@ -1794,7 +1820,8 @@
     "notesConfirmed": 1.0,
     "refCoverage": 1.0,
     "against": [
-     "kernScores Beethoven sonata20-1"
+     "kernScores Beethoven sonata20-1",
+     "DCML beethoven_piano_sonatas 20-1"
     ],
     "corrections": 0
    },
@@ -1819,7 +1846,8 @@
     "notesConfirmed": 0.9984,
     "refCoverage": 0.9961,
     "against": [
-     "kernScores Beethoven sonata20-2"
+     "kernScores Beethoven sonata20-2",
+     "DCML beethoven_piano_sonatas 20-2"
     ],
     "corrections": 0
    },
@@ -1841,11 +1869,12 @@
    "order": 3,
    "verification": {
     "status": "checked",
-    "notesConfirmed": 0.9972,
-    "refCoverage": 0.9975,
+    "notesConfirmed": 0.9983,
+    "refCoverage": 0.9976,
     "against": [
      "kernScores Beethoven sonata17-1",
-     "ASAP MusicXML"
+     "ASAP MusicXML",
+     "DCML beethoven_piano_sonatas 17-1"
     ],
     "corrections": 0
    },
@@ -1867,10 +1896,11 @@
    "order": 4,
    "verification": {
     "status": "checked",
-    "notesConfirmed": 0.9921,
+    "notesConfirmed": 0.9983,
     "refCoverage": 0.9981,
     "against": [
-     "kernScores Beethoven sonata23-3"
+     "kernScores Beethoven sonata23-3",
+     "DCML beethoven_piano_sonatas 23-3"
     ],
     "corrections": 1
    },
@@ -1972,13 +2002,13 @@
    "verification": {
     "status": "checked",
     "notesConfirmed": 0.9995,
-    "refCoverage": 0.9959,
+    "refCoverage": 0.9964,
     "against": [
      "NIFC 025-1b-LE-001",
      "NIFC 025_1-6-1d-BH-001",
      "ASAP MusicXML"
     ],
-    "corrections": 1
+    "corrections": 2
    },
    "durationHintSec": 150.0,
    "character": "하프처럼 흩어지는 펼침화음 속에서 위 성부 선율을 노래하는 '에올리안 하프'.",
@@ -2072,9 +2102,12 @@
    "collection": "슈만",
    "order": 0,
    "verification": {
-    "status": "singleSource",
-    "notesConfirmed": null,
-    "against": [],
+    "status": "checked",
+    "notesConfirmed": 0.9958,
+    "refCoverage": 0.9917,
+    "against": [
+     "DCML schumann_kinderszenen n01"
+    ],
     "corrections": 0
    },
    "durationHintSec": 80.0,
@@ -2185,9 +2218,12 @@
    "collection": "그리그",
    "order": 1,
    "verification": {
-    "status": "singleSource",
-    "notesConfirmed": null,
-    "against": [],
+    "status": "checked",
+    "notesConfirmed": 0.9975,
+    "refCoverage": 0.9984,
+    "against": [
+     "DCML grieg_lyric_pieces op65n06"
+    ],
     "corrections": 0
    },
    "durationHintSec": 359.9,
@@ -2207,9 +2243,12 @@
    "collection": "드뷔시",
    "order": 4,
    "verification": {
-    "status": "singleSource",
-    "notesConfirmed": null,
-    "against": [],
+    "status": "checked",
+    "notesConfirmed": 0.9917,
+    "refCoverage": 0.99,
+    "against": [
+     "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme"
+    ],
     "corrections": 0
    },
    "durationHintSec": 220.0,

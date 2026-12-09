@@ -25,10 +25,30 @@ mkdir -p refs/joplin && for f in entertainer mapleleaf solace; do [ -f refs/jopl
 mkdir -p refs/beethoven && for f in sonata08-1 sonata08-2 sonata08-3 sonata17-1 sonata20-1 sonata20-2 sonata23-3; do [ -f refs/beethoven/$f.krn ] || curl -sfL -o refs/beethoven/$f.krn https://raw.githubusercontent.com/craigsapp/beethoven-piano-sonatas/master/kern/$f.krn; done
 [ -d refs/nifc ] || git clone -q --depth 1 https://github.com/craigsapp/chopin-humdrum-nifc refs/nifc
 [ -d refs/bach-wtc ] || git clone -q --depth 1 https://github.com/humdrum-tools/bach-wtc refs/bach-wtc
+mkdir -p refs/chopin-fe && for f in 072-1-MEIf-001-nocturne; do [ -f refs/chopin-fe/$f.krn ] || curl -sfL -o refs/chopin-fe/$f.krn https://raw.githubusercontent.com/pl-wnifc/humdrum-chopin-first-editions/main/kern/$f.krn; done
+# DCML annotated corpora (notes TSV, CC BY-SA 4.0) as extra verification references
+mkdir -p refs/dcml/debussy_suite_bergamasque && [ -f refs/dcml/debussy_suite_bergamasque/l075-03_suite_clair.notes.tsv ] || curl -sfL -o refs/dcml/debussy_suite_bergamasque/l075-03_suite_clair.notes.tsv https://raw.githubusercontent.com/DCMLab/debussy_suite_bergamasque/main/notes/l075-03_suite_clair.notes.tsv
+mkdir -p refs/dcml/debussy_deux_arabesques && [ -f refs/dcml/debussy_deux_arabesques/l066-01_arabesques_premiere.tsv ] || curl -sfL -o refs/dcml/debussy_deux_arabesques/l066-01_arabesques_premiere.tsv https://raw.githubusercontent.com/DCMLab/debussy_deux_arabesques/main/notes/l066-01_arabesques_premiere.tsv
+mkdir -p refs/dcml/debussy_deux_arabesques && [ -f refs/dcml/debussy_deux_arabesques/l066-02_arabesques_deuxieme.tsv ] || curl -sfL -o refs/dcml/debussy_deux_arabesques/l066-02_arabesques_deuxieme.tsv https://raw.githubusercontent.com/DCMLab/debussy_deux_arabesques/main/notes/l066-02_arabesques_deuxieme.tsv
+mkdir -p refs/dcml/debussy_other_piano_pieces && [ -f refs/dcml/debussy_other_piano_pieces/l068_reverie.tsv ] || curl -sfL -o refs/dcml/debussy_other_piano_pieces/l068_reverie.tsv https://raw.githubusercontent.com/DCMLab/debussy_other_piano_pieces/main/notes/l068_reverie.tsv
+mkdir -p refs/dcml/grieg_lyric_pieces && [ -f refs/dcml/grieg_lyric_pieces/op65n06.notes.tsv ] || curl -sfL -o refs/dcml/grieg_lyric_pieces/op65n06.notes.tsv https://raw.githubusercontent.com/DCMLab/grieg_lyric_pieces/main/notes/op65n06.notes.tsv
+mkdir -p refs/dcml/schumann_kinderszenen && [ -f refs/dcml/schumann_kinderszenen/n07.notes.tsv ] || curl -sfL -o refs/dcml/schumann_kinderszenen/n07.notes.tsv https://raw.githubusercontent.com/DCMLab/schumann_kinderszenen/main/notes/n07.notes.tsv
+mkdir -p refs/dcml/schumann_kinderszenen && [ -f refs/dcml/schumann_kinderszenen/n01.notes.tsv ] || curl -sfL -o refs/dcml/schumann_kinderszenen/n01.notes.tsv https://raw.githubusercontent.com/DCMLab/schumann_kinderszenen/main/notes/n01.notes.tsv
+mkdir -p refs/dcml/beethoven_piano_sonatas && [ -f refs/dcml/beethoven_piano_sonatas/08-1.notes.tsv ] || curl -sfL -o refs/dcml/beethoven_piano_sonatas/08-1.notes.tsv https://raw.githubusercontent.com/DCMLab/beethoven_piano_sonatas/main/notes/08-1.notes.tsv
+mkdir -p refs/dcml/beethoven_piano_sonatas && [ -f refs/dcml/beethoven_piano_sonatas/08-2.notes.tsv ] || curl -sfL -o refs/dcml/beethoven_piano_sonatas/08-2.notes.tsv https://raw.githubusercontent.com/DCMLab/beethoven_piano_sonatas/main/notes/08-2.notes.tsv
+mkdir -p refs/dcml/beethoven_piano_sonatas && [ -f refs/dcml/beethoven_piano_sonatas/08-3.notes.tsv ] || curl -sfL -o refs/dcml/beethoven_piano_sonatas/08-3.notes.tsv https://raw.githubusercontent.com/DCMLab/beethoven_piano_sonatas/main/notes/08-3.notes.tsv
+mkdir -p refs/dcml/beethoven_piano_sonatas && [ -f refs/dcml/beethoven_piano_sonatas/17-1.notes.tsv ] || curl -sfL -o refs/dcml/beethoven_piano_sonatas/17-1.notes.tsv https://raw.githubusercontent.com/DCMLab/beethoven_piano_sonatas/main/notes/17-1.notes.tsv
+mkdir -p refs/dcml/beethoven_piano_sonatas && [ -f refs/dcml/beethoven_piano_sonatas/20-1.notes.tsv ] || curl -sfL -o refs/dcml/beethoven_piano_sonatas/20-1.notes.tsv https://raw.githubusercontent.com/DCMLab/beethoven_piano_sonatas/main/notes/20-1.notes.tsv
+mkdir -p refs/dcml/beethoven_piano_sonatas && [ -f refs/dcml/beethoven_piano_sonatas/20-2.notes.tsv ] || curl -sfL -o refs/dcml/beethoven_piano_sonatas/20-2.notes.tsv https://raw.githubusercontent.com/DCMLab/beethoven_piano_sonatas/main/notes/20-2.notes.tsv
+mkdir -p refs/dcml/beethoven_piano_sonatas && [ -f refs/dcml/beethoven_piano_sonatas/23-3.notes.tsv ] || curl -sfL -o refs/dcml/beethoven_piano_sonatas/23-3.notes.tsv https://raw.githubusercontent.com/DCMLab/beethoven_piano_sonatas/main/notes/23-3.notes.tsv
+mkdir -p refs/dcml/mozart_piano_sonatas && [ -f refs/dcml/mozart_piano_sonatas/K331-3.notes.tsv ] || curl -sfL -o refs/dcml/mozart_piano_sonatas/K331-3.notes.tsv https://raw.githubusercontent.com/DCMLab/mozart_piano_sonatas/main/notes/K331-3.notes.tsv
+mkdir -p refs/dcml/mozart_piano_sonatas && [ -f refs/dcml/mozart_piano_sonatas/K545-1.notes.tsv ] || curl -sfL -o refs/dcml/mozart_piano_sonatas/K545-1.notes.tsv https://raw.githubusercontent.com/DCMLab/mozart_piano_sonatas/main/notes/K545-1.notes.tsv
+mkdir -p refs/dcml/mozart_piano_sonatas && [ -f refs/dcml/mozart_piano_sonatas/K545-2.notes.tsv ] || curl -sfL -o refs/dcml/mozart_piano_sonatas/K545-2.notes.tsv https://raw.githubusercontent.com/DCMLab/mozart_piano_sonatas/main/notes/K545-2.notes.tsv
+mkdir -p refs/dcml/mozart_piano_sonatas && [ -f refs/dcml/mozart_piano_sonatas/K545-3.notes.tsv ] || curl -sfL -o refs/dcml/mozart_piano_sonatas/K545-3.notes.tsv https://raw.githubusercontent.com/DCMLab/mozart_piano_sonatas/main/notes/K545-3.notes.tsv
 [ -d refs/inventions ] || git clone -q --depth 1 https://github.com/humdrum-tools/inventions refs/inventions
 if [ ! -d refs/asap ]; then
   git clone -q --depth 1 --filter=blob:none --sparse https://github.com/fosfrancesco/asap-dataset refs/asap
-  git -C refs/asap sparse-checkout set --no-cone '/Liszt/Gran_Etudes_de_Paganini/2_La_campanella/*' '/Chopin/Ballades/*' '/Chopin/Etudes_op_10/12/*' '/Schubert/Impromptu_op.90_D.899/*' '/Schubert/Moment_musical_no_3/*' '/Chopin/Etudes_op_10/5/*' '/Chopin/Etudes_op_25/1/*' '/Beethoven/Piano_Sonatas/17-1/*' '/Bach/Prelude/*/xml_score.musicxml' '/Bach/Fugue/*/xml_score.musicxml' '/metadata.csv'
+  git -C refs/asap sparse-checkout set --no-cone '/Liszt/Gran_Etudes_de_Paganini/2_La_campanella/*' '/Chopin/Ballades/*' '/Chopin/Etudes_op_10/12/*' '/Schubert/Impromptu_op.90_D.899/*' '/Schubert/Moment_musical_no_3/*' '/Chopin/Etudes_op_10/5/*' '/Chopin/Etudes_op_25/1/*' '/Beethoven/Piano_Sonatas/17-1/*' '/Beethoven/Piano_Sonatas/8-1/*' '/Brahms/Six_Pieces_op_118/2/*' '/Bach/Prelude/*/xml_score.musicxml' '/Bach/Fugue/*/xml_score.musicxml' '/metadata.csv'
 fi
 # La Campanella: engrave from the ASAP MusicXML (no Mutopia edition); beams are recomputed by LilyPond
 mkdir -p sources/asap/campanella
@@ -39,5 +59,6 @@ musicxml2ly --no-beaming -o sources/asap/campanella/campanella.ly \
 mkdir -p sources/own && cp -r transcriptions/. sources/own/
 # ... and their verification references: Audiveris OMR of both editions (branch omr-output, .github/workflows/omr.yml)
 mkdir -p refs/omr && cp transcriptions/massenet_thais_meditation/omr_heugel.mxl refs/omr/thais_heugel.mxl
-for f in reverie_fromont reverie_zxh; do [ -f refs/omr/$f.mxl ] || curl -sfL -o refs/omr/$f.mxl https://raw.githubusercontent.com/krhoroto/piano/omr-output/$f.mxl || echo "warning: OMR ref $f missing (Rêverie verified when it was added)"; done
+cp transcriptions/debussy_reverie/omr_fromont.mxl refs/omr/reverie_fromont.mxl
+cp transcriptions/debussy_reverie/omr_zxh.mxl refs/omr/reverie_zxh.mxl
 pip install -q mido   # verify_performances.py

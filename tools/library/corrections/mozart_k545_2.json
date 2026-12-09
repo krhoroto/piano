@@ -10,6 +10,57 @@
    "step": 2,
    "alter": 0.0,
    "why": "1 of 1 references (kernScores Mozart sonata15-2) read this note as MIDI 64"
+  },
+  {
+   "o": "K545-2.ly:71:21",
+   "bar": 21,
+   "from": 76,
+   "to": 78,
+   "octave": 1,
+   "step": 3,
+   "alter": 0.5,
+   "why": "kernScores Mozart sonata15-2, DCML mozart_piano_sonatas K545-2 agree (kernScores + DCML); fits the harmony (Alberti bass / parallel thirds)"
+  },
+  {
+   "o": "K545-2.ly:136:26",
+   "bar": 57,
+   "from": 55,
+   "to": 57,
+   "octave": -1,
+   "step": 5,
+   "alter": 0.0,
+   "why": "kernScores Mozart sonata15-2, DCML mozart_piano_sonatas K545-2 agree (kernScores + DCML); fits the harmony (Alberti bass / parallel thirds)"
+  },
+  {
+   "o": "K545-2.ly:136:32",
+   "bar": 57,
+   "from": 59,
+   "to": 60,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.0,
+   "why": "kernScores Mozart sonata15-2, DCML mozart_piano_sonatas K545-2 agree (kernScores + DCML); fits the harmony (Alberti bass / parallel thirds)"
+  },
+  {
+   "o": "K545-2.ly:204:18",
+   "bar": 70,
+   "from": 55,
+   "to": 57,
+   "octave": -1,
+   "step": 5,
+   "alter": 0.0,
+   "why": "kernScores Mozart sonata15-2, DCML mozart_piano_sonatas K545-2 agree (kernScores + DCML); fits the harmony (Alberti bass / parallel thirds)"
+  },
+  {
+   "o": "K545-2.ly:204:25",
+   "bar": 70,
+   "from": 55,
+   "to": 57,
+   "octave": -1,
+   "step": 5,
+   "alter": 0.0,
+   "why": "kernScores Mozart sonata15-2, DCML mozart_piano_sonatas K545-2 agree (kernScores + DCML); fits the harmony (Alberti bass / parallel thirds)"
   }
- ]
+ ],
+ "rejected": []
 }

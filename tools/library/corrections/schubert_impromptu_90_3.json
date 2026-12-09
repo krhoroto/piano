@@ -1,0 +1,25 @@
+{
+ "piece": "schubert_impromptu_90_3",
+ "corrections": [
+  {
+   "o": "SchubertF-D899-3-Impromptu.ly:564:52",
+   "bar": 51,
+   "from": 38,
+   "to": 37,
+   "octave": -2,
+   "step": 1,
+   "alter": -0.5,
+   "why": "1 of 1 references (ASAP MusicXML) read this note as MIDI 37; 23 of 23 pianists (ASAP + MAESTRO) play it, none play D2"
+  },
+  {
+   "o": "SchubertF-D899-3-Impromptu.ly:234:80",
+   "bar": 4,
+   "from": 56,
+   "to": 57,
+   "octave": -1,
+   "step": 5,
+   "alter": 0.0,
+   "why": "ASAP MusicXML reads A3 (diminished chord with A4 above); 23 of 23 pianists (ASAP + MAESTRO) play A3, none play Ab3"
+  }
+ ]
+}

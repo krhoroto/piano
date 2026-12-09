@@ -2,16 +2,6 @@
  "piece": "chopin_noc_9_3",
  "corrections": [
   {
-   "o": "chopin_nocturne_op9_n3.ly:500:36",
-   "bar": 3,
-   "from": 69,
-   "to": 70,
-   "octave": 0,
-   "step": 5,
-   "alter": 0.5,
-   "why": "1 of 2 references (NIFC 009-1b-Sm-003) read this note as MIDI 70"
-  },
-  {
    "o": "chopin_nocturne_op9_n3.ly:228:44",
    "bar": 5,
    "from": 74,
@@ -30,16 +20,6 @@
    "step": 3,
    "alter": 0.5,
    "why": "1 of 2 references (NIFC 009-1b-Sm-003) read this note as MIDI 54"
-  },
-  {
-   "o": "chopin_nocturne_op9_n3.ly:236:77",
-   "bar": 11,
-   "from": 78,
-   "to": 79,
-   "octave": 1,
-   "step": 3,
-   "alter": 1.0,
-   "why": "2 of 2 references (NIFC 009-1-KI-003, NIFC 009-1b-Sm-003) read this note as MIDI 79"
   },
   {
    "o": "chopin_nocturne_op9_n3.ly:252:48",
@@ -122,26 +102,6 @@
    "why": "1 of 2 references (NIFC 009-1b-Sm-003) read this note as MIDI 69"
   },
   {
-   "o": "chopin_nocturne_op9_n3.ly:417:26",
-   "bar": 116,
-   "from": 68,
-   "to": 67,
-   "octave": 0,
-   "step": 4,
-   "alter": 0.0,
-   "why": "2 of 2 references (NIFC 009-1-KI-003, NIFC 009-1b-Sm-003) read this note as MIDI 67"
-  },
-  {
-   "o": "chopin_nocturne_op9_n3.ly:420:29",
-   "bar": 117,
-   "from": 68,
-   "to": 67,
-   "octave": 0,
-   "step": 4,
-   "alter": 0.0,
-   "why": "2 of 2 references (NIFC 009-1-KI-003, NIFC 009-1b-Sm-003) read this note as MIDI 67"
-  },
-  {
    "o": "chopin_nocturne_op9_n3.ly:420:35",
    "bar": 117,
    "from": 68,
@@ -192,16 +152,6 @@
    "why": "2 of 2 references (NIFC 009-1-KI-003, NIFC 009-1b-Sm-003) read this note as MIDI 61"
   },
   {
-   "o": "chopin_nocturne_op9_n3.ly:674:45",
-   "bar": 129,
-   "from": 68,
-   "to": 67,
-   "octave": 0,
-   "step": 4,
-   "alter": 0.0,
-   "why": "2 of 2 references (NIFC 009-1-KI-003, NIFC 009-1b-Sm-003) read this note as MIDI 67"
-  },
-  {
    "o": "chopin_nocturne_op9_n3.ly:656:41",
    "bar": 119,
    "from": 52,
@@ -210,6 +160,58 @@
    "step": 3,
    "alter": 0.5,
    "why": "2 of 2 references (NIFC 009-1-KI-003, NIFC 009-1b-Sm-003) read this note as MIDI 54"
+  }
+ ],
+ "rejected": [
+  {
+   "o": "chopin_nocturne_op9_n3.ly:500:36",
+   "bar": 3,
+   "from": 69,
+   "to": 70,
+   "octave": 0,
+   "step": 5,
+   "alter": 0.5,
+   "why": "rejected 2026-12-09: the reference aligned to the wrong note of a run or gave a first-edition reading; recorded pianists (2 of 2, MAESTRO) play the Mutopia pitch, none play this one"
+  },
+  {
+   "o": "chopin_nocturne_op9_n3.ly:236:77",
+   "bar": 11,
+   "from": 78,
+   "to": 79,
+   "octave": 1,
+   "step": 3,
+   "alter": 1.0,
+   "why": "rejected 2026-12-09: the reference aligned to the wrong note of a run or gave a first-edition reading; recorded pianists (2 of 2, MAESTRO) play the Mutopia pitch, none play this one"
+  },
+  {
+   "o": "chopin_nocturne_op9_n3.ly:417:26",
+   "bar": 116,
+   "from": 68,
+   "to": 67,
+   "octave": 0,
+   "step": 4,
+   "alter": 0.0,
+   "why": "rejected 2026-12-09: the reference aligned to the wrong note of a run or gave a first-edition reading; recorded pianists (2 of 2, MAESTRO) play the Mutopia pitch, none play this one"
+  },
+  {
+   "o": "chopin_nocturne_op9_n3.ly:420:29",
+   "bar": 117,
+   "from": 68,
+   "to": 67,
+   "octave": 0,
+   "step": 4,
+   "alter": 0.0,
+   "why": "rejected 2026-12-09: the reference aligned to the wrong note of a run or gave a first-edition reading; recorded pianists (2 of 2, MAESTRO) play the Mutopia pitch, none play this one"
+  },
+  {
+   "o": "chopin_nocturne_op9_n3.ly:674:45",
+   "bar": 129,
+   "from": 68,
+   "to": 67,
+   "octave": 0,
+   "step": 4,
+   "alter": 0.0,
+   "why": "rejected 2026-12-09: the reference aligned to the wrong note of a run or gave a first-edition reading; recorded pianists (2 of 2, MAESTRO) play the Mutopia pitch, none play this one"
   }
  ]
 }

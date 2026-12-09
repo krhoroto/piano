@@ -2,8 +2,8 @@
  "piece": "chopin_ballade_4",
  "summary": {
   "notes": 6116,
-  "unconfirmedNotes": 69,
-  "refCoverage": 0.9862,
+  "unconfirmedNotes": 72,
+  "refCoverage": 0.9865,
   "exact": 175,
   "pitches": 7,
   "variant": 37,
@@ -299,13 +299,13 @@
      "onlyOurs": [],
      "onlyRef": [
       69,
-      70
+      69
      ]
     },
     "NIFC 052-1-Sm": {
      "onlyOurs": [],
      "onlyRef": [
-      70
+      69
      ]
     }
    },
@@ -319,10 +319,12 @@
      "onlyOurs": [
       39,
       51,
+      51,
       63
      ],
      "onlyRef": [
       40,
+      52,
       52,
       64
      ]
@@ -331,16 +333,20 @@
      "onlyOurs": [
       39,
       51,
+      51,
       63
      ],
      "onlyRef": [
       40,
       52,
+      52,
       64
      ]
     }
    },
-   "unconfirmed": []
+   "unconfirmed": [
+    51
+   ]
   },
   {
    "bar": 72,
@@ -348,15 +354,11 @@
    "diff": {
     "NIFC 052-1-BH": {
      "onlyOurs": [
-      62,
-      62,
       65,
       65,
       69
      ],
      "onlyRef": [
-      61,
-      61,
       64,
       64,
       70
@@ -364,8 +366,7 @@
     },
     "NIFC 052-1-Sm": {
      "onlyOurs": [
-      62,
-      62,
+      61,
       65,
       65,
       66,
@@ -374,7 +375,6 @@
       69
      ],
      "onlyRef": [
-      61,
       63,
       64,
       64,
@@ -385,10 +385,7 @@
      ]
     }
    },
-   "unconfirmed": [
-    62,
-    62
-   ]
+   "unconfirmed": []
   },
   {
    "bar": 73,
@@ -396,24 +393,57 @@
    "diff": {
     "NIFC 052-1-BH": {
      "onlyOurs": [
+      60,
       72
      ],
      "onlyRef": [
+      59,
       71
      ]
     },
     "NIFC 052-1-Sm": {
      "onlyOurs": [
+      60,
       65,
       72
      ],
      "onlyRef": [
+      59,
       64,
       71
      ]
     }
    },
-   "unconfirmed": []
+   "unconfirmed": [
+    60
+   ]
+  },
+  {
+   "bar": 76,
+   "status": "variant",
+   "diff": {
+    "NIFC 052-1-BH": {
+     "onlyOurs": [
+      101
+     ],
+     "onlyRef": [
+      102
+     ]
+    },
+    "NIFC 052-1-Sm": {
+     "onlyOurs": [
+      93,
+      101
+     ],
+     "onlyRef": [
+      92,
+      102
+     ]
+    }
+   },
+   "unconfirmed": [
+    101
+   ]
   },
   {
    "bar": 83,
@@ -1135,24 +1165,30 @@
    "diff": {
     "NIFC 052-1-BH": {
      "onlyOurs": [
+      70,
       73,
       92
      ],
      "onlyRef": [
+      71,
       74,
       93
      ]
     },
     "NIFC 052-1-Sm": {
      "onlyOurs": [
+      70,
       73
      ],
      "onlyRef": [
+      71,
       74
      ]
     }
    },
-   "unconfirmed": []
+   "unconfirmed": [
+    70
+   ]
   },
   {
    "bar": 165,
@@ -1161,23 +1197,23 @@
     "NIFC 052-1-BH": {
      "onlyOurs": [
       49,
-      61
+      61,
+      80
      ],
      "onlyRef": [
       50,
-      62
+      62,
+      81
      ]
     },
     "NIFC 052-1-Sm": {
      "onlyOurs": [
       58,
-      61,
-      81
+      61
      ],
      "onlyRef": [
       59,
-      62,
-      80
+      62
      ]
     }
    },
@@ -1231,30 +1267,6 @@
     68,
     77
    ]
-  },
-  {
-   "bar": 181,
-   "status": "variant",
-   "diff": {
-    "NIFC 052-1-BH": {
-     "onlyOurs": [
-      63
-     ],
-     "onlyRef": [
-      61,
-      73
-     ]
-    },
-    "NIFC 052-1-Sm": {
-     "onlyOurs": [
-      63
-     ],
-     "onlyRef": [
-      61
-     ]
-    }
-   },
-   "unconfirmed": []
   },
   {
    "bar": 183,
@@ -1366,27 +1378,19 @@
     "NIFC 052-1-BH": {
      "onlyOurs": [
       55,
-      79,
-      79,
       79
      ],
      "onlyRef": [
       54,
-      78,
-      78,
       78,
       80
      ]
     },
     "NIFC 052-1-Sm": {
      "onlyOurs": [
-      79,
-      79,
       79
      ],
      "onlyRef": [
-      78,
-      78,
       78
      ]
     }
@@ -1402,9 +1406,11 @@
       79,
       79,
       79,
+      79,
       85
      ],
      "onlyRef": [
+      80,
       80,
       80,
       80,
@@ -1417,6 +1423,7 @@
       79,
       79,
       79,
+      79,
       84
      ],
      "onlyRef": [
@@ -1424,11 +1431,14 @@
       80,
       80,
       80,
+      80,
       85
      ]
     }
    },
-   "unconfirmed": []
+   "unconfirmed": [
+    79
+   ]
   },
   {
    "bar": 217,
@@ -1611,11 +1621,40 @@
    "of": 2
   },
   {
+   "k": 1695,
+   "bar": 69,
+   "from": 70,
+   "to": 69,
+   "octave": 0,
+   "step": 5,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 052-1-Sm"
+   ],
+   "agree": 1,
+   "of": 2
+  },
+  {
    "k": 1724,
    "bar": 70,
    "from": 63,
    "to": 64,
    "octave": 0,
+   "step": 2,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 052-1-BH",
+    "NIFC 052-1-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 1725,
+   "bar": 70,
+   "from": 51,
+   "to": 52,
+   "octave": -1,
    "step": 2,
    "alter": 0.0,
    "refs": [
@@ -1656,6 +1695,63 @@
    "of": 2
   },
   {
+   "k": 1806,
+   "bar": 72,
+   "from": 65,
+   "to": 64,
+   "octave": 0,
+   "step": 3,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 052-1-BH"
+   ],
+   "agree": 1,
+   "of": 2
+  },
+  {
+   "k": 1810,
+   "bar": 72,
+   "from": 69,
+   "to": 70,
+   "octave": 0,
+   "step": 6,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 052-1-BH"
+   ],
+   "agree": 1,
+   "of": 2
+  },
+  {
+   "k": 1813,
+   "bar": 72,
+   "from": 65,
+   "to": 64,
+   "octave": 0,
+   "step": 3,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 052-1-BH"
+   ],
+   "agree": 1,
+   "of": 2
+  },
+  {
+   "k": 1843,
+   "bar": 73,
+   "from": 60,
+   "to": 59,
+   "octave": 0,
+   "step": 0,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 052-1-BH",
+    "NIFC 052-1-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
    "k": 1846,
    "bar": 73,
    "from": 72,
@@ -1668,6 +1764,20 @@
     "NIFC 052-1-Sm"
    ],
    "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 1924,
+   "bar": 76,
+   "from": 101,
+   "to": 102,
+   "octave": 3,
+   "step": 3,
+   "alter": 0.5,
+   "refs": [
+    "NIFC 052-1-BH"
+   ],
+   "agree": 1,
    "of": 2
   },
   {
@@ -1865,12 +1975,12 @@
    "of": 2
   },
   {
-   "k": 4037,
-   "bar": 165,
-   "from": 61,
-   "to": 62,
+   "k": 4011,
+   "bar": 164,
+   "from": 70,
+   "to": 71,
    "octave": 0,
-   "step": 1,
+   "step": 6,
    "alter": 0.0,
    "refs": [
     "NIFC 052-1-BH",
@@ -1880,13 +1990,13 @@
    "of": 2
   },
   {
-   "k": 4472,
-   "bar": 181,
-   "from": 63,
-   "to": 61,
+   "k": 4037,
+   "bar": 165,
+   "from": 61,
+   "to": 62,
    "octave": 0,
    "step": 1,
-   "alter": -0.5,
+   "alter": 0.0,
    "refs": [
     "NIFC 052-1-BH",
     "NIFC 052-1-Sm"
@@ -1925,34 +2035,6 @@
    "of": 2
   },
   {
-   "k": 5347,
-   "bar": 214,
-   "from": 79,
-   "to": 78,
-   "octave": 1,
-   "step": 4,
-   "alter": -0.5,
-   "refs": [
-    "NIFC 052-1-Sm"
-   ],
-   "agree": 1,
-   "of": 2
-  },
-  {
-   "k": 5350,
-   "bar": 214,
-   "from": 79,
-   "to": 78,
-   "octave": 1,
-   "step": 4,
-   "alter": -0.5,
-   "refs": [
-    "NIFC 052-1-Sm"
-   ],
-   "agree": 1,
-   "of": 2
-  },
-  {
    "k": 5377,
    "bar": 214,
    "from": 79,
@@ -1964,6 +2046,21 @@
     "NIFC 052-1-Sm"
    ],
    "agree": 1,
+   "of": 2
+  },
+  {
+   "k": 5467,
+   "bar": 216,
+   "from": 79,
+   "to": 80,
+   "octave": 1,
+   "step": 4,
+   "alter": 0.5,
+   "refs": [
+    "NIFC 052-1-BH",
+    "NIFC 052-1-Sm"
+   ],
+   "agree": 2,
    "of": 2
   },
   {
