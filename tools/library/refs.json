@@ -644,5 +644,12 @@
    "path": "joplin/solace.krn",
    "format": "humdrum"
   }
+ ],
+ "massenet_thais_meditation": [
+  {
+   "name": "OMR Heugel",
+   "path": "omr/thais_heugel.mxl",
+   "format": "musicxml"
+  }
  ]
 }

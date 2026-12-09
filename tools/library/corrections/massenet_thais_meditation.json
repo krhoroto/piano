@@ -1,0 +1,126 @@
+{
+ "piece": "massenet_thais_meditation",
+ "corrections": [],
+ "rejected": [
+  {
+   "o": "massenet_thais_meditation.ly:25:7",
+   "bar": 10,
+   "from": 85,
+   "to": 84,
+   "octave": 2,
+   "step": 0,
+   "alter": 0.0,
+   "why": "1 of 1 references (OMR Heugel) read this note as MIDI 84 — rejected: checked against the Heugel page images (OMR misread: key signature / courtesy accidentals / voice or bar alignment)"
+  },
+  {
+   "o": "massenet_thais_meditation.ly:65:2",
+   "bar": 20,
+   "from": 72,
+   "to": 73,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.5,
+   "why": "1 of 1 references (OMR Heugel) read this note as MIDI 73 — rejected: checked against the Heugel page images (OMR misread: key signature / courtesy accidentals / voice or bar alignment)"
+  },
+  {
+   "o": "massenet_thais_meditation.ly:65:13",
+   "bar": 20,
+   "from": 72,
+   "to": 73,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.5,
+   "why": "1 of 1 references (OMR Heugel) read this note as MIDI 73 — rejected: checked against the Heugel page images (OMR misread: key signature / courtesy accidentals / voice or bar alignment)"
+  },
+  {
+   "o": "massenet_thais_meditation.ly:112:55",
+   "bar": 33,
+   "from": 32,
+   "to": 31,
+   "octave": -3,
+   "step": 4,
+   "alter": 0.0,
+   "why": "1 of 1 references (OMR Heugel) read this note as MIDI 31 — rejected: checked against the Heugel page images (OMR misread: key signature / courtesy accidentals / voice or bar alignment)"
+  },
+  {
+   "o": "massenet_thais_meditation.ly:107:29",
+   "bar": 33,
+   "from": 65,
+   "to": 64,
+   "octave": 0,
+   "step": 2,
+   "alter": 0.0,
+   "why": "1 of 1 references (OMR Heugel) read this note as MIDI 64 — rejected: checked against the Heugel page images (OMR misread: key signature / courtesy accidentals / voice or bar alignment)"
+  },
+  {
+   "o": "massenet_thais_meditation.ly:112:23",
+   "bar": 33,
+   "from": 53,
+   "to": 52,
+   "octave": -1,
+   "step": 2,
+   "alter": 0.0,
+   "why": "1 of 1 references (OMR Heugel) read this note as MIDI 52 — rejected: checked against the Heugel page images (OMR misread: key signature / courtesy accidentals / voice or bar alignment)"
+  },
+  {
+   "o": "massenet_thais_meditation.ly:116:51",
+   "bar": 34,
+   "from": 57,
+   "to": 55,
+   "octave": -1,
+   "step": 4,
+   "alter": 0.0,
+   "why": "1 of 1 references (OMR Heugel) read this note as MIDI 55 — rejected: checked against the Heugel page images (OMR misread: key signature / courtesy accidentals / voice or bar alignment)"
+  },
+  {
+   "o": "massenet_thais_meditation.ly:118:85",
+   "bar": 36,
+   "from": 82,
+   "to": 81,
+   "octave": 1,
+   "step": 5,
+   "alter": 0.0,
+   "why": "1 of 1 references (OMR Heugel) read this note as MIDI 81 — rejected: checked against the Heugel page images (OMR misread: key signature / courtesy accidentals / voice or bar alignment)"
+  },
+  {
+   "o": "massenet_thais_meditation.ly:131:7",
+   "bar": 39,
+   "from": 85,
+   "to": 84,
+   "octave": 2,
+   "step": 0,
+   "alter": 0.0,
+   "why": "1 of 1 references (OMR Heugel) read this note as MIDI 84 — rejected: checked against the Heugel page images (OMR misread: key signature / courtesy accidentals / voice or bar alignment)"
+  },
+  {
+   "o": "massenet_thais_meditation.ly:167:34",
+   "bar": 55,
+   "from": 61,
+   "to": 60,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.0,
+   "why": "1 of 1 references (OMR Heugel) read this note as MIDI 60 — rejected: checked against the Heugel page images (OMR misread: key signature / courtesy accidentals / voice or bar alignment)"
+  },
+  {
+   "o": "massenet_thais_meditation.ly:174:44",
+   "bar": 60,
+   "from": 61,
+   "to": 60,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.0,
+   "why": "1 of 1 references (OMR Heugel) read this note as MIDI 60 — rejected: checked against the Heugel page images (OMR misread: key signature / courtesy accidentals / voice or bar alignment)"
+  },
+  {
+   "o": "massenet_thais_meditation.ly:177:38",
+   "bar": 64,
+   "from": 61,
+   "to": 60,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.0,
+   "why": "1 of 1 references (OMR Heugel) read this note as MIDI 60 — rejected: checked against the Heugel page images (OMR misread: key signature / courtesy accidentals / voice or bar alignment)"
+  }
+ ]
+}

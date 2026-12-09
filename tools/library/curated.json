@@ -460,5 +460,10 @@
   "durationSec": 300,
   "startDyn": "p",
   "character": "하바네라 리듬의 느긋한 '멕시칸 세레나데'. 래그타임 중에서도 서정적인 곡이에요."
+ },
+ "massenet_thais_meditation": {
+  "durationSec": 320,
+  "startDyn": "pp",
+  "character": "오페라 「타이스」 2막의 간주곡. 바이올린 독주로 유명한 선율을 오페라의 출판사 외젤(Heugel)이 피아노 독주용으로 펴낸 편곡판. 고요한 기도처럼 시작해 가운데에서 격정적으로 고조된 뒤 다시 잦아든다."
  }
 }

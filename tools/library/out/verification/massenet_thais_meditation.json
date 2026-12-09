@@ -1,0 +1,1337 @@
+{
+ "piece": "massenet_thais_meditation",
+ "summary": {
+  "notes": 938,
+  "unconfirmedNotes": 156,
+  "refCoverage": 0.9429,
+  "differs": 50,
+  "exact": 11,
+  "pitches": 3,
+  "unaligned": 5
+ },
+ "detail": [
+  {
+   "bar": 1,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      38
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 4,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [],
+     "onlyRef": [
+      62
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 5,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      67
+     ],
+     "onlyRef": [
+      66
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 7,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      45,
+      73,
+      73,
+      74,
+      74
+     ],
+     "onlyRef": [
+      72
+     ]
+    }
+   },
+   "unconfirmed": [
+    45,
+    73,
+    73,
+    74,
+    74
+   ]
+  },
+  {
+   "bar": 8,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      49,
+      49
+     ],
+     "onlyRef": [
+      50,
+      78
+     ]
+    }
+   },
+   "unconfirmed": [
+    49,
+    49
+   ]
+  },
+  {
+   "bar": 9,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      38
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 10,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      85
+     ],
+     "onlyRef": [
+      84
+     ]
+    }
+   },
+   "unconfirmed": [
+    85
+   ]
+  },
+  {
+   "bar": 13,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      35
+     ],
+     "onlyRef": [
+      76
+     ]
+    }
+   },
+   "unconfirmed": [
+    35
+   ]
+  },
+  {
+   "bar": 14,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      40
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    40
+   ]
+  },
+  {
+   "bar": 15,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      45,
+      50,
+      54,
+      57,
+      57,
+      61,
+      62
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    45,
+    50,
+    54,
+    57,
+    57,
+    61,
+    62
+   ]
+  },
+  {
+   "bar": 16,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      64
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 17,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [],
+     "onlyRef": [
+      45,
+      59
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 18,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      33,
+      61
+     ],
+     "onlyRef": [
+      60
+     ]
+    }
+   },
+   "unconfirmed": [
+    33,
+    61
+   ]
+  },
+  {
+   "bar": 19,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      38,
+      45,
+      50,
+      54,
+      57,
+      62,
+      66,
+      69
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    38,
+    50,
+    54,
+    62,
+    66
+   ]
+  },
+  {
+   "bar": 20,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      60,
+      72
+     ],
+     "onlyRef": [
+      73
+     ]
+    }
+   },
+   "unconfirmed": [
+    60,
+    72
+   ]
+  },
+  {
+   "bar": 21,
+   "status": "unaligned",
+   "diff": {},
+   "unconfirmed": [
+    42,
+    42,
+    49,
+    54,
+    58,
+    58,
+    61,
+    61,
+    64,
+    66,
+    70
+   ]
+  },
+  {
+   "bar": 22,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [],
+     "onlyRef": [
+      78
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 23,
+   "status": "unaligned",
+   "diff": {},
+   "unconfirmed": [
+    45,
+    45,
+    57,
+    61,
+    61,
+    64,
+    67,
+    69
+   ]
+  },
+  {
+   "bar": 24,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      47,
+      47,
+      47,
+      47
+     ],
+     "onlyRef": [
+      48,
+      48
+     ]
+    }
+   },
+   "unconfirmed": [
+    47,
+    47,
+    47,
+    47
+   ]
+  },
+  {
+   "bar": 25,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      48,
+      48
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    48,
+    48
+   ]
+  },
+  {
+   "bar": 26,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      36,
+      58,
+      58,
+      58
+     ],
+     "onlyRef": [
+      59,
+      59
+     ]
+    }
+   },
+   "unconfirmed": [
+    58
+   ]
+  },
+  {
+   "bar": 27,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      60,
+      64,
+      64,
+      67,
+      70,
+      72,
+      74,
+      76
+     ],
+     "onlyRef": [
+      48,
+      58
+     ]
+    }
+   },
+   "unconfirmed": [
+    72,
+    74,
+    76
+   ]
+  },
+  {
+   "bar": 28,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      36
+     ],
+     "onlyRef": [
+      35
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 29,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      65,
+      65
+     ],
+     "onlyRef": [
+      66,
+      66,
+      66
+     ]
+    }
+   },
+   "unconfirmed": [
+    65
+   ]
+  },
+  {
+   "bar": 30,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      48,
+      48,
+      49,
+      49,
+      53,
+      53,
+      56,
+      58,
+      60,
+      65
+     ],
+     "onlyRef": [
+      69,
+      69,
+      70,
+      74,
+      74,
+      76,
+      78,
+      81,
+      86
+     ]
+    }
+   },
+   "unconfirmed": [
+    48,
+    49,
+    49,
+    53,
+    56
+   ]
+  },
+  {
+   "bar": 31,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      44,
+      44,
+      46,
+      46,
+      48,
+      53,
+      53,
+      60
+     ],
+     "onlyRef": [
+      47,
+      54
+     ]
+    }
+   },
+   "unconfirmed": [
+    44,
+    44,
+    46,
+    48,
+    53,
+    60
+   ]
+  },
+  {
+   "bar": 32,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      29,
+      29,
+      41,
+      46,
+      49,
+      53,
+      53,
+      64,
+      65,
+      65
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    29,
+    29,
+    41,
+    46,
+    49,
+    65
+   ]
+  },
+  {
+   "bar": 33,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      32,
+      53,
+      65
+     ],
+     "onlyRef": [
+      52,
+      72,
+      76
+     ]
+    }
+   },
+   "unconfirmed": [
+    32,
+    53,
+    65
+   ]
+  },
+  {
+   "bar": 34,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      33,
+      57,
+      61
+     ],
+     "onlyRef": [
+      55
+     ]
+    }
+   },
+   "unconfirmed": [
+    57
+   ]
+  },
+  {
+   "bar": 35,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      62,
+      70,
+      78
+     ],
+     "onlyRef": [
+      61,
+      67,
+      77,
+      79
+     ]
+    }
+   },
+   "unconfirmed": [
+    62,
+    70
+   ]
+  },
+  {
+   "bar": 36,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      64,
+      82
+     ],
+     "onlyRef": [
+      81
+     ]
+    }
+   },
+   "unconfirmed": [
+    82
+   ]
+  },
+  {
+   "bar": 37,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      73,
+      76,
+      79
+     ],
+     "onlyRef": [
+      62
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 38,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      38
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 39,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      85
+     ],
+     "onlyRef": [
+      84
+     ]
+    }
+   },
+   "unconfirmed": [
+    85
+   ]
+  },
+  {
+   "bar": 40,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      79
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    79
+   ]
+  },
+  {
+   "bar": 43,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      40,
+      40
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 44,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      47,
+      47,
+      50,
+      55,
+      61,
+      62,
+      73,
+      74,
+      74,
+      74,
+      76
+     ],
+     "onlyRef": [
+      60
+     ]
+    }
+   },
+   "unconfirmed": [
+    47,
+    55,
+    61,
+    73,
+    74,
+    74,
+    74
+   ]
+  },
+  {
+   "bar": 45,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      49,
+      49,
+      49
+     ],
+     "onlyRef": [
+      48,
+      50,
+      76
+     ]
+    }
+   },
+   "unconfirmed": [
+    49,
+    49,
+    49
+   ]
+  },
+  {
+   "bar": 51,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      67
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    67
+   ]
+  },
+  {
+   "bar": 52,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      45,
+      45,
+      50,
+      54,
+      57,
+      57,
+      61,
+      62
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    45,
+    45,
+    50,
+    54,
+    57,
+    57,
+    61,
+    62
+   ]
+  },
+  {
+   "bar": 54,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [],
+     "onlyRef": [
+      45
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 55,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      59,
+      61
+     ],
+     "onlyRef": [
+      60
+     ]
+    }
+   },
+   "unconfirmed": [
+    61
+   ]
+  },
+  {
+   "bar": 56,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      45,
+      50,
+      54
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    45,
+    50,
+    54
+   ]
+  },
+  {
+   "bar": 57,
+   "status": "unaligned",
+   "diff": {},
+   "unconfirmed": [
+    37,
+    37,
+    44,
+    47,
+    53,
+    56,
+    56,
+    59,
+    65,
+    83,
+    85
+   ]
+  },
+  {
+   "bar": 58,
+   "status": "unaligned",
+   "diff": {},
+   "unconfirmed": [
+    38,
+    38,
+    45,
+    50,
+    54,
+    54,
+    57,
+    57,
+    62,
+    69,
+    74,
+    78,
+    81,
+    86,
+    90
+   ]
+  },
+  {
+   "bar": 59,
+   "status": "unaligned",
+   "diff": {},
+   "unconfirmed": [
+    39,
+    39,
+    46,
+    46,
+    49,
+    55,
+    55,
+    55,
+    58,
+    61,
+    67,
+    70
+   ]
+  },
+  {
+   "bar": 60,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      61
+     ],
+     "onlyRef": [
+      60
+     ]
+    }
+   },
+   "unconfirmed": [
+    61
+   ]
+  },
+  {
+   "bar": 62,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      93
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 63,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      47,
+      50
+     ],
+     "onlyRef": [
+      49,
+      49,
+      93
+     ]
+    }
+   },
+   "unconfirmed": [
+    47
+   ]
+  },
+  {
+   "bar": 64,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      61
+     ],
+     "onlyRef": [
+      60
+     ]
+    }
+   },
+   "unconfirmed": [
+    61
+   ]
+  },
+  {
+   "bar": 65,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      61
+     ],
+     "onlyRef": [
+      60,
+      66
+     ]
+    }
+   },
+   "unconfirmed": [
+    61
+   ]
+  },
+  {
+   "bar": 66,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      54,
+      54,
+      61,
+      62
+     ],
+     "onlyRef": [
+      53,
+      60
+     ]
+    }
+   },
+   "unconfirmed": [
+    54,
+    54,
+    61
+   ]
+  },
+  {
+   "bar": 67,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      54,
+      54,
+      61
+     ],
+     "onlyRef": [
+      53,
+      53,
+      60
+     ]
+    }
+   },
+   "unconfirmed": [
+    54,
+    54,
+    61
+   ]
+  },
+  {
+   "bar": 68,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      54,
+      54
+     ],
+     "onlyRef": [
+      53,
+      53
+     ]
+    }
+   },
+   "unconfirmed": [
+    54,
+    54
+   ]
+  },
+  {
+   "bar": 69,
+   "status": "differs",
+   "diff": {
+    "OMR Heugel": {
+     "onlyOurs": [
+      54
+     ],
+     "onlyRef": [
+      53
+     ]
+    }
+   },
+   "unconfirmed": [
+    54
+   ]
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 70,
+   "bar": 5,
+   "from": 67,
+   "to": 66,
+   "octave": 0,
+   "step": 3,
+   "alter": 0.5,
+   "refs": [
+    "OMR Heugel"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 139,
+   "bar": 10,
+   "from": 85,
+   "to": 84,
+   "octave": 2,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "OMR Heugel"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 275,
+   "bar": 20,
+   "from": 72,
+   "to": 73,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.5,
+   "refs": [
+    "OMR Heugel"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 306,
+   "bar": 22,
+   "from": 76,
+   "to": 78,
+   "octave": 1,
+   "step": 3,
+   "alter": 0.5,
+   "refs": [
+    "OMR Heugel"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 506,
+   "bar": 33,
+   "from": 32,
+   "to": 31,
+   "octave": -3,
+   "step": 4,
+   "alter": 0.0,
+   "refs": [
+    "OMR Heugel"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 507,
+   "bar": 33,
+   "from": 32,
+   "to": 31,
+   "octave": -3,
+   "step": 4,
+   "alter": 0.0,
+   "refs": [
+    "OMR Heugel"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 508,
+   "bar": 33,
+   "from": 65,
+   "to": 64,
+   "octave": 0,
+   "step": 2,
+   "alter": 0.0,
+   "refs": [
+    "OMR Heugel"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 509,
+   "bar": 33,
+   "from": 53,
+   "to": 52,
+   "octave": -1,
+   "step": 2,
+   "alter": 0.0,
+   "refs": [
+    "OMR Heugel"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 510,
+   "bar": 33,
+   "from": 44,
+   "to": 43,
+   "octave": -2,
+   "step": 4,
+   "alter": 0.0,
+   "refs": [
+    "OMR Heugel"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 511,
+   "bar": 33,
+   "from": 48,
+   "to": 46,
+   "octave": -2,
+   "step": 6,
+   "alter": -0.5,
+   "refs": [
+    "OMR Heugel"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 513,
+   "bar": 33,
+   "from": 53,
+   "to": 52,
+   "octave": -1,
+   "step": 2,
+   "alter": 0.0,
+   "refs": [
+    "OMR Heugel"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 514,
+   "bar": 33,
+   "from": 53,
+   "to": 52,
+   "octave": -1,
+   "step": 2,
+   "alter": 0.0,
+   "refs": [
+    "OMR Heugel"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 516,
+   "bar": 34,
+   "from": 57,
+   "to": 55,
+   "octave": -1,
+   "step": 4,
+   "alter": 0.0,
+   "refs": [
+    "OMR Heugel"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 562,
+   "bar": 36,
+   "from": 82,
+   "to": 81,
+   "octave": 1,
+   "step": 5,
+   "alter": 0.0,
+   "refs": [
+    "OMR Heugel"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 591,
+   "bar": 39,
+   "from": 85,
+   "to": 84,
+   "octave": 2,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "OMR Heugel"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 830,
+   "bar": 55,
+   "from": 61,
+   "to": 60,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "OMR Heugel"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 895,
+   "bar": 60,
+   "from": 61,
+   "to": 60,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "OMR Heugel"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 940,
+   "bar": 64,
+   "from": 61,
+   "to": 60,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "OMR Heugel"
+   ],
+   "agree": 1,
+   "of": 1
+  }
+ ]
+}

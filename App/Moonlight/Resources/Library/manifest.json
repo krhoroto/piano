@@ -2153,6 +2153,31 @@
    }
   },
   {
+   "id": "massenet_thais_meditation",
+   "title": "타이스 명상곡",
+   "titleEn": "Thaïs: Méditation (piano transcription)",
+   "composer": "마스네",
+   "collection": "마스네",
+   "order": 1,
+   "verification": {
+    "status": "checked",
+    "notesConfirmed": 0.8337,
+    "refCoverage": 0.9429,
+    "against": [
+     "OMR Heugel"
+    ],
+    "corrections": 0
+   },
+   "durationHintSec": 320.0,
+   "character": "오페라 「타이스」 2막의 간주곡. 바이올린 독주로 유명한 선율을 오페라의 출판사 외젤(Heugel)이 피아노 독주용으로 펴낸 편곡판. 고요한 기도처럼 시작해 가운데에서 격정적으로 고조된 뒤 다시 잦아든다.",
+   "source": {
+    "edition": "Heugel & Cie, Paris — transcription pour piano seul (IMSLP #10360)",
+    "license": "Public Domain (edition); transcription CC0 1.0",
+    "encoder": "Moonlight (hand transcription, checked against Audiveris OMR)",
+    "mutopiaId": ""
+   }
+  },
+  {
    "id": "grieg_troldhaugen",
    "title": "트롤하우겐의 결혼식 날 (서정 소품 Op.65-6)",
    "titleEn": "Lyric Pieces Op.65 No.6 \"Wedding Day at Troldhaugen\"",

@@ -34,9 +34,10 @@ fi
 mkdir -p sources/asap/campanella
 musicxml2ly --no-beaming -o sources/asap/campanella/campanella.ly \
   refs/asap/Liszt/Gran_Etudes_de_Paganini/2_La_campanella/xml_score.musicxml
-# Our own transcriptions (committed): Debussy Rêverie, hand-transcribed from the Fromont 1905 (PD) and
+# Our own transcriptions (committed): Massenet Thaïs Méditation (Heugel piano solo, PD), Debussy Rêverie, hand-transcribed from the Fromont 1905 (PD) and
 # Zheng 2024 (CC BY-SA 4.0) editions on IMSLP
 mkdir -p sources/own && cp -r transcriptions/. sources/own/
 # ... and their verification references: Audiveris OMR of both editions (branch omr-output, .github/workflows/omr.yml)
-mkdir -p refs/omr && for f in reverie_fromont reverie_zxh; do [ -f refs/omr/$f.mxl ] || curl -sfL -o refs/omr/$f.mxl https://raw.githubusercontent.com/krhoroto/piano/omr-output/$f.mxl || echo "warning: OMR ref $f missing (Rêverie verified when it was added)"; done
+mkdir -p refs/omr && cp transcriptions/massenet_thais_meditation/omr_heugel.mxl refs/omr/thais_heugel.mxl
+for f in reverie_fromont reverie_zxh; do [ -f refs/omr/$f.mxl ] || curl -sfL -o refs/omr/$f.mxl https://raw.githubusercontent.com/krhoroto/piano/omr-output/$f.mxl || echo "warning: OMR ref $f missing (Rêverie verified when it was added)"; done
 pip install -q mido   # verify_performances.py

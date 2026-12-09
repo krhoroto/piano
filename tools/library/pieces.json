@@ -825,6 +825,15 @@
    "order": 1
   },
   {
+   "id": "massenet_thais_meditation",
+   "source": "own/massenet_thais_meditation/massenet_thais_meditation.ly",
+   "title": "타이스 명상곡",
+   "titleEn": "Thaïs: Méditation (piano transcription)",
+   "composer": "마스네",
+   "collection": "마스네",
+   "order": 1
+  },
+  {
    "id": "grieg_troldhaugen",
    "source": "mutopia/GriegE/O65/troldhaugen/troldhaugen.ly",
    "title": "트롤하우겐의 결혼식 날 (서정 소품 Op.65-6)",

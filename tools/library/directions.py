@@ -51,11 +51,11 @@ R = {k: re.compile(v, re.I) for k, v in {
     "dim": r"(?<![a-z])(dim|decresc|descresc|diminuendo|smorz|calando|morendo|perdendo)",
     # touch
     "legatissimo": r"legatiss",
-    "legato": r"(?<![a-z])legato",
+    "legato": r"(?<![a-z])legato|soutenu",
     "staccato": r"staccato",
     "leggiero": r"leggier|scherz|sur la langue|brillante",
-    "soft": r"sotto voce|mezza voce|sempre pianissimo|con sordina|du bout de la pensée|obtenir un creux|très perdu|enfouissez le son",
-    "dolce": r"dolc",
+    "soft": r"sotto voce|mezza voce|sempre pianissimo|con sordina|du bout de la pensée|obtenir un creux|très perdu|enfouissez le son|^2 ped\.?$",
+    "dolce": r"dolc|^dol\.$",
     "forza": r"con forza|pesante|risoluto|appassionato|con fuoco|il più forte|più forte|piu forte|con brio",
     "canto": r"il canto|il tema|très luisant",
     "marcato": r"marcato|(?<![a-z])marc\.",
@@ -69,7 +69,7 @@ R = {k: re.compile(v, re.I) for k, v in {
 }.items()}
 
 META = re.compile(r"^(\(?[mM]\.[sdg]\.\)?|\d~\d|clefs\..*|coda|trio|repeat 8va|simile|a|poco|molto|sempre|ma sempre|meno"
-                  r"|molto e con brio|attacca.*|\(a tempo\)|[lr]\.h\.|\d+|fine)$", re.I)
+                  r"|molto e con brio|attacca.*|\(a tempo\)|[lr]\.h\.|\d+|fine|subito)$", re.I)
 
 
 def classify(text):
