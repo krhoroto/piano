@@ -1,0 +1,36 @@
+{
+ "piece": "beethoven_fur_elise",
+ "corrections": [],
+ "rejected": [
+  {
+   "o": "fur_Elise_WoO59.ly:47:17",
+   "bar": 1,
+   "from": 76,
+   "to": 74,
+   "octave": 1,
+   "step": 1,
+   "alter": 0.0,
+   "why": "rejected 2026-12-10: pickup/first-bar alignment artefact (the references put the upbeat in its own bar)"
+  },
+  {
+   "o": "fur_Elise_WoO59.ly:47:21",
+   "bar": 1,
+   "from": 71,
+   "to": 72,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.0,
+   "why": "rejected 2026-12-10: pickup/first-bar alignment artefact (the references put the upbeat in its own bar)"
+  },
+  {
+   "o": "fur_Elise_WoO59.ly:105:10",
+   "bar": 29,
+   "from": 64,
+   "to": 65,
+   "octave": 0,
+   "step": 3,
+   "alter": 0.0,
+   "why": "rejected 2026-12-10: 3 PDMX encodings read F4, a fourth agrees with neither; kept as an edition variant"
+  }
+ ]
+}

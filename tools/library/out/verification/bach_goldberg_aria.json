@@ -1,0 +1,11 @@
+{
+ "piece": "bach_goldberg_aria",
+ "summary": {
+  "notes": 399,
+  "unconfirmedNotes": 0,
+  "refCoverage": 1.0,
+  "exact": 32
+ },
+ "detail": [],
+ "proposedCorrections": []
+}

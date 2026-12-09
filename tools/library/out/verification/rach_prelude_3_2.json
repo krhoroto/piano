@@ -1,0 +1,714 @@
+{
+ "piece": "rach_prelude_3_2",
+ "summary": {
+  "notes": 1812,
+  "unconfirmedNotes": 6,
+  "refCoverage": 0.9034,
+  "differs": 30,
+  "exact": 31
+ },
+ "detail": [
+  {
+   "bar": 1,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      25,
+      37,
+      49
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    25,
+    37,
+    49
+   ]
+  },
+  {
+   "bar": 5,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      63,
+      75
+     ],
+     "onlyRef": [
+      62,
+      74
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 10,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      49,
+      54
+     ],
+     "onlyRef": [
+      25,
+      50
+     ]
+    }
+   },
+   "unconfirmed": [
+    49
+   ]
+  },
+  {
+   "bar": 11,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      55,
+      56
+     ],
+     "onlyRef": [
+      31,
+      32
+     ]
+    }
+   },
+   "unconfirmed": [
+    55
+   ]
+  },
+  {
+   "bar": 12,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      49
+     ],
+     "onlyRef": [
+      25
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 21,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      69
+     ],
+     "onlyRef": [
+      70
+     ]
+    }
+   },
+   "unconfirmed": [
+    69
+   ]
+  },
+  {
+   "bar": 26,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      63,
+      63
+     ],
+     "onlyRef": [
+      62,
+      62
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 35,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      75,
+      76,
+      76,
+      78,
+      80,
+      80
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 36,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      68,
+      69,
+      69,
+      71,
+      72,
+      73,
+      73,
+      73,
+      73,
+      75,
+      76,
+      76
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 37,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      64,
+      64
+     ],
+     "onlyRef": [
+      63,
+      65,
+      65,
+      65,
+      65,
+      65,
+      66,
+      66,
+      66,
+      68,
+      68,
+      68,
+      69,
+      69
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 38,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      56,
+      57,
+      57,
+      59,
+      60,
+      61,
+      61,
+      61,
+      61,
+      63,
+      64,
+      64
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 39,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      52,
+      52
+     ],
+     "onlyRef": [
+      51,
+      53,
+      53,
+      53,
+      53,
+      53,
+      54,
+      54,
+      54,
+      56,
+      56,
+      56,
+      57,
+      57
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 40,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      48,
+      49,
+      49,
+      51,
+      51,
+      52,
+      52,
+      52,
+      52,
+      54,
+      56,
+      56
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 41,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      48,
+      48,
+      49,
+      49,
+      49,
+      49,
+      51,
+      51,
+      52,
+      52,
+      52,
+      52
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 42,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      48,
+      48,
+      49,
+      49,
+      49,
+      49,
+      51,
+      51,
+      52,
+      52,
+      52,
+      52
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 45,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      25,
+      28,
+      32,
+      32,
+      33,
+      37,
+      44,
+      45,
+      49,
+      52,
+      56,
+      56,
+      57,
+      61,
+      68,
+      69
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 46,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      25,
+      28,
+      32,
+      32,
+      33,
+      37,
+      44,
+      45,
+      49,
+      52,
+      56,
+      56,
+      57,
+      61,
+      68,
+      69
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 47,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      25,
+      28,
+      32,
+      35,
+      36,
+      37,
+      47,
+      48,
+      49,
+      52,
+      56,
+      59,
+      60,
+      61,
+      71,
+      72
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 48,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      28,
+      32,
+      35,
+      39,
+      40,
+      40,
+      51,
+      52,
+      52,
+      56,
+      59,
+      63,
+      64,
+      64,
+      75,
+      76
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 49,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      32,
+      35,
+      39,
+      44,
+      56,
+      59,
+      63,
+      68
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 51,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      25,
+      32,
+      33,
+      37,
+      44,
+      45,
+      49,
+      56,
+      57,
+      61,
+      68,
+      69
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 52,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      25,
+      28,
+      32,
+      32,
+      33,
+      37,
+      44,
+      45,
+      49,
+      52,
+      56,
+      56,
+      57,
+      61,
+      68,
+      69
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 53,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      54
+     ],
+     "onlyRef": [
+      25,
+      37,
+      49,
+      50,
+      61
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 54,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      31,
+      32,
+      43,
+      44,
+      55,
+      56
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 55,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      25,
+      37,
+      49
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 56,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      25,
+      37,
+      49
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 57,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      25,
+      37,
+      49
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 58,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      25,
+      37,
+      49
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 59,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      25,
+      37,
+      49
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 60,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      25,
+      37,
+      49
+     ]
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 139,
+   "bar": 5,
+   "from": 63,
+   "to": 62,
+   "octave": 0,
+   "step": 1,
+   "alter": 0.0,
+   "refs": [
+    "PDMX MuseScore 1"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 141,
+   "bar": 5,
+   "from": 75,
+   "to": 74,
+   "octave": 1,
+   "step": 1,
+   "alter": 0.0,
+   "refs": [
+    "PDMX MuseScore 1"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 646,
+   "bar": 21,
+   "from": 69,
+   "to": 70,
+   "octave": 0,
+   "step": 5,
+   "alter": 0.5,
+   "refs": [
+    "PDMX MuseScore 1"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 743,
+   "bar": 26,
+   "from": 63,
+   "to": 62,
+   "octave": 0,
+   "step": 1,
+   "alter": 0.0,
+   "refs": [
+    "PDMX MuseScore 1"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 748,
+   "bar": 26,
+   "from": 63,
+   "to": 62,
+   "octave": 0,
+   "step": 1,
+   "alter": 0.0,
+   "refs": [
+    "PDMX MuseScore 1"
+   ],
+   "agree": 1,
+   "of": 1
+  }
+ ]
+}

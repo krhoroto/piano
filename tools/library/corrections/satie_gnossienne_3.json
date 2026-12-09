@@ -1,0 +1,15 @@
+{
+ "piece": "satie_gnossienne_3",
+ "corrections": [
+  {
+   "o": "no_3.ly:387:2",
+   "bar": 8,
+   "from": 50,
+   "to": 38,
+   "octave": -2,
+   "step": 1,
+   "alter": 0.0,
+   "why": "PDMX encoding reads D2; the same figure in bar 10 has D2 (Mutopia octave slip)"
+  }
+ ]
+}

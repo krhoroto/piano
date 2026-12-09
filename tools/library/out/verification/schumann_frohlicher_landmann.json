@@ -1,0 +1,54 @@
+{
+ "piece": "schumann_frohlicher_landmann",
+ "summary": {
+  "notes": 354,
+  "unconfirmedNotes": 5,
+  "refCoverage": 0.9972,
+  "differs": 2,
+  "exact": 18
+ },
+ "detail": [
+  {
+   "bar": 1,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      48
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    48
+   ]
+  },
+  {
+   "bar": 3,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      58,
+      58,
+      60,
+      60
+     ],
+     "onlyRef": [
+      70,
+      70,
+      72,
+      72
+     ]
+    }
+   },
+   "unconfirmed": [
+    58,
+    58,
+    60,
+    60
+   ]
+  }
+ ],
+ "proposedCorrections": []
+}

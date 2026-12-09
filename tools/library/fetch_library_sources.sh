@@ -62,3 +62,13 @@ mkdir -p refs/omr && cp transcriptions/massenet_thais_meditation/omr_heugel.mxl 
 cp transcriptions/debussy_reverie/omr_fromont.mxl refs/omr/reverie_fromont.mxl
 cp transcriptions/debussy_reverie/omr_zxh.mxl refs/omr/reverie_zxh.mxl
 pip install -q mido   # verify_performances.py
+# PDMX (public-domain MuseScore scores, zenodo 15571083) subset, fetched by .github/workflows/pdmx.yml to branch pdmx-output
+python3 - <<'P'
+import json, os, subprocess
+for pid, refs in json.load(open("refs.json")).items():
+    for r in refs:
+        if "pdmx" in r and not os.path.exists(os.path.join("refs", r["path"])):
+            os.makedirs(os.path.dirname(os.path.join("refs", r["path"])), exist_ok=True)
+            subprocess.run(["curl", "-sfL", "-o", os.path.join("refs", r["path"]),
+                            "https://raw.githubusercontent.com/krhoroto/piano/pdmx-output/" + r["pdmx"]], check=False)
+P

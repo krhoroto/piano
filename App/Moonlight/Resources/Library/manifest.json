@@ -192,12 +192,15 @@
    "order": 19,
    "verification": {
     "status": "checked",
-    "notesConfirmed": 0.989,
+    "notesConfirmed": 0.9954,
     "refCoverage": 0.9972,
     "against": [
-     "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001"
+     "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001",
+     "PDMX MuseScore 1",
+     "PDMX MuseScore 2",
+     "PDMX MuseScore 3"
     ],
-    "corrections": 0
+    "corrections": 2
    },
    "durationHintSec": 239.8,
    "character": "17세 쇼팽의 유작. 마단조의 단순하고 슬픈 선율과 셋잇단 펼침화음이에요.",
@@ -1362,12 +1365,15 @@
    "order": 2,
    "verification": {
     "status": "checked",
-    "notesConfirmed": 0.9907,
-    "refCoverage": 0.996,
+    "notesConfirmed": 0.994,
+    "refCoverage": 0.9993,
     "against": [
-     "DCML debussy_deux_arabesques l066-01_arabesques_premiere"
+     "DCML debussy_deux_arabesques l066-01_arabesques_premiere",
+     "PDMX MuseScore 1",
+     "PDMX MuseScore 2",
+     "PDMX MuseScore 3"
     ],
-    "corrections": 0
+    "corrections": 8
    },
    "durationHintSec": 250.0,
    "character": "물결처럼 흐르는 셋잇단 아르페지오 위의 우아한 선율.",
@@ -1413,9 +1419,15 @@
    "collection": "사티",
    "order": 1,
    "verification": {
-    "status": "singleSource",
-    "notesConfirmed": null,
-    "against": [],
+    "status": "checked",
+    "notesConfirmed": 1.0,
+    "refCoverage": 1.0,
+    "against": [
+     "PDMX MuseScore 1",
+     "PDMX MuseScore 2",
+     "PDMX MuseScore 3",
+     "PDMX MuseScore 4"
+    ],
     "corrections": 0
    },
    "durationHintSec": 200.0,
@@ -1435,9 +1447,12 @@
    "collection": "사티",
    "order": 2,
    "verification": {
-    "status": "singleSource",
-    "notesConfirmed": null,
-    "against": [],
+    "status": "checked",
+    "notesConfirmed": 0.975,
+    "refCoverage": 1.0,
+    "against": [
+     "PDMX MuseScore 1"
+    ],
     "corrections": 0
    },
    "durationHintSec": 236.5,
@@ -1482,9 +1497,12 @@
    "collection": "리스트",
    "order": 2,
    "verification": {
-    "status": "singleSource",
-    "notesConfirmed": null,
-    "against": [],
+    "status": "checked",
+    "notesConfirmed": 0.9845,
+    "refCoverage": 0.9816,
+    "against": [
+     "PDMX MuseScore 1"
+    ],
     "corrections": 0
    },
    "durationHintSec": 270.0,
@@ -1554,9 +1572,12 @@
    "collection": "라흐마니노프",
    "order": 0,
    "verification": {
-    "status": "singleSource",
-    "notesConfirmed": null,
-    "against": [],
+    "status": "checked",
+    "notesConfirmed": 0.9967,
+    "refCoverage": 0.9034,
+    "against": [
+     "PDMX MuseScore 1"
+    ],
     "corrections": 0
    },
    "durationHintSec": 240.1,
@@ -1576,9 +1597,15 @@
    "collection": "베토벤 소품",
    "order": 1,
    "verification": {
-    "status": "singleSource",
-    "notesConfirmed": null,
-    "against": [],
+    "status": "checked",
+    "notesConfirmed": 0.9878,
+    "refCoverage": 0.9856,
+    "against": [
+     "PDMX MuseScore 1",
+     "PDMX MuseScore 2",
+     "PDMX MuseScore 3",
+     "PDMX MuseScore 4"
+    ],
     "corrections": 0
    },
    "durationHintSec": 180.1,
@@ -1720,9 +1747,13 @@
    "collection": "바흐 인벤션·아리아",
    "order": 20,
    "verification": {
-    "status": "singleSource",
-    "notesConfirmed": null,
-    "against": [],
+    "status": "checked",
+    "notesConfirmed": 1.0,
+    "refCoverage": 1.0,
+    "against": [
+     "PDMX MuseScore 1",
+     "PDMX MuseScore 2"
+    ],
     "corrections": 0
    },
    "durationHintSec": 260.0,
@@ -1794,10 +1825,14 @@
    "collection": "모차르트",
    "order": 5,
    "verification": {
-    "status": "singleSource",
-    "notesConfirmed": null,
-    "against": [],
-    "corrections": 0
+    "status": "checked",
+    "notesConfirmed": 0.9316,
+    "refCoverage": 0.9108,
+    "against": [
+     "PDMX MuseScore 1",
+     "PDMX MuseScore 2"
+    ],
+    "corrections": 4
    },
    "durationHintSec": 329.9,
    "character": "어두운 즉흥 같은 도입과 레치타티보 뒤에, 밝은 라장조 알레그레토로 빠져나오는 곡.",
@@ -2127,9 +2162,12 @@
    "collection": "슈만",
    "order": 2,
    "verification": {
-    "status": "singleSource",
-    "notesConfirmed": null,
-    "against": [],
+    "status": "checked",
+    "notesConfirmed": 0.9859,
+    "refCoverage": 0.9972,
+    "against": [
+     "PDMX MuseScore 1"
+    ],
     "corrections": 0
    },
    "durationHintSec": 45.0,
@@ -2149,9 +2187,12 @@
    "collection": "멘델스존",
    "order": 1,
    "verification": {
-    "status": "singleSource",
-    "notesConfirmed": null,
-    "against": [],
+    "status": "checked",
+    "notesConfirmed": 0.97,
+    "refCoverage": 0.9932,
+    "against": [
+     "PDMX MuseScore 1"
+    ],
     "corrections": 0
    },
    "durationHintSec": 130.2,
@@ -2244,12 +2285,14 @@
    "order": 4,
    "verification": {
     "status": "checked",
-    "notesConfirmed": 0.9917,
-    "refCoverage": 0.99,
+    "notesConfirmed": 0.9994,
+    "refCoverage": 0.9939,
     "against": [
-     "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme"
+     "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme",
+     "PDMX MuseScore 1",
+     "PDMX MuseScore 2"
     ],
-    "corrections": 0
+    "corrections": 13
    },
    "durationHintSec": 220.0,
    "character": "빠르게 반짝이는 셋잇단 장식과 장난스러운 리듬의 밝은 아라베스크.",
@@ -2268,10 +2311,14 @@
    "collection": "사티",
    "order": 3,
    "verification": {
-    "status": "singleSource",
-    "notesConfirmed": null,
-    "against": [],
-    "corrections": 0
+    "status": "checked",
+    "notesConfirmed": 1.0,
+    "refCoverage": 1.0,
+    "against": [
+     "PDMX MuseScore 1",
+     "PDMX MuseScore 2"
+    ],
+    "corrections": 1
    },
    "durationHintSec": 180.0,
    "character": "마디줄 없이 떠도는 이국적인 선율. 악보의 엉뚱한 지시어도 유명해요.",
@@ -2290,9 +2337,13 @@
    "collection": "부르크뮐러",
    "order": 1,
    "verification": {
-    "status": "singleSource",
-    "notesConfirmed": null,
-    "against": [],
+    "status": "checked",
+    "notesConfirmed": 1.0,
+    "refCoverage": 1.0,
+    "against": [
+     "PDMX MuseScore 1",
+     "PDMX MuseScore 2"
+    ],
     "corrections": 0
    },
    "durationHintSec": 50.0,

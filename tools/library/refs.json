@@ -738,6 +738,24 @@
    "name": "DCML debussy_deux_arabesques l066-01_arabesques_premiere",
    "path": "dcml/debussy_deux_arabesques/l066-01_arabesques_premiere.tsv",
    "format": "dcml"
+  },
+  {
+   "name": "PDMX MuseScore 1",
+   "path": "pdmx/QmSiufNxXsLotuQDJMEjTj3AbLr5H4K3mfB4LbjeB6UwTm.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/10/25/QmSiufNxXsLotuQDJMEjTj3AbLr5H4K3mfB4LbjeB6UwTm.mxl"
+  },
+  {
+   "name": "PDMX MuseScore 2",
+   "path": "pdmx/QmXiRmqeQHuWovn9Fv2jHc2CZ4eXTeMvbKoCrfkcYBG4TZ.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/15/25/QmXiRmqeQHuWovn9Fv2jHc2CZ4eXTeMvbKoCrfkcYBG4TZ.mxl"
+  },
+  {
+   "name": "PDMX MuseScore 3",
+   "path": "pdmx/Qmc8Ac6EpD3tqevhSjSYdxhpvkZhHUXrsM7hhrdysAYpts.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/2/7/Qmc8Ac6EpD3tqevhSjSYdxhpvkZhHUXrsM7hhrdysAYpts.mxl"
   }
  ],
  "debussy_arabesque_2": [
@@ -745,6 +763,18 @@
    "name": "DCML debussy_deux_arabesques l066-02_arabesques_deuxieme",
    "path": "dcml/debussy_deux_arabesques/l066-02_arabesques_deuxieme.tsv",
    "format": "dcml"
+  },
+  {
+   "name": "PDMX MuseScore 1",
+   "path": "pdmx/QmUAYMoNgNjpMXHGPeze3PJUxVMUG3EAWbnn6XQXnb9ufp.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/12/10/QmUAYMoNgNjpMXHGPeze3PJUxVMUG3EAWbnn6XQXnb9ufp.mxl"
+  },
+  {
+   "name": "PDMX MuseScore 2",
+   "path": "pdmx/QmRczuVSw9nbQcTGLehCXm2w2cAXYnMjztKHvLpHjQsDDb.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/9/13/QmRczuVSw9nbQcTGLehCXm2w2cAXYnMjztKHvLpHjQsDDb.mxl"
   }
  ],
  "grieg_troldhaugen": [
@@ -773,6 +803,173 @@
    "name": "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001",
    "path": "chopin-fe/072-1-MEIf-001-nocturne.krn",
    "format": "humdrum"
+  },
+  {
+   "name": "PDMX MuseScore 1",
+   "path": "pdmx/QmQgh5FieDx21wumrAaDFSzK6vANwpsT8nQkehcXwWuBDB.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/8/21/QmQgh5FieDx21wumrAaDFSzK6vANwpsT8nQkehcXwWuBDB.mxl"
+  },
+  {
+   "name": "PDMX MuseScore 2",
+   "path": "pdmx/QmZjvcr2jKehXfKzwznakmHNVAdwN2zX86NGYD7DHw4Qgz.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/17/26/QmZjvcr2jKehXfKzwznakmHNVAdwN2zX86NGYD7DHw4Qgz.mxl"
+  },
+  {
+   "name": "PDMX MuseScore 3",
+   "path": "pdmx/QmWvLCpMM1Lje5Rsap3DUms2tbeqCG8cVsxHwKFC3hrsCw.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/14/48/QmWvLCpMM1Lje5Rsap3DUms2tbeqCG8cVsxHwKFC3hrsCw.mxl"
+  }
+ ],
+ "satie_gymnopedie_1": [
+  {
+   "name": "PDMX MuseScore 1",
+   "path": "pdmx/QmTf8HrAHSEujZsbJngMNUHwSs1hc2thT7kftUpuU6Q3tK.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/11/19/QmTf8HrAHSEujZsbJngMNUHwSs1hc2thT7kftUpuU6Q3tK.mxl"
+  },
+  {
+   "name": "PDMX MuseScore 2",
+   "path": "pdmx/QmbTsuiYPT15CJGqjv82tUPrrJczJ3YgS8twXdrjwwZ6Bu.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/1/45/QmbTsuiYPT15CJGqjv82tUPrrJczJ3YgS8twXdrjwwZ6Bu.mxl"
+  },
+  {
+   "name": "PDMX MuseScore 3",
+   "path": "pdmx/QmRBLhDuMdEtFet2nSQ5vKRny8wQG42VMBsitwhwL65Eet.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/9/12/QmRBLhDuMdEtFet2nSQ5vKRny8wQG42VMBsitwhwL65Eet.mxl"
+  },
+  {
+   "name": "PDMX MuseScore 4",
+   "path": "pdmx/QmVxZard9xHF9pb3cK8nwFrJ1e5YBG5TcysiaMFo2pzXeM.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/13/52/QmVxZard9xHF9pb3cK8nwFrJ1e5YBG5TcysiaMFo2pzXeM.mxl"
+  }
+ ],
+ "satie_gnossienne_1": [
+  {
+   "name": "PDMX MuseScore 1",
+   "path": "pdmx/QmVeE1aDqUrQejS65Eswo3mKcktLRsGwtuA47TC5sSofKE.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/13/17/QmVeE1aDqUrQejS65Eswo3mKcktLRsGwtuA47TC5sSofKE.mxl",
+   "rebar": true
+  }
+ ],
+ "satie_gnossienne_3": [
+  {
+   "name": "PDMX MuseScore 1",
+   "path": "pdmx/QmTjtmaXgH4Xr81Xkdgs4YFRTwvuoXcoGagyjmez2pkuEJ.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/11/26/QmTjtmaXgH4Xr81Xkdgs4YFRTwvuoXcoGagyjmez2pkuEJ.mxl"
+  },
+  {
+   "name": "PDMX MuseScore 2",
+   "path": "pdmx/QmbytAu6y5T6zgLnKPQxWsQiyXMpN9vYGGTxFK5wreMhbV.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/1/54/QmbytAu6y5T6zgLnKPQxWsQiyXMpN9vYGGTxFK5wreMhbV.mxl"
+  }
+ ],
+ "liszt_consolation_3": [
+  {
+   "name": "PDMX MuseScore 1",
+   "path": "pdmx/QmfXbEJeEweH3rxa5JSEiFcxcPvyxagHgDKKbHokHuYKeX.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/5/53/QmfXbEJeEweH3rxa5JSEiFcxcPvyxagHgDKKbHokHuYKeX.mxl"
+  }
+ ],
+ "beethoven_fur_elise": [
+  {
+   "name": "PDMX MuseScore 1",
+   "path": "pdmx/QmdXWkWbF5xQQnBwYR2LFiiSDjY7kWswUocDNAwKbeviFe.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/3/53/QmdXWkWbF5xQQnBwYR2LFiiSDjY7kWswUocDNAwKbeviFe.mxl"
+  },
+  {
+   "name": "PDMX MuseScore 2",
+   "path": "pdmx/QmejNxQRaxmuxkt6khpdU54TKFybehBpATV42wHUNVpfs4.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/4/26/QmejNxQRaxmuxkt6khpdU54TKFybehBpATV42wHUNVpfs4.mxl"
+  },
+  {
+   "name": "PDMX MuseScore 3",
+   "path": "pdmx/QmdsaGvFWZ8VSzf5PFPfbLkbQvvDSjvRXyjP7MfkKq4C8s.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/3/42/QmdsaGvFWZ8VSzf5PFPfbLkbQvvDSjvRXyjP7MfkKq4C8s.mxl"
+  },
+  {
+   "name": "PDMX MuseScore 4",
+   "path": "pdmx/QmPQf5V8hciSVfF4fPfZ84bLLNE8JhPw2ozE6x1ZZFLw3P.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/7/39/QmPQf5V8hciSVfF4fPfZ84bLLNE8JhPw2ozE6x1ZZFLw3P.mxl"
+  }
+ ],
+ "bach_goldberg_aria": [
+  {
+   "name": "PDMX MuseScore 1",
+   "path": "pdmx/QmarbZCSGa3PYyGEQbpYcUKEaJje55RPmjoXLXKrWAF7wK.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/0/40/QmarbZCSGa3PYyGEQbpYcUKEaJje55RPmjoXLXKrWAF7wK.mxl"
+  },
+  {
+   "name": "PDMX MuseScore 2",
+   "path": "pdmx/QmYpM523edZUV5ZBdpHhot2ffTYd9BCEKDetKW8cFC89sw.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/16/36/QmYpM523edZUV5ZBdpHhot2ffTYd9BCEKDetKW8cFC89sw.mxl"
+  }
+ ],
+ "mozart_fantasia_k397": [
+  {
+   "name": "PDMX MuseScore 1",
+   "path": "pdmx/QmXUXkzJcmVDCpAi6QLW9PJGXT1yRFpF1CafihMAqWiMqN.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/15/47/QmXUXkzJcmVDCpAi6QLW9PJGXT1yRFpF1CafihMAqWiMqN.mxl"
+  },
+  {
+   "name": "PDMX MuseScore 2",
+   "path": "pdmx/QmQwbzJxX8Qsr5FKKmvGVQm3MteDfUQZKQojt4BpTuBDkB.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/8/50/QmQwbzJxX8Qsr5FKKmvGVQm3MteDfUQZKQojt4BpTuBDkB.mxl"
+  }
+ ],
+ "schumann_frohlicher_landmann": [
+  {
+   "name": "PDMX MuseScore 1",
+   "path": "pdmx/QmUjLViyrL4YTakw284DWbAKEBJKtWED9F8aQJYfpGm4hW.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/12/26/QmUjLViyrL4YTakw284DWbAKEBJKtWED9F8aQJYfpGm4hW.mxl"
+  }
+ ],
+ "mendelssohn_gondola_19_6": [
+  {
+   "name": "PDMX MuseScore 1",
+   "path": "pdmx/QmbJkUJfWcm6r5qHX2RHTwLaUeWDqFsAEuCcTMDFDEiDvp.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/1/27/QmbJkUJfWcm6r5qHX2RHTwLaUeWDqFsAEuCcTMDFDEiDvp.mxl"
+  }
+ ],
+ "burgmuller_arabesque": [
+  {
+   "name": "PDMX MuseScore 1",
+   "path": "pdmx/QmZfHayYiHJJBpxa5yZpMwR9RDMcDRYGvFC25NyyKa8ziH.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/17/19/QmZfHayYiHJJBpxa5yZpMwR9RDMcDRYGvFC25NyyKa8ziH.mxl"
+  },
+  {
+   "name": "PDMX MuseScore 2",
+   "path": "pdmx/QmTvMxdMwcpLqNRRV8UBcFWvezab2dcr66WS7kVSAcF4dH.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/11/48/QmTvMxdMwcpLqNRRV8UBcFWvezab2dcr66WS7kVSAcF4dH.mxl"
+  }
+ ],
+ "rach_prelude_3_2": [
+  {
+   "name": "PDMX MuseScore 1",
+   "path": "pdmx/QmSUDHGgsU29t731Aar6xWBZnkp2QLrs6mPQWMk8uPsiNh.mxl",
+   "format": "musicxml",
+   "pdmx": "mxl/mxl/10/47/QmSUDHGgsU29t731Aar6xWBZnkp2QLrs6mPQWMk8uPsiNh.mxl"
   }
  ]
 }

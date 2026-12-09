@@ -1,0 +1,26 @@
+{
+ "piece": "liszt_consolation_3",
+ "corrections": [],
+ "rejected": [
+  {
+   "o": "liszt-consolation-no3.ly:84:34",
+   "bar": 42,
+   "from": 80,
+   "to": 82,
+   "octave": 1,
+   "step": 6,
+   "alter": -0.5,
+   "why": "rejected 2026-12-10: only one PDMX (MuseScore user) encoding reads it this way and no second source or pianist data confirms it; kept the Mutopia pitch, listed as unresolved"
+  },
+  {
+   "o": "liszt-consolation-no3.ly:100:9",
+   "bar": 57,
+   "from": 101,
+   "to": 100,
+   "octave": 3,
+   "step": 3,
+   "alter": -0.5,
+   "why": "rejected 2026-12-10: only one PDMX (MuseScore user) encoding reads it this way and no second source or pianist data confirms it; kept the Mutopia pitch, listed as unresolved"
+  }
+ ]
+}

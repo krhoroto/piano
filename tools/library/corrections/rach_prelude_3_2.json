@@ -1,0 +1,56 @@
+{
+ "piece": "rach_prelude_3_2",
+ "corrections": [],
+ "rejected": [
+  {
+   "o": "rach-prelude-op3-no2.ly:1446:18",
+   "bar": 5,
+   "from": 63,
+   "to": 62,
+   "octave": 0,
+   "step": 1,
+   "alter": 0.0,
+   "why": "rejected 2026-12-10: the PDMX encoding disagrees, but both recorded pianists (MAESTRO) play the Mutopia pitch"
+  },
+  {
+   "o": "rach-prelude-op3-no2.ly:1446:24",
+   "bar": 5,
+   "from": 75,
+   "to": 74,
+   "octave": 1,
+   "step": 1,
+   "alter": 0.0,
+   "why": "rejected 2026-12-10: the PDMX encoding disagrees, but both recorded pianists (MAESTRO) play the Mutopia pitch"
+  },
+  {
+   "o": "rach-prelude-op3-no2.ly:583:16",
+   "bar": 21,
+   "from": 69,
+   "to": 70,
+   "octave": 0,
+   "step": 5,
+   "alter": 0.5,
+   "why": "rejected 2026-12-10: the PDMX encoding disagrees, but both recorded pianists (MAESTRO) play the Mutopia pitch"
+  },
+  {
+   "o": "rach-prelude-op3-no2.ly:645:16",
+   "bar": 26,
+   "from": 63,
+   "to": 62,
+   "octave": 0,
+   "step": 1,
+   "alter": 0.0,
+   "why": "rejected 2026-12-10: the PDMX encoding disagrees, but both recorded pianists (MAESTRO) play the Mutopia pitch"
+  },
+  {
+   "o": "rach-prelude-op3-no2.ly:648:16",
+   "bar": 26,
+   "from": 63,
+   "to": 62,
+   "octave": 0,
+   "step": 1,
+   "alter": 0.0,
+   "why": "rejected 2026-12-10: the PDMX encoding disagrees, but both recorded pianists (MAESTRO) play the Mutopia pitch"
+  }
+ ]
+}

@@ -1,0 +1,674 @@
+{
+ "piece": "tchaikovsky_old_french_song",
+ "summary": {
+  "notes": 194,
+  "unconfirmedNotes": 62,
+  "refCoverage": 0.4597,
+  "differs": 24,
+  "unaligned": 8
+ },
+ "detail": [
+  {
+   "bar": 1,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      60,
+      60
+     ],
+     "onlyRef": [
+      43,
+      55,
+      55,
+      55,
+      55,
+      58
+     ]
+    }
+   },
+   "unconfirmed": [
+    60,
+    60
+   ]
+  },
+  {
+   "bar": 2,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      58
+     ],
+     "onlyRef": [
+      43,
+      55,
+      55
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 3,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      63
+     ],
+     "onlyRef": [
+      48,
+      48,
+      48,
+      51,
+      51,
+      55,
+      55,
+      60,
+      60
+     ]
+    }
+   },
+   "unconfirmed": [
+    63
+   ]
+  },
+  {
+   "bar": 4,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [],
+     "onlyRef": [
+      43,
+      55,
+      55,
+      55,
+      58,
+      62,
+      62
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 5,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      63
+     ],
+     "onlyRef": [
+      48,
+      48,
+      48,
+      51,
+      51,
+      55,
+      55,
+      60,
+      60
+     ]
+    }
+   },
+   "unconfirmed": [
+    63
+   ]
+  },
+  {
+   "bar": 6,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      74
+     ],
+     "onlyRef": [
+      43,
+      48,
+      48,
+      48,
+      51,
+      51,
+      55,
+      55,
+      55,
+      58,
+      60,
+      62,
+      62
+     ]
+    }
+   },
+   "unconfirmed": [
+    74
+   ]
+  },
+  {
+   "bar": 7,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      67
+     ],
+     "onlyRef": [
+      38,
+      50,
+      54,
+      57,
+      57,
+      60,
+      62,
+      62,
+      62,
+      69
+     ]
+    }
+   },
+   "unconfirmed": [
+    67
+   ]
+  },
+  {
+   "bar": 8,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      67
+     ],
+     "onlyRef": [
+      55,
+      55,
+      55,
+      55,
+      58,
+      62,
+      62,
+      69
+     ]
+    }
+   },
+   "unconfirmed": [
+    67
+   ]
+  },
+  {
+   "bar": 9,
+   "status": "unaligned",
+   "diff": {},
+   "unconfirmed": [
+    60,
+    60,
+    67,
+    70,
+    72
+   ]
+  },
+  {
+   "bar": 10,
+   "status": "unaligned",
+   "diff": {},
+   "unconfirmed": [
+    55,
+    58,
+    74,
+    74
+   ]
+  },
+  {
+   "bar": 11,
+   "status": "unaligned",
+   "diff": {},
+   "unconfirmed": [
+    60,
+    63,
+    72,
+    72,
+    74,
+    75
+   ]
+  },
+  {
+   "bar": 12,
+   "status": "unaligned",
+   "diff": {},
+   "unconfirmed": [
+    55,
+    55,
+    58,
+    74,
+    74
+   ]
+  },
+  {
+   "bar": 13,
+   "status": "unaligned",
+   "diff": {},
+   "unconfirmed": [
+    60,
+    63,
+    72,
+    72,
+    74,
+    75
+   ]
+  },
+  {
+   "bar": 14,
+   "status": "unaligned",
+   "diff": {},
+   "unconfirmed": [
+    55,
+    55,
+    58,
+    70,
+    72,
+    74,
+    74,
+    75
+   ]
+  },
+  {
+   "bar": 15,
+   "status": "unaligned",
+   "diff": {},
+   "unconfirmed": [
+    50,
+    54,
+    60,
+    67,
+    69
+   ]
+  },
+  {
+   "bar": 16,
+   "status": "unaligned",
+   "diff": {},
+   "unconfirmed": [
+    58
+   ]
+  },
+  {
+   "bar": 17,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      48,
+      60,
+      63
+     ],
+     "onlyRef": [
+      43,
+      55,
+      55
+     ]
+    }
+   },
+   "unconfirmed": [
+    48,
+    60,
+    63
+   ]
+  },
+  {
+   "bar": 18,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      60,
+      63
+     ],
+     "onlyRef": [
+      55,
+      55
+     ]
+    }
+   },
+   "unconfirmed": [
+    63
+   ]
+  },
+  {
+   "bar": 19,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      63
+     ],
+     "onlyRef": [
+      48,
+      48,
+      51,
+      51,
+      55,
+      60,
+      60
+     ]
+    }
+   },
+   "unconfirmed": [
+    63
+   ]
+  },
+  {
+   "bar": 20,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      66
+     ],
+     "onlyRef": [
+      38,
+      50,
+      54,
+      54,
+      57,
+      60,
+      62,
+      62,
+      62
+     ]
+    }
+   },
+   "unconfirmed": [
+    66
+   ]
+  },
+  {
+   "bar": 21,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      67
+     ],
+     "onlyRef": [
+      43,
+      55,
+      55,
+      55,
+      55,
+      58,
+      62
+     ]
+    }
+   },
+   "unconfirmed": [
+    67
+   ]
+  },
+  {
+   "bar": 22,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      63,
+      67,
+      75
+     ],
+     "onlyRef": [
+      48,
+      48,
+      48,
+      51,
+      51,
+      55,
+      55,
+      60,
+      60
+     ]
+    }
+   },
+   "unconfirmed": [
+    63,
+    75
+   ]
+  },
+  {
+   "bar": 23,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      62,
+      67
+     ],
+     "onlyRef": [
+      43,
+      55,
+      55,
+      55
+     ]
+    }
+   },
+   "unconfirmed": [
+    67
+   ]
+  },
+  {
+   "bar": 24,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      66
+     ],
+     "onlyRef": [
+      38,
+      50,
+      54,
+      54,
+      57,
+      57,
+      60,
+      60,
+      62,
+      62
+     ]
+    }
+   },
+   "unconfirmed": [
+    66
+   ]
+  },
+  {
+   "bar": 25,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      60,
+      60
+     ],
+     "onlyRef": [
+      43,
+      55,
+      55,
+      55,
+      55,
+      58,
+      62
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 26,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      58
+     ],
+     "onlyRef": [
+      43,
+      55,
+      55
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 27,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      63
+     ],
+     "onlyRef": [
+      48,
+      48,
+      48,
+      51,
+      51,
+      55,
+      55,
+      60,
+      60
+     ]
+    }
+   },
+   "unconfirmed": [
+    63
+   ]
+  },
+  {
+   "bar": 28,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [],
+     "onlyRef": [
+      43,
+      55,
+      55,
+      55,
+      58,
+      62,
+      62
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 29,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      63
+     ],
+     "onlyRef": [
+      48,
+      48,
+      48,
+      51,
+      51,
+      55,
+      55,
+      60,
+      60
+     ]
+    }
+   },
+   "unconfirmed": [
+    63
+   ]
+  },
+  {
+   "bar": 30,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      74
+     ],
+     "onlyRef": [
+      43,
+      48,
+      48,
+      48,
+      51,
+      51,
+      55,
+      55,
+      55,
+      58,
+      60,
+      62,
+      62
+     ]
+    }
+   },
+   "unconfirmed": [
+    74
+   ]
+  },
+  {
+   "bar": 31,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      48,
+      55,
+      63,
+      67
+     ],
+     "onlyRef": [
+      38,
+      50,
+      54,
+      57,
+      57,
+      60,
+      60,
+      62,
+      62,
+      69
+     ]
+    }
+   },
+   "unconfirmed": [
+    63
+   ]
+  },
+  {
+   "bar": 32,
+   "status": "differs",
+   "diff": {
+    "PDMX QmREHZRvZn": {
+     "onlyOurs": [
+      50
+     ],
+     "onlyRef": [
+      55,
+      55,
+      55,
+      55,
+      55,
+      58,
+      62,
+      62
+     ]
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": []
+}

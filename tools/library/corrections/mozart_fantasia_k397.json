@@ -1,0 +1,45 @@
+{
+ "piece": "mozart_fantasia_k397",
+ "corrections": [
+  {
+   "o": "Fantasia.ly:411:11",
+   "bar": 18,
+   "from": 76,
+   "to": 74,
+   "octave": 1,
+   "step": 1,
+   "alter": 0.0,
+   "why": "PDMX (public-domain MuseScore editions, 2 independent encodings) all read this note as D5; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "Fantasia.ly:477:10",
+   "bar": 42,
+   "from": 59,
+   "to": 58,
+   "octave": -1,
+   "step": 6,
+   "alter": -0.5,
+   "why": "PDMX (public-domain MuseScore editions, 2 independent encodings) all read this note as Bb3; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "Fantasia.ly:276:11",
+   "bar": 82,
+   "from": 71,
+   "to": 83,
+   "octave": 1,
+   "step": 6,
+   "alter": 0.0,
+   "why": "PDMX (public-domain MuseScore editions, 2 independent encodings) all read this note as B5; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "Fantasia.ly:100:29",
+   "bar": 34,
+   "from": 83,
+   "to": 82,
+   "octave": 1,
+   "step": 6,
+   "alter": -0.5,
+   "why": "PDMX (2 independent encodings) have no B natural here (one reads Bb5); the run repeats A-C-Bb-A in each lower octave"
+  }
+ ]
+}

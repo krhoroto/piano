@@ -1,0 +1,179 @@
+{
+ "piece": "liszt_consolation_3",
+ "summary": {
+  "notes": 1030,
+  "unconfirmedNotes": 16,
+  "refCoverage": 0.9816,
+  "exact": 55,
+  "differs": 6
+ },
+ "detail": [
+  {
+   "bar": 6,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      37
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 22,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      37
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 23,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      37
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 42,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      80
+     ],
+     "onlyRef": [
+      82
+     ]
+    }
+   },
+   "unconfirmed": [
+    80
+   ]
+  },
+  {
+   "bar": 56,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      81,
+      85,
+      88,
+      88,
+      88,
+      88,
+      89,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      94
+     ],
+     "onlyRef": [
+      69,
+      73,
+      76,
+      76,
+      76,
+      76,
+      90,
+      93,
+      93,
+      93,
+      93,
+      93,
+      93,
+      93,
+      93,
+      93,
+      95
+     ]
+    }
+   },
+   "unconfirmed": [
+    81,
+    85,
+    88,
+    88,
+    88,
+    88,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92
+   ]
+  },
+  {
+   "bar": 57,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      97,
+      101
+     ],
+     "onlyRef": [
+      100,
+      105
+     ]
+    }
+   },
+   "unconfirmed": [
+    101
+   ]
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 750,
+   "bar": 42,
+   "from": 80,
+   "to": 82,
+   "octave": 1,
+   "step": 6,
+   "alter": -0.5,
+   "refs": [
+    "PDMX MuseScore 1"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 1002,
+   "bar": 57,
+   "from": 101,
+   "to": 100,
+   "octave": 3,
+   "step": 3,
+   "alter": -0.5,
+   "refs": [
+    "PDMX MuseScore 1"
+   ],
+   "agree": 1,
+   "of": 1
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "piece": "satie_gnossienne_1",
+ "summary": {
+  "notes": 760,
+  "unconfirmedNotes": 19,
+  "refCoverage": 1.0,
+  "exact": 67,
+  "differs": 14,
+  "unaligned": 1
+ },
+ "detail": [
+  {
+   "bar": 8,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      56
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    56
+   ]
+  },
+  {
+   "bar": 17,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      56
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    56
+   ]
+  },
+  {
+   "bar": 21,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      56
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    56
+   ]
+  },
+  {
+   "bar": 25,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      56
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    56
+   ]
+  },
+  {
+   "bar": 31,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      56
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    56
+   ]
+  },
+  {
+   "bar": 37,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      56
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    56
+   ]
+  },
+  {
+   "bar": 41,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      56
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    56
+   ]
+  },
+  {
+   "bar": 45,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      56
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    56
+   ]
+  },
+  {
+   "bar": 57,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      56
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    56
+   ]
+  },
+  {
+   "bar": 61,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      56
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    56
+   ]
+  },
+  {
+   "bar": 67,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      56
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    56
+   ]
+  },
+  {
+   "bar": 73,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      56
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    56
+   ]
+  },
+  {
+   "bar": 77,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      56
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    56
+   ]
+  },
+  {
+   "bar": 81,
+   "status": "unaligned",
+   "diff": {},
+   "unconfirmed": [
+    56,
+    56,
+    60,
+    65
+   ]
+  },
+  {
+   "bar": 82,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      56,
+      60
+     ],
+     "onlyRef": [
+      67
+     ]
+    }
+   },
+   "unconfirmed": [
+    56,
+    60
+   ]
+  }
+ ],
+ "proposedCorrections": []
+}

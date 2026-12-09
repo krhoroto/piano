@@ -1,0 +1,16 @@
+{
+ "piece": "rach_prelude_23_5",
+ "corrections": [],
+ "rejected": [
+  {
+   "o": "rach-prelude23-05.ly:267:16",
+   "bar": 2,
+   "from": 50,
+   "to": 48,
+   "octave": -1,
+   "step": 0,
+   "alter": 0.0,
+   "why": "rejected 2026-12-10: the PDMX fragment reads C3, the recorded pianist (MAESTRO) plays the Mutopia D3"
+  }
+ ]
+}

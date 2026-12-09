@@ -1,0 +1,25 @@
+{
+ "piece": "chopin_noc_72_1",
+ "corrections": [
+  {
+   "o": "nocturne_in_e_minor.ly:154:54",
+   "bar": 24,
+   "from": 72,
+   "to": 73,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.5,
+   "why": "PDMX (public-domain MuseScore editions, 3 independent encodings) and the NIFC first edition all read this note as C#5; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "nocturne_in_e_minor.ly:335:41",
+   "bar": 40,
+   "from": 43,
+   "to": 40,
+   "octave": -2,
+   "step": 2,
+   "alter": 0.0,
+   "why": "PDMX (public-domain MuseScore editions, 3 independent encodings) and the NIFC first edition all read this note as E2; no reference supports the Mutopia pitch"
+  }
+ ]
+}

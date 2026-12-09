@@ -1,0 +1,85 @@
+{
+ "piece": "debussy_arabesque_1",
+ "corrections": [
+  {
+   "o": "debussy_Arabesque_1.ly:173:24",
+   "bar": 7,
+   "from": 47,
+   "to": 49,
+   "octave": -1,
+   "step": 0,
+   "alter": 0.5,
+   "why": "PDMX (public-domain MuseScore editions, 3 independent encodings) and DCML all read this note as C#3; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "debussy_Arabesque_1.ly:175:24",
+   "bar": 9,
+   "from": 47,
+   "to": 49,
+   "octave": -1,
+   "step": 0,
+   "alter": 0.5,
+   "why": "PDMX (public-domain MuseScore editions, 3 independent encodings) and DCML all read this note as C#3; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "debussy_Arabesque_1.ly:498:7",
+   "bar": 77,
+   "from": 47,
+   "to": 49,
+   "octave": -1,
+   "step": 0,
+   "alter": 0.5,
+   "why": "PDMX (public-domain MuseScore editions, 3 independent encodings) and DCML all read this note as C#3; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "debussy_Arabesque_1.ly:498:24",
+   "bar": 77,
+   "from": 47,
+   "to": 49,
+   "octave": -1,
+   "step": 0,
+   "alter": 0.5,
+   "why": "PDMX (public-domain MuseScore editions, 3 independent encodings) and DCML all read this note as C#3; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "debussy_Arabesque_1.ly:500:7",
+   "bar": 79,
+   "from": 47,
+   "to": 49,
+   "octave": -1,
+   "step": 0,
+   "alter": 0.5,
+   "why": "PDMX (public-domain MuseScore editions, 3 independent encodings) and DCML all read this note as C#3; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "debussy_Arabesque_1.ly:500:24",
+   "bar": 79,
+   "from": 47,
+   "to": 49,
+   "octave": -1,
+   "step": 0,
+   "alter": 0.5,
+   "why": "PDMX (public-domain MuseScore editions, 3 independent encodings) and DCML all read this note as C#3; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "debussy_Arabesque_1.ly:534:22",
+   "bar": 99,
+   "from": 59,
+   "to": 47,
+   "octave": -2,
+   "step": 6,
+   "alter": 0.0,
+   "why": "PDMX (public-domain MuseScore editions, 3 independent encodings) and DCML all read this note as B2; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "debussy_Arabesque_1.ly:536:22",
+   "bar": 101,
+   "from": 59,
+   "to": 47,
+   "octave": -2,
+   "step": 6,
+   "alter": 0.0,
+   "why": "PDMX (public-domain MuseScore editions, 3 independent encodings) and DCML all read this note as B2; no reference supports the Mutopia pitch"
+  }
+ ]
+}

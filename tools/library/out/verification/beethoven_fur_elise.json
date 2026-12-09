@@ -1,0 +1,224 @@
+{
+ "piece": "beethoven_fur_elise",
+ "summary": {
+  "notes": 902,
+  "unconfirmedNotes": 11,
+  "refCoverage": 0.9856,
+  "differs": 2,
+  "exact": 100,
+  "variant": 1
+ },
+ "detail": [
+  {
+   "bar": 1,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      75,
+      76
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 2": {
+     "onlyOurs": [
+      75,
+      76
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 3": {
+     "onlyOurs": [
+      75,
+      76
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 4": {
+     "onlyOurs": [
+      75,
+      76
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    75,
+    76
+   ]
+  },
+  {
+   "bar": 8,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      45,
+      48,
+      52,
+      55,
+      57,
+      60,
+      67,
+      69,
+      76,
+      76,
+      77
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 2": {
+     "onlyOurs": [
+      45,
+      48,
+      52,
+      55,
+      57,
+      60,
+      67,
+      69,
+      76,
+      76,
+      77
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 3": {
+     "onlyOurs": [
+      45,
+      48,
+      52,
+      55,
+      57,
+      60,
+      67,
+      69,
+      76,
+      76,
+      77
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 4": {
+     "onlyOurs": [
+      45,
+      48,
+      52,
+      55,
+      57,
+      60,
+      67,
+      69,
+      76,
+      76,
+      77
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    45,
+    48,
+    52,
+    57,
+    60,
+    67,
+    69,
+    76,
+    77
+   ]
+  },
+  {
+   "bar": 29,
+   "status": "variant",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      64
+     ],
+     "onlyRef": [
+      65
+     ]
+    },
+    "PDMX MuseScore 2": {
+     "onlyOurs": [
+      64
+     ],
+     "onlyRef": [
+      65
+     ]
+    },
+    "PDMX MuseScore 3": {
+     "onlyOurs": [
+      64
+     ],
+     "onlyRef": [
+      65
+     ]
+    },
+    "PDMX MuseScore 4": {
+     "onlyOurs": [],
+     "onlyRef": [
+      71,
+      72,
+      72,
+      74
+     ]
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 5,
+   "bar": 1,
+   "from": 76,
+   "to": 74,
+   "octave": 1,
+   "step": 1,
+   "alter": 0.0,
+   "refs": [
+    "PDMX MuseScore 1",
+    "PDMX MuseScore 2",
+    "PDMX MuseScore 3",
+    "PDMX MuseScore 4"
+   ],
+   "agree": 4,
+   "of": 4
+  },
+  {
+   "k": 6,
+   "bar": 1,
+   "from": 71,
+   "to": 72,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "PDMX MuseScore 1",
+    "PDMX MuseScore 2",
+    "PDMX MuseScore 3",
+    "PDMX MuseScore 4"
+   ],
+   "agree": 4,
+   "of": 4
+  },
+  {
+   "k": 247,
+   "bar": 29,
+   "from": 64,
+   "to": 65,
+   "octave": 0,
+   "step": 3,
+   "alter": 0.0,
+   "refs": [
+    "PDMX MuseScore 1",
+    "PDMX MuseScore 2",
+    "PDMX MuseScore 3"
+   ],
+   "agree": 3,
+   "of": 4
+  }
+ ]
+}

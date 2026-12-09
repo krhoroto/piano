@@ -227,6 +227,15 @@ def verify(piece, refs):
     for r in refs:
         path = os.path.join(HERE, "refs", r["path"])
         R = m21_bars(path, r["format"])
+        if r.get("rebar"):
+            # unbarred reference (e.g. Satie without bar lines): cut its notes at our bar starts
+            starts = [(min(t for t, _ in n), b) for b, n in P if n]
+            allr = sorted((t, p) for _, n in R for t, p in n)
+            per = defaultdict(list)
+            for t, p in allr:
+                k = max([i for i, (s0, _) in enumerate(starts) if s0 <= t] or [0])
+                per[k].append((t, p))
+            R = [(i, per[i]) for i in sorted(per)]
         Rn = [norm(n) for _, n in R]
         pairs = align(Pn, Rn)
         ref_norms[r["name"]] = {}

@@ -2,18 +2,45 @@
  "piece": "chopin_noc_72_1",
  "summary": {
   "notes": 1089,
-  "unconfirmedNotes": 12,
+  "unconfirmedNotes": 5,
   "refCoverage": 0.9972,
-  "exact": 37,
-  "differs": 15,
-  "pitches": 5
+  "exact": 46,
+  "variant": 8,
+  "pitches": 2,
+  "differs": 1
  },
  "detail": [
   {
    "bar": 9,
-   "status": "differs",
+   "status": "variant",
    "diff": {
     "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
+     "onlyOurs": [
+      54,
+      55,
+      57,
+      71
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      54,
+      55,
+      57
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 2": {
+     "onlyOurs": [
+      54,
+      55,
+      57,
+      71
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 3": {
      "onlyOurs": [
       54,
       55,
@@ -25,18 +52,38 @@
    },
    "unconfirmed": [
     54,
-    57,
-    71
+    57
    ]
   },
   {
    "bar": 13,
-   "status": "differs",
+   "status": "variant",
    "diff": {
     "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
      "onlyOurs": [
       67,
       67
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      67,
+      76
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 2": {
+     "onlyOurs": [
+      67,
+      76
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 3": {
+     "onlyOurs": [
+      67,
+      76
      ],
      "onlyRef": []
     }
@@ -45,7 +92,7 @@
   },
   {
    "bar": 19,
-   "status": "differs",
+   "status": "variant",
    "diff": {
     "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
      "onlyOurs": [
@@ -54,47 +101,64 @@
      "onlyRef": [
       47
      ]
-    }
-   },
-   "unconfirmed": []
-  },
-  {
-   "bar": 22,
-   "status": "differs",
-   "diff": {
-    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
+    },
+    "PDMX MuseScore 1": {
      "onlyOurs": [
-      49
+      52
      ],
      "onlyRef": [
-      48
+      47
      ]
-    }
-   },
-   "unconfirmed": []
-  },
-  {
-   "bar": 24,
-   "status": "differs",
-   "diff": {
-    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
+    },
+    "PDMX MuseScore 2": {
      "onlyOurs": [
+      75
+     ],
+     "onlyRef": [
       72
+     ]
+    },
+    "PDMX MuseScore 3": {
+     "onlyOurs": [
+      75
      ],
      "onlyRef": [
-      73
+      72
      ]
     }
    },
-   "unconfirmed": [
-    72
-   ]
+   "unconfirmed": []
   },
   {
    "bar": 34,
-   "status": "differs",
+   "status": "variant",
    "diff": {
     "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
+     "onlyOurs": [
+      59
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      59
+     ],
+     "onlyRef": [
+      90
+     ]
+    },
+    "PDMX MuseScore 2": {
+     "onlyOurs": [
+      59,
+      70,
+      73
+     ],
+     "onlyRef": [
+      69,
+      72
+     ]
+    },
+    "PDMX MuseScore 3": {
      "onlyOurs": [
       59
      ],
@@ -104,29 +168,66 @@
    "unconfirmed": []
   },
   {
-   "bar": 35,
-   "status": "differs",
-   "diff": {
-    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
-     "onlyOurs": [
-      73
-     ],
-     "onlyRef": [
-      72
-     ]
-    }
-   },
-   "unconfirmed": []
-  },
-  {
    "bar": 37,
-   "status": "differs",
+   "status": "variant",
    "diff": {
     "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
      "onlyOurs": [
       83
      ],
      "onlyRef": []
+    },
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      86,
+      86,
+      86,
+      86,
+      86,
+      86,
+      86,
+      86,
+      86,
+      86,
+      86,
+      86,
+      86,
+      86,
+      86
+     ]
+    },
+    "PDMX MuseScore 2": {
+     "onlyOurs": [
+      93
+     ],
+     "onlyRef": [
+      94
+     ]
+    },
+    "PDMX MuseScore 3": {
+     "onlyOurs": [
+      93
+     ],
+     "onlyRef": [
+      94
+     ]
     }
    },
    "unconfirmed": []
@@ -142,6 +243,30 @@
       57
      ],
      "onlyRef": []
+    },
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      54,
+      55,
+      57
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 2": {
+     "onlyOurs": [
+      54,
+      55,
+      57
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 3": {
+     "onlyOurs": [
+      54,
+      55,
+      57
+     ],
+     "onlyRef": []
     }
    },
    "unconfirmed": [
@@ -150,47 +275,34 @@
    ]
   },
   {
-   "bar": 40,
-   "status": "differs",
-   "diff": {
-    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
-     "onlyOurs": [
-      43
-     ],
-     "onlyRef": [
-      40
-     ]
-    }
-   },
-   "unconfirmed": [
-    43
-   ]
-  },
-  {
-   "bar": 41,
-   "status": "differs",
-   "diff": {
-    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
-     "onlyOurs": [
-      39
-     ],
-     "onlyRef": [
-      35
-     ]
-    }
-   },
-   "unconfirmed": [
-    39
-   ]
-  },
-  {
    "bar": 42,
-   "status": "differs",
+   "status": "variant",
    "diff": {
     "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
      "onlyOurs": [
       67,
       67
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      67,
+      76
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 2": {
+     "onlyOurs": [
+      67,
+      76
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 3": {
+     "onlyOurs": [
+      67,
+      76
      ],
      "onlyRef": []
     }
@@ -199,13 +311,37 @@
   },
   {
    "bar": 51,
-   "status": "differs",
+   "status": "variant",
    "diff": {
     "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
      "onlyOurs": [
       74
      ],
      "onlyRef": []
+    },
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      74
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 2": {
+     "onlyOurs": [
+      74,
+      74
+     ],
+     "onlyRef": [
+      78
+     ]
+    },
+    "PDMX MuseScore 3": {
+     "onlyOurs": [
+      74,
+      74
+     ],
+     "onlyRef": [
+      78
+     ]
     }
    },
    "unconfirmed": [
@@ -213,31 +349,36 @@
    ]
   },
   {
-   "bar": 55,
-   "status": "differs",
-   "diff": {
-    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
-     "onlyOurs": [
-      63,
-      66,
-      69
-     ],
-     "onlyRef": []
-    }
-   },
-   "unconfirmed": [
-    63,
-    66,
-    69
-   ]
-  },
-  {
    "bar": 57,
-   "status": "differs",
+   "status": "variant",
    "diff": {
     "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001": {
      "onlyOurs": [
       52
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      52,
+      56,
+      64
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 2": {
+     "onlyOurs": [
+      52,
+      56,
+      64
+     ],
+     "onlyRef": []
+    },
+    "PDMX MuseScore 3": {
+     "onlyOurs": [
+      52,
+      56,
+      64
      ],
      "onlyRef": []
     }
@@ -245,48 +386,5 @@
    "unconfirmed": []
   }
  ],
- "proposedCorrections": [
-  {
-   "k": 405,
-   "bar": 22,
-   "from": 49,
-   "to": 48,
-   "octave": -1,
-   "step": 0,
-   "alter": 0.0,
-   "refs": [
-    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001"
-   ],
-   "agree": 1,
-   "of": 1
-  },
-  {
-   "k": 448,
-   "bar": 24,
-   "from": 47,
-   "to": 49,
-   "octave": -1,
-   "step": 0,
-   "alter": 0.5,
-   "refs": [
-    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001"
-   ],
-   "agree": 1,
-   "of": 1
-  },
-  {
-   "k": 677,
-   "bar": 35,
-   "from": 73,
-   "to": 72,
-   "octave": 1,
-   "step": 0,
-   "alter": 0.0,
-   "refs": [
-    "Chopin first editions (NIFC Humdrum) 072-1-MEIf-001"
-   ],
-   "agree": 1,
-   "of": 1
-  }
- ]
+ "proposedCorrections": []
 }

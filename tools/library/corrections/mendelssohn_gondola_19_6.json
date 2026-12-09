@@ -1,0 +1,36 @@
+{
+ "piece": "mendelssohn_gondola_19_6",
+ "corrections": [],
+ "rejected": [
+  {
+   "o": "Lieder-ohne-Worte-Venetianisches-Gondellied-Op19-No6.ly:157:23",
+   "bar": 16,
+   "from": 45,
+   "to": 43,
+   "octave": -2,
+   "step": 4,
+   "alter": 0.0,
+   "why": "rejected 2026-12-10: only one PDMX (MuseScore user) encoding reads it this way and no second source or pianist data confirms it; kept the Mutopia pitch, listed as unresolved"
+  },
+  {
+   "o": "Lieder-ohne-Worte-Venetianisches-Gondellied-Op19-No6.ly:107:15",
+   "bar": 18,
+   "from": 67,
+   "to": 69,
+   "octave": 0,
+   "step": 5,
+   "alter": 0.0,
+   "why": "rejected 2026-12-10: only one PDMX (MuseScore user) encoding reads it this way and no second source or pianist data confirms it; kept the Mutopia pitch, listed as unresolved"
+  },
+  {
+   "o": "Lieder-ohne-Worte-Venetianisches-Gondellied-Op19-No6.ly:77:7",
+   "bar": 38,
+   "from": 67,
+   "to": 69,
+   "octave": 0,
+   "step": 5,
+   "alter": 0.0,
+   "why": "rejected 2026-12-10: only one PDMX (MuseScore user) encoding reads it this way and no second source or pianist data confirms it; kept the Mutopia pitch, listed as unresolved"
+  }
+ ]
+}

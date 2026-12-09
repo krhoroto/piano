@@ -1,0 +1,135 @@
+{
+ "piece": "debussy_arabesque_2",
+ "corrections": [
+  {
+   "o": "debussy_Arabesque_2.ly:554:6",
+   "bar": 81,
+   "from": 53,
+   "to": 54,
+   "octave": -1,
+   "step": 3,
+   "alter": 0.5,
+   "why": "PDMX (public-domain MuseScore editions, 2 independent encodings) and DCML all read this note as F#3; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "debussy_Arabesque_2.ly:593:30",
+   "bar": 97,
+   "from": 62,
+   "to": 64,
+   "octave": 0,
+   "step": 2,
+   "alter": 0.0,
+   "why": "PDMX (public-domain MuseScore editions, 2 independent encodings) and DCML all read this note as E4; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "debussy_Arabesque_2.ly:593:14",
+   "bar": 97,
+   "from": 64,
+   "to": 66,
+   "octave": 0,
+   "step": 3,
+   "alter": 0.5,
+   "why": "PDMX (public-domain MuseScore editions, 2 independent encodings) and DCML all read this note as F#4; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "debussy_Arabesque_2.ly:593:16",
+   "bar": 97,
+   "from": 66,
+   "to": 67,
+   "octave": 0,
+   "step": 4,
+   "alter": 0.0,
+   "why": "PDMX (public-domain MuseScore editions, 2 independent encodings) and DCML all read this note as G4; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "debussy_Arabesque_2.ly:593:19",
+   "bar": 97,
+   "from": 67,
+   "to": 69,
+   "octave": 0,
+   "step": 5,
+   "alter": 0.0,
+   "why": "PDMX (public-domain MuseScore editions, 2 independent encodings) and DCML all read this note as A4; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "debussy_Arabesque_2.ly:306:18",
+   "bar": 76,
+   "from": 81,
+   "to": 79,
+   "octave": 1,
+   "step": 4,
+   "alter": 0.0,
+   "why": "PDMX (public-domain MuseScore editions, 2 independent encodings) and DCML all read this note as G5; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "debussy_Arabesque_2.ly:306:34",
+   "bar": 76,
+   "from": 83,
+   "to": 81,
+   "octave": 1,
+   "step": 5,
+   "alter": 0.0,
+   "why": "PDMX (public-domain MuseScore editions, 2 independent encodings) and DCML all read this note as A5; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "debussy_Arabesque_2.ly:306:36",
+   "bar": 76,
+   "from": 81,
+   "to": 79,
+   "octave": 1,
+   "step": 4,
+   "alter": 0.0,
+   "why": "PDMX (public-domain MuseScore editions, 2 independent encodings) and DCML all read this note as G5; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "debussy_Arabesque_2.ly:308:18",
+   "bar": 77,
+   "from": 81,
+   "to": 79,
+   "octave": 1,
+   "step": 4,
+   "alter": 0.0,
+   "why": "PDMX (public-domain MuseScore editions, 2 independent encodings) and DCML all read this note as G5; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "debussy_Arabesque_2.ly:308:26",
+   "bar": 77,
+   "from": 83,
+   "to": 81,
+   "octave": 1,
+   "step": 5,
+   "alter": 0.0,
+   "why": "PDMX (public-domain MuseScore editions, 2 independent encodings) and DCML all read this note as A5; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "debussy_Arabesque_2.ly:308:28",
+   "bar": 77,
+   "from": 81,
+   "to": 79,
+   "octave": 1,
+   "step": 4,
+   "alter": 0.0,
+   "why": "PDMX (public-domain MuseScore editions, 2 independent encodings) and DCML all read this note as G5; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "debussy_Arabesque_2.ly:417:43",
+   "bar": 23,
+   "from": 61,
+   "to": 60,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.0,
+   "why": "PDMX (public-domain MuseScore editions, 1 independent encodings) and DCML (the other PDMX copy rolls the chord without this note) all read this note as C4; no reference supports the Mutopia pitch"
+  },
+  {
+   "o": "debussy_Arabesque_2.ly:421:43",
+   "bar": 24,
+   "from": 61,
+   "to": 60,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.0,
+   "why": "PDMX (public-domain MuseScore editions, 1 independent encodings) and DCML (the other PDMX copy rolls the chord without this note) all read this note as C4; no reference supports the Mutopia pitch"
+  }
+ ]
+}

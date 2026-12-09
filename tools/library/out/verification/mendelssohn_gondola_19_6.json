@@ -1,0 +1,329 @@
+{
+ "piece": "mendelssohn_gondola_19_6",
+ "summary": {
+  "notes": 601,
+  "unconfirmedNotes": 18,
+  "refCoverage": 0.9932,
+  "exact": 29,
+  "differs": 17
+ },
+ "detail": [
+  {
+   "bar": 5,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      62
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 6,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      57,
+      60
+     ],
+     "onlyRef": [
+      55,
+      58
+     ]
+    }
+   },
+   "unconfirmed": [
+    57,
+    60
+   ]
+  },
+  {
+   "bar": 16,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      45
+     ],
+     "onlyRef": [
+      43
+     ]
+    }
+   },
+   "unconfirmed": [
+    45
+   ]
+  },
+  {
+   "bar": 18,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      67
+     ],
+     "onlyRef": [
+      69
+     ]
+    }
+   },
+   "unconfirmed": [
+    67
+   ]
+  },
+  {
+   "bar": 19,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      67,
+      68,
+      71,
+      72
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    67,
+    68,
+    71,
+    72
+   ]
+  },
+  {
+   "bar": 20,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      67,
+      68,
+      71,
+      72
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    68,
+    71
+   ]
+  },
+  {
+   "bar": 21,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      72
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 22,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      75,
+      75
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    75,
+    75
+   ]
+  },
+  {
+   "bar": 23,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      75
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 24,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      67
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    67
+   ]
+  },
+  {
+   "bar": 26,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      72
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 30,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      31
+     ],
+     "onlyRef": [
+      55
+     ]
+    }
+   },
+   "unconfirmed": [
+    31
+   ]
+  },
+  {
+   "bar": 31,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      71,
+      71,
+      77
+     ],
+     "onlyRef": [
+      70,
+      70
+     ]
+    }
+   },
+   "unconfirmed": [
+    71,
+    71,
+    77
+   ]
+  },
+  {
+   "bar": 32,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      79
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 38,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      67
+     ],
+     "onlyRef": [
+      69
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 40,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      29
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    29
+   ]
+  },
+  {
+   "bar": 42,
+   "status": "differs",
+   "diff": {
+    "PDMX MuseScore 1": {
+     "onlyOurs": [
+      62
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 202,
+   "bar": 16,
+   "from": 45,
+   "to": 43,
+   "octave": -2,
+   "step": 4,
+   "alter": 0.0,
+   "refs": [
+    "PDMX MuseScore 1"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 228,
+   "bar": 18,
+   "from": 67,
+   "to": 69,
+   "octave": 0,
+   "step": 5,
+   "alter": 0.0,
+   "refs": [
+    "PDMX MuseScore 1"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 533,
+   "bar": 38,
+   "from": 67,
+   "to": 69,
+   "octave": 0,
+   "step": 5,
+   "alter": 0.0,
+   "refs": [
+    "PDMX MuseScore 1"
+   ],
+   "agree": 1,
+   "of": 1
+  }
+ ]
+}
