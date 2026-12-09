@@ -1,0 +1,39 @@
+{
+ "piece": "beethoven_sonata_49_2_1",
+ "summary": {
+  "notes": 1618,
+  "unconfirmedNotes": 0,
+  "refCoverage": 1.0,
+  "exact": 120,
+  "differs": 2
+ },
+ "detail": [
+  {
+   "bar": 87,
+   "status": "differs",
+   "diff": {
+    "kernScores Beethoven sonata20-1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      54
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 110,
+   "status": "differs",
+   "diff": {
+    "kernScores Beethoven sonata20-1": {
+     "onlyOurs": [],
+     "onlyRef": [
+      59
+     ]
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": []
+}

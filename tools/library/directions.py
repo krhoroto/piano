@@ -20,7 +20,8 @@ import re
 
 ABS = [("prestissimo", 200), ("presto", 172), ("vivace", 150), ("allegro", 128), ("allegretto", 108),
        ("moderato", 96), ("andantino", 84), ("andante", 76), ("larghetto", 64), ("adagio", 58),
-       ("lento", 52), ("lent", 52), ("largo", 48), ("grave", 44), ("alla marcia", 100), ("not fast", 80)]
+       ("lento", 52), ("lent", 52), ("largo", 48), ("grave", 44), ("alla marcia", 100), ("not fast", 80),
+       ("allegreto", 108), ("menuetto", 120), ("very slow march", 60), ("slow march", 70), ("gaillard", 108)]
 ABS.sort(key=lambda w: -len(w[0]))
 
 
@@ -41,6 +42,7 @@ R = {k: re.compile(v, re.I) for k, v in {
     "piu": r"più mosso|piu mosso|più animato|piu animato|(?<![a-z])animato|un poco mosso|poco mosso|^mosso",
     "lentoRel": r"più lento|piu lento",
     "calmato": r"calmato",
+    "tranq": r"^poco tranquillo",
     "sostenuto": r"^sostenuto",
     "pocoMoto": r"poco moto",
     "agitato": r"agitato",
@@ -51,13 +53,14 @@ R = {k: re.compile(v, re.I) for k, v in {
     "legatissimo": r"legatiss",
     "legato": r"(?<![a-z])legato",
     "staccato": r"staccato",
-    "leggiero": r"leggier|scherz|sur la langue",
-    "soft": r"sotto voce|mezza voce|sempre pianissimo|con sordina|du bout de la pensée",
+    "leggiero": r"leggier|scherz|sur la langue|brillante",
+    "soft": r"sotto voce|mezza voce|sempre pianissimo|con sordina|du bout de la pensée|obtenir un creux|très perdu|enfouissez le son",
     "dolce": r"dolc",
-    "forza": r"con forza|pesante|risoluto|appassionato|con fuoco|il più forte|con brio",
+    "forza": r"con forza|pesante|risoluto|appassionato|con fuoco|il più forte|più forte|piu forte|con brio",
     "canto": r"il canto|il tema|très luisant",
-    "marcato": r"marcato",
-    "espressivo": r"espress|expressiv|expressif|cantando|cantabile|con anima|questionnez|postulez|semplice",
+    "marcato": r"marcato|(?<![a-z])marc\.",
+    "espressivo": r"espress|expressiv|expressif|cantando|cantabile|con anima|questionnez|postulez|semplice"
+                  r"|conseillez-vous|munissez-vous|seul, pendant un instant|portez cela plus loin|ouvrez la tête",
     "rubato": r"rubato|senza tempo",
     "steady": r"pas à pas",
     "trecorde": r"tre corde",
@@ -66,7 +69,7 @@ R = {k: re.compile(v, re.I) for k, v in {
 }.items()}
 
 META = re.compile(r"^(\(?[mM]\.[sdg]\.\)?|\d~\d|clefs\..*|coda|trio|repeat 8va|simile|a|poco|molto|sempre|ma sempre|meno"
-                  r"|molto e con brio|attacca.*|\(a tempo\))$", re.I)
+                  r"|molto e con brio|attacca.*|\(a tempo\)|[lr]\.h\.|\d+|fine)$", re.I)
 
 
 def classify(text):
@@ -98,6 +101,7 @@ def classify(text):
             small = "poco" in s or "un peu" in s
             if has("meno"): out.append(("rel", 0.9 if "un peu" in s else 0.88 if small else 0.8))
             elif has("piu"): out.append(("rel", 1.15 if s.startswith("mosso") else 1.1 if small else 1.2))
+            elif has("tranq"): out.append(("rel", 0.92))
             elif has("calmato"): out.append(("relOrTempo", 0.85, 60))
             elif has("sostenuto"): out.append(("relOrTempo", 0.92, 66))
             elif has("pocoMoto"): out.append(("relOrTempo", 1.08, 108))

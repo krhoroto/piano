@@ -1,0 +1,74 @@
+{
+ "piece": "chopin_prelude_28_7",
+ "summary": {
+  "notes": 167,
+  "unconfirmedNotes": 2,
+  "refCoverage": 0.994,
+  "differs": 1,
+  "exact": 14,
+  "variant": 1
+ },
+ "detail": [
+  {
+   "bar": 1,
+   "status": "differs",
+   "diff": {
+    "NIFC 028-1-BH-007": {
+     "onlyOurs": [
+      64
+     ],
+     "onlyRef": []
+    },
+    "NIFC 028_1-12-1a-C-007": {
+     "onlyOurs": [
+      64
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    64
+   ]
+  },
+  {
+   "bar": 15,
+   "status": "variant",
+   "diff": {
+    "NIFC 028-1-BH-007": {
+     "onlyOurs": [
+      69
+     ],
+     "onlyRef": [
+      52
+     ]
+    },
+    "NIFC 028_1-12-1a-C-007": {
+     "onlyOurs": [
+      69
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    69
+   ]
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 2,
+   "bar": 1,
+   "from": 73,
+   "to": 71,
+   "octave": 0,
+   "step": 6,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 028-1-BH-007",
+    "NIFC 028_1-12-1a-C-007"
+   ],
+   "agree": 2,
+   "of": 2
+  }
+ ]
+}

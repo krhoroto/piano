@@ -87,7 +87,7 @@ for piece in pieces:
     rep = d.get("repeats")
     src = source_text(piece)
     has_alt = bool(re.search(r"\\alternative|\\volta|repeatCommands", src))
-    has_repeat = bool(re.search(r"\\repeat\s+volta", src)) or has_alt
+    has_repeat = bool(re.search(r"\\repeat\s+volta", src)) or has_alt or bool(re.search(r'\\bar\s*"[^"]*:', src))  # repeat barlines (\bar ":|") without \repeat
     if rep == "none" and has_alt:
         report("ERROR", pid, "repeats with 1st/2nd endings could not be unfolded: both endings play in a row")
     elif rep == "none" and has_repeat:

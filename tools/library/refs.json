@@ -483,5 +483,166 @@
    "path": "omr/reverie_zxh.mxl",
    "format": "musicxml"
   }
+ ],
+ "bach_invention_1": [
+  {
+   "name": "CCARH Humdrum inven01",
+   "path": "inventions/kern/inven01.krn",
+   "format": "humdrum"
+  }
+ ],
+ "bach_invention_4": [
+  {
+   "name": "CCARH Humdrum inven04",
+   "path": "inventions/kern/inven04.krn",
+   "format": "humdrum"
+  }
+ ],
+ "bach_invention_8": [
+  {
+   "name": "CCARH Humdrum inven08",
+   "path": "inventions/kern/inven08.krn",
+   "format": "humdrum"
+  }
+ ],
+ "bach_invention_13": [
+  {
+   "name": "CCARH Humdrum inven13",
+   "path": "inventions/kern/inven13.krn",
+   "format": "humdrum"
+  }
+ ],
+ "mozart_k545_2": [
+  {
+   "name": "kernScores Mozart sonata15-2",
+   "path": "mozart/sonata15-2.krn",
+   "format": "humdrum"
+  }
+ ],
+ "mozart_k545_3": [
+  {
+   "name": "kernScores Mozart sonata15-3",
+   "path": "mozart/sonata15-3.krn",
+   "format": "humdrum"
+  }
+ ],
+ "beethoven_sonata_49_2_1": [
+  {
+   "name": "kernScores Beethoven sonata20-1",
+   "path": "beethoven/sonata20-1.krn",
+   "format": "humdrum"
+  }
+ ],
+ "beethoven_sonata_49_2_2": [
+  {
+   "name": "kernScores Beethoven sonata20-2",
+   "path": "beethoven/sonata20-2.krn",
+   "format": "humdrum"
+  }
+ ],
+ "beethoven_tempest_1": [
+  {
+   "name": "kernScores Beethoven sonata17-1",
+   "path": "beethoven/sonata17-1.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "ASAP MusicXML",
+   "path": "asap/Beethoven/Piano_Sonatas/17-1/xml_score.musicxml",
+   "format": "musicxml"
+  }
+ ],
+ "beethoven_appassionata_3": [
+  {
+   "name": "kernScores Beethoven sonata23-3",
+   "path": "beethoven/sonata23-3.krn",
+   "format": "humdrum"
+  }
+ ],
+ "chopin_prelude_28_7": [
+  {
+   "name": "NIFC 028-1-BH-007",
+   "path": "nifc/krn/028-1-BH-007.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "NIFC 028_1-12-1a-C-007",
+   "path": "nifc/krn/028_1-12-1a-C-007.krn",
+   "format": "humdrum"
+  }
+ ],
+ "chopin_prelude_28_20": [
+  {
+   "name": "NIFC 028-1-BH-020",
+   "path": "nifc/krn/028-1-BH-020.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "NIFC 028_13-24-1a-C-020",
+   "path": "nifc/krn/028_13-24-1a-C-020.krn",
+   "format": "humdrum"
+  }
+ ],
+ "chopin_etude_10_5": [
+  {
+   "name": "NIFC 010-1b-Sm-005",
+   "path": "nifc/krn/010-1b-Sm-005.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "NIFC 010_1-6-1b-KI-005",
+   "path": "nifc/krn/010_1-6-1b-KI-005.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "ASAP MusicXML",
+   "path": "asap/Chopin/Etudes_op_10/5/xml_score.musicxml",
+   "format": "musicxml"
+  }
+ ],
+ "chopin_etude_25_1": [
+  {
+   "name": "NIFC 025-1b-LE-001",
+   "path": "nifc/krn/025-1b-LE-001.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "NIFC 025_1-6-1d-BH-001",
+   "path": "nifc/krn/025_1-6-1d-BH-001.krn",
+   "format": "humdrum"
+  },
+  {
+   "name": "ASAP MusicXML",
+   "path": "asap/Chopin/Etudes_op_25/1/xml_score.musicxml",
+   "format": "musicxml"
+  }
+ ],
+ "schubert_impromptu_90_2": [
+  {
+   "name": "ASAP MusicXML",
+   "path": "asap/Schubert/Impromptu_op.90_D.899/2/xml_score.musicxml",
+   "format": "musicxml"
+  }
+ ],
+ "schubert_impromptu_90_4": [
+  {
+   "name": "ASAP MusicXML",
+   "path": "asap/Schubert/Impromptu_op.90_D.899/4/xml_score.musicxml",
+   "format": "musicxml"
+  }
+ ],
+ "schubert_moment_musical_3": [
+  {
+   "name": "ASAP MusicXML",
+   "path": "asap/Schubert/Moment_musical_no_3/xml_score.musicxml",
+   "format": "musicxml"
+  }
+ ],
+ "joplin_solace": [
+  {
+   "name": "Joplin digital edition solace",
+   "path": "joplin/solace.krn",
+   "format": "humdrum"
+  }
  ]
 }

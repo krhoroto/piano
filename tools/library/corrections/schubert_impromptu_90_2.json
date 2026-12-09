@@ -1,0 +1,46 @@
+{
+ "piece": "schubert_impromptu_90_2",
+ "corrections": [],
+ "rejected": [
+  {
+   "o": "SchubertF-D899-2-Impromptu.ly:528:54",
+   "bar": 279,
+   "from": 56,
+   "to": 57,
+   "octave": -1,
+   "step": 5,
+   "alter": 0.0,
+   "why": "1 of 1 references (ASAP MusicXML) read this note as MIDI 57 — rejected: ASAP pianists play the Mutopia pitch (checked against performance MIDI)"
+  },
+  {
+   "o": "SchubertF-D899-2-Impromptu.ly:1017:5",
+   "bar": 280,
+   "from": 42,
+   "to": 43,
+   "octave": -2,
+   "step": 4,
+   "alter": 0.0,
+   "why": "1 of 1 references (ASAP MusicXML) read this note as MIDI 43 — rejected: ASAP pianists play the Mutopia pitch (checked against performance MIDI)"
+  },
+  {
+   "o": "SchubertF-D899-2-Impromptu.ly:812:38",
+   "bar": 280,
+   "from": 56,
+   "to": 57,
+   "octave": -1,
+   "step": 5,
+   "alter": 0.0,
+   "why": "1 of 1 references (ASAP MusicXML) read this note as MIDI 57 — rejected: ASAP pianists play the Mutopia pitch (checked against performance MIDI)"
+  },
+  {
+   "o": "SchubertF-D899-2-Impromptu.ly:1017:23",
+   "bar": 280,
+   "from": 44,
+   "to": 45,
+   "octave": -2,
+   "step": 5,
+   "alter": 0.0,
+   "why": "1 of 1 references (ASAP MusicXML) read this note as MIDI 45 — rejected: ASAP pianists play the Mutopia pitch (checked against performance MIDI)"
+  }
+ ]
+}

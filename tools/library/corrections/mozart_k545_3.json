@@ -1,0 +1,15 @@
+{
+ "piece": "mozart_k545_3",
+ "corrections": [
+  {
+   "o": "K545-3.ly:205:6",
+   "bar": 51,
+   "from": 62,
+   "to": 64,
+   "octave": 0,
+   "step": 2,
+   "alter": 0.0,
+   "why": "1 of 1 references (kernScores Mozart sonata15-3) read this note as MIDI 64"
+  }
+ ]
+}

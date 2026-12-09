@@ -1,0 +1,50 @@
+{
+ "piece": "chopin_etude_10_5",
+ "summary": {
+  "notes": 1628,
+  "unconfirmedNotes": 1,
+  "refCoverage": 1.0,
+  "exact": 84,
+  "variant": 1
+ },
+ "detail": [
+  {
+   "bar": 31,
+   "status": "variant",
+   "diff": {
+    "NIFC 010-1b-Sm-005": {
+     "onlyOurs": [
+      65,
+      85
+     ],
+     "onlyRef": [
+      64,
+      82
+     ]
+    },
+    "NIFC 010_1-6-1b-KI-005": {
+     "onlyOurs": [
+      65,
+      85
+     ],
+     "onlyRef": [
+      64,
+      82
+     ]
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      55
+     ],
+     "onlyRef": [
+      54
+     ]
+    }
+   },
+   "unconfirmed": [
+    65
+   ]
+  }
+ ],
+ "proposedCorrections": []
+}

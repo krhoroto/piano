@@ -1,0 +1,11 @@
+{
+ "piece": "bach_invention_1",
+ "summary": {
+  "notes": 458,
+  "unconfirmedNotes": 0,
+  "refCoverage": 1.0,
+  "exact": 22
+ },
+ "detail": [],
+ "proposedCorrections": []
+}

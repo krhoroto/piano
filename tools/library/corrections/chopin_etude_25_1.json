@@ -1,0 +1,15 @@
+{
+ "piece": "chopin_etude_25_1",
+ "corrections": [
+  {
+   "o": "chopin-op-25-01.ly:608:13",
+   "bar": 8,
+   "from": 51,
+   "to": 49,
+   "octave": -1,
+   "step": 1,
+   "alter": -0.5,
+   "why": "3 of 3 references (NIFC 025-1b-LE-001, NIFC 025_1-6-1d-BH-001, ASAP MusicXML) read this note as MIDI 49"
+  }
+ ]
+}

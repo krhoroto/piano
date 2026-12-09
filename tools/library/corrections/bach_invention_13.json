@@ -1,0 +1,15 @@
+{
+ "piece": "bach_invention_13",
+ "corrections": [
+  {
+   "o": "bach-invention-13.ly:41:12",
+   "bar": 15,
+   "from": 81,
+   "to": 80,
+   "octave": 1,
+   "step": 5,
+   "alter": -0.5,
+   "why": "1 of 1 references (CCARH Humdrum inven13) read this note as MIDI 80"
+  }
+ ]
+}

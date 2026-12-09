@@ -1,0 +1,45 @@
+{
+ "piece": "joplin_solace",
+ "corrections": [
+  {
+   "o": "partTwo.ly:28:35",
+   "bar": 23,
+   "from": 66,
+   "to": 65,
+   "octave": 0,
+   "step": 3,
+   "alter": 0.0,
+   "why": "1 of 1 references (Joplin digital edition solace) read this note as MIDI 65"
+  },
+  {
+   "o": "partTwo.ly:28:48",
+   "bar": 23,
+   "from": 66,
+   "to": 65,
+   "octave": 0,
+   "step": 3,
+   "alter": 0.0,
+   "why": "1 of 1 references (Joplin digital edition solace) read this note as MIDI 65"
+  },
+  {
+   "o": "partTwo.ly:93:18",
+   "bar": 30,
+   "from": 53,
+   "to": 55,
+   "octave": -1,
+   "step": 4,
+   "alter": 0.0,
+   "why": "1 of 1 references (Joplin digital edition solace) read this note as MIDI 55"
+  },
+  {
+   "o": "partTwo.ly:97:18",
+   "bar": 32,
+   "from": 53,
+   "to": 55,
+   "octave": -1,
+   "step": 4,
+   "alter": 0.0,
+   "why": "1 of 1 references (Joplin digital edition solace) read this note as MIDI 55"
+  }
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "piece": "beethoven_tempest_1",
+ "summary": {
+  "notes": 2871,
+  "unconfirmedNotes": 8,
+  "refCoverage": 0.9975,
+  "exact": 214,
+  "variant": 5,
+  "differs": 5
+ },
+ "detail": [
+  {
+   "bar": 20,
+   "status": "variant",
+   "diff": {
+    "kernScores Beethoven sonata17-1": {
+     "onlyOurs": [
+      45,
+      50,
+      53
+     ],
+     "onlyRef": []
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      45,
+      52,
+      52,
+      55,
+      55
+     ],
+     "onlyRef": [
+      50,
+      53
+     ]
+    }
+   },
+   "unconfirmed": [
+    45,
+    50
+   ]
+  },
+  {
+   "bar": 74,
+   "status": "variant",
+   "diff": {
+    "kernScores Beethoven sonata17-1": {
+     "onlyOurs": [
+      71
+     ],
+     "onlyRef": []
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      68,
+      71
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    71
+   ]
+  },
+  {
+   "bar": 97,
+   "status": "variant",
+   "diff": {
+    "kernScores Beethoven sonata17-1": {
+     "onlyOurs": [
+      30,
+      33,
+      38,
+      42,
+      45,
+      50,
+      54,
+      57,
+      74
+     ],
+     "onlyRef": []
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      74
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    74
+   ]
+  },
+  {
+   "bar": 98,
+   "status": "variant",
+   "diff": {
+    "kernScores Beethoven sonata17-1": {
+     "onlyOurs": [
+      36,
+      39,
+      42,
+      45,
+      48,
+      51,
+      54,
+      57,
+      60,
+      63,
+      78
+     ],
+     "onlyRef": []
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      78
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 99,
+   "status": "variant",
+   "diff": {
+    "kernScores Beethoven sonata17-1": {
+     "onlyOurs": [
+      37,
+      42,
+      46,
+      49,
+      54,
+      58,
+      61,
+      66,
+      82
+     ],
+     "onlyRef": []
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      82
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    82
+   ]
+  },
+  {
+   "bar": 177,
+   "status": "differs",
+   "diff": {
+    "kernScores Beethoven sonata17-1": {
+     "onlyOurs": [
+      57
+     ],
+     "onlyRef": [
+      70
+     ]
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      57
+     ],
+     "onlyRef": [
+      70
+     ]
+    }
+   },
+   "unconfirmed": [
+    57
+   ]
+  },
+  {
+   "bar": 178,
+   "status": "differs",
+   "diff": {
+    "kernScores Beethoven sonata17-1": {
+     "onlyOurs": [
+      57
+     ],
+     "onlyRef": [
+      70
+     ]
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      57
+     ],
+     "onlyRef": [
+      70
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 224,
+   "status": "differs",
+   "diff": {
+    "kernScores Beethoven sonata17-1": {
+     "onlyOurs": [
+      29
+     ],
+     "onlyRef": [
+      45
+     ]
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      29
+     ],
+     "onlyRef": [
+      45
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 225,
+   "status": "differs",
+   "diff": {
+    "kernScores Beethoven sonata17-1": {
+     "onlyOurs": [
+      29
+     ],
+     "onlyRef": [
+      45
+     ]
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      29
+     ],
+     "onlyRef": [
+      45
+     ]
+    }
+   },
+   "unconfirmed": [
+    29
+   ]
+  },
+  {
+   "bar": 227,
+   "status": "differs",
+   "diff": {
+    "kernScores Beethoven sonata17-1": {
+     "onlyOurs": [
+      53
+     ],
+     "onlyRef": [
+      50
+     ]
+    },
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      53
+     ],
+     "onlyRef": [
+      50
+     ]
+    }
+   },
+   "unconfirmed": [
+    53
+   ]
+  }
+ ],
+ "proposedCorrections": []
+}

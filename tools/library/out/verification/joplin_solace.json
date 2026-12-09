@@ -1,0 +1,354 @@
+{
+ "piece": "joplin_solace",
+ "summary": {
+  "notes": 1355,
+  "unconfirmedNotes": 19,
+  "refCoverage": 0.9933,
+  "exact": 68,
+  "differs": 20
+ },
+ "detail": [
+  {
+   "bar": 9,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition solace": {
+     "onlyOurs": [
+      50,
+      50
+     ],
+     "onlyRef": [
+      53,
+      57
+     ]
+    }
+   },
+   "unconfirmed": [
+    50
+   ]
+  },
+  {
+   "bar": 16,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition solace": {
+     "onlyOurs": [
+      48,
+      48
+     ],
+     "onlyRef": [
+      52,
+      52
+     ]
+    }
+   },
+   "unconfirmed": [
+    48,
+    48
+   ]
+  },
+  {
+   "bar": 27,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition solace": {
+     "onlyOurs": [
+      57
+     ],
+     "onlyRef": [
+      55
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 28,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition solace": {
+     "onlyOurs": [],
+     "onlyRef": [
+      50
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 43,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition solace": {
+     "onlyOurs": [
+      50,
+      50
+     ],
+     "onlyRef": [
+      53,
+      57
+     ]
+    }
+   },
+   "unconfirmed": [
+    50
+   ]
+  },
+  {
+   "bar": 50,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition solace": {
+     "onlyOurs": [
+      48,
+      48
+     ],
+     "onlyRef": [
+      52,
+      52
+     ]
+    }
+   },
+   "unconfirmed": [
+    48,
+    48
+   ]
+  },
+  {
+   "bar": 55,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition solace": {
+     "onlyOurs": [
+      60
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    60
+   ]
+  },
+  {
+   "bar": 56,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition solace": {
+     "onlyOurs": [
+      70
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    70
+   ]
+  },
+  {
+   "bar": 57,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition solace": {
+     "onlyOurs": [
+      76
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    76
+   ]
+  },
+  {
+   "bar": 63,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition solace": {
+     "onlyOurs": [
+      60
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    60
+   ]
+  },
+  {
+   "bar": 64,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition solace": {
+     "onlyOurs": [
+      70
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    70
+   ]
+  },
+  {
+   "bar": 65,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition solace": {
+     "onlyOurs": [
+      76
+     ],
+     "onlyRef": [
+      72
+     ]
+    }
+   },
+   "unconfirmed": [
+    76
+   ]
+  },
+  {
+   "bar": 67,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition solace": {
+     "onlyOurs": [
+      65
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 69,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition solace": {
+     "onlyOurs": [
+      62,
+      64
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    62,
+    64
+   ]
+  },
+  {
+   "bar": 76,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition solace": {
+     "onlyOurs": [],
+     "onlyRef": [
+      67,
+      70
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 77,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition solace": {
+     "onlyOurs": [
+      43,
+      43
+     ],
+     "onlyRef": [
+      40,
+      40,
+      70
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 83,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition solace": {
+     "onlyOurs": [
+      81
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 84,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition solace": {
+     "onlyOurs": [
+      53,
+      53
+     ],
+     "onlyRef": [
+      65,
+      65
+     ]
+    }
+   },
+   "unconfirmed": [
+    53,
+    53
+   ]
+  },
+  {
+   "bar": 85,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition solace": {
+     "onlyOurs": [
+      63
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    63
+   ]
+  },
+  {
+   "bar": 86,
+   "status": "differs",
+   "diff": {
+    "Joplin digital edition solace": {
+     "onlyOurs": [
+      65,
+      69,
+      72
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    69,
+    72
+   ]
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 453,
+   "bar": 27,
+   "from": 57,
+   "to": 55,
+   "octave": -1,
+   "step": 4,
+   "alter": 0.0,
+   "refs": [
+    "Joplin digital edition solace"
+   ],
+   "agree": 1,
+   "of": 1
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "piece": "beethoven_appassionata_3",
+ "corrections": [
+  {
+   "o": "LVB_Sonate_57_3_2.ly:36:2",
+   "bar": 73,
+   "from": 55,
+   "to": 53,
+   "octave": -1,
+   "step": 3,
+   "alter": 0.0,
+   "why": "1 of 1 references (kernScores Beethoven sonata23-3) read this note as MIDI 53"
+  },
+  {
+   "o": "LVB_Sonate_57_3_2.ly:42:85",
+   "bar": 93,
+   "from": 53,
+   "to": 52,
+   "octave": -1,
+   "step": 3,
+   "alter": -0.5,
+   "why": "1 of 1 references (kernScores Beethoven sonata23-3) read this note as MIDI 52"
+  }
+ ]
+}

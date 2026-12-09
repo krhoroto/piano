@@ -1,0 +1,76 @@
+{
+ "piece": "schubert_impromptu_90_4",
+ "corrections": [],
+ "rejected": [
+  {
+   "o": "SchubertF-D899-4-Impromptu.ly:737:14",
+   "bar": 7,
+   "from": 59,
+   "to": 60,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.0,
+   "why": "1 of 1 references (ASAP MusicXML) read this note as MIDI 60 — rejected: ASAP pianists play the Mutopia pitch (checked against performance MIDI)"
+  },
+  {
+   "o": "SchubertF-D899-4-Impromptu.ly:738:5",
+   "bar": 7,
+   "from": 59,
+   "to": 60,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.0,
+   "why": "1 of 1 references (ASAP MusicXML) read this note as MIDI 60 — rejected: ASAP pianists play the Mutopia pitch (checked against performance MIDI)"
+  },
+  {
+   "o": "SchubertF-D899-4-Impromptu.ly:185:17",
+   "bar": 24,
+   "from": 73,
+   "to": 72,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.0,
+   "why": "1 of 1 references (ASAP MusicXML) read this note as MIDI 72 — rejected: ASAP pianists play the Mutopia pitch (checked against performance MIDI)"
+  },
+  {
+   "o": "SchubertF-D899-4-Impromptu.ly:804:1",
+   "bar": 70,
+   "from": 43,
+   "to": 44,
+   "octave": -2,
+   "step": 5,
+   "alter": -0.5,
+   "why": "1 of 1 references (ASAP MusicXML) read this note as MIDI 44 — rejected: ASAP pianists play the Mutopia pitch (checked against performance MIDI)"
+  },
+  {
+   "o": "SchubertF-D899-4-Impromptu.ly:804:5",
+   "bar": 70,
+   "from": 46,
+   "to": 44,
+   "octave": -2,
+   "step": 5,
+   "alter": -0.5,
+   "why": "1 of 1 references (ASAP MusicXML) read this note as MIDI 44 — rejected: ASAP pianists play the Mutopia pitch (checked against performance MIDI)"
+  },
+  {
+   "o": "SchubertF-D899-4-Impromptu.ly:968:13",
+   "bar": 175,
+   "from": 59,
+   "to": 60,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.0,
+   "why": "1 of 1 references (ASAP MusicXML) read this note as MIDI 60 — rejected: ASAP pianists play the Mutopia pitch (checked against performance MIDI)"
+  },
+  {
+   "o": "SchubertF-D899-4-Impromptu.ly:969:5",
+   "bar": 175,
+   "from": 59,
+   "to": 60,
+   "octave": 0,
+   "step": 0,
+   "alter": 0.0,
+   "why": "1 of 1 references (ASAP MusicXML) read this note as MIDI 60 — rejected: ASAP pianists play the Mutopia pitch (checked against performance MIDI)"
+  }
+ ]
+}

@@ -594,6 +594,280 @@
    "composer": "라흐마니노프",
    "collection": "라흐마니노프",
    "order": 10
+  },
+  {
+   "id": "bach_invention_1",
+   "source": "mutopia/BachJS/BWV772/bach-invention-01/bach-invention-01.ly",
+   "title": "2성 인벤션 1번 다장조 BWV 772",
+   "titleEn": "Invention No.1 BWV 772",
+   "composer": "바흐",
+   "collection": "바흐 인벤션·아리아",
+   "order": 1
+  },
+  {
+   "id": "bach_invention_4",
+   "source": "mutopia/BachJS/BWV775/bach-invention-04/bach-invention-04.ly",
+   "title": "2성 인벤션 4번 라단조 BWV 775",
+   "titleEn": "Invention No.4 BWV 775",
+   "composer": "바흐",
+   "collection": "바흐 인벤션·아리아",
+   "order": 4
+  },
+  {
+   "id": "bach_invention_8",
+   "source": "mutopia/BachJS/BWV779/bach-invention-08/bach-invention-08.ly",
+   "title": "2성 인벤션 8번 바장조 BWV 779",
+   "titleEn": "Invention No.8 BWV 779",
+   "composer": "바흐",
+   "collection": "바흐 인벤션·아리아",
+   "order": 8
+  },
+  {
+   "id": "bach_invention_13",
+   "source": "mutopia/BachJS/BWV784/bach-invention-13/bach-invention-13.ly",
+   "title": "2성 인벤션 13번 가단조 BWV 784",
+   "titleEn": "Invention No.13 BWV 784",
+   "composer": "바흐",
+   "collection": "바흐 인벤션·아리아",
+   "order": 13
+  },
+  {
+   "id": "bach_goldberg_aria",
+   "source": "mutopia/BachJS/BWV988/bwv-988-aria/bwv-988-aria.ly",
+   "title": "골드베르크 변주곡 중 아리아 BWV 988",
+   "titleEn": "Goldberg Variations BWV 988: Aria",
+   "composer": "바흐",
+   "collection": "바흐 인벤션·아리아",
+   "order": 20
+  },
+  {
+   "id": "mozart_k545_2",
+   "source": "mutopia/MozartWA/KV545/K545-2/K545-2.ly",
+   "title": "소나타 다장조 K.545 2악장",
+   "titleEn": "Sonata K.545 II",
+   "composer": "모차르트",
+   "collection": "모차르트",
+   "order": 3
+  },
+  {
+   "id": "mozart_k545_3",
+   "source": "mutopia/MozartWA/KV545/K545-3/K545-3.ly",
+   "title": "소나타 다장조 K.545 3악장",
+   "titleEn": "Sonata K.545 III",
+   "composer": "모차르트",
+   "collection": "모차르트",
+   "order": 4
+  },
+  {
+   "id": "mozart_fantasia_k397",
+   "source": "mutopia/MozartWA/KV397/Fantasia/Fantasia.ly",
+   "title": "환상곡 라단조 K.397",
+   "titleEn": "Fantasia in D minor K.397",
+   "composer": "모차르트",
+   "collection": "모차르트",
+   "order": 5
+  },
+  {
+   "id": "beethoven_sonata_49_2_1",
+   "source": "mutopia/BeethovenLv/O49/LVB_Sonate_49no2_1/LVB_Sonate_49no2_1.ly",
+   "title": "소나타 20번 사장조 Op.49-2 1악장",
+   "titleEn": "Sonata No.20 Op.49-2 I",
+   "composer": "베토벤",
+   "collection": "베토벤 소나타",
+   "order": 1
+  },
+  {
+   "id": "beethoven_sonata_49_2_2",
+   "source": "mutopia/BeethovenLv/O49/LVB_Sonate_49no2_2/LVB_Sonate_49no2_2.ly",
+   "title": "소나타 20번 사장조 Op.49-2 2악장 · 미뉴에트",
+   "titleEn": "Sonata No.20 Op.49-2 II",
+   "composer": "베토벤",
+   "collection": "베토벤 소나타",
+   "order": 2
+  },
+  {
+   "id": "beethoven_tempest_1",
+   "source": "mutopia/BeethovenLv/O31/LVB_Sonate_31no2_1/LVB_Sonate_31no2_1.ly",
+   "title": "템페스트 소나타 1악장 Op.31-2",
+   "titleEn": "Sonata No.17 Op.31-2 \"Tempest\" I",
+   "composer": "베토벤",
+   "collection": "베토벤 소나타",
+   "order": 3
+  },
+  {
+   "id": "beethoven_appassionata_3",
+   "source": "mutopia/BeethovenLv/O57/LVB_Sonate_57_3/LVB_Sonate_57_3-lys/LVB_Sonate_57_3.ly",
+   "title": "열정 소나타 3악장 Op.57",
+   "titleEn": "Sonata No.23 Op.57 \"Appassionata\" III",
+   "composer": "베토벤",
+   "collection": "베토벤 소나타",
+   "order": 4
+  },
+  {
+   "id": "chopin_prelude_28_7",
+   "source": "mutopia/ChopinFF/O28/Chop-28-7/Chop-28-7-lys/chopin_prelude_op28_no7.ly",
+   "title": "전주곡 7번 가장조 Op.28-7",
+   "titleEn": "Prelude Op.28 No.7",
+   "composer": "쇼팽",
+   "collection": "쇼팽 소품",
+   "order": 7,
+   "fixups": [
+    {
+     "file": "paper-defs.ily",
+     "from": "markup-system-spacing #'padding = #5",
+     "to": ""
+    },
+    {
+     "file": "paper-defs.ily",
+     "from": "markup-markup-spacing #'padding = #1.2",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "chopin_prelude_28_20",
+   "source": "mutopia/ChopinFF/O28/Chop-28-20/Chop-28-20.ly",
+   "title": "전주곡 20번 다단조 Op.28-20",
+   "titleEn": "Prelude Op.28 No.20",
+   "composer": "쇼팽",
+   "collection": "쇼팽 소품",
+   "order": 8
+  },
+  {
+   "id": "chopin_etude_10_5",
+   "source": "mutopia/ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-a4.ly",
+   "title": "에튀드 Op.10-5 \"흑건\"",
+   "titleEn": "Etude Op.10 No.5 \"Black Keys\"",
+   "composer": "쇼팽",
+   "collection": "쇼팽 소품",
+   "order": 9,
+   "fixups": [
+    {
+     "from": "\\context Voice = \"rechtsHAUPT\"\n",
+     "to": "\\context Voice = \"rechtsHAUPT\" {}\n"
+    },
+    {
+     "from": "\\context Voice = \"linksHAUPT\"\n",
+     "to": "\\context Voice = \"linksHAUPT\" {}\n"
+    }
+   ]
+  },
+  {
+   "id": "chopin_etude_25_1",
+   "source": "mutopia/ChopinFF/O25/chopin-op-25-01/chopin-op-25-01.ly",
+   "title": "에튀드 Op.25-1 \"에올리안 하프\"",
+   "titleEn": "Etude Op.25 No.1 \"Aeolian Harp\"",
+   "composer": "쇼팽",
+   "collection": "쇼팽 소품",
+   "order": 10
+  },
+  {
+   "id": "schubert_impromptu_90_2",
+   "source": "mutopia/SchubertF/D899/SchubertF-D899-2-Impromptu/SchubertF-D899-2-Impromptu.ly",
+   "title": "즉흥곡 내림마장조 Op.90-2",
+   "titleEn": "Impromptu Op.90 No.2 D.899",
+   "composer": "슈베르트",
+   "collection": "슈베르트",
+   "order": 0
+  },
+  {
+   "id": "schubert_impromptu_90_4",
+   "source": "mutopia/SchubertF/D899/SchubertF-D899-4-Impromptu/SchubertF-D899-4-Impromptu.ly",
+   "title": "즉흥곡 내림가장조 Op.90-4",
+   "titleEn": "Impromptu Op.90 No.4 D.899",
+   "composer": "슈베르트",
+   "collection": "슈베르트",
+   "order": 2
+  },
+  {
+   "id": "schubert_moment_musical_3",
+   "source": "mutopia/SchubertF/D780/MomentsNo3/MomentsNo3.ly",
+   "title": "악흥의 순간 3번 바단조 D.780",
+   "titleEn": "Moment Musical No.3 D.780",
+   "composer": "슈베르트",
+   "collection": "슈베르트",
+   "order": 3
+  },
+  {
+   "id": "schumann_fremden_landern",
+   "source": "mutopia/SchumannR/O15/SchumannOp15No01/SchumannOp15No01.ly",
+   "title": "미지의 나라들 (어린이 정경 1번)",
+   "titleEn": "Kinderszenen Op.15 No.1 \"Von fremden Ländern und Menschen\"",
+   "composer": "슈만",
+   "collection": "슈만",
+   "order": 0
+  },
+  {
+   "id": "schumann_frohlicher_landmann",
+   "source": "mutopia/SchumannR/O68/schumann-op68-10-gai-laboureur/schumann-op68-10-gai-laboureur.ly",
+   "title": "즐거운 농부 (어린이를 위한 앨범 10번)",
+   "titleEn": "Album für die Jugend Op.68 No.10 \"Fröhlicher Landmann\"",
+   "composer": "슈만",
+   "collection": "슈만",
+   "order": 2
+  },
+  {
+   "id": "mendelssohn_gondola_19_6",
+   "source": "mutopia/Mendelssohn-BartholdyF/O19/Lieder-ohne-Worte-Venetianisches-Gondellied-Op19-No6/Lieder-ohne-Worte-Venetianisches-Gondellied-Op19-No6.ly",
+   "title": "베네치아의 뱃노래 (무언가 Op.19-6)",
+   "titleEn": "Songs without Words Op.19 No.6 \"Venetian Gondola Song\"",
+   "composer": "멘델스존",
+   "collection": "멘델스존",
+   "order": 1
+  },
+  {
+   "id": "tchaikovsky_old_french_song",
+   "source": "mutopia/TchaikovskyPI/O39/16OldFrenchSong/16OldFrenchSong.ly",
+   "title": "옛 프랑스 노래 (어린이 앨범 16번)",
+   "titleEn": "Children's Album Op.39 No.16 \"Old French Song\"",
+   "composer": "차이콥스키",
+   "collection": "차이콥스키",
+   "order": 1
+  },
+  {
+   "id": "grieg_troldhaugen",
+   "source": "mutopia/GriegE/O65/troldhaugen/troldhaugen.ly",
+   "title": "트롤하우겐의 결혼식 날 (서정 소품 Op.65-6)",
+   "titleEn": "Lyric Pieces Op.65 No.6 \"Wedding Day at Troldhaugen\"",
+   "composer": "그리그",
+   "collection": "그리그",
+   "order": 1
+  },
+  {
+   "id": "debussy_arabesque_2",
+   "source": "mutopia/DebussyC/L66/debussy_Arabesque_2/debussy_Arabesque_2.ly",
+   "title": "아라베스크 2번",
+   "titleEn": "Arabesque No.2",
+   "composer": "드뷔시",
+   "collection": "드뷔시",
+   "order": 4
+  },
+  {
+   "id": "satie_gnossienne_3",
+   "source": "mutopia/SatieE/Gnossienne/no_3/no_3.ly",
+   "title": "그노시엔 3번",
+   "titleEn": "Gnossienne No.3",
+   "composer": "사티",
+   "collection": "사티",
+   "order": 3
+  },
+  {
+   "id": "burgmuller_arabesque",
+   "source": "mutopia/BurgmullerJFF/O100/25EF-02/25EF-02.ly",
+   "title": "아라베스크 (25개의 연습곡 Op.100-2)",
+   "titleEn": "25 Études Op.100 No.2 \"L'Arabesque\"",
+   "composer": "부르크뮐러",
+   "collection": "부르크뮐러",
+   "order": 1
+  },
+  {
+   "id": "joplin_solace",
+   "source": "mutopia/JoplinS/solace/solace-lys/joplin_solace.ly",
+   "title": "솔래스 (멕시칸 세레나데)",
+   "titleEn": "Solace – A Mexican Serenade",
+   "composer": "조플린",
+   "collection": "조플린 래그타임",
+   "order": 3
   }
  ]
 }

@@ -1,0 +1,52 @@
+{
+ "piece": "chopin_prelude_28_20",
+ "summary": {
+  "notes": 286,
+  "unconfirmedNotes": 0,
+  "refCoverage": 0.9965,
+  "exact": 12,
+  "differs": 1
+ },
+ "detail": [
+  {
+   "bar": 3,
+   "status": "differs",
+   "diff": {
+    "NIFC 028-1-BH-020": {
+     "onlyOurs": [
+      63
+     ],
+     "onlyRef": [
+      64
+     ]
+    },
+    "NIFC 028_13-24-1a-C-020": {
+     "onlyOurs": [
+      63
+     ],
+     "onlyRef": [
+      64
+     ]
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 76,
+   "bar": 3,
+   "from": 63,
+   "to": 64,
+   "octave": 0,
+   "step": 2,
+   "alter": 0.0,
+   "refs": [
+    "NIFC 028-1-BH-020",
+    "NIFC 028_13-24-1a-C-020"
+   ],
+   "agree": 2,
+   "of": 2
+  }
+ ]
+}

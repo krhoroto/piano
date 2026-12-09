@@ -1,0 +1,648 @@
+{
+ "piece": "schubert_moment_musical_3",
+ "summary": {
+  "notes": 1012,
+  "unconfirmedNotes": 13,
+  "refCoverage": 0.9783,
+  "exact": 37,
+  "differs": 41
+ },
+ "detail": [
+  {
+   "bar": 2,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      70
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 3,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      68,
+      70
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 4,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      68,
+      70,
+      70
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 5,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      72
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 6,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      72,
+      78
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 8,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      41,
+      48
+     ],
+     "onlyRef": [
+      60,
+      65
+     ]
+    }
+   },
+   "unconfirmed": [
+    41
+   ]
+  },
+  {
+   "bar": 9,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      36,
+      36,
+      52,
+      53
+     ],
+     "onlyRef": [
+      60,
+      60,
+      64,
+      65
+     ]
+    }
+   },
+   "unconfirmed": [
+    36,
+    36,
+    52
+   ]
+  },
+  {
+   "bar": 10,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      41,
+      41,
+      48,
+      48
+     ],
+     "onlyRef": [
+      60,
+      60,
+      65,
+      65,
+      70
+     ]
+    }
+   },
+   "unconfirmed": [
+    41,
+    41
+   ]
+  },
+  {
+   "bar": 11,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      68,
+      70
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 12,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      68,
+      70,
+      70
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 13,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      72
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 14,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      72,
+      78
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 16,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      41,
+      48
+     ],
+     "onlyRef": [
+      60,
+      65
+     ]
+    }
+   },
+   "unconfirmed": [
+    41
+   ]
+  },
+  {
+   "bar": 17,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      36,
+      36,
+      52,
+      53
+     ],
+     "onlyRef": [
+      60,
+      60,
+      64,
+      65
+     ]
+    }
+   },
+   "unconfirmed": [
+    36,
+    36,
+    52
+   ]
+  },
+  {
+   "bar": 18,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      41,
+      41,
+      48,
+      48
+     ],
+     "onlyRef": [
+      60,
+      60,
+      65,
+      65
+     ]
+    }
+   },
+   "unconfirmed": [
+    41,
+    41
+   ]
+  },
+  {
+   "bar": 21,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      72
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 22,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      75
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 23,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      75
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 29,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      72
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 30,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      75
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 31,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      75
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 35,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      77
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 37,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      77
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 43,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      77
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 45,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      77
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 50,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      70
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 51,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      68,
+      70
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 52,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      68,
+      70,
+      70
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 53,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      72
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 54,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      72,
+      78
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 56,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [
+      56
+     ],
+     "onlyRef": []
+    }
+   },
+   "unconfirmed": [
+    56
+   ]
+  },
+  {
+   "bar": 58,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      80
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 60,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      73
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 62,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      80
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 64,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      74
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 65,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      74
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 66,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      74
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 68,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      74
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 70,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      72
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 72,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      74
+     ]
+    }
+   },
+   "unconfirmed": []
+  },
+  {
+   "bar": 74,
+   "status": "differs",
+   "diff": {
+    "ASAP MusicXML": {
+     "onlyOurs": [],
+     "onlyRef": [
+      72
+     ]
+    }
+   },
+   "unconfirmed": []
+  }
+ ],
+ "proposedCorrections": [
+  {
+   "k": 264,
+   "bar": 21,
+   "from": 70,
+   "to": 72,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "ASAP MusicXML"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 376,
+   "bar": 29,
+   "from": 70,
+   "to": 72,
+   "octave": 1,
+   "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "ASAP MusicXML"
+   ],
+   "agree": 1,
+   "of": 1
+  }
+ ]
+}
