@@ -1,0 +1,251 @@
+2026-12-09 14:31:40,309 INFO [reverie_zxh]                 Book.java:560  | 4 sheets in /home/runner/work/piano/piano/tools/omr/input/reverie_zxh.pdf
+2026-12-09 14:31:40,442 INFO []                 Book.java:2565 | Stored /book.xml
+2026-12-09 14:31:40,443 INFO []                 Book.java:2525 | Book stored as out/reverie_zxh.omr
+2026-12-09 14:31:40,445 INFO []                 Book.java:1929 | Book reaching PAGE on sheets:[#1#2#3#4]
+2026-12-09 14:31:40,446 INFO [reverie_zxh#1]       StepMonitoring.java:98   | LOAD
+2026-12-09 14:31:40,985 INFO [reverie_zxh#1]            SheetStub.java:1278 | Loaded image #1 2700x3599 from /home/runner/work/piano/piano/tools/omr/input/reverie_zxh.pdf
+2026-12-09 14:31:40,988 INFO [reverie_zxh#1]       StepMonitoring.java:98   | BINARY
+2026-12-09 14:31:41,454 INFO [reverie_zxh#1]       StepMonitoring.java:98   | SCALE
+2026-12-09 14:31:41,484 INFO [reverie_zxh#1]         ScaleBuilder.java:254  | Beam  guessed height: 11 -- 0.25 of [9..18] range
+2026-12-09 14:31:41,485 INFO [reverie_zxh#1]         ScaleBuilder.java:271  | Beam measured height: 10 -- 0.11 of [9..18] range at 322% of needed quorum
+2026-12-09 14:31:41,486 INFO [reverie_zxh#1]         ScaleBuilder.java:401  | Normalized black jitter: 5.26 %
+2026-12-09 14:31:41,486 INFO [reverie_zxh#1]            ScaleStep.java:65   | Scale{ interline(19,19,20) line(2,2,3) beam(10)}
+2026-12-09 14:31:41,487 INFO [reverie_zxh#1]       StepMonitoring.java:98   | GRID
+2026-12-09 14:31:42,137 INFO [reverie_zxh#1]       LinesRetriever.java:1508 | Global slope: 0.00000
+2026-12-09 14:31:42,231 INFO [reverie_zxh#1]    ClustersRetriever.java:326  | Retrieved raw line clusters: 10 of sizes [5] with interline(19,19,20)
+2026-12-09 14:31:42,439 INFO [reverie_zxh#1]            PeakGraph.java:310  | Systems: #1[1, 2] #2[3, 4] #3[5, 6] #4[7, 8] #5[9, 10]
+2026-12-09 14:31:42,773 INFO [reverie_zxh#1]        SystemManager.java:134  | Indentation detected for system #1
+2026-12-09 14:31:42,774 INFO [reverie_zxh#1]        SystemManager.java:800  | 1 part along 5 systems
+2026-12-09 14:31:42,774 INFO [reverie_zxh#1]                 Book.java:543  | Created scores: [{Score 1}]
+2026-12-09 14:31:42,775 INFO [reverie_zxh#1]       StepMonitoring.java:98   | HEADERS
+2026-12-09 14:31:43,502 INFO [reverie_zxh#1]       StepMonitoring.java:98   | STEM_SEEDS
+2026-12-09 14:31:43,552 INFO [reverie_zxh#1]        StemSeedsStep.java:86   | stem(2 max:2)
+2026-12-09 14:31:43,610 INFO [reverie_zxh#1]       StepMonitoring.java:98   | BEAMS
+2026-12-09 14:31:47,183 INFO [reverie_zxh#1]       StepMonitoring.java:98   | LEDGERS
+2026-12-09 14:31:47,685 INFO [reverie_zxh#1]       StepMonitoring.java:98   | HEADS
+2026-12-09 14:31:52,173 INFO [reverie_zxh#1]        HeadSeedTally.java:235  | Scale information: HeadSeeds{NOTEHEAD_VOID[L:-0.5] NOTEHEAD_BLACK[L:-0.5,R:-0.5]}
+2026-12-09 14:31:52,173 INFO [reverie_zxh#1]       StepMonitoring.java:98   | STEMS
+2026-12-09 14:31:52,989 INFO [reverie_zxh#1]       StepMonitoring.java:98   | REDUCTION
+2026-12-09 14:31:53,166 INFO [reverie_zxh#1]        ReductionStep.java:105  | Stems free length median value: 63 pixels, 3.3 interlines
+2026-12-09 14:31:53,172 INFO [reverie_zxh#1]       StepMonitoring.java:98   | CUE_BEAMS
+2026-12-09 14:31:53,173 INFO [reverie_zxh#1]         CueBeamsStep.java:81   | Step CUE_BEAMS is skipped because small heads switch is off
+2026-12-09 14:31:53,173 INFO [reverie_zxh#1]       StepMonitoring.java:98   | TEXTS
+2026-12-09 14:31:53,402 WARN [reverie_zxh#1]         TesseractOCR.java:335  | The collection of supported languages is empty
+2026-12-09 14:31:53,403 INFO [reverie_zxh#1]              OcrUtil.java:106  | Missing support for 'eng' language(s)
+2026-12-09 14:31:53,411 INFO [reverie_zxh#1]       StepMonitoring.java:98   | MEASURES
+2026-12-09 14:31:53,420 INFO [reverie_zxh#1]                 Page.java:307  | 24 raw measures: [4 in system#1, 5 in system#2, 5 in system#3, 5 in system#4, 5 in system#5]
+2026-12-09 14:31:53,421 INFO [reverie_zxh#1]       StepMonitoring.java:98   | CHORDS
+2026-12-09 14:31:53,446 INFO [reverie_zxh#1]       StepMonitoring.java:98   | CURVES
+2026-12-09 14:31:54,335 INFO [reverie_zxh#1]         SlursBuilder.java:240  | Slurs: 72
+2026-12-09 14:31:54,373 INFO [reverie_zxh#1]      SegmentsBuilder.java:155  | Segments: 55
+2026-12-09 14:31:54,380 INFO [reverie_zxh#1]       StepMonitoring.java:98   | SYMBOLS
+2026-12-09 14:31:54,879 INFO [reverie_zxh#1]       StepMonitoring.java:98   | LINKS
+2026-12-09 14:31:54,884 INFO [reverie_zxh#1]        SymbolsLinker.java:258  | No chord linked to OctaveShiftInter#6705{(0.136) staff:1 QUINDICESIMA ALTA} at java.awt.Point[x=1321,y=351]
+2026-12-09 14:31:54,919 INFO [reverie_zxh#1]        SymbolsLinker.java:258  | No chord linked to OctaveShiftInter#6809{(0.177) staff:7 QUINDICESIMA BASSA} at java.awt.Point[x=342,y=2417]
+2026-12-09 14:31:54,919 INFO [reverie_zxh#1]        SymbolsLinker.java:258  | No chord linked to OctaveShiftInter#6830{(0.131) staff:7 QUINDICESIMA BASSA} at java.awt.Point[x=352,y=2417]
+2026-12-09 14:31:54,951 INFO [reverie_zxh#1]       StepMonitoring.java:98   | RHYTHMS
+2026-12-09 14:31:55,028 INFO [reverie_zxh#1]       StepMonitoring.java:98   | PAGE
+2026-12-09 14:31:55,033 INFO [reverie_zxh#1]                 Book.java:2584 | Book{reverie_zxh} storing
+2026-12-09 14:31:55,108 INFO [reverie_zxh#1]                 Book.java:2565 | Stored /book.xml
+2026-12-09 14:31:55,239 INFO [reverie_zxh#1]           DataHolder.java:348  | Stored /sheet#1/BINARY.png
+2026-12-09 14:31:55,902 INFO [reverie_zxh#1]                Sheet.java:1583 | Stored /sheet#1/sheet#1.xml
+2026-12-09 14:31:55,902 INFO [reverie_zxh#1]                 Book.java:2525 | Book stored as out/reverie_zxh.omr
+2026-12-09 14:31:55,903 INFO [reverie_zxh#1]            SheetStub.java:1655 | Sheet#1 disposed
+2026-12-09 14:31:55,937 INFO [reverie_zxh#1]                 Book.java:2050 | End of Stub#1
+2026-12-09 14:31:55,939 INFO [reverie_zxh#2]       StepMonitoring.java:98   | LOAD
+2026-12-09 14:31:56,179 INFO [reverie_zxh#2]            SheetStub.java:1278 | Loaded image #2 2700x3599 from /home/runner/work/piano/piano/tools/omr/input/reverie_zxh.pdf
+2026-12-09 14:31:56,180 INFO [reverie_zxh#2]       StepMonitoring.java:98   | BINARY
+2026-12-09 14:31:56,588 INFO [reverie_zxh#2]       StepMonitoring.java:98   | SCALE
+2026-12-09 14:31:56,616 INFO [reverie_zxh#2]         ScaleBuilder.java:254  | Beam  guessed height: 11 -- 0.25 of [9..18] range
+2026-12-09 14:31:56,616 INFO [reverie_zxh#2]         ScaleBuilder.java:271  | Beam measured height: 10 -- 0.11 of [9..18] range at 361% of needed quorum
+2026-12-09 14:31:56,616 INFO [reverie_zxh#2]         ScaleBuilder.java:401  | Normalized black jitter: 5.26 %
+2026-12-09 14:31:56,617 INFO [reverie_zxh#2]            ScaleStep.java:65   | Scale{ interline(19,19,20) line(2,2,3) beam(10)}
+2026-12-09 14:31:56,617 INFO [reverie_zxh#2]       StepMonitoring.java:98   | GRID
+2026-12-09 14:31:56,918 INFO [reverie_zxh#2]       LinesRetriever.java:1508 | Global slope: 0.00000
+2026-12-09 14:31:56,942 INFO [reverie_zxh#2]    ClustersRetriever.java:326  | Retrieved raw line clusters: 10 of sizes [5] with interline(19,19,20)
+2026-12-09 14:31:57,086 INFO [reverie_zxh#2]            PeakGraph.java:310  | Systems: #1[1, 2] #2[3, 4] #3[5, 6] #4[7, 8] #5[9, 10]
+2026-12-09 14:31:57,288 INFO [reverie_zxh#2]        SystemManager.java:800  | 1 part along 5 systems
+2026-12-09 14:31:57,289 INFO [reverie_zxh#2]       StepMonitoring.java:98   | HEADERS
+2026-12-09 14:31:57,392 INFO [reverie_zxh#2]       StepMonitoring.java:98   | STEM_SEEDS
+2026-12-09 14:31:57,442 INFO [reverie_zxh#2]        StemSeedsStep.java:86   | stem(2 max:2)
+2026-12-09 14:31:57,467 INFO [reverie_zxh#2]       StepMonitoring.java:98   | BEAMS
+2026-12-09 14:32:00,464 INFO [reverie_zxh#2]       StepMonitoring.java:98   | LEDGERS
+2026-12-09 14:32:00,640 INFO [reverie_zxh#2]       StepMonitoring.java:98   | HEADS
+2026-12-09 14:32:04,996 INFO [reverie_zxh#2]        HeadSeedTally.java:235  | Scale information: HeadSeeds{NOTEHEAD_VOID[L:-0.5,R:-0.5] NOTEHEAD_BLACK[L:-0.5,R:-0.5]}
+2026-12-09 14:32:04,997 INFO [reverie_zxh#2]       StepMonitoring.java:98   | STEMS
+2026-12-09 14:32:05,769 INFO [reverie_zxh#2]       StepMonitoring.java:98   | REDUCTION
+2026-12-09 14:32:05,858 INFO [reverie_zxh#2]        ReductionStep.java:105  | Stems free length median value: 65 pixels, 3.4 interlines
+2026-12-09 14:32:05,861 INFO [reverie_zxh#2]       StepMonitoring.java:98   | CUE_BEAMS
+2026-12-09 14:32:05,862 INFO [reverie_zxh#2]         CueBeamsStep.java:81   | Step CUE_BEAMS is skipped because small heads switch is off
+2026-12-09 14:32:05,862 INFO [reverie_zxh#2]       StepMonitoring.java:98   | TEXTS
+2026-12-09 14:32:06,027 WARN [reverie_zxh#2]         TesseractOCR.java:335  | The collection of supported languages is empty
+2026-12-09 14:32:06,027 INFO [reverie_zxh#2]              OcrUtil.java:106  | Missing support for 'eng' language(s)
+2026-12-09 14:32:06,029 INFO [reverie_zxh#2]       StepMonitoring.java:98   | MEASURES
+2026-12-09 14:32:06,032 INFO [reverie_zxh#2]                 Page.java:307  | 26 raw measures: [5 in system#1, 5 in system#2, 5 in system#3, 5 in system#4, 6 in system#5]
+2026-12-09 14:32:06,032 INFO [reverie_zxh#2]       StepMonitoring.java:98   | CHORDS
+2026-12-09 14:32:06,041 INFO [reverie_zxh#2]       StepMonitoring.java:98   | CURVES
+2026-12-09 14:32:06,703 INFO [reverie_zxh#2]         SlursBuilder.java:240  | Slurs: 77
+2026-12-09 14:32:06,724 INFO [reverie_zxh#2]      SegmentsBuilder.java:155  | Segments: 52
+2026-12-09 14:32:06,729 INFO [reverie_zxh#2]       StepMonitoring.java:98   | SYMBOLS
+2026-12-09 14:32:07,299 INFO [reverie_zxh#2]       StepMonitoring.java:98   | LINKS
+2026-12-09 14:32:07,301 INFO [reverie_zxh#2]        SymbolsLinker.java:258  | No chord linked to OctaveShiftInter#7534{(0.142) staff:1 QUINDICESIMA BASSA} at java.awt.Point[x=362,y=550]
+2026-12-09 14:32:07,301 INFO [reverie_zxh#2]        SymbolsLinker.java:258  | No chord linked to OctaveShiftInter#7550{(0.127) staff:1 QUINDICESIMA BASSA} at java.awt.Point[x=362,y=550]
+2026-12-09 14:32:07,301 INFO [reverie_zxh#2]        SymbolsLinker.java:258  | No chord linked to OctaveShiftInter#7552{(0.151) staff:1 QUINDICESIMA BASSA} at java.awt.Point[x=362,y=550]
+2026-12-09 14:32:07,364 INFO [reverie_zxh#2]        SymbolsLinker.java:258  | No chord linked to OctaveShiftInter#7936{(0.343) staff:10 QUINDICESIMA ALTA} at java.awt.Point[x=348,y=3150]
+2026-12-09 14:32:07,365 INFO [reverie_zxh#2]        SymbolsLinker.java:258  | No chord linked to OctaveShiftInter#7956{(0.137) staff:10 QUINDICESIMA ALTA} at java.awt.Point[x=358,y=3150]
+2026-12-09 14:32:07,386 INFO [reverie_zxh#2]       StepMonitoring.java:98   | RHYTHMS
+2026-12-09 14:32:07,386 INFO [reverie_zxh#2]           PageRhythm.java:199  | {Page#2.1} Time value reused from sheet#1
+2026-12-09 14:32:07,460 INFO [reverie_zxh#2]        MeasureRhythm.java:1044 | Measure{#26} No timeOffset for HeadChordInter#6680{(0.584/0.584) staff:10 slot#3 dur:1/3}
+2026-12-09 14:32:07,460 INFO [reverie_zxh#2]          StackRhythm.java:224  | S5 MeasureStack#26 no correct rhythm
+2026-12-09 14:32:07,461 INFO [reverie_zxh#2]       StepMonitoring.java:98   | PAGE
+2026-12-09 14:32:07,465 INFO [reverie_zxh#2]                 Book.java:2584 | Book{reverie_zxh} storing
+2026-12-09 14:32:07,543 INFO [reverie_zxh#2]                 Book.java:2565 | Stored /book.xml
+2026-12-09 14:32:07,634 INFO [reverie_zxh#2]           DataHolder.java:348  | Stored /sheet#2/BINARY.png
+2026-12-09 14:32:08,179 INFO [reverie_zxh#2]                Sheet.java:1583 | Stored /sheet#2/sheet#2.xml
+2026-12-09 14:32:08,180 INFO [reverie_zxh#2]                 Book.java:2525 | Book stored as out/reverie_zxh.omr
+2026-12-09 14:32:08,181 INFO [reverie_zxh#2]            SheetStub.java:1655 | Sheet#2 disposed
+2026-12-09 14:32:08,214 INFO [reverie_zxh#2]                 Book.java:2050 | End of Stub#2
+2026-12-09 14:32:08,214 INFO [reverie_zxh#3]       StepMonitoring.java:98   | LOAD
+2026-12-09 14:32:08,255 INFO [reverie_zxh#3]            SheetStub.java:1278 | Loaded image #3 2700x3599 from /home/runner/work/piano/piano/tools/omr/input/reverie_zxh.pdf
+2026-12-09 14:32:08,255 INFO [reverie_zxh#3]       StepMonitoring.java:98   | BINARY
+2026-12-09 14:32:08,655 INFO [reverie_zxh#3]       StepMonitoring.java:98   | SCALE
+2026-12-09 14:32:08,657 INFO [reverie_zxh#3]         ScaleBuilder.java:254  | Beam  guessed height: 11 -- 0.25 of [9..18] range
+2026-12-09 14:32:08,657 INFO [reverie_zxh#3]         ScaleBuilder.java:271  | Beam measured height: 10 -- 0.11 of [9..18] range at 144% of needed quorum
+2026-12-09 14:32:08,658 INFO [reverie_zxh#3]         ScaleBuilder.java:401  | Normalized black jitter: 5.26 %
+2026-12-09 14:32:08,658 INFO [reverie_zxh#3]            ScaleStep.java:65   | Scale{ interline(19,19,20) line(2,2,3) beam(10)}
+2026-12-09 14:32:08,658 INFO [reverie_zxh#3]       StepMonitoring.java:98   | GRID
+2026-12-09 14:32:08,829 INFO [reverie_zxh#3]       LinesRetriever.java:1508 | Global slope: 0.00000
+2026-12-09 14:32:08,844 INFO [reverie_zxh#3]    ClustersRetriever.java:326  | Retrieved raw line clusters: 10 of sizes [5] with interline(19,19,20)
+2026-12-09 14:32:08,898 INFO [reverie_zxh#3]            PeakGraph.java:310  | Systems: #1[1, 2] #2[3, 4] #3[5, 6] #4[7, 8] #5[9, 10]
+2026-12-09 14:32:09,095 INFO [reverie_zxh#3]        SystemManager.java:800  | 1 part along 5 systems
+2026-12-09 14:32:09,096 INFO [reverie_zxh#3]       StepMonitoring.java:98   | HEADERS
+2026-12-09 14:32:09,240 INFO [reverie_zxh#3]       StepMonitoring.java:98   | STEM_SEEDS
+2026-12-09 14:32:09,288 INFO [reverie_zxh#3]        StemSeedsStep.java:86   | stem(2 max:2)
+2026-12-09 14:32:09,298 INFO [reverie_zxh#3]       StepMonitoring.java:98   | BEAMS
+2026-12-09 14:32:12,183 INFO [reverie_zxh#3]       StepMonitoring.java:98   | LEDGERS
+2026-12-09 14:32:12,315 INFO [reverie_zxh#3]       StepMonitoring.java:98   | HEADS
+2026-12-09 14:32:16,456 INFO [reverie_zxh#3]        HeadSeedTally.java:235  | Scale information: HeadSeeds{NOTEHEAD_VOID[L:-0.5,R:-0.5] NOTEHEAD_BLACK[L:-0.5,R:-0.5]}
+2026-12-09 14:32:16,456 INFO [reverie_zxh#3]       StepMonitoring.java:98   | STEMS
+2026-12-09 14:32:17,116 INFO [reverie_zxh#3]       StepMonitoring.java:98   | REDUCTION
+2026-12-09 14:32:17,181 INFO [reverie_zxh#3]        ReductionStep.java:105  | Stems free length median value: 60 pixels, 3.2 interlines
+2026-12-09 14:32:17,183 INFO [reverie_zxh#3]       StepMonitoring.java:98   | CUE_BEAMS
+2026-12-09 14:32:17,184 INFO [reverie_zxh#3]         CueBeamsStep.java:81   | Step CUE_BEAMS is skipped because small heads switch is off
+2026-12-09 14:32:17,184 INFO [reverie_zxh#3]       StepMonitoring.java:98   | TEXTS
+2026-12-09 14:32:17,286 WARN [reverie_zxh#3]         TesseractOCR.java:335  | The collection of supported languages is empty
+2026-12-09 14:32:17,287 INFO [reverie_zxh#3]              OcrUtil.java:106  | Missing support for 'eng' language(s)
+2026-12-09 14:32:17,289 INFO [reverie_zxh#3]       StepMonitoring.java:98   | MEASURES
+2026-12-09 14:32:17,290 INFO [reverie_zxh#3]                 Page.java:307  | 27 raw measures: [6 in system#1, 5 in system#2, 6 in system#3, 4 in system#4, 6 in system#5]
+2026-12-09 14:32:17,291 INFO [reverie_zxh#3]       StepMonitoring.java:98   | CHORDS
+2026-12-09 14:32:17,299 INFO [reverie_zxh#3]       StepMonitoring.java:98   | CURVES
+2026-12-09 14:32:18,033 INFO [reverie_zxh#3]         SlursBuilder.java:240  | Slurs: 47
+2026-12-09 14:32:18,043 INFO [reverie_zxh#3]      SegmentsBuilder.java:155  | Segments: 33
+2026-12-09 14:32:18,045 INFO [reverie_zxh#3]       StepMonitoring.java:98   | SYMBOLS
+2026-12-09 14:32:18,963 INFO [reverie_zxh#3]       StepMonitoring.java:98   | LINKS
+2026-12-09 14:32:18,981 INFO [reverie_zxh#3]             KeyInter.java:1331 | Key built KeyInter#8876{(0.980) staff:3 KEY_SHARP_4 pitch:-3.0 fifths:4}
+2026-12-09 14:32:18,982 INFO [reverie_zxh#3]             KeyInter.java:1331 | Key built KeyInter#8881{(0.980) staff:4 KEY_SHARP_4 pitch:-1.0 fifths:4}
+2026-12-09 14:32:18,995 INFO [reverie_zxh#3]        SymbolsLinker.java:258  | No chord linked to OctaveShiftInter#8593{(0.417) staff:6 OTTAVA BASSA} at java.awt.Point[x=202,y=2255]
+2026-12-09 14:32:19,005 INFO [reverie_zxh#3]        SymbolsLinker.java:258  | No chord linked to OctaveShiftInter#8657{(0.417) staff:7 OTTAVA ALTA} at java.awt.Point[x=202,y=2255]
+2026-12-09 14:32:19,025 INFO [reverie_zxh#3]             KeyInter.java:1198 | No effective key before AlterInter#8800{(0.799) staff:9 NATURAL pitch:0.0}
+2026-12-09 14:32:19,026 INFO [reverie_zxh#3]             KeyInter.java:1331 | Key built KeyInter#8883{(0.796) staff:9 KEY_FLAT_1 pitch:-0.0 fifths:-1}
+2026-12-09 14:32:19,026 INFO [reverie_zxh#3]             KeyInter.java:1331 | Key built KeyInter#8885{(0.797) staff:9 KEY_FLAT_1 pitch:-0.0 fifths:-1}
+2026-12-09 14:32:19,027 INFO [reverie_zxh#3]             KeyInter.java:1331 | Key built KeyInter#8887{(0.584) staff:10 KEY_FLAT_1 pitch:1.8 fifths:-1}
+2026-12-09 14:32:19,027 INFO [reverie_zxh#3]             KeyInter.java:1331 | Key built KeyInter#8889{(0.596) staff:10 KEY_FLAT_1 pitch:1.8 fifths:-1}
+2026-12-09 14:32:19,048 INFO [reverie_zxh#3]       StepMonitoring.java:98   | RHYTHMS
+2026-12-09 14:32:19,049 INFO [reverie_zxh#3]           PageRhythm.java:199  | {Page#3.1} Time value reused from sheet#1
+2026-12-09 14:32:19,056 INFO [reverie_zxh#3]                Voice.java:257  | Measure{#4} Voice{#5 excess:1/4} too long
+2026-12-09 14:32:19,056 INFO [reverie_zxh#3]          StackRhythm.java:224  | S1 MeasureStack#4 no correct rhythm
+2026-12-09 14:32:19,073 INFO [reverie_zxh#3]                Voice.java:257  | Measure{#12} Voice{#5 excess:1/4} too long
+2026-12-09 14:32:19,073 INFO [reverie_zxh#3]                Voice.java:257  | Measure{#12} Voice{#6 excess:1/8} too long
+2026-12-09 14:32:19,073 INFO [reverie_zxh#3]          StackRhythm.java:224  | S3 MeasureStack#12 no correct rhythm
+2026-12-09 14:32:19,108 INFO [reverie_zxh#3]                Voice.java:257  | Measure{#19} Voice{#7 excess:1/8} too long
+2026-12-09 14:32:19,108 INFO [reverie_zxh#3]          StackRhythm.java:224  | S4 MeasureStack#19 no correct rhythm
+2026-12-09 14:32:19,112 INFO [reverie_zxh#3]        MeasureRhythm.java:1276 | Measure{#20} Time inconsistency in {1/3=[HeadChordInter#7246{(0.910/0.910) staff:8 slot#5 off:1/3 dur:1/12}], 3/8=[HeadChordInter#7218{(0.900/0.900) staff:7 slot#5 off:3/8 dur:1/8}]}
+2026-12-09 14:32:19,113 INFO [reverie_zxh#3]        MeasureRhythm.java:1276 | Measure{#20} Time inconsistency in {5/12=[HeadChordInter#7247{(0.901/0.901) staff:8 slot#6 off:5/12 dur:1/12}], 1/2=[HeadChordInter#7219{(0.967/0.967) staff:7 slot#6 off:1/2 dur:1/8}]}
+2026-12-09 14:32:19,155 INFO [reverie_zxh#3]        MeasureRhythm.java:1044 | Measure{#22} No timeOffset for HeadChordInter#7312{(0.585/0.585) staff:10 slot#13 dur:1/2}
+2026-12-09 14:32:19,156 INFO [reverie_zxh#3]                Voice.java:257  | Measure{#22} Voice{#6 excess:1/4} too long
+2026-12-09 14:32:19,156 INFO [reverie_zxh#3]          StackRhythm.java:224  | S5 MeasureStack#22 no correct rhythm
+2026-12-09 14:32:19,164 INFO [reverie_zxh#3]                Voice.java:257  | Measure{#23} Voice{#6 excess:1/4} too long
+2026-12-09 14:32:19,164 INFO [reverie_zxh#3]          StackRhythm.java:224  | S5 MeasureStack#23 no correct rhythm
+2026-12-09 14:32:19,166 INFO [reverie_zxh#3]        MeasureRhythm.java:1044 | Measure{#24} No timeOffset for HeadChordInter#7292{(0.946/0.946) staff:9 slot#10 dur:1/8}
+2026-12-09 14:32:19,166 INFO [reverie_zxh#3]                Voice.java:257  | Measure{#24} Voice{#1 excess:1/8} too long
+2026-12-09 14:32:19,166 INFO [reverie_zxh#3]          StackRhythm.java:224  | S5 MeasureStack#24 no correct rhythm
+2026-12-09 14:32:19,168 INFO [reverie_zxh#3]        MeasureRhythm.java:1044 | Measure{#25} No timeOffset for HeadChordInter#7325{(0.568/0.568) staff:10 slot#7 dur:1/2}
+2026-12-09 14:32:19,168 INFO [reverie_zxh#3]                Voice.java:257  | Measure{#25} Voice{#1 excess:1/4} too long
+2026-12-09 14:32:19,168 INFO [reverie_zxh#3]          StackRhythm.java:224  | S5 MeasureStack#25 no correct rhythm
+2026-12-09 14:32:19,169 INFO [reverie_zxh#3]       StepMonitoring.java:98   | PAGE
+2026-12-09 14:32:19,171 INFO [reverie_zxh#3]                Voice.java:257  | Measure{#4} Voice{#5 excess:1/4} too long
+2026-12-09 14:32:19,172 INFO [reverie_zxh#3]                Voice.java:257  | Measure{#12} Voice{#5 excess:1/4} too long
+2026-12-09 14:32:19,172 INFO [reverie_zxh#3]                Voice.java:257  | Measure{#12} Voice{#6 excess:1/8} too long
+2026-12-09 14:32:19,172 INFO [reverie_zxh#3]                Voice.java:257  | Measure{#19} Voice{#5 excess:1/8} too long
+2026-12-09 14:32:19,173 INFO [reverie_zxh#3]                Voice.java:257  | Measure{#22} Voice{#6 excess:1/4} too long
+2026-12-09 14:32:19,173 INFO [reverie_zxh#3]                Voice.java:257  | Measure{#23} Voice{#6 excess:1/4} too long
+2026-12-09 14:32:19,173 INFO [reverie_zxh#3]                Voice.java:257  | Measure{#24} Voice{#1 excess:1/8} too long
+2026-12-09 14:32:19,173 INFO [reverie_zxh#3]                Voice.java:257  | Measure{#25} Voice{#1 excess:1/4} too long
+2026-12-09 14:32:19,175 INFO [reverie_zxh#3]                 Book.java:2584 | Book{reverie_zxh} storing
+2026-12-09 14:32:19,253 INFO [reverie_zxh#3]                 Book.java:2565 | Stored /book.xml
+2026-12-09 14:32:19,337 INFO [reverie_zxh#3]           DataHolder.java:348  | Stored /sheet#3/BINARY.png
+2026-12-09 14:32:19,663 INFO [reverie_zxh#3]                Sheet.java:1583 | Stored /sheet#3/sheet#3.xml
+2026-12-09 14:32:19,663 INFO [reverie_zxh#3]                 Book.java:2525 | Book stored as out/reverie_zxh.omr
+2026-12-09 14:32:19,666 INFO [reverie_zxh#3]            SheetStub.java:1655 | Sheet#3 disposed
+2026-12-09 14:32:19,705 INFO [reverie_zxh#3]                 Book.java:2050 | End of Stub#3
+2026-12-09 14:32:19,705 INFO [reverie_zxh#4]       StepMonitoring.java:98   | LOAD
+2026-12-09 14:32:19,895 INFO [reverie_zxh#4]            SheetStub.java:1278 | Loaded image #4 2700x3599 from /home/runner/work/piano/piano/tools/omr/input/reverie_zxh.pdf
+2026-12-09 14:32:19,898 INFO [reverie_zxh#4]       StepMonitoring.java:98   | BINARY
+2026-12-09 14:32:20,297 INFO [reverie_zxh#4]       StepMonitoring.java:98   | SCALE
+2026-12-09 14:32:20,299 INFO [reverie_zxh#4]         ScaleBuilder.java:254  | Beam  guessed height: 11 -- 0.25 of [9..18] range
+2026-12-09 14:32:20,299 INFO [reverie_zxh#4]         ScaleBuilder.java:271  | Beam measured height: 10 -- 0.11 of [9..18] range at 270% of needed quorum
+2026-12-09 14:32:20,299 INFO [reverie_zxh#4]         ScaleBuilder.java:401  | Normalized black jitter: 5.26 %
+2026-12-09 14:32:20,299 INFO [reverie_zxh#4]            ScaleStep.java:65   | Scale{ interline(19,19,20) line(2,2,3) beam(10)}
+2026-12-09 14:32:20,300 INFO [reverie_zxh#4]       StepMonitoring.java:98   | GRID
+2026-12-09 14:32:20,399 INFO [reverie_zxh#4]       LinesRetriever.java:1508 | Global slope: 0.00000
+2026-12-09 14:32:20,410 INFO [reverie_zxh#4]    ClustersRetriever.java:326  | Retrieved raw line clusters: 10 of sizes [5] with interline(19,19,20)
+2026-12-09 14:32:20,447 INFO [reverie_zxh#4]            PeakGraph.java:310  | Systems: #1[1, 2] #2[3, 4] #3[5, 6] #4[7, 8] #5[9, 10]
+2026-12-09 14:32:20,608 INFO [reverie_zxh#4]        SystemManager.java:800  | 1 part along 5 systems
+2026-12-09 14:32:20,608 INFO [reverie_zxh#4]       StepMonitoring.java:98   | HEADERS
+2026-12-09 14:32:20,708 INFO [reverie_zxh#4]       StepMonitoring.java:98   | STEM_SEEDS
+2026-12-09 14:32:20,755 INFO [reverie_zxh#4]        StemSeedsStep.java:86   | stem(2 max:2)
+2026-12-09 14:32:20,761 INFO [reverie_zxh#4]       StepMonitoring.java:98   | BEAMS
+2026-12-09 14:32:23,622 INFO [reverie_zxh#4]       StepMonitoring.java:98   | LEDGERS
+2026-12-09 14:32:23,750 INFO [reverie_zxh#4]       StepMonitoring.java:98   | HEADS
+2026-12-09 14:32:27,561 INFO [reverie_zxh#4]        HeadSeedTally.java:235  | Scale information: HeadSeeds{NOTEHEAD_VOID[L:-0.4,R:-0.4] NOTEHEAD_BLACK[L:-0.5,R:-0.5]}
+2026-12-09 14:32:27,561 INFO [reverie_zxh#4]       StepMonitoring.java:98   | STEMS
+2026-12-09 14:32:28,124 INFO [reverie_zxh#4]       StepMonitoring.java:98   | REDUCTION
+2026-12-09 14:32:28,171 INFO [reverie_zxh#4]        ReductionStep.java:105  | Stems free length median value: 62 pixels, 3.3 interlines
+2026-12-09 14:32:28,173 INFO [reverie_zxh#4]       StepMonitoring.java:98   | CUE_BEAMS
+2026-12-09 14:32:28,174 INFO [reverie_zxh#4]         CueBeamsStep.java:81   | Step CUE_BEAMS is skipped because small heads switch is off
+2026-12-09 14:32:28,174 INFO [reverie_zxh#4]       StepMonitoring.java:98   | TEXTS
+2026-12-09 14:32:28,280 WARN [reverie_zxh#4]         TesseractOCR.java:335  | The collection of supported languages is empty
+2026-12-09 14:32:28,280 INFO [reverie_zxh#4]              OcrUtil.java:106  | Missing support for 'eng' language(s)
+2026-12-09 14:32:28,283 INFO [reverie_zxh#4]       StepMonitoring.java:98   | MEASURES
+2026-12-09 14:32:28,284 INFO [reverie_zxh#4]                 Page.java:307  | 26 raw measures: [5 in system#1, 5 in system#2, 5 in system#3, 5 in system#4, 6 in system#5]
+2026-12-09 14:32:28,285 INFO [reverie_zxh#4]       StepMonitoring.java:98   | CHORDS
+2026-12-09 14:32:28,291 INFO [reverie_zxh#4]       StepMonitoring.java:98   | CURVES
+2026-12-09 14:32:28,837 INFO [reverie_zxh#4]         SlursBuilder.java:240  | Slurs: 46
+2026-12-09 14:32:28,847 INFO [reverie_zxh#4]      SegmentsBuilder.java:155  | Segments: 41
+2026-12-09 14:32:28,851 INFO [reverie_zxh#4]       StepMonitoring.java:98   | SYMBOLS
+2026-12-09 14:32:29,241 INFO [reverie_zxh#4]       StepMonitoring.java:98   | LINKS
+2026-12-09 14:32:29,286 INFO [reverie_zxh#4]       StepMonitoring.java:98   | RHYTHMS
+2026-12-09 14:32:29,317 INFO [reverie_zxh#4]                Voice.java:257  | Measure{#19} Voice{#1 excess:1/8} too long
+2026-12-09 14:32:29,317 INFO [reverie_zxh#4]          StackRhythm.java:224  | S4 MeasureStack#19 no correct rhythm
+2026-12-09 14:32:29,320 INFO [reverie_zxh#4]        MeasureRhythm.java:1044 | Measure{#20} No timeOffset for HeadChordInter#5538{(0.595/0.595) staff:8 slot#4 dur:1/2}
+2026-12-09 14:32:29,321 INFO [reverie_zxh#4]          StackRhythm.java:224  | S4 MeasureStack#20 no correct rhythm
+2026-12-09 14:32:29,325 INFO [reverie_zxh#4]                Voice.java:257  | Measure{#23} Voice{#2 excess:1/8} too long
+2026-12-09 14:32:29,325 INFO [reverie_zxh#4]          StackRhythm.java:224  | S5 MeasureStack#23 no correct rhythm
+2026-12-09 14:32:29,328 INFO [reverie_zxh#4]       StepMonitoring.java:98   | PAGE
+2026-12-09 14:32:29,330 INFO [reverie_zxh#4]                Voice.java:257  | Measure{#19} Voice{#1 excess:1/8} too long
+2026-12-09 14:32:29,330 INFO [reverie_zxh#4]                Voice.java:257  | Measure{#23} Voice{#2 excess:1/8} too long
+2026-12-09 14:32:29,331 INFO [reverie_zxh#4]                 Book.java:2584 | Book{reverie_zxh} storing
+2026-12-09 14:32:29,394 INFO [reverie_zxh#4]                 Book.java:2565 | Stored /book.xml
+2026-12-09 14:32:29,470 INFO [reverie_zxh#4]           DataHolder.java:348  | Stored /sheet#4/BINARY.png
+2026-12-09 14:32:29,779 INFO [reverie_zxh#4]                Sheet.java:1583 | Stored /sheet#4/sheet#4.xml
+2026-12-09 14:32:29,779 INFO [reverie_zxh#4]                 Book.java:2525 | Book stored as out/reverie_zxh.omr
+2026-12-09 14:32:29,782 INFO [reverie_zxh#4]            SheetStub.java:1655 | Sheet#4 disposed
+2026-12-09 14:32:29,812 INFO [reverie_zxh#4]                 Book.java:2050 | End of Stub#4
+2026-12-09 14:32:29,813 INFO [reverie_zxh]                 Book.java:2057 | End of Book{reverie_zxh}
+2026-12-09 14:32:30,413 INFO [reverie_zxh]            SheetStub.java:1000 | Loaded /sheet#1/sheet#1.xml
+2026-12-09 14:32:30,761 INFO [reverie_zxh]            SheetStub.java:1000 | Loaded /sheet#2/sheet#2.xml
+2026-12-09 14:32:31,027 INFO [reverie_zxh]            SheetStub.java:1000 | Loaded /sheet#3/sheet#3.xml
+2026-12-09 14:32:31,267 INFO [reverie_zxh]            SheetStub.java:1000 | Loaded /sheet#4/sheet#4.xml
+2026-12-09 14:32:31,618 INFO [reverie_zxh]      PartwiseBuilder.java:2707 | Exporting sheet(s): [#1#2#3#4]
+2026-12-09 14:32:31,884 INFO [reverie_zxh]        ScoreExporter.java:164  | Score reverie_zxh exported to out/reverie_zxh.mxl
+2026-12-09 14:32:31,987 INFO [reverie_zxh]                Score.java:181  | Closing {Score 1}

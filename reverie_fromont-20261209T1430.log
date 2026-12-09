@@ -1,0 +1,367 @@
+2026-12-09 14:30:24,082 INFO [reverie_fromont]                 Book.java:560  | 5 sheets in /home/runner/work/piano/piano/tools/omr/input/reverie_fromont.pdf
+2026-12-09 14:30:24,216 INFO []                 Book.java:2565 | Stored /book.xml
+2026-12-09 14:30:24,216 INFO []                 Book.java:2525 | Book stored as out/reverie_fromont.omr
+2026-12-09 14:30:24,218 INFO []                 Book.java:1929 | Book reaching PAGE on sheets:[#1#2#3#4#5]
+2026-12-09 14:30:24,219 INFO [reverie_fromont#1]       StepMonitoring.java:98   | LOAD
+2026-12-09 14:30:24,905 INFO [reverie_fromont#1]            SheetStub.java:1278 | Loaded image #1 2480x3507 from /home/runner/work/piano/piano/tools/omr/input/reverie_fromont.pdf
+2026-12-09 14:30:24,909 INFO [reverie_fromont#1]       StepMonitoring.java:98   | BINARY
+2026-12-09 14:30:25,320 INFO [reverie_fromont#1]       StepMonitoring.java:98   | SCALE
+2026-12-09 14:30:25,348 INFO [reverie_fromont#1]         ScaleBuilder.java:254  | Beam  guessed height: 11 -- 0.25 of [9..18] range
+2026-12-09 14:30:25,349 INFO [reverie_fromont#1]         ScaleBuilder.java:271  | Beam measured height: 14 -- 0.56 of [9..18] range at 230% of needed quorum
+2026-12-09 14:30:25,350 INFO [reverie_fromont#1]         ScaleBuilder.java:401  | Normalized black jitter: 15.00 %
+2026-12-09 14:30:25,350 INFO [reverie_fromont#1]            ScaleStep.java:65   | Scale{ interline(19,20,21) line(4,5,7) beam(14)}
+2026-12-09 14:30:25,351 INFO [reverie_fromont#1]       StepMonitoring.java:98   | GRID
+2026-12-09 14:30:26,239 INFO [reverie_fromont#1]       LinesRetriever.java:1508 | Global slope: 0.00104
+2026-12-09 14:30:26,308 INFO [reverie_fromont#1]    ClustersRetriever.java:326  | Retrieved raw line clusters: 8 of sizes [5] with interline(19,20,21)
+2026-12-09 14:30:26,593 INFO [reverie_fromont#1]            PeakGraph.java:310  | Systems: #1[1, 2] #2[3, 4] #3[5, 6] #4[7, 8]
+2026-12-09 14:30:27,135 INFO [reverie_fromont#1]        SystemManager.java:134  | Indentation detected for system #1
+2026-12-09 14:30:27,136 INFO [reverie_fromont#1]        SystemManager.java:800  | 1 part along 4 systems
+2026-12-09 14:30:27,137 INFO [reverie_fromont#1]                 Book.java:543  | Created scores: [{Score 1}]
+2026-12-09 14:30:27,139 INFO [reverie_fromont#1]       StepMonitoring.java:98   | HEADERS
+2026-12-09 14:30:28,100 INFO [reverie_fromont#1]           KeyBuilder.java:1038 | Staff#8 key slice#1 pitch adjusted from 1.2 to 2
+2026-12-09 14:30:28,102 INFO [reverie_fromont#1]       StepMonitoring.java:98   | STEM_SEEDS
+2026-12-09 14:30:28,192 INFO [reverie_fromont#1]        StemSeedsStep.java:86   | stem(4 max:6)
+2026-12-09 14:30:28,264 INFO [reverie_fromont#1]       StepMonitoring.java:98   | BEAMS
+2026-12-09 14:30:32,894 INFO [reverie_fromont#1]       StepMonitoring.java:98   | LEDGERS
+2026-12-09 14:30:33,156 INFO [reverie_fromont#1]       StepMonitoring.java:98   | HEADS
+2026-12-09 14:30:36,885 INFO [reverie_fromont#1]        HeadSeedTally.java:235  | Scale information: HeadSeeds{NOTEHEAD_VOID[L:0.5,R:-0.2] NOTEHEAD_BLACK[L:-0.4,R:-0.5]}
+2026-12-09 14:30:36,885 INFO [reverie_fromont#1]       StepMonitoring.java:98   | STEMS
+2026-12-09 14:30:37,606 INFO [reverie_fromont#1]       StepMonitoring.java:98   | REDUCTION
+2026-12-09 14:30:37,734 INFO [reverie_fromont#1]        ReductionStep.java:105  | Stems free length median value: 73 pixels, 3.7 interlines
+2026-12-09 14:30:37,738 INFO [reverie_fromont#1]       StepMonitoring.java:98   | CUE_BEAMS
+2026-12-09 14:30:37,739 INFO [reverie_fromont#1]         CueBeamsStep.java:81   | Step CUE_BEAMS is skipped because small heads switch is off
+2026-12-09 14:30:37,739 INFO [reverie_fromont#1]       StepMonitoring.java:98   | TEXTS
+2026-12-09 14:30:37,895 WARN [reverie_fromont#1]         TesseractOCR.java:335  | The collection of supported languages is empty
+2026-12-09 14:30:37,896 INFO [reverie_fromont#1]              OcrUtil.java:106  | Missing support for 'eng' language(s)
+2026-12-09 14:30:37,913 INFO [reverie_fromont#1]       StepMonitoring.java:98   | MEASURES
+2026-12-09 14:30:37,922 INFO [reverie_fromont#1]                 Page.java:307  | 15 raw measures: [3 in system#1, 4 in system#2, 4 in system#3, 4 in system#4]
+2026-12-09 14:30:37,922 INFO [reverie_fromont#1]       StepMonitoring.java:98   | CHORDS
+2026-12-09 14:30:37,939 INFO [reverie_fromont#1]       StepMonitoring.java:98   | CURVES
+2026-12-09 14:30:38,916 INFO [reverie_fromont#1]         SlursBuilder.java:240  | Slurs: 48
+2026-12-09 14:30:38,930 INFO [reverie_fromont#1]      SegmentsBuilder.java:155  | Segments: 10
+2026-12-09 14:30:38,937 INFO [reverie_fromont#1]       StepMonitoring.java:98   | SYMBOLS
+2026-12-09 14:30:40,062 INFO [reverie_fromont#1]       StepMonitoring.java:98   | LINKS
+2026-12-09 14:30:40,070 INFO [reverie_fromont#1]        SymbolsLinker.java:258  | No chord linked to OctaveShiftInter#5051{(0.227) staff:1 OTTAVA BASSA} at java.awt.Point[x=695,y=1105]
+2026-12-09 14:30:40,072 INFO [reverie_fromont#1]        SymbolsLinker.java:258  | No chord linked to OctaveShiftInter#5170{(0.322) staff:2 OTTAVA ALTA} at java.awt.Point[x=1116,y=1105]
+2026-12-09 14:30:40,118 INFO [reverie_fromont#1]       StepMonitoring.java:98   | RHYTHMS
+2026-12-09 14:30:40,160 INFO [reverie_fromont#1]        MeasureRhythm.java:1044 | Measure{#9} No timeOffset for RestChordInter#5268{(0.743/0.743) staff:5 slot#8 dur:1/2}
+2026-12-09 14:30:40,161 INFO [reverie_fromont#1]          StackRhythm.java:224  | S3 MeasureStack#9 no correct rhythm
+2026-12-09 14:30:40,164 INFO [reverie_fromont#1]        MeasureRhythm.java:1044 | Measure{#10} No timeOffset for HeadChordInter#3940{(0.896/0.896) staff:5 slot#6 dur:1/4}
+2026-12-09 14:30:40,165 INFO [reverie_fromont#1]          StackRhythm.java:224  | S3 MeasureStack#10 no correct rhythm
+2026-12-09 14:30:40,172 INFO [reverie_fromont#1]                Voice.java:257  | Measure{#13} Voice{#5 excess:1/16} too long
+2026-12-09 14:30:40,172 INFO [reverie_fromont#1]          StackRhythm.java:224  | S4 MeasureStack#13 no correct rhythm
+2026-12-09 14:30:40,177 INFO [reverie_fromont#1]       StepMonitoring.java:98   | PAGE
+2026-12-09 14:30:40,183 INFO [reverie_fromont#1]                Voice.java:257  | Measure{#13} Voice{#5 excess:1/16} too long
+2026-12-09 14:30:40,186 INFO [reverie_fromont#1]                 Book.java:2584 | Book{reverie_fromont} storing
+2026-12-09 14:30:40,256 INFO [reverie_fromont#1]                 Book.java:2565 | Stored /book.xml
+2026-12-09 14:30:40,381 INFO [reverie_fromont#1]           DataHolder.java:348  | Stored /sheet#1/BINARY.png
+2026-12-09 14:30:41,082 INFO [reverie_fromont#1]                Sheet.java:1583 | Stored /sheet#1/sheet#1.xml
+2026-12-09 14:30:41,082 INFO [reverie_fromont#1]                 Book.java:2525 | Book stored as out/reverie_fromont.omr
+2026-12-09 14:30:41,084 INFO [reverie_fromont#1]            SheetStub.java:1655 | Sheet#1 disposed
+2026-12-09 14:30:41,116 INFO [reverie_fromont#1]                 Book.java:2050 | End of Stub#1
+2026-12-09 14:30:41,117 INFO [reverie_fromont#2]       StepMonitoring.java:98   | LOAD
+2026-12-09 14:30:41,668 INFO [reverie_fromont#2]            SheetStub.java:1278 | Loaded image #2 2480x3507 from /home/runner/work/piano/piano/tools/omr/input/reverie_fromont.pdf
+2026-12-09 14:30:41,669 INFO [reverie_fromont#2]       StepMonitoring.java:98   | BINARY
+2026-12-09 14:30:42,008 INFO [reverie_fromont#2]       StepMonitoring.java:98   | SCALE
+2026-12-09 14:30:42,036 INFO [reverie_fromont#2]         ScaleBuilder.java:254  | Beam  guessed height: 11 -- 0.25 of [9..18] range
+2026-12-09 14:30:42,036 INFO [reverie_fromont#2]         ScaleBuilder.java:271  | Beam measured height: 14 -- 0.56 of [9..18] range at 254% of needed quorum
+2026-12-09 14:30:42,036 INFO [reverie_fromont#2]         ScaleBuilder.java:401  | Normalized black jitter: 15.00 %
+2026-12-09 14:30:42,036 INFO [reverie_fromont#2]            ScaleStep.java:65   | Scale{ interline(19,20,21) line(4,5,7) beam(14)}
+2026-12-09 14:30:42,036 INFO [reverie_fromont#2]       StepMonitoring.java:98   | GRID
+2026-12-09 14:30:42,709 INFO [reverie_fromont#2]       LinesRetriever.java:1508 | Global slope: 0.00153
+2026-12-09 14:30:42,732 INFO [reverie_fromont#2]    ClustersRetriever.java:326  | Retrieved raw line clusters: 10 of sizes [5] with interline(19,20,21)
+2026-12-09 14:30:42,913 INFO [reverie_fromont#2]            PeakGraph.java:310  | Systems: #1[1, 2] #2[3, 4] #3[5, 6] #4[7, 8] #5[9, 10]
+2026-12-09 14:30:43,242 INFO [reverie_fromont#2]        SystemManager.java:800  | 1 part along 5 systems
+2026-12-09 14:30:43,243 INFO [reverie_fromont#2]       StepMonitoring.java:98   | HEADERS
+2026-12-09 14:30:43,646 INFO [reverie_fromont#2]       StepMonitoring.java:98   | STEM_SEEDS
+2026-12-09 14:30:43,688 INFO [reverie_fromont#2]        StemSeedsStep.java:86   | stem(5 max:6)
+2026-12-09 14:30:43,724 INFO [reverie_fromont#2]       StepMonitoring.java:98   | BEAMS
+2026-12-09 14:30:48,092 INFO [reverie_fromont#2]       StepMonitoring.java:98   | LEDGERS
+2026-12-09 14:30:48,352 INFO [reverie_fromont#2]       StepMonitoring.java:98   | HEADS
+2026-12-09 14:30:53,037 INFO [reverie_fromont#2]        HeadSeedTally.java:235  | Scale information: HeadSeeds{NOTEHEAD_VOID[L:0.9,R:0.6] NOTEHEAD_BLACK[L:-0.5,R:-1.0]}
+2026-12-09 14:30:53,038 INFO [reverie_fromont#2]       StepMonitoring.java:98   | STEMS
+2026-12-09 14:30:53,654 INFO [reverie_fromont#2]       StepMonitoring.java:98   | REDUCTION
+2026-12-09 14:30:53,753 INFO [reverie_fromont#2]        ReductionStep.java:105  | Stems free length median value: 72 pixels, 3.6 interlines
+2026-12-09 14:30:53,756 INFO [reverie_fromont#2]       StepMonitoring.java:98   | CUE_BEAMS
+2026-12-09 14:30:53,756 INFO [reverie_fromont#2]         CueBeamsStep.java:81   | Step CUE_BEAMS is skipped because small heads switch is off
+2026-12-09 14:30:53,756 INFO [reverie_fromont#2]       StepMonitoring.java:98   | TEXTS
+2026-12-09 14:30:53,835 WARN [reverie_fromont#2]         TesseractOCR.java:335  | The collection of supported languages is empty
+2026-12-09 14:30:53,835 INFO [reverie_fromont#2]              OcrUtil.java:106  | Missing support for 'eng' language(s)
+2026-12-09 14:30:53,837 INFO [reverie_fromont#2]       StepMonitoring.java:98   | MEASURES
+2026-12-09 14:30:53,839 INFO [reverie_fromont#2]                 Page.java:307  | 20 raw measures: [4 in system#1, 4 in system#2, 4 in system#3, 4 in system#4, 4 in system#5]
+2026-12-09 14:30:53,839 INFO [reverie_fromont#2]       StepMonitoring.java:98   | CHORDS
+2026-12-09 14:30:53,849 INFO [reverie_fromont#2]       StepMonitoring.java:98   | CURVES
+2026-12-09 14:30:54,518 INFO [reverie_fromont#2]         SlursBuilder.java:240  | Slurs: 47
+2026-12-09 14:30:54,524 INFO [reverie_fromont#2]      SegmentsBuilder.java:155  | Segments: 5
+2026-12-09 14:30:54,524 INFO [reverie_fromont#2]       StepMonitoring.java:98   | SYMBOLS
+2026-12-09 14:30:55,156 INFO [reverie_fromont#2]       StepMonitoring.java:98   | LINKS
+2026-12-09 14:30:55,167 INFO [reverie_fromont#2]             KeyInter.java:1331 | Key built KeyInter#8715{(0.140) staff:3 KEY_CANCEL pitch:0.3 fifths:null}
+2026-12-09 14:30:55,203 INFO [reverie_fromont#2]       StepMonitoring.java:98   | RHYTHMS
+2026-12-09 14:30:55,203 INFO [reverie_fromont#2]           PageRhythm.java:199  | {Page#2.1} Time value reused from sheet#1
+2026-12-09 14:30:55,211 INFO [reverie_fromont#2]                Voice.java:257  | Measure{#2} Voice{#4 excess:1/8} too long
+2026-12-09 14:30:55,212 INFO [reverie_fromont#2]          StackRhythm.java:224  | S1 MeasureStack#2 no correct rhythm
+2026-12-09 14:30:55,218 INFO [reverie_fromont#2]        MeasureRhythm.java:1044 | Measure{#5} No timeOffset for HeadChordInter#6923{(0.824/0.824) staff:3 slot#6 dur:1/2}
+2026-12-09 14:30:55,219 INFO [reverie_fromont#2]        MeasureRhythm.java:1044 | Measure{#5} No timeOffset for HeadChordInter#6922{(0.961/0.961) staff:3 slot#6 dur:1/4}
+2026-12-09 14:30:55,219 INFO [reverie_fromont#2]        MeasureRhythm.java:1044 | Measure{#5} No timeOffset for HeadChordInter#6942{(0.965/0.965) staff:4 slot#6 dur:1/8}
+2026-12-09 14:30:55,219 INFO [reverie_fromont#2]   AbstractChordInter.java:635  | Measure{#5} No timeOffset for HeadChordInter#6923{(0.824/0.824) staff:3 slot#6 dur:1/2}
+2026-12-09 14:30:55,219 INFO [reverie_fromont#2]   AbstractChordInter.java:635  | Measure{#5} No timeOffset for HeadChordInter#6922{(0.961/0.961) staff:3 slot#6 dur:1/4}
+2026-12-09 14:30:55,219 INFO [reverie_fromont#2]   AbstractChordInter.java:635  | Measure{#5} No timeOffset for HeadChordInter#6945{(0.951/0.951) staff:4 slot#9 dur:1/8}
+2026-12-09 14:30:55,220 INFO [reverie_fromont#2]          StackRhythm.java:224  | S2 MeasureStack#5 no correct rhythm
+2026-12-09 14:30:55,223 INFO [reverie_fromont#2]                Voice.java:257  | Measure{#6} Voice{#3 excess:1/4} too long
+2026-12-09 14:30:55,223 INFO [reverie_fromont#2]          StackRhythm.java:224  | S2 MeasureStack#6 no correct rhythm
+2026-12-09 14:30:55,247 INFO [reverie_fromont#2]                Voice.java:257  | Measure{#20} Voice{#7 excess:5/24} too long
+2026-12-09 14:30:55,247 INFO [reverie_fromont#2]          StackRhythm.java:224  | S5 MeasureStack#20 no correct rhythm
+2026-12-09 14:30:55,248 INFO [reverie_fromont#2]       StepMonitoring.java:98   | PAGE
+2026-12-09 14:30:55,249 INFO [reverie_fromont#2]                Voice.java:257  | Measure{#2} Voice{#4 excess:1/8} too long
+2026-12-09 14:30:55,250 INFO [reverie_fromont#2]                Voice.java:257  | Measure{#6} Voice{#3 excess:1/4} too long
+2026-12-09 14:30:55,250 INFO [reverie_fromont#2]                Voice.java:257  | Measure{#20} Voice{#7 excess:5/24} too long
+2026-12-09 14:30:55,251 INFO [reverie_fromont#2]                 Book.java:2584 | Book{reverie_fromont} storing
+2026-12-09 14:30:55,331 INFO [reverie_fromont#2]                 Book.java:2565 | Stored /book.xml
+2026-12-09 14:30:55,417 INFO [reverie_fromont#2]           DataHolder.java:348  | Stored /sheet#2/BINARY.png
+2026-12-09 14:30:55,823 INFO [reverie_fromont#2]                Sheet.java:1583 | Stored /sheet#2/sheet#2.xml
+2026-12-09 14:30:55,823 INFO [reverie_fromont#2]                 Book.java:2525 | Book stored as out/reverie_fromont.omr
+2026-12-09 14:30:55,826 INFO [reverie_fromont#2]            SheetStub.java:1655 | Sheet#2 disposed
+2026-12-09 14:30:55,850 INFO [reverie_fromont#2]                 Book.java:2050 | End of Stub#2
+2026-12-09 14:30:55,850 INFO [reverie_fromont#3]       StepMonitoring.java:98   | LOAD
+2026-12-09 14:30:56,352 INFO [reverie_fromont#3]            SheetStub.java:1278 | Loaded image #3 2480x3507 from /home/runner/work/piano/piano/tools/omr/input/reverie_fromont.pdf
+2026-12-09 14:30:56,353 INFO [reverie_fromont#3]       StepMonitoring.java:98   | BINARY
+2026-12-09 14:30:56,699 INFO [reverie_fromont#3]       StepMonitoring.java:98   | SCALE
+2026-12-09 14:30:56,701 INFO [reverie_fromont#3]         ScaleBuilder.java:254  | Beam  guessed height: 11 -- 0.25 of [9..19] range
+2026-12-09 14:30:56,701 INFO [reverie_fromont#3]         ScaleBuilder.java:271  | Beam measured height: 14 -- 0.50 of [9..19] range at 200% of needed quorum
+2026-12-09 14:30:56,701 INFO [reverie_fromont#3]         ScaleBuilder.java:401  | Normalized black jitter: 20.00 %
+2026-12-09 14:30:56,701 INFO [reverie_fromont#3]            ScaleStep.java:65   | Scale{ interline(19,20,21) line(3,5,7) beam(14)}
+2026-12-09 14:30:56,701 INFO [reverie_fromont#3]       StepMonitoring.java:98   | GRID
+2026-12-09 14:30:57,002 INFO [reverie_fromont#3]       LinesRetriever.java:1508 | Global slope: 0.00111
+2026-12-09 14:30:57,014 INFO [reverie_fromont#3]    ClustersRetriever.java:326  | Retrieved raw line clusters: 10 of sizes [5] with interline(19,20,21)
+2026-12-09 14:30:57,140 INFO [reverie_fromont#3]            PeakGraph.java:310  | Systems: #1[1, 2] #2[3, 4] #3[5, 6] #4[7, 8] #5[9, 10]
+2026-12-09 14:30:57,484 INFO [reverie_fromont#3]        SystemManager.java:800  | 1 part along 5 systems
+2026-12-09 14:30:57,484 INFO [reverie_fromont#3]       StepMonitoring.java:98   | HEADERS
+2026-12-09 14:30:57,563 INFO [reverie_fromont#3]           KeyBuilder.java:1038 | Staff#2 key slice#1 pitch adjusted from 1.3 to 2
+2026-12-09 14:30:57,777 INFO [reverie_fromont#3]       StepMonitoring.java:98   | STEM_SEEDS
+2026-12-09 14:30:57,808 INFO [reverie_fromont#3]        StemSeedsStep.java:86   | stem(4 max:6)
+2026-12-09 14:30:57,822 INFO [reverie_fromont#3]       StepMonitoring.java:98   | BEAMS
+2026-12-09 14:31:02,023 INFO [reverie_fromont#3]       StepMonitoring.java:98   | LEDGERS
+2026-12-09 14:31:02,227 INFO [reverie_fromont#3]       StepMonitoring.java:98   | HEADS
+2026-12-09 14:31:06,943 INFO [reverie_fromont#3]        HeadSeedTally.java:235  | Scale information: HeadSeeds{NOTEHEAD_VOID[L:0.5,R:0.1] NOTEHEAD_BLACK[L:-0.6,R:-0.3]}
+2026-12-09 14:31:06,943 INFO [reverie_fromont#3]       StepMonitoring.java:98   | STEMS
+2026-12-09 14:31:07,720 INFO [reverie_fromont#3]       StepMonitoring.java:98   | REDUCTION
+2026-12-09 14:31:07,806 INFO [reverie_fromont#3]        ReductionStep.java:105  | Stems free length median value: 70 pixels, 3.5 interlines
+2026-12-09 14:31:07,809 INFO [reverie_fromont#3]       StepMonitoring.java:98   | CUE_BEAMS
+2026-12-09 14:31:07,810 INFO [reverie_fromont#3]         CueBeamsStep.java:81   | Step CUE_BEAMS is skipped because small heads switch is off
+2026-12-09 14:31:07,810 INFO [reverie_fromont#3]       StepMonitoring.java:98   | TEXTS
+2026-12-09 14:31:07,900 WARN [reverie_fromont#3]         TesseractOCR.java:335  | The collection of supported languages is empty
+2026-12-09 14:31:07,901 INFO [reverie_fromont#3]              OcrUtil.java:106  | Missing support for 'eng' language(s)
+2026-12-09 14:31:07,903 INFO [reverie_fromont#3]       StepMonitoring.java:98   | MEASURES
+2026-12-09 14:31:07,905 INFO [reverie_fromont#3]                 Page.java:307  | 24 raw measures: [4 in system#1, 4 in system#2, 4 in system#3, 6 in system#4, 6 in system#5]
+2026-12-09 14:31:07,905 INFO [reverie_fromont#3]       StepMonitoring.java:98   | CHORDS
+2026-12-09 14:31:07,910 INFO [reverie_fromont#3]       StepMonitoring.java:98   | CURVES
+2026-12-09 14:31:08,681 INFO [reverie_fromont#3]         SlursBuilder.java:240  | Slurs: 59
+2026-12-09 14:31:08,709 INFO [reverie_fromont#3]      SegmentsBuilder.java:155  | Segments: 15
+2026-12-09 14:31:08,711 INFO [reverie_fromont#3]       StepMonitoring.java:98   | SYMBOLS
+2026-12-09 14:31:09,657 INFO [reverie_fromont#3]       StepMonitoring.java:98   | LINKS
+2026-12-09 14:31:09,688 INFO [reverie_fromont#3]             KeyInter.java:1331 | Key built KeyInter#9934{(0.798) staff:9 KEY_CANCEL pitch:0.1 fifths:null}
+2026-12-09 14:31:09,689 INFO [reverie_fromont#3]             KeyInter.java:1331 | Key built KeyInter#9936{(0.792) staff:9 KEY_SHARP_1 pitch:-4.3 fifths:1}
+2026-12-09 14:31:09,689 INFO [reverie_fromont#3]             KeyInter.java:1331 | Key built KeyInter#9938{(0.654) staff:9 KEY_SHARP_1 pitch:-2.1 fifths:1}
+2026-12-09 14:31:09,690 INFO [reverie_fromont#3]             KeyInter.java:1331 | Key built KeyInter#9940{(0.556) staff:10 KEY_CANCEL pitch:1.6 fifths:null}
+2026-12-09 14:31:09,690 INFO [reverie_fromont#3]             KeyInter.java:1331 | Key built KeyInter#9945{(0.963) staff:10 KEY_SHARP_4 pitch:-1.1 fifths:4}
+2026-12-09 14:31:09,699 INFO [reverie_fromont#3]       StepMonitoring.java:98   | RHYTHMS
+2026-12-09 14:31:09,699 INFO [reverie_fromont#3]           PageRhythm.java:199  | {Page#3.1} Time value reused from sheet#1
+2026-12-09 14:31:09,703 INFO [reverie_fromont#3]                Voice.java:257  | Measure{#1} Voice{#6 excess:1/8} too long
+2026-12-09 14:31:09,703 INFO [reverie_fromont#3]          StackRhythm.java:224  | S1 MeasureStack#1 no correct rhythm
+2026-12-09 14:31:09,705 INFO [reverie_fromont#3]                Voice.java:257  | Measure{#2} Voice{#1 excess:1/4} too long
+2026-12-09 14:31:09,705 INFO [reverie_fromont#3]                Voice.java:257  | Measure{#2} Voice{#6 excess:1/4} too long
+2026-12-09 14:31:09,705 INFO [reverie_fromont#3]          StackRhythm.java:224  | S1 MeasureStack#2 no correct rhythm
+2026-12-09 14:31:09,707 INFO [reverie_fromont#3]                Voice.java:257  | Measure{#3} Voice{#1 excess:1/4} too long
+2026-12-09 14:31:09,707 INFO [reverie_fromont#3]                Voice.java:257  | Measure{#3} Voice{#6 excess:1/4} too long
+2026-12-09 14:31:09,707 INFO [reverie_fromont#3]          StackRhythm.java:224  | S1 MeasureStack#3 no correct rhythm
+2026-12-09 14:31:09,726 INFO [reverie_fromont#3]                Voice.java:257  | Measure{#14} Voice{#2 excess:1/4} too long
+2026-12-09 14:31:09,727 INFO [reverie_fromont#3]          StackRhythm.java:224  | S4 MeasureStack#14 no correct rhythm
+2026-12-09 14:31:09,732 INFO [reverie_fromont#3]                Voice.java:257  | Measure{#18} Voice{#1 excess:1/8} too long
+2026-12-09 14:31:09,732 INFO [reverie_fromont#3]          StackRhythm.java:224  | S4 MeasureStack#18 no correct rhythm
+2026-12-09 14:31:09,733 INFO [reverie_fromont#3]        MeasureRhythm.java:1044 | Measure{#19} No timeOffset for HeadChordInter#8263{(0.560/0.674) staff:10 slot#5 dur:1/2}
+2026-12-09 14:31:09,734 INFO [reverie_fromont#3]          StackRhythm.java:224  | S5 MeasureStack#19 no correct rhythm
+2026-12-09 14:31:09,735 INFO [reverie_fromont#3]                Voice.java:257  | Measure{#20} Voice{#2 excess:1/8} too long
+2026-12-09 14:31:09,736 INFO [reverie_fromont#3]          StackRhythm.java:224  | S5 MeasureStack#20 no correct rhythm
+2026-12-09 14:31:09,737 INFO [reverie_fromont#3]        MeasureRhythm.java:1044 | Measure{#21} No timeOffset for HeadChordInter#8250{(0.942/0.942) staff:9 slot#6 dur:1/4}
+2026-12-09 14:31:09,737 INFO [reverie_fromont#3]          StackRhythm.java:224  | S5 MeasureStack#21 no correct rhythm
+2026-12-09 14:31:09,739 INFO [reverie_fromont#3]       StepMonitoring.java:98   | PAGE
+2026-12-09 14:31:09,742 INFO [reverie_fromont#3]                Voice.java:257  | Measure{#1} Voice{#6 excess:1/8} too long
+2026-12-09 14:31:09,742 INFO [reverie_fromont#3]                Voice.java:257  | Measure{#2} Voice{#1 excess:1/4} too long
+2026-12-09 14:31:09,743 INFO [reverie_fromont#3]                Voice.java:257  | Measure{#2} Voice{#6 excess:1/4} too long
+2026-12-09 14:31:09,743 INFO [reverie_fromont#3]                Voice.java:257  | Measure{#3} Voice{#1 excess:1/4} too long
+2026-12-09 14:31:09,744 INFO [reverie_fromont#3]                Voice.java:257  | Measure{#3} Voice{#6 excess:1/4} too long
+2026-12-09 14:31:09,744 INFO [reverie_fromont#3]                Voice.java:257  | Measure{#14} Voice{#2 excess:1/4} too long
+2026-12-09 14:31:09,744 INFO [reverie_fromont#3]                Voice.java:257  | Measure{#18} Voice{#1 excess:1/8} too long
+2026-12-09 14:31:09,745 INFO [reverie_fromont#3]                Voice.java:257  | Measure{#20} Voice{#2 excess:1/8} too long
+2026-12-09 14:31:09,745 INFO [reverie_fromont#3]                 Book.java:2584 | Book{reverie_fromont} storing
+2026-12-09 14:31:09,828 INFO [reverie_fromont#3]                 Book.java:2565 | Stored /book.xml
+2026-12-09 14:31:09,910 INFO [reverie_fromont#3]           DataHolder.java:348  | Stored /sheet#3/BINARY.png
+2026-12-09 14:31:10,271 INFO [reverie_fromont#3]                Sheet.java:1583 | Stored /sheet#3/sheet#3.xml
+2026-12-09 14:31:10,272 INFO [reverie_fromont#3]                 Book.java:2525 | Book stored as out/reverie_fromont.omr
+2026-12-09 14:31:10,274 INFO [reverie_fromont#3]            SheetStub.java:1655 | Sheet#3 disposed
+2026-12-09 14:31:10,300 INFO [reverie_fromont#3]                 Book.java:2050 | End of Stub#3
+2026-12-09 14:31:10,300 INFO [reverie_fromont#4]       StepMonitoring.java:98   | LOAD
+2026-12-09 14:31:10,794 INFO [reverie_fromont#4]            SheetStub.java:1278 | Loaded image #4 2480x3507 from /home/runner/work/piano/piano/tools/omr/input/reverie_fromont.pdf
+2026-12-09 14:31:10,795 INFO [reverie_fromont#4]       StepMonitoring.java:98   | BINARY
+2026-12-09 14:31:11,146 INFO [reverie_fromont#4]       StepMonitoring.java:98   | SCALE
+2026-12-09 14:31:11,148 INFO [reverie_fromont#4]         ScaleBuilder.java:254  | Beam  guessed height: 11 -- 0.25 of [9..18] range
+2026-12-09 14:31:11,148 INFO [reverie_fromont#4]         ScaleBuilder.java:271  | Beam measured height: 14 -- 0.56 of [9..18] range at 204% of needed quorum
+2026-12-09 14:31:11,149 INFO [reverie_fromont#4]         ScaleBuilder.java:401  | Normalized black jitter: 15.00 %
+2026-12-09 14:31:11,149 INFO [reverie_fromont#4]            ScaleStep.java:65   | Scale{ interline(19,20,21) line(4,5,7) beam(14)}
+2026-12-09 14:31:11,149 INFO [reverie_fromont#4]       StepMonitoring.java:98   | GRID
+2026-12-09 14:31:11,424 INFO [reverie_fromont#4]       LinesRetriever.java:1508 | Global slope: 0.00101
+2026-12-09 14:31:11,437 INFO [reverie_fromont#4]    ClustersRetriever.java:326  | Retrieved raw line clusters: 10 of sizes [5] with interline(19,20,21)
+2026-12-09 14:31:11,503 INFO [reverie_fromont#4]            PeakGraph.java:310  | Systems: #1[1, 2] #2[3, 4] #3[5, 6] #4[7, 8] #5[9, 10]
+2026-12-09 14:31:11,847 INFO [reverie_fromont#4]        SystemManager.java:800  | 1 part along 5 systems
+2026-12-09 14:31:11,848 INFO [reverie_fromont#4]       StepMonitoring.java:98   | HEADERS
+2026-12-09 14:31:12,179 INFO [reverie_fromont#4]       StepMonitoring.java:98   | STEM_SEEDS
+2026-12-09 14:31:12,209 INFO [reverie_fromont#4]        StemSeedsStep.java:86   | stem(5 max:6)
+2026-12-09 14:31:12,221 INFO [reverie_fromont#4]       StepMonitoring.java:98   | BEAMS
+2026-12-09 14:31:16,462 INFO [reverie_fromont#4]       StepMonitoring.java:98   | LEDGERS
+2026-12-09 14:31:16,668 INFO [reverie_fromont#4]       StepMonitoring.java:98   | HEADS
+2026-12-09 14:31:20,898 INFO [reverie_fromont#4]        HeadSeedTally.java:235  | Scale information: HeadSeeds{NOTEHEAD_VOID[L:0.4,R:-0.3] NOTEHEAD_BLACK[L:-0.3,R:-1.1]}
+2026-12-09 14:31:20,898 INFO [reverie_fromont#4]       StepMonitoring.java:98   | STEMS
+2026-12-09 14:31:21,464 INFO [reverie_fromont#4]       StepMonitoring.java:98   | REDUCTION
+2026-12-09 14:31:21,529 INFO [reverie_fromont#4]        ReductionStep.java:105  | Stems free length median value: 71 pixels, 3.6 interlines
+2026-12-09 14:31:21,532 INFO [reverie_fromont#4]       StepMonitoring.java:98   | CUE_BEAMS
+2026-12-09 14:31:21,532 INFO [reverie_fromont#4]         CueBeamsStep.java:81   | Step CUE_BEAMS is skipped because small heads switch is off
+2026-12-09 14:31:21,533 INFO [reverie_fromont#4]       StepMonitoring.java:98   | TEXTS
+2026-12-09 14:31:21,608 WARN [reverie_fromont#4]         TesseractOCR.java:335  | The collection of supported languages is empty
+2026-12-09 14:31:21,608 INFO [reverie_fromont#4]              OcrUtil.java:106  | Missing support for 'eng' language(s)
+2026-12-09 14:31:21,610 INFO [reverie_fromont#4]       StepMonitoring.java:98   | MEASURES
+2026-12-09 14:31:21,611 INFO [reverie_fromont#4]                 Page.java:307  | 22 raw measures: [5 in system#1, 6 in system#2, 3 in system#3, 4 in system#4, 4 in system#5]
+2026-12-09 14:31:21,612 INFO [reverie_fromont#4]       StepMonitoring.java:98   | CHORDS
+2026-12-09 14:31:21,616 INFO [reverie_fromont#4]       StepMonitoring.java:98   | CURVES
+2026-12-09 14:31:22,291 INFO [reverie_fromont#4]         SlursBuilder.java:240  | Slurs: 35
+2026-12-09 14:31:22,299 INFO [reverie_fromont#4]      SegmentsBuilder.java:155  | Segments: 9
+2026-12-09 14:31:22,304 INFO [reverie_fromont#4]       StepMonitoring.java:98   | SYMBOLS
+2026-12-09 14:31:23,032 INFO [reverie_fromont#4]       StepMonitoring.java:98   | LINKS
+2026-12-09 14:31:23,064 INFO [reverie_fromont#4]             KeyInter.java:1198 | No effective key before AlterInter#8503{(0.143) staff:6 NATURAL pitch:-4.0}
+2026-12-09 14:31:23,082 INFO [reverie_fromont#4]             KeyInter.java:1198 | No effective key before AlterInter#8629{(0.797) staff:7 NATURAL pitch:0.0}
+2026-12-09 14:31:23,083 INFO [reverie_fromont#4]             KeyInter.java:1331 | Key built KeyInter#8888{(0.462) staff:7 KEY_FLAT_1 pitch:-0.2 fifths:-1}
+2026-12-09 14:31:23,098 INFO [reverie_fromont#4]             KeyInter.java:1331 | Key built KeyInter#8890{(0.799) staff:9 KEY_FLAT_1 pitch:-0.3 fifths:-1}
+2026-12-09 14:31:23,098 INFO [reverie_fromont#4]             KeyInter.java:1198 | No effective key before AlterInter#8798{(0.798) staff:10 NATURAL pitch:-5.0}
+2026-12-09 14:31:23,098 INFO [reverie_fromont#4]             KeyInter.java:1331 | Key built KeyInter#8892{(0.677) staff:10 KEY_FLAT_1 pitch:2.9 fifths:-1}
+2026-12-09 14:31:23,108 INFO [reverie_fromont#4]       StepMonitoring.java:98   | RHYTHMS
+2026-12-09 14:31:23,109 INFO [reverie_fromont#4]           PageRhythm.java:199  | {Page#4.1} Time value reused from sheet#1
+2026-12-09 14:31:23,115 INFO [reverie_fromont#4]        MeasureRhythm.java:1044 | Measure{#4} No timeOffset for HeadChordInter#7271{(0.592/0.592) slot#5 dur:1/2}
+2026-12-09 14:31:23,115 INFO [reverie_fromont#4]          StackRhythm.java:224  | S1 MeasureStack#4 no correct rhythm
+2026-12-09 14:31:23,137 INFO [reverie_fromont#4]        MeasureRhythm.java:1044 | Measure{#12} No timeOffset for HeadChordInter#7336{(0.940/0.940) staff:5 slot#8 dur:1/8}
+2026-12-09 14:31:23,138 INFO [reverie_fromont#4]        MeasureRhythm.java:1044 | Measure{#12} No timeOffset for HeadChordInter#7337{(0.852/0.852) staff:5 slot#8 dur:1/2}
+2026-12-09 14:31:23,138 INFO [reverie_fromont#4]        MeasureRhythm.java:1044 | Measure{#12} No timeOffset for HeadChordInter#7365{(0.889/0.889) slot#8 dur:1/2}
+2026-12-09 14:31:23,138 INFO [reverie_fromont#4]        MeasureRhythm.java:1044 | Measure{#12} No timeOffset for HeadChordInter#7364{(0.929/0.929) slot#8 dur:1/4}
+2026-12-09 14:31:23,138 INFO [reverie_fromont#4]   AbstractChordInter.java:635  | Measure{#12} No timeOffset for HeadChordInter#7339{(0.939/0.939) staff:5 slot#10 dur:1/8}
+2026-12-09 14:31:23,138 INFO [reverie_fromont#4]   AbstractChordInter.java:635  | Measure{#12} No timeOffset for HeadChordInter#7337{(0.852/0.852) staff:5 slot#8 dur:1/2}
+2026-12-09 14:31:23,138 INFO [reverie_fromont#4]   AbstractChordInter.java:635  | Measure{#12} No timeOffset for HeadChordInter#7365{(0.889/0.889) slot#8 dur:1/2}
+2026-12-09 14:31:23,139 INFO [reverie_fromont#4]   AbstractChordInter.java:635  | Measure{#12} No timeOffset for HeadChordInter#7364{(0.929/0.929) slot#8 dur:1/4}
+2026-12-09 14:31:23,139 INFO [reverie_fromont#4]                Voice.java:257  | Measure{#12} Voice{#3 excess:1/8} too long
+2026-12-09 14:31:23,139 INFO [reverie_fromont#4]          StackRhythm.java:224  | S3 MeasureStack#12 no correct rhythm
+2026-12-09 14:31:23,144 INFO [reverie_fromont#4]        MeasureRhythm.java:1044 | Measure{#13} No timeOffset for HeadChordInter#7350{(0.934/0.934) staff:5 slot#8 dur:1/8}
+2026-12-09 14:31:23,144 INFO [reverie_fromont#4]        MeasureRhythm.java:1044 | Measure{#13} No timeOffset for HeadChordInter#7351{(0.809/0.809) staff:5 slot#8 dur:1/2}
+2026-12-09 14:31:23,144 INFO [reverie_fromont#4]        MeasureRhythm.java:1044 | Measure{#13} No timeOffset for HeadChordInter#7373{(0.884/0.884) slot#8 dur:1/2}
+2026-12-09 14:31:23,145 INFO [reverie_fromont#4]        MeasureRhythm.java:1044 | Measure{#13} No timeOffset for HeadChordInter#7372{(0.930/0.930) slot#8 dur:1/4}
+2026-12-09 14:31:23,145 INFO [reverie_fromont#4]   AbstractChordInter.java:635  | Measure{#13} No timeOffset for HeadChordInter#7353{(0.936/0.936) staff:5 slot#10 dur:1/8}
+2026-12-09 14:31:23,145 INFO [reverie_fromont#4]   AbstractChordInter.java:635  | Measure{#13} No timeOffset for HeadChordInter#7351{(0.809/0.809) staff:5 slot#8 dur:1/2}
+2026-12-09 14:31:23,145 INFO [reverie_fromont#4]   AbstractChordInter.java:635  | Measure{#13} No timeOffset for HeadChordInter#7373{(0.884/0.884) slot#8 dur:1/2}
+2026-12-09 14:31:23,145 INFO [reverie_fromont#4]   AbstractChordInter.java:635  | Measure{#13} No timeOffset for HeadChordInter#7372{(0.930/0.930) slot#8 dur:1/4}
+2026-12-09 14:31:23,146 INFO [reverie_fromont#4]                Voice.java:257  | Measure{#13} Voice{#2 excess:1/8} too long
+2026-12-09 14:31:23,146 INFO [reverie_fromont#4]                Voice.java:257  | Measure{#13} Voice{#3 excess:1/8} too long
+2026-12-09 14:31:23,146 INFO [reverie_fromont#4]          StackRhythm.java:224  | S3 MeasureStack#13 no correct rhythm
+2026-12-09 14:31:23,150 INFO [reverie_fromont#4]        MeasureRhythm.java:1044 | Measure{#14} No timeOffset for HeadChordInter#7359{(0.781/0.781) staff:5 slot#8 dur:1/2}
+2026-12-09 14:31:23,150 INFO [reverie_fromont#4]   AbstractChordInter.java:635  | Measure{#14} No timeOffset for HeadChordInter#7359{(0.781/0.781) staff:5 slot#8 dur:1/2}
+2026-12-09 14:31:23,151 INFO [reverie_fromont#4]        MeasureRhythm.java:1044 | Measure{#14} No timeOffset for HeadChordInter#7384{(0.947/0.947) staff:6 slot#11 dur:1/8}
+2026-12-09 14:31:23,151 INFO [reverie_fromont#4]          StackRhythm.java:224  | S3 MeasureStack#14 no correct rhythm
+2026-12-09 14:31:23,160 INFO [reverie_fromont#4]        MeasureRhythm.java:1044 | Measure{#15} No timeOffset for HeadChordInter#7430{(0.588/0.588) staff:8 slot#13 dur:1/2}
+2026-12-09 14:31:23,160 INFO [reverie_fromont#4]                Voice.java:257  | Measure{#15} Voice{#6 excess:1/4} too long
+2026-12-09 14:31:23,161 INFO [reverie_fromont#4]          StackRhythm.java:224  | S4 MeasureStack#15 no correct rhythm
+2026-12-09 14:31:23,167 INFO [reverie_fromont#4]        MeasureRhythm.java:1044 | Measure{#16} No timeOffset for HeadChordInter#7402{(0.949/0.949) staff:7 slot#10 dur:1/8}
+2026-12-09 14:31:23,168 INFO [reverie_fromont#4]          StackRhythm.java:224  | S4 MeasureStack#16 no correct rhythm
+2026-12-09 14:31:23,170 INFO [reverie_fromont#4]        MeasureRhythm.java:1044 | Measure{#17} No timeOffset for HeadChordInter#7414{(0.958/0.958) staff:7 slot#10 dur:1/8}
+2026-12-09 14:31:23,170 INFO [reverie_fromont#4]                Voice.java:257  | Measure{#17} Voice{#1 excess:1/8} too long
+2026-12-09 14:31:23,170 INFO [reverie_fromont#4]          StackRhythm.java:224  | S4 MeasureStack#17 no correct rhythm
+2026-12-09 14:31:23,172 INFO [reverie_fromont#4]        MeasureRhythm.java:1044 | Measure{#19} No timeOffset for HeadChordInter#7465{(0.578/0.578) staff:10 slot#7 dur:1/2}
+2026-12-09 14:31:23,172 INFO [reverie_fromont#4]          StackRhythm.java:224  | S5 MeasureStack#19 no correct rhythm
+2026-12-09 14:31:23,179 INFO [reverie_fromont#4]                Voice.java:257  | Measure{#22} Voice{#1 excess:1/4} too long
+2026-12-09 14:31:23,179 INFO [reverie_fromont#4]                Voice.java:257  | Measure{#22} Voice{#6 excess:1/4} too long
+2026-12-09 14:31:23,179 INFO [reverie_fromont#4]          StackRhythm.java:224  | S5 MeasureStack#22 no correct rhythm
+2026-12-09 14:31:23,179 INFO [reverie_fromont#4]       StepMonitoring.java:98   | PAGE
+2026-12-09 14:31:23,183 INFO [reverie_fromont#4]                Voice.java:257  | Measure{#12} Voice{#3 excess:1/8} too long
+2026-12-09 14:31:23,183 INFO [reverie_fromont#4]                Voice.java:257  | Measure{#13} Voice{#2 excess:1/8} too long
+2026-12-09 14:31:23,183 INFO [reverie_fromont#4]                Voice.java:257  | Measure{#13} Voice{#3 excess:1/8} too long
+2026-12-09 14:31:23,183 INFO [reverie_fromont#4]                Voice.java:257  | Measure{#15} Voice{#6 excess:1/4} too long
+2026-12-09 14:31:23,183 INFO [reverie_fromont#4]                Voice.java:257  | Measure{#17} Voice{#1 excess:1/8} too long
+2026-12-09 14:31:23,184 INFO [reverie_fromont#4]                Voice.java:257  | Measure{#22} Voice{#1 excess:1/4} too long
+2026-12-09 14:31:23,184 INFO [reverie_fromont#4]                Voice.java:257  | Measure{#22} Voice{#6 excess:1/4} too long
+2026-12-09 14:31:23,184 INFO [reverie_fromont#4]                 Book.java:2584 | Book{reverie_fromont} storing
+2026-12-09 14:31:23,265 INFO [reverie_fromont#4]                 Book.java:2565 | Stored /book.xml
+2026-12-09 14:31:23,336 INFO [reverie_fromont#4]           DataHolder.java:348  | Stored /sheet#4/BINARY.png
+2026-12-09 14:31:23,680 INFO [reverie_fromont#4]                Sheet.java:1583 | Stored /sheet#4/sheet#4.xml
+2026-12-09 14:31:23,680 INFO [reverie_fromont#4]                 Book.java:2525 | Book stored as out/reverie_fromont.omr
+2026-12-09 14:31:23,684 INFO [reverie_fromont#4]            SheetStub.java:1655 | Sheet#4 disposed
+2026-12-09 14:31:23,712 INFO [reverie_fromont#4]                 Book.java:2050 | End of Stub#4
+2026-12-09 14:31:23,713 INFO [reverie_fromont#5]       StepMonitoring.java:98   | LOAD
+2026-12-09 14:31:24,209 INFO [reverie_fromont#5]            SheetStub.java:1278 | Loaded image #5 2480x3507 from /home/runner/work/piano/piano/tools/omr/input/reverie_fromont.pdf
+2026-12-09 14:31:24,210 INFO [reverie_fromont#5]       StepMonitoring.java:98   | BINARY
+2026-12-09 14:31:24,550 INFO [reverie_fromont#5]       StepMonitoring.java:98   | SCALE
+2026-12-09 14:31:24,552 INFO [reverie_fromont#5]         ScaleBuilder.java:254  | Beam  guessed height: 11 -- 0.25 of [9..18] range
+2026-12-09 14:31:24,552 INFO [reverie_fromont#5]         ScaleBuilder.java:271  | Beam measured height: 15 -- 0.67 of [9..18] range at 180% of needed quorum
+2026-12-09 14:31:24,552 INFO [reverie_fromont#5]         ScaleBuilder.java:401  | Normalized black jitter: 15.00 %
+2026-12-09 14:31:24,552 INFO [reverie_fromont#5]            ScaleStep.java:65   | Scale{ interline(19,20,21) line(4,5,7) beam(15)}
+2026-12-09 14:31:24,553 INFO [reverie_fromont#5]       StepMonitoring.java:98   | GRID
+2026-12-09 14:31:24,913 INFO [reverie_fromont#5]       LinesRetriever.java:1508 | Global slope: -0.00066
+2026-12-09 14:31:24,922 INFO [reverie_fromont#5]    ClustersRetriever.java:326  | Retrieved raw line clusters: 10 of sizes [5] with interline(19,20,21)
+2026-12-09 14:31:24,990 INFO [reverie_fromont#5]            PeakGraph.java:310  | Systems: #1[1, 2] #2[3, 4] #3[5, 6] #4[7, 8] #5[9, 10]
+2026-12-09 14:31:25,224 INFO [reverie_fromont#5]        SystemManager.java:800  | 1 part along 5 systems
+2026-12-09 14:31:25,224 INFO [reverie_fromont#5]       StepMonitoring.java:98   | HEADERS
+2026-12-09 14:31:25,509 INFO [reverie_fromont#5]       StepMonitoring.java:98   | STEM_SEEDS
+2026-12-09 14:31:25,538 INFO [reverie_fromont#5]        StemSeedsStep.java:86   | stem(4 max:7)
+2026-12-09 14:31:25,549 INFO [reverie_fromont#5]       StepMonitoring.java:98   | BEAMS
+2026-12-09 14:31:29,974 INFO [reverie_fromont#5]       StepMonitoring.java:98   | LEDGERS
+2026-12-09 14:31:30,118 INFO [reverie_fromont#5]       StepMonitoring.java:98   | HEADS
+2026-12-09 14:31:34,059 INFO [reverie_fromont#5]        HeadSeedTally.java:235  | Scale information: HeadSeeds{NOTEHEAD_VOID[L:1.3,R:0.3] NOTEHEAD_BLACK[L:-0.7,R:-1.2]}
+2026-12-09 14:31:34,059 INFO [reverie_fromont#5]       StepMonitoring.java:98   | STEMS
+2026-12-09 14:31:34,525 INFO [reverie_fromont#5]       StepMonitoring.java:98   | REDUCTION
+2026-12-09 14:31:34,565 INFO [reverie_fromont#5]        ReductionStep.java:105  | Stems free length median value: 72 pixels, 3.6 interlines
+2026-12-09 14:31:34,568 INFO [reverie_fromont#5]       StepMonitoring.java:98   | CUE_BEAMS
+2026-12-09 14:31:34,568 INFO [reverie_fromont#5]         CueBeamsStep.java:81   | Step CUE_BEAMS is skipped because small heads switch is off
+2026-12-09 14:31:34,568 INFO [reverie_fromont#5]       StepMonitoring.java:98   | TEXTS
+2026-12-09 14:31:34,641 WARN [reverie_fromont#5]         TesseractOCR.java:335  | The collection of supported languages is empty
+2026-12-09 14:31:34,641 INFO [reverie_fromont#5]              OcrUtil.java:106  | Missing support for 'eng' language(s)
+2026-12-09 14:31:34,643 INFO [reverie_fromont#5]       StepMonitoring.java:98   | MEASURES
+2026-12-09 14:31:34,658 INFO [reverie_fromont#5]                 Page.java:307  | 23 raw measures: [4 in system#1, 4 in system#2, 4 in system#3, 5 in system#4, 6 in system#5]
+2026-12-09 14:31:34,659 INFO [reverie_fromont#5]       StepMonitoring.java:98   | CHORDS
+2026-12-09 14:31:34,662 INFO [reverie_fromont#5]       StepMonitoring.java:98   | CURVES
+2026-12-09 14:31:35,203 INFO [reverie_fromont#5]         SlursBuilder.java:240  | Slurs: 43
+2026-12-09 14:31:35,210 INFO [reverie_fromont#5]      SegmentsBuilder.java:155  | Segments: 23
+2026-12-09 14:31:35,211 INFO [reverie_fromont#5]       StepMonitoring.java:98   | SYMBOLS
+2026-12-09 14:31:36,134 INFO [reverie_fromont#5]       StepMonitoring.java:98   | LINKS
+2026-12-09 14:31:36,170 INFO [reverie_fromont#5]        SymbolsLinker.java:258  | No chord linked to OctaveShiftInter#7689{(0.223) staff:9 QUINDICESIMA BASSA} at java.awt.Point[x=369,y=2917]
+2026-12-09 14:31:36,171 INFO [reverie_fromont#5]        SymbolsLinker.java:258  | No chord linked to OctaveShiftInter#7691{(0.123) staff:9 QUINDICESIMA BASSA} at java.awt.Point[x=369,y=2917]
+2026-12-09 14:31:36,180 INFO [reverie_fromont#5]       StepMonitoring.java:98   | RHYTHMS
+2026-12-09 14:31:36,181 INFO [reverie_fromont#5]           PageRhythm.java:199  | {Page#5.1} Time value reused from sheet#4
+2026-12-09 14:31:36,187 INFO [reverie_fromont#5]                Voice.java:257  | Measure{#4} Voice{#3 excess:5/8} too long
+2026-12-09 14:31:36,187 INFO [reverie_fromont#5]          StackRhythm.java:224  | S1 MeasureStack#4 no correct rhythm
+2026-12-09 14:31:36,204 INFO [reverie_fromont#5]                Voice.java:257  | Measure{#16} Voice{#1 excess:1/8} too long
+2026-12-09 14:31:36,205 INFO [reverie_fromont#5]          StackRhythm.java:224  | S4 MeasureStack#16 no correct rhythm
+2026-12-09 14:31:36,206 INFO [reverie_fromont#5]        MeasureRhythm.java:1044 | Measure{#17} No timeOffset for HeadChordInter#6417{(0.618/0.618) staff:8 slot#4 dur:1/2}
+2026-12-09 14:31:36,207 INFO [reverie_fromont#5]   AbstractChordInter.java:635  | Measure{#17} No timeOffset for HeadChordInter#6417{(0.618/0.618) staff:8 slot#4 dur:1/2}
+2026-12-09 14:31:36,207 INFO [reverie_fromont#5]          StackRhythm.java:224  | S4 MeasureStack#17 no correct rhythm
+2026-12-09 14:31:36,221 INFO [reverie_fromont#5]       StepMonitoring.java:98   | PAGE
+2026-12-09 14:31:36,223 INFO [reverie_fromont#5]                Voice.java:257  | Measure{#4} Voice{#3 excess:5/8} too long
+2026-12-09 14:31:36,224 INFO [reverie_fromont#5]                Voice.java:257  | Measure{#16} Voice{#1 excess:1/8} too long
+2026-12-09 14:31:36,225 INFO [reverie_fromont#5]                 Book.java:2584 | Book{reverie_fromont} storing
+2026-12-09 14:31:36,306 INFO [reverie_fromont#5]                 Book.java:2565 | Stored /book.xml
+2026-12-09 14:31:36,396 INFO [reverie_fromont#5]           DataHolder.java:348  | Stored /sheet#5/BINARY.png
+2026-12-09 14:31:36,747 INFO [reverie_fromont#5]                Sheet.java:1583 | Stored /sheet#5/sheet#5.xml
+2026-12-09 14:31:36,748 INFO [reverie_fromont#5]                 Book.java:2525 | Book stored as out/reverie_fromont.omr
+2026-12-09 14:31:36,751 INFO [reverie_fromont#5]            SheetStub.java:1655 | Sheet#5 disposed
+2026-12-09 14:31:36,783 INFO [reverie_fromont#5]                 Book.java:2050 | End of Stub#5
+2026-12-09 14:31:36,784 INFO [reverie_fromont]                 Book.java:2057 | End of Book{reverie_fromont}
+2026-12-09 14:31:37,259 INFO [reverie_fromont]            SheetStub.java:1000 | Loaded /sheet#1/sheet#1.xml
+2026-12-09 14:31:37,625 INFO [reverie_fromont]            SheetStub.java:1000 | Loaded /sheet#2/sheet#2.xml
+2026-12-09 14:31:37,872 INFO [reverie_fromont]            SheetStub.java:1000 | Loaded /sheet#3/sheet#3.xml
+2026-12-09 14:31:38,096 INFO [reverie_fromont]            SheetStub.java:1000 | Loaded /sheet#4/sheet#4.xml
+2026-12-09 14:31:38,348 INFO [reverie_fromont]            SheetStub.java:1000 | Loaded /sheet#5/sheet#5.xml
+2026-12-09 14:31:38,689 INFO [reverie_fromont]      PartwiseBuilder.java:2707 | Exporting sheet(s): [#1#2#3#4#5]
+2026-12-09 14:31:38,923 INFO [reverie_fromont]        ScoreExporter.java:164  | Score reverie_fromont exported to out/reverie_fromont.mxl
+2026-12-09 14:31:39,011 INFO [reverie_fromont]                Score.java:181  | Closing {Score 1}
