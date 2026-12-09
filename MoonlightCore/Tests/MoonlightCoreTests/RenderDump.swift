@@ -28,7 +28,8 @@ final class RenderDump: XCTestCase {
                     ["id": n.id, "q": n.q, "g": n.graceQ, "dur": n.dur, "p": n.pitch, "h": n.hand == .L ? 1 : 0, "v": n.voice, "bar": n.bar]
                 }
                 let meters = m.meters.map { [$0.q, Double($0.num), Double($0.den)] }
-                let obj: [String: Any] = ["notes": rows, "src": src, "meters": meters]
+                let peds: [[Double]] = p.pedals.map { [$0.atSec, $0.down ? 1 : 0] }
+                let obj: [String: Any] = ["notes": rows, "src": src, "meters": meters, "pedals": peds]
                 let json = try JSONSerialization.data(withJSONObject: obj)
                 try json.write(to: URL(fileURLWithPath: "\(out)/\(id).\(s).json"))
             }

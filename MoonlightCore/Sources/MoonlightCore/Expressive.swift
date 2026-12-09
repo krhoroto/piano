@@ -567,8 +567,18 @@ public enum ExpressiveRenderer {
         func harmonyChanges(after a: Double, before b: Double) -> [Double] {
             var changes = Set<Int>()
             var lastBass = -1
+            // a note of a broken-chord figure is not a new bass: only the lowest left-hand note from half a beat
+            // before to a beat after counts (Rach op.23/5's middle section changed the pedal on every note of its
+            // sextuplet arpeggios, so they sounded dry and detached instead of ringing under the melody)
+            let lhOnsets = bottomLH.keys.sorted()
+            func lowestAround(_ q: Double) -> Int {
+                var lo = 999
+                for x in lhOnsets where x >= q - 0.5 - 1e-6 && x < q + 1 - 1e-6 { lo = min(lo, bottomLH[x] ?? 999) }
+                return lo
+            }
             for n in all where n.hand == .L && !n.has(NoteFlag.grace) && !n.has(NoteFlag.tieContinuation) && n.q > a + 0.01 && n.q < b - 0.01 {
-                if bottomLH[n.q] == n.pitch && (n.pitch != lastBass || barQs.contains(where: { abs($0 - n.q) < 0.01 })) {
+                let onBar = barQs.contains(where: { abs($0 - n.q) < 0.01 })
+                if bottomLH[n.q] == n.pitch && (onBar || (n.pitch <= lowestAround(n.q) && n.pitch != lastBass)) {
                     changes.insert(Int((n.q * 96).rounded())); lastBass = n.pitch
                 }
             }
