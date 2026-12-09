@@ -66,7 +66,7 @@
     ],
     "corrections": 0
    },
-   "durationHintSec": 560.1,
+   "durationHintSec": 484.9,
    "character": "장엄하고 비극적인 느린 서주(Grave)가 빠르고 격렬한 알레그로를 여는 악장. 서주의 화음이 곡 중간에 다시 돌아와요.",
    "source": {
     "edition": "G. Schirmer, 1894 and Berners, 1908",
@@ -136,8 +136,8 @@
    "order": 3,
    "verification": {
     "status": "checked",
-    "notesConfirmed": 0.951,
-    "refCoverage": 0.9411,
+    "notesConfirmed": 0.9535,
+    "refCoverage": 0.9436,
     "against": [
      "NIFC 009-1-KI-003",
      "NIFC 009-1b-Sm-003"
@@ -1849,7 +1849,7 @@
     ],
     "corrections": 0
    },
-   "durationHintSec": 520.2,
+   "durationHintSec": 509.5,
    "character": "느린 펼침화음과 격한 알레그로가 번갈아 나오는 극적인 악장. 레치타티보 구간이 특징이에요.",
    "source": {
     "edition": "Breitkopf & Hartel (1862-1865)",

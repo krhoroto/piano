@@ -26,7 +26,8 @@
    "composer": "베토벤",
    "collection": "베토벤 비창 소나타",
    "order": 1,
-   "textUnfold": true
+   "textUnfold": true,
+   "tempoOverride": [[40.0, 300.0], [1036.0, 300.0], [1684.0, 300.0]]
   },
   {
    "id": "chopin_noc_9_1",
@@ -53,7 +54,8 @@
    "titleEn": "Nocturne Op.9 No.3",
    "composer": "쇼팽",
    "collection": "쇼팽 녹턴",
-   "order": 3
+   "order": 3,
+   "fixups": [{"from": "<fis-3>4 s8 <fis-3>4 } \\\\ { b,8^( fis' fis') b,,8^( f' f')", "to": "<fis-3>4 s8 <f-3>4   } \\\\ { b,8^( fis' fis') b,,8^( f' f')", "count": 1, "why": "the upper voice doubles the lower one (E sharp, as in the next bar's e/g pattern): F sharp against E sharp sounded a semitone clash; both NIFC first editions read E sharp"}, {"from": "<fis>4 s8 <fis>4 } \\\\ { b,8^( fis' fis') b,,8^( f' f')", "to": "<fis>4 s8 <f>4   } \\\\ { b,8^( fis' fis') b,,8^( f' f')", "count": 3, "why": "same, bars 9, 21(29), 132"}, {"from": "<fis>4 s8 <fis>4 } \\\\ { b,8^( fis'! fis'!) b,,8^( f' f')", "to": "<fis>4 s8 <f>4   } \\\\ { b,8^( fis'! fis'!) b,,8^( f' f')", "count": 1, "why": "same"}, {"from": "s8 fis4 s8 fis4 } \\\\ { b,8 fis'! fis'! b,,8 f' f'", "to": "s8 fis4 s8 f4   } \\\\ { b,8 fis'! fis'! b,,8 f' f'", "count": 1, "why": "same, bar 140"}]
   },
   {
    "id": "chopin_noc_27_2",
@@ -694,7 +696,8 @@
    "titleEn": "Sonata No.17 Op.31-2 \"Tempest\" I",
    "composer": "베토벤",
    "collection": "베토벤 소나타",
-   "order": 3
+   "order": 3,
+   "tempoOverride": [[736.0, 42.1], [942.5, 44.3]]
   },
   {
    "id": "beethoven_appassionata_3",

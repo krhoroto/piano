@@ -305,6 +305,18 @@ def main():
         else:
             d["tempoMap"], d["durationHintSec"] = build_tempo(d, cur)
             d["tempoSource"] = "score"
+            if p.get("tempoOverride"):
+                # sections where the edition's tempo is far from what pianists play (measured on the ASAP
+                # performances, tools/perfcal; e.g. the Tempest's recitatives, the Pathétique's Allegro):
+                # [[q, qpm], …] replace the tempo of the section starting at q
+                tm = {round(t, 3): q for t, q in d["tempoMap"]}
+                for t, q in p["tempoOverride"]:
+                    tm[round(t, 3)] = q
+                d["tempoMap"] = [[t, q] for t, q in sorted(tm.items())]
+                end = max(n[1] + n[3] for n in d["perf"])
+                d["durationHintSec"] = round(sum(max(0.0, (d["tempoMap"][i + 1][0] if i + 1 < len(d["tempoMap"]) else end) - t) * 60.0 / q
+                                                 for i, (t, q) in enumerate(d["tempoMap"])), 1)
+                d["tempoSource"] = "score+measured"
             d["agogic"] = agogic(d)
         d["touch"] = touch_rows(d)
         d["defaultQPM"] = d["tempoMap"][0][1]

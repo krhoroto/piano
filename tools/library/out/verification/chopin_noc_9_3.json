@@ -2,12 +2,12 @@
  "piece": "chopin_noc_9_3",
  "summary": {
   "notes": 2431,
-  "unconfirmedNotes": 119,
-  "refCoverage": 0.9411,
-  "differs": 35,
-  "exact": 106,
-  "variant": 8,
-  "pitches": 7
+  "unconfirmedNotes": 113,
+  "refCoverage": 0.9436,
+  "differs": 31,
+  "exact": 110,
+  "variant": 7,
+  "pitches": 8
  },
  "detail": [
   {
@@ -16,25 +16,18 @@
    "diff": {
     "NIFC 009-1-KI-003": {
      "onlyOurs": [
-      54,
       78
      ],
-     "onlyRef": [
-      53
-     ]
+     "onlyRef": []
     },
     "NIFC 009-1b-Sm-003": {
      "onlyOurs": [
-      54,
       78
      ],
-     "onlyRef": [
-      53
-     ]
+     "onlyRef": []
     }
    },
    "unconfirmed": [
-    54,
     78
    ]
   },
@@ -90,31 +83,6 @@
     }
    },
    "unconfirmed": []
-  },
-  {
-   "bar": 9,
-   "status": "differs",
-   "diff": {
-    "NIFC 009-1-KI-003": {
-     "onlyOurs": [
-      54
-     ],
-     "onlyRef": [
-      53
-     ]
-    },
-    "NIFC 009-1b-Sm-003": {
-     "onlyOurs": [
-      54
-     ],
-     "onlyRef": [
-      53
-     ]
-    }
-   },
-   "unconfirmed": [
-    54
-   ]
   },
   {
    "bar": 11,
@@ -190,33 +158,6 @@
     }
    },
    "unconfirmed": []
-  },
-  {
-   "bar": 21,
-   "status": "variant",
-   "diff": {
-    "NIFC 009-1-KI-003": {
-     "onlyOurs": [
-      54
-     ],
-     "onlyRef": [
-      53
-     ]
-    },
-    "NIFC 009-1b-Sm-003": {
-     "onlyOurs": [
-      54,
-      74
-     ],
-     "onlyRef": [
-      53,
-      73
-     ]
-    }
-   },
-   "unconfirmed": [
-    54
-   ]
   },
   {
    "bar": 23,
@@ -315,31 +256,6 @@
    },
    "unconfirmed": [
     76
-   ]
-  },
-  {
-   "bar": 29,
-   "status": "differs",
-   "diff": {
-    "NIFC 009-1-KI-003": {
-     "onlyOurs": [
-      54
-     ],
-     "onlyRef": [
-      53
-     ]
-    },
-    "NIFC 009-1b-Sm-003": {
-     "onlyOurs": [
-      54
-     ],
-     "onlyRef": [
-      53
-     ]
-    }
-   },
-   "unconfirmed": [
-    54
    ]
   },
   {
@@ -986,31 +902,6 @@
    "unconfirmed": []
   },
   {
-   "bar": 132,
-   "status": "differs",
-   "diff": {
-    "NIFC 009-1-KI-003": {
-     "onlyOurs": [
-      54
-     ],
-     "onlyRef": [
-      53
-     ]
-    },
-    "NIFC 009-1b-Sm-003": {
-     "onlyOurs": [
-      54
-     ],
-     "onlyRef": [
-      53
-     ]
-    }
-   },
-   "unconfirmed": [
-    54
-   ]
-  },
-  {
    "bar": 134,
    "status": "differs",
    "diff": {
@@ -1072,31 +963,6 @@
    },
    "unconfirmed": [
     76
-   ]
-  },
-  {
-   "bar": 140,
-   "status": "differs",
-   "diff": {
-    "NIFC 009-1-KI-003": {
-     "onlyOurs": [
-      54
-     ],
-     "onlyRef": [
-      53
-     ]
-    },
-    "NIFC 009-1b-Sm-003": {
-     "onlyOurs": [
-      54
-     ],
-     "onlyRef": [
-      53
-     ]
-    }
-   },
-   "unconfirmed": [
-    54
    ]
   },
   {
