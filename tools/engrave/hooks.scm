@@ -156,7 +156,14 @@
        ((script-interface engraver grob source-engraver)
          (let* ((ev (event-cause grob))
                 (ty (and (ly:stream-event? ev) (ly:event-property ev 'articulation-type #f))))
-           (if ty (ml-tag! grob "art" (symbol->string* ty)))))
+           (if ty (ml-tag! grob "art" (symbol->string* ty)))
+           ;; LilyPond 2.24 sends a note's articulations (staccato, accent, fermata …) as events of their own:
+           ;; the note event's 'articulations is empty, so dump them here with time, staff and voice and
+           ;; build_library attaches them to the notes (or, on a rest, to the notes that end there)
+           (if ty
+             (let ((ctx (ly:translator-context source-engraver)))
+               (ml-write "{\"kind\":\"art\"," (ml-time context) ",\"s\":" (number->string (ml-staff-of ctx))
+                         ",\"v\":" (number->string (ml-voice-of ctx)) ",\"a\":\"" (ml-esc (symbol->string* ty)) "\"}")))))
        ((piano-pedal-script-interface engraver grob source-engraver)
          (let* ((ev (event-cause grob))
                 (dir (and (ly:stream-event? ev) (ly:event-property ev 'span-direction #f)))

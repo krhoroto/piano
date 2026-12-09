@@ -247,7 +247,11 @@ public enum ExpressiveRenderer {
         for n in all where n.has(NoteFlag.fermata) && !n.has(NoteFlag.grace) && !measured {
             let beat = 60 / baseQPM(n.q)
             let endAt = n.q + n.dur
-            if !holds.contains(where: { abs($0.q - endAt) < 0.01 }) { holds.append((endAt, beat * 1.2 / speed)) }
+            // pianists hold a fermata roughly half again its written length (Ballade 4 bar 7: +7 s), at least
+            // 1.2 beats, at most 3 extra beats
+            let extra = max(1.2, min(3, 0.6 * n.dur))
+            if let k = holds.firstIndex(where: { abs($0.q - endAt) < 0.01 }) { holds[k].sec = max(holds[k].sec, beat * extra / speed) }
+            else { holds.append((endAt, beat * extra / speed)) }
         }
         holds.sort { $0.q < $1.q }
 

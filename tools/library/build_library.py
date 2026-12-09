@@ -223,7 +223,30 @@ def read_dump(path):
             if sections[-1]: sections.append([])
             continue
         sections[-1].append(r)
-    return max(sections, key=lambda rows: sum(1 for r in rows if r.get("kind") == "note"))
+    rows = max(sections, key=lambda rows: sum(1 for r in rows if r.get("kind") == "note"))
+    attach_articulations(rows)
+    return rows
+
+
+def attach_articulations(rows):
+    """LilyPond 2.24 reports articulations (staccato, accent, fermata …) as events of their own ("art" rows,
+    from the script grobs) rather than inside the note event: put each into the "a" list of the notes of the
+    same voice at that instant, or, for one on a rest (a fermata over a rest), the notes that end there.
+    Before this every library piece played without its staccatos, accents and fermatas."""
+    notes = [r for r in rows if r.get("kind") == "note"]
+    at, ends = defaultdict(list), defaultdict(list)
+    for n in notes:
+        n.setdefault("a", [])
+        at[(n["t"], n["g"], n["s"], n["v"])].append(n)
+        if F(n["g"]) == 0:
+            ends[(F(n["t"]) + F(n["d"]), n["s"], n["v"])].append(n)
+    for r in rows:
+        if r.get("kind") != "art":
+            continue
+        hit = at.get((r["t"], r["g"], r["s"], r["v"])) or (ends.get((F(r["t"]), r["s"], r["v"]), []) if r["a"] == "fermata" else [])
+        for n in hit:
+            if r["a"] not in n["a"]:
+                n["a"].append(r["a"])
 
 
 def repeat_segments(rows):
