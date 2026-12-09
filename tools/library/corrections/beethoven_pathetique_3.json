@@ -2,16 +2,6 @@
  "piece": "beethoven_pathetique_3",
  "corrections": [
   {
-   "o": "pathetique-3.ly:36:10",
-   "bar": 1,
-   "from": 74,
-   "to": 75,
-   "octave": 1,
-   "step": 2,
-   "alter": -0.5,
-   "why": "1 of 1 references (kernScores Beethoven sonata08-3) read this note as MIDI 75"
-  },
-  {
    "o": "pathetique-3.ly:411:18",
    "bar": 109,
    "from": 47,
@@ -30,6 +20,18 @@
    "step": 3,
    "alter": 0.5,
    "why": "1 of 1 references (kernScores Beethoven sonata08-3) read this note as MIDI 66"
+  }
+ ],
+ "rejected": [
+  {
+   "o": "pathetique-3.ly:36:10",
+   "bar": 1,
+   "from": 74,
+   "to": 75,
+   "octave": 1,
+   "step": 2,
+   "alter": -0.5,
+   "why": "rejected 2026-12-09: pickup misalignment (the theme is G-C-D | Eb. F D. Eb | C); DCML agrees with Mutopia"
   },
   {
    "o": "pathetique-3.ly:36:1",
@@ -39,7 +41,7 @@
    "octave": 1,
    "step": 3,
    "alter": 0.0,
-   "why": "1 of 1 references (kernScores Beethoven sonata08-3) read this note as MIDI 77"
+   "why": "rejected 2026-12-09: pickup misalignment (the theme is G-C-D | Eb. F D. Eb | C); DCML agrees with Mutopia"
   }
  ]
 }

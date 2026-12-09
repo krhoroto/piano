@@ -2,11 +2,11 @@
  "piece": "chopin_ballade_4",
  "summary": {
   "notes": 6116,
-  "unconfirmedNotes": 67,
-  "refCoverage": 0.9865,
-  "exact": 176,
+  "unconfirmedNotes": 69,
+  "refCoverage": 0.9862,
+  "exact": 175,
   "pitches": 7,
-  "variant": 36,
+  "variant": 37,
   "differs": 17
  },
  "detail": [
@@ -189,20 +189,14 @@
    "status": "variant",
    "diff": {
     "NIFC 052-1-BH": {
-     "onlyOurs": [
-      48
-     ],
+     "onlyOurs": [],
      "onlyRef": [
-      49,
       70
      ]
     },
     "NIFC 052-1-Sm": {
-     "onlyOurs": [
-      48
-     ],
+     "onlyOurs": [],
      "onlyRef": [
-      49,
       60,
       73
      ]
@@ -1286,6 +1280,40 @@
    "unconfirmed": []
   },
   {
+   "bar": 196,
+   "status": "variant",
+   "diff": {
+    "NIFC 052-1-BH": {
+     "onlyOurs": [
+      67,
+      79
+     ],
+     "onlyRef": [
+      66,
+      78
+     ]
+    },
+    "NIFC 052-1-Sm": {
+     "onlyOurs": [
+      55,
+      55,
+      67,
+      79
+     ],
+     "onlyRef": [
+      54,
+      54,
+      66,
+      78
+     ]
+    }
+   },
+   "unconfirmed": [
+    67,
+    79
+   ]
+  },
+  {
    "bar": 200,
    "status": "differs",
    "diff": {
@@ -1583,21 +1611,6 @@
    "of": 2
   },
   {
-   "k": 1260,
-   "bar": 59,
-   "from": 48,
-   "to": 49,
-   "octave": -1,
-   "step": 1,
-   "alter": -0.5,
-   "refs": [
-    "NIFC 052-1-BH",
-    "NIFC 052-1-Sm"
-   ],
-   "agree": 2,
-   "of": 2
-  },
-  {
    "k": 1724,
    "bar": 70,
    "from": 63,
@@ -1873,6 +1886,36 @@
    "to": 61,
    "octave": 0,
    "step": 1,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 052-1-BH",
+    "NIFC 052-1-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 4985,
+   "bar": 196,
+   "from": 67,
+   "to": 66,
+   "octave": 0,
+   "step": 4,
+   "alter": -0.5,
+   "refs": [
+    "NIFC 052-1-BH",
+    "NIFC 052-1-Sm"
+   ],
+   "agree": 2,
+   "of": 2
+  },
+  {
+   "k": 4992,
+   "bar": 196,
+   "from": 79,
+   "to": 78,
+   "octave": 1,
+   "step": 4,
    "alter": -0.5,
    "refs": [
     "NIFC 052-1-BH",

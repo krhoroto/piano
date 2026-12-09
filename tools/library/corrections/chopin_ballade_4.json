@@ -92,26 +92,6 @@
    "why": "2 of 2 references (NIFC 052-1-BH, NIFC 052-1-Sm) read this note as MIDI 71"
   },
   {
-   "o": "ballade-4.ly:566:69",
-   "bar": 196,
-   "from": 67,
-   "to": 66,
-   "octave": 0,
-   "step": 4,
-   "alter": -0.5,
-   "why": "2 of 2 references (NIFC 052-1-BH, NIFC 052-1-Sm) read this note as MIDI 66"
-  },
-  {
-   "o": "ballade-4.ly:566:83",
-   "bar": 196,
-   "from": 79,
-   "to": 78,
-   "octave": 1,
-   "step": 4,
-   "alter": -0.5,
-   "why": "2 of 2 references (NIFC 052-1-BH, NIFC 052-1-Sm) read this note as MIDI 78"
-  },
-  {
    "o": "ballade-4.ly:624:11",
    "bar": 216,
    "from": 79,
@@ -140,6 +120,38 @@
    "step": 4,
    "alter": -0.5,
    "why": "2 of 2 references (NIFC 052-1-BH, NIFC 052-1-Sm) read this note as MIDI 66"
+  },
+  {
+   "o": "ballade-4.ly:1085:53",
+   "bar": 59,
+   "from": 48,
+   "to": 49,
+   "octave": -1,
+   "step": 1,
+   "alter": -0.5,
+   "why": "2 of 2 references (NIFC 052-1-BH, NIFC 052-1-Sm) and 11 of 12 ASAP pianists read this note as MIDI 49"
+  }
+ ],
+ "rejected": [
+  {
+   "o": "ballade-4.ly:566:69",
+   "bar": 196,
+   "from": 67,
+   "to": 66,
+   "octave": 0,
+   "step": 4,
+   "alter": -0.5,
+   "why": "rejected 2026-12-09: 8 of 12 ASAP pianists play the Mutopia pitch (G); first-edition reading kept out"
+  },
+  {
+   "o": "ballade-4.ly:566:83",
+   "bar": 196,
+   "from": 79,
+   "to": 78,
+   "octave": 1,
+   "step": 4,
+   "alter": -0.5,
+   "why": "rejected 2026-12-09: 8 of 12 ASAP pianists play the Mutopia pitch (G); first-edition reading kept out"
   }
  ]
 }

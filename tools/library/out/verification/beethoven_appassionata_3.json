@@ -2,10 +2,10 @@
  "piece": "beethoven_appassionata_3",
  "summary": {
   "notes": 4816,
-  "unconfirmedNotes": 37,
-  "refCoverage": 0.9983,
-  "exact": 332,
-  "differs": 35
+  "unconfirmedNotes": 38,
+  "refCoverage": 0.9981,
+  "exact": 331,
+  "differs": 36
  },
  "detail": [
   {
@@ -63,6 +63,23 @@
     }
    },
    "unconfirmed": []
+  },
+  {
+   "bar": 93,
+   "status": "differs",
+   "diff": {
+    "kernScores Beethoven sonata23-3": {
+     "onlyOurs": [
+      53
+     ],
+     "onlyRef": [
+      52
+     ]
+    }
+   },
+   "unconfirmed": [
+    53
+   ]
   },
   {
    "bar": 105,
@@ -584,6 +601,20 @@
    "to": 85,
    "octave": 2,
    "step": 1,
+   "alter": -0.5,
+   "refs": [
+    "kernScores Beethoven sonata23-3"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 1168,
+   "bar": 93,
+   "from": 53,
+   "to": 52,
+   "octave": -1,
+   "step": 3,
    "alter": -0.5,
    "refs": [
     "kernScores Beethoven sonata23-3"

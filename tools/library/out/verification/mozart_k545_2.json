@@ -2,10 +2,10 @@
  "piece": "mozart_k545_2",
  "summary": {
   "notes": 1324,
-  "unconfirmedNotes": 9,
-  "refCoverage": 0.9894,
-  "exact": 61,
-  "differs": 13
+  "unconfirmedNotes": 5,
+  "refCoverage": 0.9932,
+  "exact": 63,
+  "differs": 11
  },
  "detail": [
   {
@@ -59,12 +59,9 @@
    "diff": {
     "kernScores Mozart sonata15-2": {
      "onlyOurs": [
-      72,
       74
      ],
-     "onlyRef": [
-      73
-     ]
+     "onlyRef": []
     }
    },
    "unconfirmed": [
@@ -140,50 +137,6 @@
    },
    "unconfirmed": [
     57
-   ]
-  },
-  {
-   "bar": 43,
-   "status": "differs",
-   "diff": {
-    "kernScores Mozart sonata15-2": {
-     "onlyOurs": [
-      59,
-      59,
-      59,
-      59,
-      59
-     ],
-     "onlyRef": [
-      58,
-      58,
-      58,
-      58,
-      58
-     ]
-    }
-   },
-   "unconfirmed": [
-    59,
-    59,
-    59
-   ]
-  },
-  {
-   "bar": 47,
-   "status": "differs",
-   "diff": {
-    "kernScores Mozart sonata15-2": {
-     "onlyOurs": [
-      54
-     ],
-     "onlyRef": [
-      58
-     ]
-    }
-   },
-   "unconfirmed": [
-    54
    ]
   },
   {
@@ -271,34 +224,6 @@
    "octave": 1,
    "step": 3,
    "alter": 0.5,
-   "refs": [
-    "kernScores Mozart sonata15-2"
-   ],
-   "agree": 1,
-   "of": 1
-  },
-  {
-   "k": 412,
-   "bar": 23,
-   "from": 72,
-   "to": 73,
-   "octave": 1,
-   "step": 0,
-   "alter": 0.5,
-   "refs": [
-    "kernScores Mozart sonata15-2"
-   ],
-   "agree": 1,
-   "of": 1
-  },
-  {
-   "k": 864,
-   "bar": 47,
-   "from": 57,
-   "to": 58,
-   "octave": -1,
-   "step": 6,
-   "alter": -0.5,
    "refs": [
     "kernScores Mozart sonata15-2"
    ],

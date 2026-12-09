@@ -1,6 +1,7 @@
 {
  "piece": "beethoven_pathetique_1",
- "corrections": [
+ "corrections": [],
+ "rejected": [
   {
    "o": "pathetique-1.ly:694:77",
    "bar": 299,
@@ -9,7 +10,7 @@
    "octave": 0,
    "step": 2,
    "alter": -0.5,
-   "why": "1 of 1 references (kernScores Beethoven sonata08-1) read this note as MIDI 63"
+   "why": "rejected 2026-12-09: both ASAP pianists play E natural, as Mutopia prints"
   }
  ]
 }

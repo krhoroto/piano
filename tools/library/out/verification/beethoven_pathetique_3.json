@@ -16,13 +16,13 @@
      "onlyOurs": [
       67,
       72,
-      77
+      74
      ],
      "onlyRef": []
     }
    },
    "unconfirmed": [
-    77
+    74
    ]
   },
   {
@@ -69,6 +69,20 @@
  ],
  "proposedCorrections": [
   {
+   "k": 4,
+   "bar": 1,
+   "from": 75,
+   "to": 77,
+   "octave": 1,
+   "step": 3,
+   "alter": 0.0,
+   "refs": [
+    "kernScores Beethoven sonata08-3"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
    "k": 7,
    "bar": 1,
    "from": 55,
@@ -76,6 +90,20 @@
    "octave": -1,
    "step": 3,
    "alter": 0.0,
+   "refs": [
+    "kernScores Beethoven sonata08-3"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 10,
+   "bar": 1,
+   "from": 74,
+   "to": 75,
+   "octave": 1,
+   "step": 2,
+   "alter": -0.5,
    "refs": [
     "kernScores Beethoven sonata08-3"
    ],

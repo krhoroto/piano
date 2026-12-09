@@ -10,16 +10,6 @@
    "step": 2,
    "alter": 0.0,
    "why": "1 of 1 references (kernScores Mozart sonata15-2) read this note as MIDI 64"
-  },
-  {
-   "o": "K545-2.ly:189:27",
-   "bar": 47,
-   "from": 57,
-   "to": 58,
-   "octave": -1,
-   "step": 6,
-   "alter": -0.5,
-   "why": "1 of 1 references (kernScores Mozart sonata15-2) read this note as MIDI 58"
   }
  ]
 }

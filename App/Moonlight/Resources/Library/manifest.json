@@ -14,7 +14,7 @@
     "against": [
      "kernScores Beethoven sonata08-3"
     ],
-    "corrections": 4
+    "corrections": 2
    },
    "durationHintSec": 270.0,
    "character": "론도. 애수 어린 주제가 여러 번 돌아오고, 사이사이 밝은 에피소드가 끼어들어요.",
@@ -59,12 +59,12 @@
    "order": 1,
    "verification": {
     "status": "checked",
-    "notesConfirmed": 1.0,
+    "notesConfirmed": 0.9998,
     "refCoverage": 1.0,
     "against": [
      "kernScores Beethoven sonata08-1"
     ],
-    "corrections": 1
+    "corrections": 0
    },
    "durationHintSec": 560.1,
    "character": "장엄하고 비극적인 느린 서주(Grave)가 빠르고 격렬한 알레그로를 여는 악장. 서주의 화음이 곡 중간에 다시 돌아와요.",
@@ -211,13 +211,13 @@
    "order": 1,
    "verification": {
     "status": "checked",
-    "notesConfirmed": 0.9875,
-    "refCoverage": 0.9935,
+    "notesConfirmed": 0.9895,
+    "refCoverage": 0.9963,
     "against": [
      "NIFC 023-1-BH",
      "NIFC 023-1a-Sm"
     ],
-    "corrections": 10
+    "corrections": 6
    },
    "durationHintSec": 560.0,
    "character": "서사시처럼 전개되는 대작. 조용한 Lento 서주에서 시작해 Presto con fuoco 코다로 끝나요.",
@@ -237,13 +237,13 @@
    "order": 4,
    "verification": {
     "status": "checked",
-    "notesConfirmed": 0.989,
-    "refCoverage": 0.9865,
+    "notesConfirmed": 0.9887,
+    "refCoverage": 0.9862,
     "against": [
      "NIFC 052-1-BH",
      "NIFC 052-1-Sm"
     ],
-    "corrections": 14
+    "corrections": 13
    },
    "durationHintSec": 599.8,
    "character": "쇼팽 최고의 걸작 중 하나. 주제가 변주되며 쌓이다가 격렬한 코다로 폭발해요.",
@@ -1230,11 +1230,11 @@
    "verification": {
     "status": "checked",
     "notesConfirmed": 0.9902,
-    "refCoverage": 0.9803,
+    "refCoverage": 0.9817,
     "against": [
      "kernScores Mozart sonata11-3"
     ],
-    "corrections": 2
+    "corrections": 0
    },
    "durationHintSec": 210.0,
    "character": "터키 군악대를 흉내 낸 경쾌한 론도. 왼손의 '쿵짝' 화음이 북소리예요.",
@@ -1719,12 +1719,12 @@
    "order": 3,
    "verification": {
     "status": "checked",
-    "notesConfirmed": 0.9932,
-    "refCoverage": 0.9894,
+    "notesConfirmed": 0.9962,
+    "refCoverage": 0.9932,
     "against": [
      "kernScores Mozart sonata15-2"
     ],
-    "corrections": 2
+    "corrections": 1
    },
    "durationHintSec": 330.3,
    "character": "왼손의 잔잔한 알베르티 반주 위로 노래하는 고요한 안단테.",
@@ -1867,12 +1867,12 @@
    "order": 4,
    "verification": {
     "status": "checked",
-    "notesConfirmed": 0.9923,
-    "refCoverage": 0.9983,
+    "notesConfirmed": 0.9921,
+    "refCoverage": 0.9981,
     "against": [
      "kernScores Beethoven sonata23-3"
     ],
-    "corrections": 2
+    "corrections": 1
    },
    "durationHintSec": 470.0,
    "character": "쉼 없이 몰아치는 16분음표가 마지막 프레스토까지 치닫는 폭풍 같은 피날레.",

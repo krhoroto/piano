@@ -10,7 +10,9 @@
    "step": 3,
    "alter": 0.0,
    "why": "1 of 1 references (kernScores Beethoven sonata23-3) read this note as MIDI 53"
-  },
+  }
+ ],
+ "rejected": [
   {
    "o": "LVB_Sonate_57_3_2.ly:42:85",
    "bar": 93,
@@ -19,7 +21,7 @@
    "octave": -1,
    "step": 3,
    "alter": -0.5,
-   "why": "1 of 1 references (kernScores Beethoven sonata23-3) read this note as MIDI 52"
+   "why": "rejected 2026-12-09: DCML reads F like Mutopia (kern alone read E)"
   }
  ]
 }

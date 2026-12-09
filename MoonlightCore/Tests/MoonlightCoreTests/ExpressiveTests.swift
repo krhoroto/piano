@@ -98,6 +98,24 @@ final class ExpressiveTests: XCTestCase {
         XCTAssertEqual(p.bar(at: 0), p.barTimes.first?.bar)
     }
 
+    func testFermataPauseComesBeforeTheNextNote() {
+        // Tempest bar 2: the pause of a fermata fell AFTER the next note (the Allegro's first note, then a
+        // 3 s stall), which made the Largo sound dragged. The held note is held and the next note waits.
+        var notes = [PlayableNote(id: "f", q: 0, dur: 2, pitch: 69, hand: .R, flags: NoteFlag.fermata)]
+        for k in 0..<6 { notes.append(PlayableNote(id: "n\(k)", q: 2 + Double(k) * 0.5, dur: 0.5, pitch: 60 + k, hand: .R)) }
+        var m = PlayableMusic(id: "t", notes: notes)
+        m.tempoMap = [TempoPoint(q: 0, qpm: 60)]
+        m.bars = [BarStart(q: 0, bar: 1), BarStart(q: 4, bar: 2)]
+        m.startDynamic = "mf"
+        let p = ExpressiveRenderer.render(m, style: .score)
+        func on(_ id: String) -> Double { p.notes.first { $0.noteID == id }!.onSec }
+        let held = p.notes.first { $0.noteID == "f" }!
+        XCTAssertGreaterThan(on("n0") - on("f"), 2 + 1.0, "the fermata is held longer than written before the next note")
+        XCTAssertGreaterThanOrEqual(held.offSec, on("n0") - 0.01, "the fermata note sounds through its pause")
+        let gaps = (0..<5).map { on("n\($0 + 1)") - on("n\($0)") }
+        XCTAssertLessThan(gaps.max()! / gaps.min()!, 1.1, "after the pause the beat goes on evenly, without a stall")
+    }
+
     func testOrnamentsAndHairpins() {
         var notes = [PlayableNote(id: "a", q: 0, dur: 2, pitch: 72, hand: .R, flags: NoteFlag.trill),
                      PlayableNote(id: "b", q: 0, dur: 2, pitch: 48, hand: .L)]

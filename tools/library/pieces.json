@@ -81,7 +81,8 @@
    "composer": "쇼팽",
    "collection": "쇼팽 발라드",
    "order": 1,
-   "performances": "refs/asap/Chopin/Ballades/1"
+   "performances": "refs/asap/Chopin/Ballades/1",
+   "fixups": [{"from": "\\keepWithTag #'printed\n    \\new PianoStaff", "to": "\\keepWithTag #'played\n    \\new PianoStaff", "why": "the printed tag spells notes as the first edition did (e.g. an f with a sharp written as text, bars 112-114): show and play the edition's played pitches"}]
   },
   {
    "id": "chopin_ballade_4",
@@ -647,7 +648,8 @@
    "titleEn": "Sonata K.545 II",
    "composer": "모차르트",
    "collection": "모차르트",
-   "order": 3
+   "order": 3,
+   "fixups": [{"from": "<fis c> e d e", "to": "<fis cis> e d e", "why": "bar 23: A7 chord needs C sharp (kern and DCML)"}, {"from": "cis,-5 bes' e, b'  d,-5 b' g b  ees,-4 b' g b", "to": "cis,-5 bes' e, bes'  d,-5 bes' g bes  ees,-4 bes' g bes", "why": "bar 43, G minor section in a G major signature: flats were missing (kern and DCML)"}, {"from": "d,-5 a'-1 g-2 a  d, c' fis, c'", "to": "d,-5 bes'-1 g-2 bes  d, c' a c", "why": "bar 47: D Bb G Bb | D C A C (kern and DCML)"}]
   },
   {
    "id": "mozart_k545_3",

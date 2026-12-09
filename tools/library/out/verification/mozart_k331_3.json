@@ -3,9 +3,9 @@
  "summary": {
   "notes": 1424,
   "unconfirmedNotes": 14,
-  "refCoverage": 0.9803,
-  "differs": 10,
-  "exact": 118
+  "refCoverage": 0.9817,
+  "differs": 9,
+  "exact": 119
  },
  "detail": [
   {
@@ -17,7 +17,7 @@
       68,
       69,
       69,
-      74
+      71
      ],
      "onlyRef": []
     }
@@ -26,7 +26,7 @@
     68,
     69,
     69,
-    74
+    71
    ]
   },
   {
@@ -117,34 +117,17 @@
    "diff": {
     "kernScores Mozart sonata11-3": {
      "onlyOurs": [
-      68,
+      45,
       69,
-      69,
-      72
+      81
      ],
      "onlyRef": []
     }
    },
    "unconfirmed": [
+    45,
     69,
-    69
-   ]
-  },
-  {
-   "bar": 65,
-   "status": "differs",
-   "diff": {
-    "kernScores Mozart sonata11-3": {
-     "onlyOurs": [
-      74
-     ],
-     "onlyRef": [
-      72
-     ]
-    }
-   },
-   "unconfirmed": [
-    74
+    81
    ]
   },
   {
@@ -182,12 +165,26 @@
  ],
  "proposedCorrections": [
   {
-   "k": 826,
-   "bar": 65,
-   "from": 74,
+   "k": 1,
+   "bar": 1,
+   "from": 71,
    "to": 72,
    "octave": 1,
    "step": 0,
+   "alter": 0.0,
+   "refs": [
+    "kernScores Mozart sonata11-3"
+   ],
+   "agree": 1,
+   "of": 1
+  },
+  {
+   "k": 5,
+   "bar": 1,
+   "from": 72,
+   "to": 74,
+   "octave": 1,
+   "step": 1,
    "alter": 0.0,
    "refs": [
     "kernScores Mozart sonata11-3"

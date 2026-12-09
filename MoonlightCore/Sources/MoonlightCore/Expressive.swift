@@ -247,11 +247,15 @@ public enum ExpressiveRenderer {
         for n in all where n.has(NoteFlag.fermata) && !n.has(NoteFlag.grace) && !measured {
             let beat = 60 / baseQPM(n.q)
             let endAt = n.q + n.dur
-            // pianists hold a fermata roughly half again its written length (Ballade 4 bar 7: +7 s), at least
-            // 1.2 beats, at most 3 extra beats
-            let extra = max(1.2, min(3, 0.6 * n.dur))
-            if let k = holds.firstIndex(where: { abs($0.q - endAt) < 0.01 }) { holds[k].sec = max(holds[k].sec, beat * extra / speed) }
-            else { holds.append((endAt, beat * extra / speed)) }
+            // Measured on the ASAP performances (2026-12-09): the note under a fermata lasts ~3–5 s in all, so a
+            // short note gets a long pause and a note that is already long gets almost none — Tempest's Largo
+            // dotted halves (4.8 s written) are held ~0 s extra, Pathétique's whole-note chords at Allegro +2.4–3.2 s,
+            // Ballade 4 bar 7 +1.5 s, Impromptu 90/3 +1.6 s. (The old rule, 1.2–3 extra beats, held the Largo
+            // 2.9 s too long and the Allegro chords 2 s too short.)
+            let written = n.dur * beat
+            let extraSec = max(0.3, min(3.0, 3.0 - 0.6 * written)) * min(1, n.dur) / speed
+            if let k = holds.firstIndex(where: { abs($0.q - endAt) < 0.01 }) { holds[k].sec = max(holds[k].sec, extraSec) }
+            else { holds.append((endAt, extraSec)) }
         }
         holds.sort { $0.q < $1.q }
 
@@ -280,7 +284,13 @@ public enum ExpressiveRenderer {
             let qpm = baseQPM(q) * style.tempo * speed * tempoFactor(q + h / 2)
             var dt = h * 60 / max(10, qpm)
             if let c = runCount[i].max(), c > 0 { dt = max(dt, Double(c) / (MelodyCal.runRate * speed)) }
-            while hi < holds.count, holds[hi].q >= q, holds[hi].q < q + h { dt += holds[hi].sec; hi += 1 }
+            // the hold belongs to the step that ENDS at the fermata's release, so the note after it waits.
+            // (It used to land in the step that starts there: the next note came in on time and the pause
+            // fell right after it — Tempest bar 2: the Allegro's first note, then a 3 s stall.)
+            while hi < holds.count, holds[hi].q <= q + h + 1e-9 {
+                if holds[hi].q > q + 1e-9 { dt += holds[hi].sec }
+                hi += 1
+            }
             T[i + 1] = T[i] + dt
         }
         func time(_ q: Double) -> Double {
@@ -517,7 +527,7 @@ public enum ExpressiveRenderer {
                 // legatissimo: finger legato, each note held well into the next (overlapping), not just joined
                 off += dir.contains("legatissimo") ? max(style.legato, 0.03) + 0.06 : style.legato
             }
-            if n.has(NoteFlag.fermata) { off = time(n.q + writtenQ) + 60 / baseQPM(n.q) * 1.1 / speed }
+            if n.has(NoteFlag.fermata) { off = time(n.q + writtenQ) + 0.03 }   // held through the pause (time() includes it)
             off = max(off, on + 0.05)
             guard keep(n) else { continue }
             let vel = clampVel(v)

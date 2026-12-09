@@ -1,6 +1,7 @@
 {
  "piece": "mozart_k331_3",
- "corrections": [
+ "corrections": [],
+ "rejected": [
   {
    "o": "KV331_3_RondoAllaTurcaNotes.ly:34:2",
    "bar": 1,
@@ -9,7 +10,7 @@
    "octave": 1,
    "step": 0,
    "alter": 0.0,
-   "why": "1 of 1 references (kernScores Mozart sonata11-3) read this note as MIDI 72"
+   "why": "rejected 2026-12-09: the reference was aligned one beat off at the pickup (the theme opens B-A-G#-A | C); DCML and the ASAP pianist agree with Mutopia"
   },
   {
    "o": "KV331_3_RondoAllaTurcaNotes.ly:35:2",
@@ -19,7 +20,7 @@
    "octave": 1,
    "step": 1,
    "alter": 0.0,
-   "why": "1 of 1 references (kernScores Mozart sonata11-3) read this note as MIDI 74"
+   "why": "rejected 2026-12-09: the reference was aligned one beat off at the pickup (the theme opens B-A-G#-A | C); DCML and the ASAP pianist agree with Mutopia"
   }
  ]
 }
