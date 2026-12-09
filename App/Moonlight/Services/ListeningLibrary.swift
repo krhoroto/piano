@@ -63,6 +63,20 @@ struct ListeningLibrary {
 
     func item(_ id: String) -> ListenItem? { items.first { $0.id == id } }
 
+    /// The next piece across the whole library (전곡 자동 재생: collection after collection), nil at the end.
+    func next(after id: String, wholeLibrary: Bool) -> ListenItem? {
+        guard wholeLibrary else { return next(after: id) }
+        let all = items
+        guard let i = all.firstIndex(where: { $0.id == id }), i + 1 < all.count else { return nil }
+        return all[i + 1]
+    }
+    func previous(before id: String, wholeLibrary: Bool) -> ListenItem? {
+        guard wholeLibrary else { return previous(before: id) }
+        let all = items
+        guard let i = all.firstIndex(where: { $0.id == id }), i > 0 else { return nil }
+        return all[i - 1]
+    }
+
     /// The next piece/movement in the same collection (auto-advance), nil at the end.
     func next(after id: String) -> ListenItem? {
         guard let c = collections.first(where: { $0.items.contains { $0.id == id } }),

@@ -37,7 +37,9 @@ final class AudioService {
     func start() throws {
         guard !started else { return }
         let s = AVAudioSession.sharedInstance()
-        try s.setCategory(.playback, mode: .default, options: [.mixWithOthers])
+        // .playback (not mixable) with the `audio` background mode: 감상 keeps playing with the screen off and
+        // shows on the lock screen / Control Center (a mixable session gets no Now Playing controls)
+        try s.setCategory(.playback, mode: .default, options: [])
         // Sampler notes start at the next audio buffer: the default ~23 ms buffer made fast even notes
         // (Moonlight III sixteenths, 94 ms apart) audibly uneven between the hands. 5 ms keeps them on the grid.
         try? s.setPreferredIOBufferDuration(0.005)
@@ -52,6 +54,7 @@ final class AudioService {
         engine.connect(submix, to: reverb, format: nil)
         engine.connect(reverb, to: engine.mainMixerNode, format: nil)
         try engine.start()
+        observeInterruptions()
         // Grand piano from GeneralUser GS (S. Christian Collins, free for use in software; only the piano
         // preset is bundled, tools/sound/extract_sf2_preset.py). Falls back to the system instrument.
         if let url = Bundle.main.url(forResource: "GeneralUser-Piano", withExtension: "sf2") {
@@ -122,6 +125,29 @@ final class AudioService {
         sampler.startNote(p, withVelocity: accent ? 70 : 45, onChannel: 9)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { self.sampler.stopNote(p, onChannel: 9) }
     }
+
+    /// A phone call or Siri stops the engine; start it again when the interruption ends (or the route
+    /// changes, e.g. headphones unplugged), so playback in the background does not fall silent for good.
+    private var observing = false
+    private func observeInterruptions() {
+        guard !observing else { return }
+        observing = true
+        let nc = NotificationCenter.default
+        nc.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] n in
+            guard let self, let raw = n.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+                  AVAudioSession.InterruptionType(rawValue: raw) == .ended else { return }
+            self.resume()
+        }
+        nc.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in self?.resume() }
+    }
+    private func resume() {
+        try? AVAudioSession.sharedInstance().setActive(true)
+        if !engine.isRunning { try? engine.start() }
+    }
+
+    /// Keeps the audio engine (and with it the app) running in the background while the connected piano
+    /// plays 감상 over MIDI: the engine outputs silence, which is what lets iOS keep the timer alive.
+    func keepAlive() { try? start(); resume() }
 
     /// Stop demo and silence everything (All Notes Off).
     func stop() {

@@ -20,6 +20,10 @@ targets:
         type: folder                     # listening library: <id>/score.svg + piece.json, manifest.json
     dependencies:
       - package: MoonlightCore
+    info:                                # merged with the generated Info.plist
+      path: Moonlight/Info.plist
+      properties:
+        UIBackgroundModes: [audio]       # 감상 keeps playing with the screen off
     settings:
       base:
         TARGETED_DEVICE_FAMILY: "2"      # iPad only

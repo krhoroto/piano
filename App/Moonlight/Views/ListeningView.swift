@@ -13,6 +13,8 @@ struct ListeningView: View {
 
     @AppStorage("listen.style") private var styleID = "score"
     @AppStorage("listen.autoAdvance") private var autoAdvance = true
+    /// 전곡 자동 재생: after the collection's last piece, go on to the next collection (whole library)
+    @AppStorage("listen.wholeLibrary") private var wholeLibrary = false
     @AppStorage("listen.lastItem") private var lastItem = "moonlight_1"
     @State private var current: ListenItem?
     @State private var music: PlayableMusic?
@@ -34,6 +36,8 @@ struct ListeningView: View {
     private let timer = Timer.publish(every: 0.05, on: .main, in: .common).autoconnect()
 
     private var style: InterpretationStyle { InterpretationStyle.named(styleID) }
+    private func nextItem(_ id: String) -> ListenItem? { library.next(after: id, wholeLibrary: wholeLibrary) }
+    private func previousItem(_ id: String) -> ListenItem? { library.previous(before: id, wholeLibrary: wholeLibrary) }
     private var library: ListeningLibrary { model.library }
 
     var body: some View {
@@ -57,8 +61,10 @@ struct ListeningView: View {
         .background(Theme.canvas.ignoresSafeArea())
         .onAppear {
             if current == nil { select(library.item(startWith ?? lastItem) ?? library.items.first, play: false) }
+            bindRemote()
         }
-        .onDisappear { model.stopPlayback() }
+        .onDisappear { model.stopPlayback(); NowPlaying.shared.clear() }
+        .onChange(of: playback.isPlaying) { _, _ in publishNowPlaying() }
         .onReceive(timer) { _ in
             guard !scrubbing, let p = perf, let t = playback.elapsed() else { return }
             position = t
@@ -234,14 +240,22 @@ struct ListeningView: View {
                 .disabled(current == nil)
                 Button { step(1) } label: { Image(systemName: "forward.end.fill").font(.title3).frame(width: 52, height: 52) }
                     .buttonStyle(SecondaryButtonStyle())
-                    .disabled(current.flatMap { library.next(after: $0.id) } == nil)
+                    .disabled(current.flatMap { nextItem($0.id) } == nil)
                     .accessibilityLabel("다음 곡")
                 Spacer(minLength: 4)
-                Toggle(isOn: $autoAdvance) {
-                    Text(wide ? "다음 곡 자동 재생" : "자동 다음").font(.subheadline.weight(.semibold))
+                Menu {
+                    Picker("자동 재생", selection: advanceMode) {
+                        Text("끄기 (이 곡만)").tag(0)
+                        Text("같은 묶음 다음 곡").tag(1)
+                        Text("전곡 자동 재생 (라이브러리 전체)").tag(2)
+                    }
+                } label: {
+                    Label(advanceText(wide: wide), systemImage: advanceMode.wrappedValue == 2 ? "infinity" : advanceMode.wrappedValue == 1 ? "arrow.right.to.line" : "1.circle")
+                        .font(.subheadline.weight(.semibold)).frame(minHeight: 52)
                 }
-                .toggleStyle(.switch).tint(Theme.forest).fixedSize()
+                .buttonStyle(SecondaryButtonStyle())
                 .accessibilityIdentifier("auto-advance")
+                .accessibilityLabel("자동 재생: \(advanceText(wide: true))")
                 Menu {
                     Picker("연주할 손", selection: $hand) {
                         Text("양손 모두").tag(HandSelection.both)
@@ -262,6 +276,18 @@ struct ListeningView: View {
         .background(.bar)
     }
 
+    /// 0 off, 1 the collection, 2 the whole library
+    private var advanceMode: Binding<Int> {
+        Binding(get: { !autoAdvance ? 0 : wholeLibrary ? 2 : 1 },
+                set: { autoAdvance = $0 > 0; wholeLibrary = $0 == 2; publishNowPlaying() })
+    }
+    private func advanceText(wide: Bool) -> String {
+        switch advanceMode.wrappedValue {
+        case 0: return wide ? "자동 재생 끔" : "한 곡"
+        case 2: return wide ? "전곡 자동 재생" : "전곡"
+        default: return wide ? "묶음 자동 재생" : "묶음"
+        }
+    }
     private var barText: String { perf?.bar(at: position).map { "\($0)마디" } ?? "–" }
     private var handText: String { hand == .both ? "양손" : hand == .left ? "왼손만" : "오른손만" }
     private func timeText(_ s: Double) -> String { String(format: "%d:%02d", Int(s) / 60, Int(s) % 60) }
@@ -279,7 +305,7 @@ struct ListeningView: View {
         for n in music?.notes ?? [] { if let h = n.hand { m[n.id] = h } }
         handOf = m
         rerender(keepPlace: false)
-        if play { start(from: 0) }
+        if play { start(from: 0) } else { publishNowPlaying() }
     }
 
     private func rerender(keepPlace: Bool) {
@@ -310,8 +336,30 @@ struct ListeningView: View {
         model.play(p, from: from) {
             guard token == playToken else { return }
             position = 0; cursor = []
-            if autoAdvance, let c = current, let n = library.next(after: c.id) { select(n, play: true) }
+            if autoAdvance, let c = current, let n = nextItem(c.id) { select(n, play: true) } else { publishNowPlaying() }
         }
+        publishNowPlaying(elapsed: from)
+    }
+
+    // MARK: lock screen / Control Center
+
+    private func bindRemote() {
+        let np = NowPlaying.shared
+        np.onPlay = { if !playback.isPlaying { start(from: position) } }
+        np.onPause = { if playback.isPlaying { pause() } }
+        np.onNext = { step(1) }
+        np.onPrevious = { step(-1) }
+        np.onSeek = { t in
+            position = t
+            if playback.isPlaying { start(from: t) } else { if let p = perf { cursor = p.cursor(at: t) }; publishNowPlaying() }
+        }
+    }
+
+    private func publishNowPlaying(elapsed: Double? = nil) {
+        guard let c = current else { NowPlaying.shared.clear(); return }
+        NowPlaying.shared.update(title: c.fullTitle, artist: c.composer, album: c.collection,
+                                 duration: perf?.duration ?? 0, elapsed: elapsed ?? playback.elapsed() ?? position,
+                                 playing: playback.isPlaying, hasNext: nextItem(c.id) != nil)
     }
 
     private func remove(_ item: ListenItem) {
@@ -330,13 +378,13 @@ struct ListeningView: View {
     private func step(_ dir: Int) {
         guard let c = current else { return }
         if dir < 0 {
-            if position > 3 || library.previous(before: c.id) == nil {
+            if position > 3 || previousItem(c.id) == nil {
                 position = 0; cursor = []
                 if playback.isPlaying { start(from: 0) }
             } else {
-                select(library.previous(before: c.id), play: playback.isPlaying)
+                select(previousItem(c.id), play: playback.isPlaying)
             }
-        } else if let n = library.next(after: c.id) {
+        } else if let n = nextItem(c.id) {
             select(n, play: playback.isPlaying)
         }
     }

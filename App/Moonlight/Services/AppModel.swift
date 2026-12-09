@@ -208,6 +208,8 @@ final class AppModel: ObservableObject {
             audio.allowSpeaker = true
             audio.demoVolume = Float(data.settings.demoVolume)
             try? audio.start()
+        } else {
+            audio.keepAlive()      // the piano plays; the silent engine keeps 감상 going with the screen off
         }
         playback.play(perf, sink: sink, from: from, onFinish: onFinish)
     }
