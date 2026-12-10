@@ -1,0 +1,53 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "F8C08D97-D923-44B5-B024-CAF6525C4E59",
+      "deviceName" : "iPad (9th generation)",
+      "modelName" : "iPad (9th generation)",
+      "osBuildNumber" : "23C54",
+      "osVersion" : "26.2",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "14m",
+                  "durationInSeconds" : 852.0639959573746,
+                  "name" : "testBeginnerWalkthrough()",
+                  "nodeIdentifier" : "MoonlightUITests/testBeginnerWalkthrough()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Moonlight/MoonlightUITests/MoonlightUITests/testBeginnerWalkthrough",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "MoonlightUITests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Moonlight/MoonlightUITests/MoonlightUITests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "MoonlightUITests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/Moonlight/MoonlightUITests",
+          "nodeType" : "UI test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "Moonlight",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}
