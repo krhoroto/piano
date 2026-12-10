@@ -1,0 +1,7 @@
+subset_paths.tar.gz 29258714 https://zenodo.org/api/records/15571083/files/subset_paths.tar.gz/content
+mxl.tar.gz 1894335797 https://zenodo.org/api/records/15571083/files/mxl.tar.gz/content
+metadata.tar.gz 159444765 https://zenodo.org/api/records/15571083/files/metadata.tar.gz/content
+pdf.tar.gz 9621915440 https://zenodo.org/api/records/15571083/files/pdf.tar.gz/content
+data.tar.gz 2237580506 https://zenodo.org/api/records/15571083/files/data.tar.gz/content
+mid.tar.gz 214395208 https://zenodo.org/api/records/15571083/files/mid.tar.gz/content
+PDMX.csv 225399738 https://zenodo.org/api/records/15571083/files/PDMX.csv/content
