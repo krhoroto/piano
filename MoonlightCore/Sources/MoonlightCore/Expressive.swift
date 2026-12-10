@@ -247,13 +247,11 @@ public enum ExpressiveRenderer {
         for n in all where n.has(NoteFlag.fermata) && !n.has(NoteFlag.grace) && !measured {
             let beat = 60 / baseQPM(n.q)
             let endAt = n.q + n.dur
-            // Measured on the ASAP performances (2026-12-09): the note under a fermata lasts ~3–5 s in all, so a
-            // short note gets a long pause and a note that is already long gets almost none — Tempest's Largo
-            // dotted halves (4.8 s written) are held ~0 s extra, Pathétique's whole-note chords at Allegro +2.4–3.2 s,
-            // Ballade 4 bar 7 +1.5 s, Impromptu 90/3 +1.6 s. (The old rule, 1.2–3 extra beats, held the Largo
-            // 2.9 s too long and the Allegro chords 2 s too short.)
+            // User rule (2026-12-10): a fermata holds the note about twice its written length — the pause adds
+            // the written duration once more. (The earlier "~3–5 s in all" rule from ASAP added up to 3 s to
+            // short notes, which the user found far too long.)
             let written = n.dur * beat
-            let extraSec = max(0.3, min(3.0, 3.0 - 0.6 * written)) * min(1, n.dur) / speed
+            let extraSec = written / speed
             if let k = holds.firstIndex(where: { abs($0.q - endAt) < 0.01 }) { holds[k].sec = max(holds[k].sec, extraSec) }
             else { holds.append((endAt, extraSec)) }
         }
@@ -444,7 +442,9 @@ public enum ExpressiveRenderer {
             // grace notes: just before the beat
             if n.has(NoteFlag.grace) {
                 let g = n.graceQ < 0 ? n.graceQ : -0.25
-                on = time(n.q) + max(-0.35, g * beatSec * 0.55)
+                // a quick acciaccatura just before the beat: its spacing follows the beat only up to a moderate
+                // tempo (in a Largo a sixteenth-note grace came ~0.3 s early and sounded like a written note)
+                on = time(n.q) + max(-0.35, g * min(beatSec, 0.5) * 0.55)
                 let v = level(n.q) - 6 + rng.gauss() * style.velJitter
                 if keep(n) {
                     out.append(RenderedNote(noteID: n.id, pitch: n.pitch, hand: n.hand, onSec: max(0, on), offSec: max(0, on) + 0.09,
@@ -491,7 +491,9 @@ public enum ExpressiveRenderer {
                 if isMelody { v += melodyBoost * tune } else if isBass { v += bassBoost } else { v -= style.inner * (n.hand == .L ? 0.35 : 1) }
                 if let bi = lastIndex(barQs, n.q), abs(barQs[bi] - n.q) < 0.01 { v += style.metric }
             }
-            let acc = shaped ? 0.6 : 1.0
+            // an accent is one notch of stress (≈ +8…10 velocity at the default style), not a jump of two dynamic
+            // levels: the same weight with or without the learned shaping
+            let acc = 0.65
             if n.has(NoteFlag.accent) { v += style.accent * acc }
             if n.has(NoteFlag.marcato) { v += style.accent * 1.3 * acc }
             if let a = accentsAt[n.q] { v += a * acc }

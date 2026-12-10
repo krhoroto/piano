@@ -110,7 +110,7 @@ final class ExpressiveTests: XCTestCase {
         let p = ExpressiveRenderer.render(m, style: .score)
         func on(_ id: String) -> Double { p.notes.first { $0.noteID == id }!.onSec }
         let held = p.notes.first { $0.noteID == "f" }!
-        XCTAssertGreaterThan(on("n0") - on("f"), 2 + 1.0, "the fermata is held longer than written before the next note")
+        XCTAssertEqual(on("n0") - on("f"), 2 * 2, accuracy: 0.4, "a fermata holds about twice the written length before the next note")
         XCTAssertGreaterThanOrEqual(held.offSec, on("n0") - 0.01, "the fermata note sounds through its pause")
         let gaps = (0..<5).map { on("n\($0 + 1)") - on("n\($0)") }
         XCTAssertLessThan(gaps.max()! / gaps.min()!, 1.1, "after the pause the beat goes on evenly, without a stall")

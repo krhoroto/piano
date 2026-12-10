@@ -55,7 +55,8 @@
    "composer": "쇼팽",
    "collection": "쇼팽 녹턴",
    "order": 3,
-   "fixups": [{"from": "<fis-3>4 s8 <fis-3>4 } \\\\ { b,8^( fis' fis') b,,8^( f' f')", "to": "<fis-3>4 s8 <f-3>4   } \\\\ { b,8^( fis' fis') b,,8^( f' f')", "count": 1, "why": "the upper voice doubles the lower one (E sharp, as in the next bar's e/g pattern): F sharp against E sharp sounded a semitone clash; both NIFC first editions read E sharp"}, {"from": "<fis>4 s8 <fis>4 } \\\\ { b,8^( fis' fis') b,,8^( f' f')", "to": "<fis>4 s8 <f>4   } \\\\ { b,8^( fis' fis') b,,8^( f' f')", "count": 3, "why": "same, bars 9, 21(29), 132"}, {"from": "<fis>4 s8 <fis>4 } \\\\ { b,8^( fis'! fis'!) b,,8^( f' f')", "to": "<fis>4 s8 <f>4   } \\\\ { b,8^( fis'! fis'!) b,,8^( f' f')", "count": 1, "why": "same"}, {"from": "s8 fis4 s8 fis4 } \\\\ { b,8 fis'! fis'! b,,8 f' f'", "to": "s8 fis4 s8 f4   } \\\\ { b,8 fis'! fis'! b,,8 f' f'", "count": 1, "why": "same, bar 140"}]
+   "fixups": [{"from": "<fis-3>4 s8 <fis-3>4 } \\\\ { b,8^( fis' fis') b,,8^( f' f')", "to": "<fis-3>4 s8 <f-3>4   } \\\\ { b,8^( fis' fis') b,,8^( f' f')", "count": 1, "why": "the upper voice doubles the lower one (E sharp, as in the next bar's e/g pattern): F sharp against E sharp sounded a semitone clash; both NIFC first editions read E sharp"}, {"from": "<fis>4 s8 <fis>4 } \\\\ { b,8^( fis' fis') b,,8^( f' f')", "to": "<fis>4 s8 <f>4   } \\\\ { b,8^( fis' fis') b,,8^( f' f')", "count": 3, "why": "same, bars 9, 21(29), 132"}, {"from": "<fis>4 s8 <fis>4 } \\\\ { b,8^( fis'! fis'!) b,,8^( f' f')", "to": "<fis>4 s8 <f>4   } \\\\ { b,8^( fis'! fis'!) b,,8^( f' f')", "count": 1, "why": "same"}, {"from": "s8 fis4 s8 fis4 } \\\\ { b,8 fis'! fis'! b,,8 f' f'", "to": "s8 fis4 s8 f4   } \\\\ { b,8 fis'! fis'! b,,8 f' f'", "count": 1, "why": "same, bar 140"}],
+   "tempoOverride": [[120.5, 90.0], [168.5, 81.5], [261.5, 143.4], [293.5, 114.3], [528.25, 47.7]]
   },
   {
    "id": "chopin_noc_27_2",
@@ -130,7 +131,8 @@
    "titleEn": "WTC I No.2 Prelude BWV 847",
    "composer": "바흐",
    "collection": "바흐 평균율 1권",
-   "order": 4
+   "order": 4,
+   "tempoOverride": [[0.0, 112], [108.0, 152], [132.0, 44], [136.0, 100]]
   },
   {
    "id": "bach_wtc1_02f",
@@ -157,7 +159,8 @@
    "titleEn": "WTC I No.3 Fugue BWV 848",
    "composer": "바흐",
    "collection": "바흐 평균율 1권",
-   "order": 7
+   "order": 7,
+   "tempoOverride": [[0.0, 104.0]]
   },
   {
    "id": "bach_wtc1_04p",
@@ -175,7 +178,8 @@
    "titleEn": "WTC I No.4 Fugue BWV 849",
    "composer": "바흐",
    "collection": "바흐 평균율 1권",
-   "order": 9
+   "order": 9,
+   "tempoOverride": [[0.0, 101.1]]
   },
   {
    "id": "bach_wtc1_05p",
@@ -229,7 +233,8 @@
    "titleEn": "WTC I No.8 Fugue BWV 853",
    "composer": "바흐",
    "collection": "바흐 평균율 1권",
-   "order": 17
+   "order": 17,
+   "tempoOverride": [[0.0, 71.3]]
   },
   {
    "id": "bach_wtc1_10p",
@@ -238,7 +243,8 @@
    "titleEn": "WTC I No.10 Prelude BWV 855",
    "composer": "바흐",
    "collection": "바흐 평균율 1권",
-   "order": 20
+   "order": 20,
+   "tempoOverride": [[0.0, 52], [88.0, 124]]
   },
   {
    "id": "bach_wtc1_10f",
@@ -274,7 +280,8 @@
    "titleEn": "WTC I No.12 Prelude BWV 857",
    "composer": "바흐",
    "collection": "바흐 평균율 1권",
-   "order": 24
+   "order": 24,
+   "tempoOverride": [[0.0, 45.8]]
   },
   {
    "id": "bach_wtc1_12f",
@@ -283,7 +290,8 @@
    "titleEn": "WTC I No.12 Fugue BWV 857",
    "composer": "바흐",
    "collection": "바흐 평균율 1권",
-   "order": 25
+   "order": 25,
+   "tempoOverride": [[0.0, 66.0]]
   },
   {
    "id": "bach_wtc1_15p",
@@ -292,7 +300,8 @@
    "titleEn": "WTC I No.15 Prelude BWV 860",
    "composer": "바흐",
    "collection": "바흐 평균율 1권",
-   "order": 30
+   "order": 30,
+   "tempoOverride": [[0.0, 93.0]]
   },
   {
    "id": "bach_wtc1_15f",
@@ -346,7 +355,8 @@
    "titleEn": "WTC I No.20 Prelude BWV 865",
    "composer": "바흐",
    "collection": "바흐 평균율 1권",
-   "order": 40
+   "order": 40,
+   "tempoOverride": [[0.0, 131.3]]
   },
   {
    "id": "bach_wtc1_20f",
@@ -355,7 +365,8 @@
    "titleEn": "WTC I No.20 Fugue BWV 865",
    "composer": "바흐",
    "collection": "바흐 평균율 1권",
-   "order": 41
+   "order": 41,
+   "tempoOverride": [[0.0, 86.4]]
   },
   {
    "id": "bach_wtc1_24p",
@@ -658,7 +669,8 @@
    "titleEn": "Fantasia in D minor K.397",
    "composer": "모차르트",
    "collection": "모차르트",
-   "order": 5
+   "order": 5,
+   "tempoOverride": [[132.0, 200.0], [182.25, 200.0], [188.25, 200.0], [189.25, 181.3], [190.25, 162.6], [191.25, 144.2], [192.25, 125.5], [193.25, 106.9], [194.25, 88.2], [195.25, 69.5]]
   },
   {
    "id": "beethoven_sonata_49_2_1",
@@ -733,7 +745,8 @@
    "titleEn": "Etude Op.25 No.1 \"Aeolian Harp\"",
    "composer": "쇼팽",
    "collection": "쇼팽 소품",
-   "order": 10
+   "order": 10,
+   "tempoOverride": [[0.0, 88.0]]
   },
   {
    "id": "schubert_impromptu_90_2",
@@ -751,7 +764,8 @@
    "titleEn": "Impromptu Op.90 No.4 D.899",
    "composer": "슈베르트",
    "collection": "슈베르트",
-   "order": 2
+   "order": 2,
+   "tempoOverride": [[0.0, 208.8]]
   },
   {
    "id": "schubert_moment_musical_3",
