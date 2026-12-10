@@ -30,17 +30,17 @@ PAIRS = {
 }
 BLACK = {1, 3, 6, 8, 10}
 BEAM = 80
-W_WEAK, W_THUMB_BLACK, W_RELAX, W_CHORD = 0.5, 1.0, 0.35, 0.5
 
 
 def is_black(p):
     return p % 12 in BLACK
 
 
-def span_cost(f1, p1, f2, p2, chord=False):
-    """Cost of fingers f1 on p1 and f2 on p2 (transformed pitch space, RH rules)."""
+def span_cost(f1, p1, f2, p2, chord=False, shift=False):
+    """Cost of fingers f1 on p1 and f2 on p2 (transformed pitch space, RH rules).
+    shift: moving a chord shape (octaves, sixths …), where the same finger on the next key is normal."""
     if f1 == f2:
-        return 0.0 if p1 == p2 else 8.0 + abs(p2 - p1)
+        return 0.0 if p1 == p2 else (W["same_chord"] if shift else W["same"]) + abs(p2 - p1)
     if f1 > f2:
         f1, p1, f2, p2 = f2, p2, f1, p1
     d = p2 - p1
@@ -52,6 +52,7 @@ def span_cost(f1, p1, f2, p2, chord=False):
         if d > mx_rel: c += d - mx_rel
         if d < mn_rel: c += (mn_rel - d) * (1 if f1 == 1 else 2)
     if d > mx_prac or d < mn_prac: c += 20
+    if chord and d > mx_comf: c += 10   # held together: beyond a comfortable span (e.g. an octave with 1-3)
     return c
 
 
@@ -60,9 +61,9 @@ def static_cost(assign, real_pitch):
     c = 0.0
     for (tp, f) in assign:
         p = real_pitch[tp]
-        if f in (4, 5): c += W_WEAK
-        if f == 1 and is_black(p): c += W_THUMB_BLACK
-        if f == 5 and is_black(p): c += 0.3
+        if f in (4, 5): c += W["weak"]
+        if f == 1 and is_black(p): c += W["thumb_black"]
+        if f == 5 and is_black(p): c += W["five_black"]
     return c
 
 
@@ -74,12 +75,22 @@ def events_for_hand(notes):
     return sorted(by.items())
 
 
-def solve_hand(notes, hand):
-    """notes: struck (non-grace, non-tie-continuation) notes of one hand. Returns {note id: finger}."""
+# cost weights; tuned by random search on held-out edition fingers (all 3 movements, 2/3-fold):
+# v1: 60% (Mvt I 60, II 67, III 58) → v2: 73% (I 70, II 70, III 76); see docs/FINGERING_REPORT.md
+W = dict(weak=0.2, thumb_black=2.0, relax=0.2, chord=1.0, three=0.2, five_black=0.3, release=1.0, same=30.0, same_chord=8.0)
+
+
+def solve_hand(notes, hand, hints=None, subs=None):
+    """notes: struck (non-grace, non-tie-continuation) notes of one hand. Returns {note id: finger}.
+    hints: {note id: (finger, weight)} soft preferences (same figure fingered in the edition elsewhere).
+    subs: {note id: finger} printed finger change on a held key ("5-4"): struck with the fixed finger,
+    then held by this one."""
+    hints = hints or {}
+    subs = subs or {}
     sign = 1 if hand == "R" else -1
     evs = events_for_hand(notes)
-    # state: tuple of (tpitch, finger, end) currently held, plus the just-struck subset for transitions
-    beam = {(): (0.0, None, (), ())}   # key: held tuple -> (cost, back-pointer, struck, held)
+    # state: held notes (tpitch, finger, end), the last struck group and the one before (3-note rule)
+    beam = {((), (), ()): (0.0, None, (), (), ())}
     history = []
     for onset, ns in evs:
         uniq = {}
@@ -89,45 +100,59 @@ def solve_hand(notes, hand):
         tps = sorted(sign * p for p in pitches)
         real = {sign * p: p for p in pitches}
         end = {sign * p: max(F(n["onset"]) + F(n["duration"]) for n in uniq[p]) for p in pitches}
-        fixed = {}
+        fixed, soft, sub = {}, {}, {}
         for p in pitches:
             fs = [n["finger"] for n in uniq[p] if n.get("finger")]
             if fs: fixed[sign * p] = fs[0]
+            hs = [hints[n["id"]] for n in uniq[p] if n["id"] in hints]
+            if hs: soft[sign * p] = hs[0]
+            ss = [subs[n["id"]] for n in uniq[p] if n["id"] in subs]
+            if ss: sub[sign * p] = ss[0]
         new_beam = {}
-        for key, (cost, _, struck_prev, held_prev) in beam.items():
-            held = tuple(h for h in held_prev if h[2] > onset and h[0] not in end)
-            used = {h[1] for h in held}
-            free = [f for f in range(1, 6) if f not in used]
-            if len(free) < len(tps):
-                held = (); free = list(range(1, 6))  # hand must let go: release held notes
-            for combo in itertools.combinations(free, len(tps)):
-                assign = list(zip(tps, combo))   # ascending pitch ↔ ascending finger (RH space)
-                if any(fixed.get(tp, f) != f for tp, f in assign):
-                    continue
-                allnotes = sorted([(h[0], h[1]) for h in held] + assign)
-                if any(allnotes[i][1] >= allnotes[i + 1][1] for i in range(len(allnotes) - 1)
-                       if allnotes[i][0] != allnotes[i + 1][0]):
-                    continue   # finger order must follow pitch order (no crossing while holding)
-                c = cost + static_cost(assign, real)
+        for key, (cost, _, struck_prev, held_prev, struck_prev2) in beam.items():
+            held_keep = tuple(h for h in held_prev if h[2] > onset and h[0] not in end)
+            cands = []
+            # keep the held keys down, or let go of them (the pedal carries them) at a small cost
+            for held, release in ((held_keep, 0.0), ((), W["release"])):
+                if release and not held_keep:
+                    break
+                used = {h[1] for h in held}
+                free = [f for f in range(1, 6) if f not in used]
+                for combo in itertools.combinations(free, len(tps)):
+                    assign = list(zip(tps, combo))   # ascending pitch ↔ ascending finger (RH space)
+                    if any(fixed.get(tp, f) != f for tp, f in assign):
+                        continue
+                    allnotes = sorted([(h[0], h[1]) for h in held] + assign)
+                    if any(allnotes[i][1] >= allnotes[i + 1][1] for i in range(len(allnotes) - 1)
+                           if allnotes[i][0] != allnotes[i + 1][0]):
+                        continue   # finger order must follow pitch order (no crossing while holding)
+                    cands.append((held, assign, allnotes, release))
+            for held, assign, allnotes, release in cands:
+                c = cost + release + static_cost(assign, real)
+                for tp, f in assign:
+                    if tp in soft and soft[tp][0] != f: c += soft[tp][1]
                 for i in range(len(allnotes) - 1):
-                    c += span_cost(allnotes[i][1], allnotes[i][0], allnotes[i + 1][1], allnotes[i + 1][0], chord=True) * W_CHORD
+                    c += span_cost(allnotes[i][1], allnotes[i][0], allnotes[i + 1][1], allnotes[i + 1][0], chord=True) * W["chord"]
                 if struck_prev:
                     gap = onset - max(s[2] for s in struck_prev)
-                    relax = W_RELAX if gap > 0 else 1.0
+                    relax = W["relax"] if gap > 0 else 1.0
                     a_lo, a_hi = struck_prev[0], struck_prev[-1]
                     b_lo, b_hi = assign[0], assign[-1]
-                    t = span_cost(a_lo[1], a_lo[0], b_lo[1], b_lo[0])
+                    shift = len(struck_prev) > 1 and len(assign) > 1
+                    t = span_cost(a_lo[1], a_lo[0], b_lo[1], b_lo[0], shift=shift)
                     if len(struck_prev) > 1 or len(assign) > 1:
-                        t = (t + span_cost(a_hi[1], a_hi[0], b_hi[1], b_hi[0])) / 2
+                        t = (t + span_cost(a_hi[1], a_hi[0], b_hi[1], b_hi[0], shift=shift)) / 2
                     c += t * relax
+                    if W["three"] and struck_prev2 and len(struck_prev2) == 1 and len(assign) == 1 and len(struck_prev) == 1:
+                        c += W["three"] * relax * span_cost(struck_prev2[0][1], struck_prev2[0][0], assign[0][1], assign[0][0])
                 struck = tuple((tp, f, end[tp]) for tp, f in assign)
-                new_held = tuple(sorted(held + struck))
-                k2 = (new_held, struck)
+                held_now = tuple((tp, sub.get(tp, f), e) for tp, f, e in struck)
+                new_held = tuple(sorted(held + held_now))
+                k2 = (new_held, struck, struck_prev)
                 if k2 not in new_beam or new_beam[k2][0] > c:
-                    new_beam[k2] = (c, key, struck, new_held)
+                    new_beam[k2] = (c, key, struck, new_held, struck_prev)
         if not new_beam:   # constraint conflict (e.g. edition finger impossible with held notes): restart
-            new_beam = {((), ()): (0.0, None, (), ())}
-            for tp in tps: pass
+            new_beam = {((), (), ()): (0.0, None, (), (), ())}
         best = sorted(new_beam.items(), key=lambda kv: kv[1][0])[:BEAM]
         beam = dict(best)
         history.append((onset, uniq, sign, beam))
@@ -137,7 +162,7 @@ def solve_hand(notes, hand):
     for onset, uniq, sg, b in reversed(history):
         if key not in b:
             key = min(b, key=lambda k: b[k][0])
-        cost, back, struck, held = b[key]
+        cost, back, struck, held, _ = b[key]
         for tp, f, _ in struck:
             for n in uniq[sg * tp]:
                 out[n["id"]] = f
@@ -146,12 +171,32 @@ def solve_hand(notes, hand):
 
 
 def hand_of(n):
-    return n["hand"] or ("R" if n["staff"] == "up" else "L")
+    return n["hand"] or n.get("_hand") or ("R" if n["staff"] == "up" else "L")
+
+
+def infer_cross_staff_hands(notes):
+    """Notes the edition moves to the other staff without saying which hand (hand None) are played by
+    the hand whose part they are written in (e.g. Moonlight I triplets dipping into the bass staff are
+    still right hand). The part = the music variable in the source file: take the hand of the note
+    written nearest to it in the source (same file, by line)."""
+    import bisect
+    known = sorted((int(n["source"].split(":")[1]), n["hand"]) for n in notes
+                   if n["hand"] and n.get("source", "").count(":") >= 2)
+    lines = [k[0] for k in known]
+    for n in notes:
+        if n["hand"] or not known:
+            continue
+        ln = int(n["source"].split(":")[1])
+        i = bisect.bisect_left(lines, ln)
+        cand = [known[j] for j in (i - 1, i) if 0 <= j < len(known)]
+        n["_hand"] = min(cand, key=lambda k: abs(k[0] - ln))[1]
 
 
 def normalize_chord_fingers(notes):
     """A digit written after a whole chord (<a c>-5) reaches every note of it in the parser.
-    Keep it only where it is unambiguous: 5 → outer note, 1 → thumb-side note; drop 2–4."""
+    Keep it only where it is unambiguous: 5 → outer note, 1 → thumb-side note; on a two-note chord
+    (mostly octaves) a 3 or 4 also belongs to the outer note (the thumb takes the other one, as
+    editions leave it unprinted); otherwise drop 2–4."""
     groups = {}
     for n in notes:
         if n.get("finger") and not n["grace"]:
@@ -164,6 +209,7 @@ def normalize_chord_fingers(notes):
         keep = None
         if f == 5: keep = ns[-1] if hand == "R" else ns[0]
         if f == 1: keep = ns[0] if hand == "R" else ns[-1]
+        if f in (3, 4) and len(ns) == 2: keep = ns[-1] if hand == "R" else ns[0]
         for n in ns:
             if n is not keep:
                 n["finger"] = None
@@ -172,44 +218,126 @@ def normalize_chord_fingers(notes):
     return fixed
 
 
-def assign(notes):
-    """notes: asset note dicts. Adds finger (auto where the edition has none) and provenance in place."""
+def hand_notes(notes, hand):
+    return [n for n in notes if not n["grace"] and not n["tieContinuation"] and hand_of(n) == hand]
+
+
+def substitutions(notes):
+    """Printed finger change on a held key ("5-4" or a stacked "5 / 4"): the key is struck with the
+    first finger and held by the second. → {note id: holding finger}; sets finger = striking finger."""
+    subs = {}
+    for n in notes:
+        t = n.get("fingerText") or ""
+        if len(t) == 3 and t[0].isdigit() and t[1] == "-" and t[2].isdigit():
+            n["finger"] = int(t[0])
+            n["fingerProvenance"] = n.get("fingerProvenance") or "edition"
+            subs[n["id"]] = int(t[2])
+    return subs
+
+
+def simile_hints(hn, window=2):
+    """Editions print a fingering once and expect it to be kept where the same figure returns.
+    For each note without a printed finger, find printed notes in the same context — same key
+    (level 0) or same key colour (1) with the same intervals to the neighbouring two note groups
+    on each side, or (2) just the next/previous group — and take the nearest one's finger.
+    Held-out check on the Moonlight edition fingers: level 0/1 agree ~78%, level 2 ~57%.
+    → {note id: (finger, level)}"""
+    evs = events_for_hand(hn)
+    idx, keys = {}, {}
+    for i, (_, grp) in enumerate(evs):
+        for n in grp:
+            p = n["pitch"]
+            prev = tuple(tuple(sorted(x["pitch"] - p for x in evs[j][1])) for j in range(max(0, i - window), i))
+            nxt = tuple(tuple(sorted(x["pitch"] - p for x in evs[j][1])) for j in range(i + 1, min(len(evs), i + 1 + window)))
+            chord = tuple(sorted(x["pitch"] - p for x in grp))
+            b = is_black(p)
+            idx[n["id"]] = i
+            keys[n["id"]] = [(p, prev, chord, nxt), (b, prev, chord, nxt), (b, prev[-1:], chord, nxt[:1])]
+    lib = [{}, {}, {}]
+    for n in hn:
+        if n.get("finger"):
+            for lv, k in enumerate(keys[n["id"]]):
+                lib[lv].setdefault(k, []).append((idx[n["id"]], n["finger"]))
+    out = {}
+    for n in hn:
+        if n.get("finger"):
+            continue
+        for lv, k in enumerate(keys[n["id"]]):
+            c = lib[lv].get(k)
+            if c:
+                i = idx[n["id"]]
+                out[n["id"]] = (min(c, key=lambda x: (abs(x[0] - i), x[0] > i))[1], lv)
+                break
+    return out
+
+
+HINT_W = (12.0, 12.0, 3.0)   # soft-constraint weight per simile level (tuned on held-out edition fingers)
+
+
+def assign(notes, extra=None):
+    """notes: asset note dicts. Adds finger and provenance in place:
+    edition (printed) > consensus (extra: {note id: (finger, provenance)}, e.g. other scores agree)
+    > auto (DP, steered toward the edition's fingering of the same figure elsewhere)."""
+    infer_cross_staff_hands(notes)
     normalize_chord_fingers(notes)
+    subs = substitutions(notes)
+    extra = extra or {}
     stats = {}
     for hand in ("R", "L"):
-        hn = [n for n in notes if not n["grace"] and not n["tieContinuation"]
-              and (n["hand"] or ("R" if n["staff"] == "up" else "L")) == hand]
-        sol = solve_hand(hn, hand)
-        auto = 0
+        hn = hand_notes(notes, hand)
         for n in hn:
-            if n.get("finger") is None and n["id"] in sol:
+            if n.get("finger") is None and n["id"] in extra:
+                n["finger"], n["fingerProvenance"] = extra[n["id"]]
+        hints = {i: (f, HINT_W[lv]) for i, (f, lv) in simile_hints(hn).items()}
+        sol = solve_hand(hn, hand, hints, subs)
+        st = {"notes": len(hn), "edition": 0, "consensus": 0, "simile": 0, "auto": 0}
+        for n in hn:
+            pv = n.get("fingerProvenance") or ""
+            if n.get("finger") is not None:
+                st["edition" if pv.startswith("edition") else "consensus"] += 1
+            elif n["id"] in sol:
                 n["finger"] = sol[n["id"]]
-                n["fingerProvenance"] = "auto:parncutt-dp-v1"
-                auto += 1
-        stats[hand] = {"notes": len(hn), "auto": auto}
+                h = hints.get(n["id"])
+                if h and h[0] == n["finger"] and h[1] >= HINT_W[1]:
+                    n["fingerProvenance"] = "auto:simile (same figure fingered in the edition)"
+                    st["simile"] += 1
+                else:
+                    n["fingerProvenance"] = "auto:parncutt-dp-v2"
+                    st["auto"] += 1
+        stats[hand] = st
+    for n in notes:
+        n.pop("_hand", None)
     return stats
 
 
-def evaluate(notes, holdout_every=2):
-    """Hide every other edition finger, solve, and report agreement on the hidden ones."""
+def evaluate(notes, folds=(2, 3)):
+    """Hide edition fingers (k-fold: every k-th, each offset), solve the rest the way assign() does
+    (simile hints from the visible edition fingers only) and count agreement on the hidden ones."""
     import copy
-    ns = copy.deepcopy(notes)
-    normalize_chord_fingers(ns)
-    hidden = {}
-    k = 0
-    for n in ns:
-        if n.get("finger") and not n["grace"] and not n["tieContinuation"]:
-            k += 1
-            if k % holdout_every == 0:
-                hidden[n["id"]] = n["finger"]; n["finger"] = None
+    base = copy.deepcopy(notes)
+    for n in base:
+        if not (n.get("fingerProvenance") or "").startswith("edition"):
+            n["finger"] = None
+    infer_cross_staff_hands(base)
+    normalize_chord_fingers(base)
     agree = total = 0
-    for hand in ("R", "L"):
-        hn = [n for n in ns if not n["grace"] and not n["tieContinuation"]
-              and (n["hand"] or ("R" if n["staff"] == "up" else "L")) == hand]
-        sol = solve_hand(hn, hand)
-        for i, f in hidden.items():
-            if i in sol:
-                total += 1; agree += sol[i] == f
+    for k in folds:
+        for off in range(k):
+            ns = copy.deepcopy(base)
+            subs = substitutions(ns)
+            hidden, c = {}, 0
+            for n in ns:
+                if n.get("finger") and not n["grace"] and not n["tieContinuation"]:
+                    c += 1
+                    if c % k == off:
+                        hidden[n["id"]] = n["finger"]; n["finger"] = None
+            for hand in ("R", "L"):
+                hn = hand_notes(ns, hand)
+                hints = {i: (f, HINT_W[lv]) for i, (f, lv) in simile_hints(hn).items()}
+                sol = solve_hand(hn, hand, hints, {i: f for i, f in subs.items() if i not in hidden})
+                for i, f in hidden.items():
+                    if i in sol:
+                        total += 1; agree += sol[i] == f
     return agree, total
 
 

@@ -125,6 +125,9 @@ def tokenize(src: str) -> list[Tok]:
     return toks
 
 
+FINGER_MARKUP_UNMATCHED: list = []
+
+
 @dataclass
 class Note:
     pitch: int  # MIDI
@@ -236,6 +239,26 @@ class Interp:
         if t in ("\\markup",):
             return self._skip_markup(i + 1)
         return i + 1
+
+    @staticmethod
+    def _finger_markup(mt, notes):
+        """Printed fingering written as markup: \\finger "4 - 5" (substitution on one key) or
+        \\finger \\column { "3" "1" } (one digit per chord note, top line = highest note)."""
+        if "\\finger" not in mt or not notes:
+            return
+        strs = [t.strip('"').strip() for t in mt if t.startswith('"')]
+        if "\\column" in mt and strs and all(x.isdigit() for x in strs):
+            ns = sorted(notes, key=lambda n: -n.pitch)
+            if len(ns) == len(strs):
+                for n, d in zip(ns, strs):
+                    if int(d) not in n.fingers: n.fingers.append(int(d))
+            elif len(ns) == 1 and len(strs) == 2:      # stacked on one key = finger change while held
+                ns[0].finger_text = "-".join(strs)
+            else:
+                FINGER_MARKUP_UNMATCHED.append((ns[0].src if hasattr(ns[0], "src") else None, strs, len(ns)))
+            return
+        if len(strs) == 1 and re.match(r"^\d\s*-\s*\d$", strs[0]):
+            for n in notes: n.finger_text = strs[0].replace(" ", "")
 
     def _skip_markup(self, i):
         while i < len(self.toks):
@@ -593,7 +616,9 @@ class Interp:
                         for n in notes: n.finger_text = txt.replace(" ", "")
                     i += 2; continue
                 if nxt == "\\markup":
-                    i = self._skip_markup(i + 2); continue
+                    j = self._skip_markup(i + 2)
+                    self._finger_markup([x.t for x in toks[i + 2:j]], notes)
+                    i = j; continue
                 if nxt == "\\tweak":
                     i += 4  # - \tweak #'sym #val <event>
                     continue

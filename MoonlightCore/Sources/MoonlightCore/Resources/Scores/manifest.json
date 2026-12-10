@@ -1,12 +1,12 @@
 {
  "schema_version": 1,
- "generated": "2026-12-06",
+ "generated": "2026-12-10",
  "parser_version": "ly-subset-0.3",
  "assets": [
   {
    "id": "moonlight_1",
    "file": "moonlight_1.json",
-   "sha256": "fb9547506908e35a208acb38e1cfa7e379991216fa87601a268bbc36bd19e537",
+   "sha256": "e92f1f8c52fa0de36062402e5fff846c14b0814dc9d3250b3cb445b89341cba4",
    "license": "CC BY-SA 2.5",
    "attribution": "Mutopia Project #276 (typeset by Mutopia contributors); derived data CC BY-SA 2.5",
    "sourceSHA256": "99f69bf0b1823cfcd1e0240ddb49fa7152ac9197e3f62c69d0b77f7fd654b86b",
@@ -21,7 +21,7 @@
   {
    "id": "moonlight_2",
    "file": "moonlight_2.json",
-   "sha256": "5a67b9900320817c04ad3df812a31b98e9e456934f0b1f13723339ea47878d5f",
+   "sha256": "37db2823472d05293652e6cbae9c17c1f6e78959d438317fd88289ec9e1837af",
    "license": "CC BY-SA 2.5",
    "attribution": "Mutopia Project #276 (typeset by Mutopia contributors); derived data CC BY-SA 2.5",
    "sourceSHA256": "3577dc77abd4626304d8b6623a2ec4b703afdc2417c0b7a253e641361c0ab925",
@@ -36,7 +36,7 @@
   {
    "id": "moonlight_3",
    "file": "moonlight_3.json",
-   "sha256": "ee991cc0c64597443d4bc8e87cebd9d3680281b55151acfb2f7e8000ac30a975",
+   "sha256": "8c6a0762e5cfce4d36eb972f39effab518937dd2dfe18ff487e011b2d331acc2",
    "license": "CC BY-SA 2.5",
    "attribution": "Mutopia Project #276 (typeset by Mutopia contributors); derived data CC BY-SA 2.5",
    "sourceSHA256": "60a0f914a8aa4d51a14574a2b7bcfc31092155f08f37d03024bf97f01531bd42",

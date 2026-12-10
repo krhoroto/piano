@@ -22,6 +22,7 @@ struct LaneBlock: Hashable {
     let length: Double
     let hand: Hand?
     let finger: Int?
+    var printed = true     // finger printed in the score; false = app suggestion (drawn lighter, italic)
     let active: Bool       // part of what you play now (other hand greyed in single-hand practice)
 }
 
@@ -93,7 +94,8 @@ struct RhythmLaneView: View {
             let color = !blk.active ? Theme.muted.opacity(0.25) : past ? base.opacity(0.25) : base
             ctx.fill(Path(roundedRect: r, cornerRadius: 5), with: .color(color))
             if let f = blk.finger, blk.active, w >= 14, !past {
-                ctx.draw(Text("\(f)").font(.caption.weight(.heavy)).foregroundStyle(.white), at: CGPoint(x: r.minX + 8, y: r.midY))
+                ctx.draw(Text("\(f)").font(blk.printed ? .caption.weight(.heavy) : .caption.weight(.semibold).italic())
+                            .foregroundStyle(.white.opacity(blk.printed ? 1 : 0.8)), at: CGPoint(x: r.minX + 8, y: r.midY))
             }
         }
 

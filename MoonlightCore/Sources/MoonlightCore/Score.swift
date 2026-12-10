@@ -88,6 +88,9 @@ public struct ScoreNote: Codable, Hashable, Identifiable {
     public let finger: Int?
     public let fingerText: String?
     public let fingerProvenance: String?
+    /// True when the finger number is printed in the score shown on screen (edition fingering);
+    /// false for the app's own suggestion (same figure as a printed one, other scores, or computed).
+    public var fingerIsPrinted: Bool { fingerProvenance?.hasPrefix("edition") == true }
     public let articulations: [String]
     public let dynamics: [String]
     public let source: String

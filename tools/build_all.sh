@@ -7,5 +7,6 @@ python -I apply_errata.py                       # Mutopia + corrections agreed b
 python -I verify_scores.py movements.json ../out  # 3-source per-measure check
 python -I build_assets.py movements.json ../out/verification.json ../../MoonlightCore/Sources/MoonlightCore/Resources/Scores
 python -I fingering.py ../../MoonlightCore/Sources/MoonlightCore/Resources/Scores/moonlight_{1,2,3}.json | tee ../out/fingering_eval.txt
+python -I check_fingering.py ../../MoonlightCore/Sources/MoonlightCore/Resources/Scores ../../docs/FINGERING_REPORT.md  # printed = shown, playability
 python3 ../engrave/engrave.py                   # LilyPond engraving + note-id map (ADR-006)
 cp ../out/VERIFICATION_REPORT.md ../../docs/
