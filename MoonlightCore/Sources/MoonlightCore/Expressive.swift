@@ -12,7 +12,7 @@ public struct InterpretationStyle: Hashable, Identifiable {
 
     public var tempo = 1.0             // × the edition / typical tempo
     public var rubato = 0.05           // phrase-arc tempo flexibility (0…0.12)
-    public var ritDepth = 0.22         // how much rit./rall. slows (fraction)
+    public var ritDepth = 0.38         // how much rit./rall. slows (fraction): 0.38 → 1.6× the beat, the pianists' median
     public var finalRit = 0.25         // slowing over the last bars
     /// × distance from mf. Placed inside the spread real pianists show (ASAP, 44 performances: p→f
     /// 10th/25th/50th/75th/90th percentile = 4/7.5/12/16/19 velocity steps): 1.0 ≈ the median pianist,
@@ -37,6 +37,11 @@ public struct InterpretationStyle: Hashable, Identifiable {
     public var trillRate = 13.0        // notes per second
     /// × the shaping learned from real performances (tempo arcs, phrase loudness): 1 = the pianists' consensus
     public var shaping = 1.0
+    /// × the phrase timing learned from real performances (tools/perfcal shapeG tempo, smoothed over a beat).
+    /// 0 for "악보대로" (the user wants a steady beat there). The named styles use it so their rubato follows the
+    /// music the way pianists' does, instead of a generic arc: measured (ASAP, 28 pieces) every pianist moves the
+    /// half-bar pulse by ~5–25 % (log s.d.); the old arcs gave 1–3 %, below the steadiest pianist.
+    public var learnedTempo = 0.0
 
     public init(id: String, name: String, traits: String, suits: [String]) {
         self.id = id; self.name = name; self.traits = traits; self.suits = suits
@@ -54,8 +59,9 @@ public struct InterpretationStyle: Hashable, Identifiable {
 
     public static let kissin: InterpretationStyle = {
         var s = InterpretationStyle(id: "kissin", name: "키신 스타일 (근사)", traits: "넓은 셈여림 폭, 깊고 단단한 저음, 오케스트라처럼 큰 소리와 또렷한 선율, 극적인 리타르단도.", suits: ["쇼팽", "리스트", "라흐마니노프", "베토벤"])
-        s.dynRange = 1.25; s.bass = 8; s.melody = 12; s.rubato = 0.06; s.ritDepth = 0.3; s.finalRit = 0.32
+        s.dynRange = 1.25; s.bass = 8; s.melody = 12; s.rubato = 0.06; s.ritDepth = 0.45; s.finalRit = 0.32
         s.accent = 18; s.metric = 4; s.phraseDyn = 7; s.shaping = 1.15
+        s.learnedTempo = 2.5
         return s
     }()
 
@@ -63,6 +69,7 @@ public struct InterpretationStyle: Hashable, Identifiable {
         var s = InterpretationStyle(id: "cho", name: "조성진 스타일 (근사)", traits: "투명한 음색과 절제된 페달, 우아하고 유연한 루바토, 섬세한 여린 소리, 노래하는 선율.", suits: ["쇼팽", "드뷔시", "모차르트", "베토벤"])
         s.tempo = 1.02; s.rubato = 0.075; s.dynRange = 1.05; s.dynOffset = -3; s.melody = 12; s.inner = 8
         s.pedalLift = 0.05; s.legato = 0.025; s.phraseDyn = 6; s.melodyLead = 0.022; s.shaping = 1.25
+        s.learnedTempo = 2.6
         return s
     }()
 
@@ -70,28 +77,32 @@ public struct InterpretationStyle: Hashable, Identifiable {
         var s = InterpretationStyle(id: "tsujii", name: "츠지이 노부유키 스타일 (근사)", traits: "따뜻하고 고른 레가토, 풍부한 페달, 서두르지 않는 안정된 빠르기, 자연스럽게 부풀었다 가라앉는 프레이즈.", suits: ["쇼팽", "리스트", "베토벤", "라흐마니노프"])
         s.tempo = 0.97; s.rubato = 0.05; s.legato = 0.05; s.detached = 0.98; s.phraseDyn = 8; s.melody = 10
         s.pedalLift = -0.02; s.velJitter = 2; s.timeJitter = 0.004
+        s.learnedTempo = 2.0
         return s
     }()
 
     public static let rubinstein: InterpretationStyle = {
         var s = InterpretationStyle(id: "rubinstein", name: "루빈스타인 스타일 (근사)", traits: "감상에 빠지지 않는 고귀한 쇼팽: 안정된 빠르기, 절제된 루바토, 따뜻하고 꽉 찬 음색.", suits: ["쇼팽"])
-        s.tempo = 1.03; s.rubato = 0.035; s.ritDepth = 0.15; s.finalRit = 0.18; s.dynRange = 0.9; s.dynOffset = 3; s.melody = 11; s.bass = 6
+        s.tempo = 1.03; s.rubato = 0.035; s.ritDepth = 0.3; s.finalRit = 0.18; s.dynRange = 0.9; s.dynOffset = 3; s.melody = 11; s.bass = 6
         s.shaping = 0.85
+        s.learnedTempo = 1.8
         return s
     }()
 
     public static let gould: InterpretationStyle = {
         var s = InterpretationStyle(id: "gould", name: "굴드 스타일 (근사)", traits: "페달 없이 또렷하게 끊는 터치, 흔들림 없는 박, 모든 성부를 대등하게 들려주는 바흐.", suits: ["바흐"])
-        s.tempo = 1.1; s.rubato = 0.008; s.ritDepth = 0.08; s.finalRit = 0.08; s.dynRange = 0.55; s.phraseDyn = 1.5
+        s.tempo = 1.06; s.rubato = 0.008; s.ritDepth = 0.2; s.finalRit = 0.08; s.dynRange = 0.55; s.phraseDyn = 1.5
         s.melody = 3; s.bass = 3; s.inner = 1; s.legato = 0; s.detached = 0.55; s.pedal = 0; s.metric = 2
         s.melodyLead = 0; s.timeJitter = 0.003; s.shaping = 0.3
+        s.learnedTempo = 0.8
         return s
     }()
 
     public static let horowitz: InterpretationStyle = {
         var s = InterpretationStyle(id: "horowitz", name: "호로비츠 스타일 (근사)", traits: "벼락같은 저음과 날카로운 악센트, 갑작스러운 여린 소리, 대담한 루바토와 빠른 손놀림.", suits: ["리스트", "라흐마니노프", "쇼팽"])
         s.tempo = 1.05; s.rubato = 0.085; s.dynRange = 1.35; s.bass = 10; s.accent = 22; s.melody = 12
-        s.ritDepth = 0.28; s.arpeggioStep = 0.024; s.trillRate = 15; s.shaping = 1.35
+        s.ritDepth = 0.45; s.arpeggioStep = 0.024; s.trillRate = 15; s.shaping = 1.35
+        s.learnedTempo = 3.0
         return s
     }()
 
@@ -133,6 +144,8 @@ struct SplitMix64 {
 ///  * pedal: the edition's marks (syncopated: lift on the beat, press just after), or a harmony pedal
 ///    with the bass where romantic music prints none
 public enum ExpressiveRenderer {
+    /// longest a fermata stretches a note to (seconds), unless the note is written longer
+    public static let fermataMaxHold = 5.0
     /// MIDI velocity per printed dynamic, measured from real performances: ASAP's aligned Disklavier
     /// recordings (Yamaha e-Competition; 44 performances of Chopin Ballades 1 & 4, Etude op. 10/12,
     /// Beethoven op. 13 & 27/2), median note velocity under each printed level, per pianist, then the
@@ -205,7 +218,10 @@ public enum ExpressiveRenderer {
         func agogicFactor(_ q: Double) -> Double {
             guard let i = lastIndex(agogic.map(\.q), q) else { return 1 }
             let e = agogic[i]
-            let span = max(2.0, barLength(at: e.q) * 2)
+            // measured (ASAP, 64 rit./accel./fermata marks in 30 pieces): pianists reach their rit. within about a
+            // bar, slowing to ~1.6× the beat (Ballade 4, Brahms 118/2: 1.3–2.8×), and an accel. to ~1.45× the speed
+            // (Ballade 4 bars 74, 162, 198). The old 22 % over two bars / +12 % was half and a quarter of that.
+            let span = max(2.0, barLength(at: e.q))
             let x = min(1, (q - e.q) / span)
             switch e.text {
             case "rit":
@@ -216,7 +232,7 @@ public enum ExpressiveRenderer {
                 return back <= 0 ? slow : slow + (1 - slow) * smooth(min(1, back))
             case "accel":
                 if q - e.q > span * 2.5 { return 1 }
-                return 1 + 0.12 * smooth(x)
+                return 1 + 0.4 * smooth(x)
             default: return 1
             }
         }
@@ -226,6 +242,27 @@ public enum ExpressiveRenderer {
         let shaped = !music.shape.isEmpty
         let shapeQ = music.shape.map(\.q)
         func shapeAt(_ q: Double) -> ShapePoint? { lastIndex(shapeQ, q + 1e-6).map { music.shape[$0] } }
+        // learned phrase timing for the named styles: smoothed over ±1 beat so it shapes phrases, never single notes
+        let lt = (measured || !shaped) ? 0 : style.learnedTempo
+        var shapeSmooth: [Double] = []
+        if lt > 0 {
+            let sh = music.shape
+            var lo = 0, hi2 = 0, sum = 0.0
+            for k in 0..<sh.count {
+                while hi2 < sh.count, sh[hi2].q <= sh[k].q + 1 { sum += sh[hi2].tempo; hi2 += 1 }
+                while lo < hi2, sh[lo].q < sh[k].q - 1 { sum -= sh[lo].tempo; lo += 1 }
+                shapeSmooth.append(sum / Double(max(1, hi2 - lo)))
+            }
+        }
+        func learnedFactor(_ q: Double) -> Double {
+            guard lt > 0, let i = lastIndex(shapeQ, q + 1e-6) else { return 1 }
+            var v = shapeSmooth[i]
+            if i + 1 < shapeQ.count, shapeQ[i + 1] > shapeQ[i] {
+                let x = (q - shapeQ[i]) / (shapeQ[i + 1] - shapeQ[i]); v += (shapeSmooth[i + 1] - v) * min(1, max(0, x))
+            }
+            let d = lt * v
+            return exp(0.3 * tanh(d / 0.3))       // soft limit ±30 %
+        }
         func tempoFactor(_ q: Double) -> Double {
             // The learned per-phrase tempo curve (tools/perfcal) is no longer applied: with its gain it moved the
             // pulse by up to ±27 % from beat to beat, which the user heard as artificial wobble. Timing now follows
@@ -233,7 +270,7 @@ public enum ExpressiveRenderer {
             let x = phrasePos(q)
             let r = rubato * (touch.isEmpty ? 1 : rubatoScale(q))
             var f = 1 + r * (0.6 * sin(.pi * x) - 0.25) - r * 1.2 * pow(max(0, (x - 0.8) / 0.2), 2)
-            f *= agogicFactor(q)
+            f *= agogicFactor(q) * learnedFactor(q)
             let toEnd = endQ - q
             if toEnd < finalSpan && !measured { f *= 1 - style.finalRit * smooth(1 - toEnd / finalSpan) }
             return max(0.3, f)
@@ -245,13 +282,17 @@ public enum ExpressiveRenderer {
         // fermatas: extra time after the held note
         var holds: [(q: Double, sec: Double)] = []
         for n in all where n.has(NoteFlag.fermata) && !n.has(NoteFlag.grace) && !measured {
-            let beat = 60 / baseQPM(n.q)
-            let endAt = n.q + n.dur
-            // User rule (2026-12-10): a fermata holds the note about twice its written length — the pause adds
-            // the written duration once more. (The earlier "~3–5 s in all" rule from ASAP added up to 3 s to
-            // short notes, which the user found far too long.)
-            let written = n.dur * beat
-            let extraSec = written / speed
+            // the pause comes where the next note would start: a chord held under a fermata while a cadenza runs in
+            // another voice (Ballade 4 bar 134) is held first, then the run is played (pianists: 4–6 s on the chord)
+            let nextOn = all.first(where: { $0.q > n.q + 1e-6 && !$0.has(NoteFlag.grace) })?.q ?? (n.q + n.dur)
+            let endAt = min(n.q + n.dur, nextOn)
+            // User rule (2026-12-10): a fermata holds the note about twice its written length — but a long note
+            // in a slow tempo is already long: pianists hold the whole note at most ~5 s (ASAP, 26 fermatas in
+            // 9 pieces: 1–2.7 s notes got +1–2.6 s; Tempest's 4–7 s Largo chords got nothing extra). So the hold is
+            // max(written, min(2 × written, 5 s)), measured at the tempo actually played there (rit. included).
+            let localQPM = max(10, baseQPM(n.q) * style.tempo * speed * tempoFactor(n.q + n.dur / 2))
+            let written = n.dur * 60 / localQPM
+            let extraSec = max(0, min(written, Self.fermataMaxHold - written))
             if let k = holds.firstIndex(where: { abs($0.q - endAt) < 0.01 }) { holds[k].sec = max(holds[k].sec, extraSec) }
             else { holds.append((endAt, extraSec)) }
         }

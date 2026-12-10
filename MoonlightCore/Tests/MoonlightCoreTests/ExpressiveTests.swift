@@ -112,6 +112,11 @@ final class ExpressiveTests: XCTestCase {
         let held = p.notes.first { $0.noteID == "f" }!
         XCTAssertEqual(on("n0") - on("f"), 2 * 2, accuracy: 0.4, "a fermata holds about twice the written length before the next note")
         XCTAssertGreaterThanOrEqual(held.offSec, on("n0") - 0.01, "the fermata note sounds through its pause")
+        // a long note in a slow tempo (Tempest's Largo chords, 4–7 s) is not doubled: the whole hold stays ≤ 5 s
+        var m2 = m; m2.tempoMap = [TempoPoint(q: 0, qpm: 30)]
+        let p2 = ExpressiveRenderer.render(m2, style: .score)
+        let hold2 = p2.notes.first { $0.noteID == "n0" }!.onSec - p2.notes.first { $0.noteID == "f" }!.onSec
+        XCTAssertEqual(hold2, 5, accuracy: 0.4, "a 4 s fermata note is held 5 s in all, not 8 s")
         let gaps = (0..<5).map { on("n\($0 + 1)") - on("n\($0)") }
         XCTAssertLessThan(gaps.max()! / gaps.min()!, 1.1, "after the pause the beat goes on evenly, without a stall")
     }
