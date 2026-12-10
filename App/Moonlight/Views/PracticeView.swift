@@ -141,7 +141,7 @@ struct PracticeView: View {
                 switch hand { case .both: return true; case .right: return n.hand == .R; case .left: return n.hand == .L }
             }()
             return LaneBlock(start: n.onset.double - start, length: len.double, hand: n.hand,
-                             finger: showFingers ? n.finger : nil, active: active)
+                             finger: showFingers ? n.finger : nil, printed: n.fingerIsPrinted, active: active)
         }
     }
 
@@ -439,7 +439,7 @@ struct PracticeView: View {
         let ids = !cursorNoteIDs.isEmpty ? cursorNoteIDs : (coordinator?.exercise.groups.first?.noteIDs ?? [])
         let byID = noteByID
         var m: [Int: KeyTarget] = [:]
-        for id in ids { if let n = byID[id] { m[n.pitch] = KeyTarget(hand: n.hand, finger: showFingers ? n.finger : nil) } }
+        for id in ids { if let n = byID[id] { m[n.pitch] = KeyTarget(hand: n.hand, finger: showFingers ? n.finger : nil, printed: n.fingerIsPrinted) } }
         if mode == .wait, let w = coordinator?.wait, !w.isFinished, coordinator?.state == .playing {
             let miss = Set(w.missingPitches)
             m = m.filter { miss.contains($0.key) }

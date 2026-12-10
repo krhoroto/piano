@@ -342,7 +342,7 @@ struct SettingsView: View {
             Section("연습") {
                 Picker("기본 연습 시간", selection: $model.data.settings.dailyMinutes) { Text("5분").tag(5); Text("15분").tag(15); Text("30분").tag(30); Text("60분").tag(60) }
                 Toggle("건반 가이드 표시", isOn: $model.data.settings.showKeyboardGuide)
-                Toggle("손가락 번호 표시 (판본 운지 + 자동 추천)", isOn: $model.data.settings.showEditionFingering)
+                Toggle("손가락 번호 표시 (악보 운지 + 점선 = 앱 추천)", isOn: $model.data.settings.showEditionFingering)
                 Picker("듣기·감상 소리", selection: $model.data.settings.demoOutput) {
                     Text("자동 (피아노 연결 시 피아노)").tag(DemoOutput.auto); Text("iPad 소리").tag(DemoOutput.appSynth)
                     Text("피아노 소리 (MIDI)").tag(DemoOutput.pianoMIDIOut); Text("소리 없이 화면만").tag(DemoOutput.silentVisual)

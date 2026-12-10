@@ -12,6 +12,8 @@ import MoonlightCore
 struct KeyTarget: Hashable {
     var hand: Hand?
     var finger: Int?
+    /// finger printed in the score (false = the app's suggestion, drawn in a dashed ring)
+    var printed = true
 }
 
 struct PianoKeyboardView: View {
@@ -69,18 +71,31 @@ struct PianoKeyboardView: View {
         .accessibilityElement()
         .accessibilityIdentifier("key-\(p)")
         .accessibilityValue(st.rawValue)
-        .accessibilityLabel(noteName(p) + (label(st).map { " \($0)" } ?? "") + (targets[p]?.finger.map { " \($0)번 손가락" } ?? ""))
+        .accessibilityLabel(keyAccessibilityLabel(p, st))
         .accessibilityAddTraits(onPress != nil ? .isButton : [])
     }
 
+
+    private func keyAccessibilityLabel(_ p: Int, _ st: KeyState) -> String {
+        var s = noteName(p)
+        if let t = label(st) { s += " " + t }
+        if let f = targets[p]?.finger {
+            s += " \(f)번 손가락"
+            if targets[p]?.printed == false { s += " (추천)" }
+        }
+        return s
+    }
 
     @ViewBuilder
     private func keyLabel(_ p: Int, _ st: KeyState, black: Bool) -> some View {
         VStack(spacing: 0) {
             if let f = targets[p]?.finger, [.targetR, .targetL, .targetAny].contains(st) {
                 if !black, let t = label(st) { Text(t).font(.caption2.weight(.heavy)).foregroundStyle(.white.opacity(0.85)) }
+                let printed = targets[p]?.printed ?? true
                 Text("\(f)").font(black ? .title3.weight(.heavy) : .title.weight(.heavy)).foregroundStyle(.white)
                     .minimumScaleFactor(0.5)
+                    .padding(printed ? 0 : 3)
+                    .overlay { if !printed { Circle().stroke(Color.white.opacity(0.9), style: StrokeStyle(lineWidth: 1.5, dash: [3, 2])) } }
             } else if let t = label(st) {
                 Text(t).font(black ? .callout.weight(.heavy) : .title3.weight(.heavy))
                     .foregroundStyle(.white)
@@ -153,7 +168,7 @@ struct KeyboardLegend: View {
                 legend(Theme.wrong, "✕", "다른 건반")
             }
             if showFingers {
-                Text("숫자 = 손가락 (1 엄지 … 5 새끼)").foregroundStyle(Theme.muted)
+                Text("숫자 = 손가락 (1 엄지 … 5 새끼) · 점선 동그라미 = 악보에 없는 앱 추천").foregroundStyle(Theme.muted)
             }
             Spacer()
         }

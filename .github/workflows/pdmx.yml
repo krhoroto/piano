@@ -5,7 +5,7 @@ name: pdmx
 on:
   workflow_dispatch:
   push:
-    branches: [claude/project-thread-b37tor]
+    branches: [claude/project-thread-b37tor, claude/project-thread-0nbnig]
     paths: [.github/workflows/pdmx.yml, tools/pdmx/**]
 permissions:
   contents: write
@@ -26,6 +26,9 @@ jobs:
           curl -sSL "$MXL" -o mxl.tar.gz
           ls -la
       - name: Select
+        env:
+          # the fingering thread fetches Moonlight Sonata scores only, into its own branch
+          PDMX_PATTERN: ${{ github.ref_name == 'claude/project-thread-0nbnig' && 'moonlight|mondschein|sonata.{0,20}(14|27)|op\\.? ?27|quasi una fantasia' || '' }}
         run: |
           python3 tools/pdmx/select.py /tmp/p/PDMX.csv out
           tar -tzf /tmp/p/mxl.tar.gz | head -5
@@ -50,4 +53,6 @@ jobs:
           git init -q -b pdmx-output
           git config user.name "pdmx-bot"; git config user.email "pdmx-bot@users.noreply.github.com"
           git add -A && git commit -qm "PDMX subset @ ${{ github.sha }}"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pdmx-output
+          OUTB=${{ github.ref_name == 'claude/project-thread-0nbnig' && 'pdmx-moonlight' || 'pdmx-output' }}
+          git branch -m "$OUTB"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$OUTB"

@@ -180,7 +180,7 @@ def main():
                              "editionVariantMeasures": sorted(m for m, s in mstatus.items() if s == "edition_variant"),
                              "correctedMeasures": sorted({e["measure"] for e in ERRATA.get(mid, [])})},
             "verificationStatus": "verified" if verified_measures == len(mstatus) else "partially_verified",
-            "fingering": {"edition": "Berners/Winterberger via Mutopia (printed)", "auto": "tools/ingest/fingering.py (Parncutt-style DP, edition fingers fixed)",
+            "fingering": {"edition": "Berners/Winterberger via Mutopia (printed)", "auto": "tools/ingest/fingering.py v2 (printed fingers kept; same figure as a printed one follows it; Parncutt-style DP elsewhere)",
                           "stats": finger_stats},
             "performanceSegments": [[fr(a), fr(b)] for a, b in segs],
             "pedal": [{"onset": fr(p), "type": t} for p, t, _ in interp.pedal],
