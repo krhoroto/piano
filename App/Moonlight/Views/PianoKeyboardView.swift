@@ -71,10 +71,20 @@ struct PianoKeyboardView: View {
         .accessibilityElement()
         .accessibilityIdentifier("key-\(p)")
         .accessibilityValue(st.rawValue)
-        .accessibilityLabel(noteName(p) + (label(st).map { " \($0)" } ?? "") + (targets[p]?.finger.map { " \($0)번 손가락" + ((targets[p]?.printed ?? true) ? "" : " (추천)") } ?? ""))
+        .accessibilityLabel(keyAccessibilityLabel(p, st))
         .accessibilityAddTraits(onPress != nil ? .isButton : [])
     }
 
+
+    private func keyAccessibilityLabel(_ p: Int, _ st: KeyState) -> String {
+        var s = noteName(p)
+        if let t = label(st) { s += " " + t }
+        if let f = targets[p]?.finger {
+            s += " \(f)번 손가락"
+            if targets[p]?.printed == false { s += " (추천)" }
+        }
+        return s
+    }
 
     @ViewBuilder
     private func keyLabel(_ p: Int, _ st: KeyState, black: Bool) -> some View {
